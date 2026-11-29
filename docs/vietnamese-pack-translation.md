@@ -32,7 +32,7 @@ Run the resolver tests with `python -m unittest discover -s scripts -p test_nutr
 
 ## Row-by-row translation batches
 
-The remaining rows are translated directly as source-keyed overrides, grouped using USDA's source food categories. The strict audit now accepts 10,416 of 12,532 rows; 2,116 still need work.
+The remaining rows are translated directly as source-keyed overrides, grouped using USDA's source food categories. The strict audit now accepts 10,724 of 12,532 rows; 1,808 still need work.
 
 | Batch | USDA food groups | Overrides | Spot check |
 | --- | --- | ---: | --- |
@@ -42,3 +42,4 @@ The remaining rows are translated directly as source-keyed overrides, grouped us
 | 4 | Beverages; Liquor and cocktails; Spices and Herbs; Nutritional beverages; Protein and nutritional powders; Sport and energy drinks; Diet sport and energy drinks | 319 | [20 labels](vietnamese-pack-translation-overrides-batch4.tsv) |
 | 5 | Fats and Oils; Finfish and Shellfish Products; Soups, Sauces, and Gravies; three ingredient-use rows | 294 | [20 labels](vietnamese-pack-translation-overrides-batch5.tsv) |
 | 6 | Sweets; Candy containing chocolate; Candy not containing chocolate; Gelatins, ices, sorbets; Jams, syrups, toppings; Pudding; Sugar substitutes; one frozen dairy dessert | 285 | [20 labels](vietnamese-pack-translation-overrides-batch6.tsv) |
+| 7 | Baked Products; Snacks | 307 | [20 labels](vietnamese-pack-translation-overrides-batch7.tsv) |

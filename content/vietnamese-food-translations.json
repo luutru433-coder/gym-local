@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "unaccentedVietnamese": ["ai", "anh", "axit", "ba", "ban", "bang", "bao", "bay", "bia", "ca", "cam", "canxi", "cao", "caramen", "cay", "chai", "chanh", "chao", "chay", "chia", "chim", "cho", "chua", "chung", "con", "cong", "cu", "cua", "cung", "da", "dai", "dinh", "do", "dong", "dung", "em", "enzym", "florua", "ga", "gai", "gan", "gia", "giai", "hai", "hay", "heo", "hoa", "hoang", "hon", "hun", "hy", "kali", "kem", "khai", "khi", "khoai", "khoanh", "khu", "khung", "kim", "kinh", "la", "lai", "lam", "lan", "lang", "lanh", "latinh", "lau", "leo", "linh", "liu", "lon", "ly", "ma", "mai", "me", "men", "minh", "mua", "na", "nai", "nam", "nang", "nga", "ngay", "ngon", "nha", "nhanh", "nheo", "nho", "ninh", "non", "nui", "ong", "oxy", "pa", "pha", "phi", "pho", "phong", "qua", "quanh", "quay", "que", "quy", "ra", "rang", "rau", "ri", "ria", "riu", "rong", "sa", "sam", "sao", "sau", "sen", "sinh", "so", "su", "sunfat", "sung", "ta", "tam", "tan", "tay", "te", "tham", "thanh", "thao", "thay", "theo", "thi", "thu", "tia", "tim", "tin", "tinh", "to", "trang", "trong", "trung", "tu", "vai", "vang", "vani", "ve", "vi", "voi", "vua", "xanh", "xay", "xen", "xi", "xoong"],
-  "retainedNames": ["a", "abiyuch", "adobo", "agutuk", "alaska", "alfredo", "ancho", "andes", "anise", "anjou", "ara", "arizona", "armenia", "ascorbic", "aspartame", "ataulfo", "azuki", "b", "babassu", "bagel", "balsamic", "barbera", "barfi", "bartlett", "beerwurst", "berliner", "bibb", "bibimbap", "bina", "biryani", "biscayne", "bizon", "black russian", "bloody mary", "bluefish", "bockwurst", "bologna", "borage", "bosc", "boston", "bouillabaisse", "bourgogne", "boysen", "brandy", "brandy alexander", "bratwurst", "braunschweiger", "brazil", "brosme", "brownie", "burfi", "burgundy", "burrito", "butterfish", "butterscotch", "c", "cabernet franc", "cabernet sauvignon", "cacao", "caesar", "caffein", "california", "calo", "calzone", "canada", "cannellini", "canola", "cape cod", "cappuccino", "caraway", "carignane", "carob", "carrageen", "casaba", "casino", "catalina", "cayenne", "ceviche", "chapati", "chardonnay", "cheddar", "chenin blanc", "chervil", "chile", "chili", "chinook", "chipotle", "choice", "chokecherry", "cholesterol", "chop suey", "chorizo", "chowchow", "chum", "cisco", "claret", "clementine", "clorua", "cola", "colby", "cordon bleu", "cornish", "cos", "couscous", "creole", "crimini", "crisphead", "crowder", "crème de menthe", "cuba", "cumin", "cupcake", "d", "daiquiri", "denver", "dha", "diglycerid", "divinity", "dungeness", "durum", "e", "einkorn", "el salvador", "emi-tsunomata", "empanada", "emu", "epazote", "eppaw", "fajita", "falafel", "farro", "firni", "flan", "florida", "fondant", "fonio", "fordhook", "frankfurt", "fructose", "fudge", "fuji", "fuki", "fume blanc", "fuzzy navel", "g", "gala", "gamay", "gefilte", "gefiltefish", "gelatin", "gewurztraminer", "gimlet", "gin", "gin fizz", "glucose", "glug", "gluten", "golden delicious", "granny smith", "granola", "great northern", "green goddess", "greenland", "grenadine", "greyhound", "grigio", "guar", "guisada", "gumbo", "halavah", "harvard", "hass", "haupia", "hawaii", "hayacas", "honeycrisp", "horchata", "hubbard", "hummus", "hungary", "hydro", "iceberg", "idli", "inch", "jagerbomb", "jalapeño", "jamaica", "jambalaya", "k", "kamikaze", "kanpyo", "kefir", "khorasan", "kibby", "kielbasa", "kiwano", "kiwi", "komatsuna", "kosher", "koyadofu", "lactoza", "ladoo", "lasagna", "latte", "lebanon", "lecithin", "lemberger", "lesueur", "lima", "ling", "lingcod", "linoleic", "linolenic", "liverwurst", "lo mein", "logan", "lomi", "long island iced tea", "louisiana", "lox", "lulo", "lupin", "mai tai", "maitake", "mamey", "mammea", "manhattan", "manicotti", "manzanilla", "margarita", "marinara", "marsala", "marseille", "martini", "masa harina", "matzo", "mayonnaise", "medjool", "melba", "menhaden", "merlot", "mesquite", "mg", "minestrone", "mint julep", "miso", "ml", "mm", "mocha", "mojito", "monterey", "moscow mule", "moth", "mother's loaf", "mouvedre", "mozzarella", "muenster", "muffin", "muller thurgau", "muscadine", "muscat", "naan", "nachos", "nance", "natal", "natri", "natto", "new england", "new york", "new zealand", "nfsmi", "nigari", "nori", "o'brien", "ocean pout", "ohelo", "old fashioned", "oleic", "olestra", "omega", "oogruk", "opossum", "orange blossom", "orange roughy", "oregano", "osso buco", "ounce", "paella", "pak choi", "papad", "paprika", "parmesan", "parmigiana", "pasilla", "pasteles", "pastrami", "patagonia", "pe tsai", "pectin", "pepeao", "pepperoni", "pesto", "petite sirah", "picnic", "pilaf", "pimento", "pinot blanc", "pinot gris", "pinot noir", "pioppini", "pita", "pizza", "piña colada", "poblano", "poi", "portabella", "praline", "pretzel", "propionat", "provolone", "puerto rico", "pumpernickel", "quinoa", "radicchio", "ramen", "ranch", "rapini", "ravioli", "red delicious", "rennin", "ricotta", "riesling", "rob roy", "rockefeller", "rocket", "roma", "romaine", "roquefort", "roti", "rowal", "royal red", "ruby red", "rum", "russet", "rusty nail", "sable", "saccharin", "sake", "salad", "salami", "salisbury", "salsa", "salsa verde", "salsify", "sangiovese", "santa fe", "sauvignon blanc", "savory", "savoy", "scallopini", "scotland", "scrapple", "screwdriver", "scup", "seabreeze", "seatrout", "select", "semillon", "semolina", "serenata", "serrano", "seven and seven", "shellie", "sherbet", "shoshone bannock", "singapore sling", "sloppy joe", "smelt", "soba", "sofrito", "somen", "sorbet", "sorbitol", "spelt", "spirulina", "sriracha", "steller", "sterol", "stroganoff", "strudel", "succotash", "sucralose", "surimi", "suriname", "sushi", "swisswurst", "syrah", "syria", "t", "taco", "taffy", "tahiti", "tamale", "tamari", "tartare", "teff", "tempeh", "tendergreen", "tequila", "tequila sunrise", "teriyaki", "thermidor", "thompson", "thousand island", "tofu plus", "tom collins", "tomatillo", "tommy atkins", "tonic", "tortellini", "tortilla", "trans", "trifle", "triticale", "truffle", "tteokbokki", "turbinado", "ucuuba", "urad", "usda", "valencia", "virginia", "vitamin", "vodka", "wakame", "walleye", "wapiti", "wasabi", "wellington", "whelk", "whey", "whiskey", "whiskey sour", "whisky", "white russian", "whitefish", "whiting", "xitrat", "yachtwurst", "yautia", "yokan", "zinfandel", "ô long"],
-  "brands": ["100 grand", "3 musketeers", "3 musketeers truffle crisp", "5th avenue", "abbott", "abbott nutrition", "after eight", "alimentum advance", "almond joy", "amber", "amp", "ancient harvest", "applebee's", "aquafina", "archway home style cookies", "arizona", "baby ruth", "benecol light spread", "bit-o'-honey", "bolthouse farms", "bolthouse farms berry boost", "bolthouse farms daily greens", "bolthouse farms green goodness", "breyers", "bud light", "budweiser", "budweiser select", "bull's-eye", "burger king", "butterfinger", "butterfinger crisp", "calistoga", "campbell's", "campbell's chunky", "canola harvest soft spread", "caramello", "carrabba's italian grill", "cha! by texas pete", "chick-fil-a", "chobani", "chunky", "classico", "coca-cola", "cocoavia", "concord", "cracker barrel", "cream of wheat", "creamsicle", "crystal geyser", "cytosport", "dannon", "dannon oikos", "dasani", "de boles", "denny's", "digiorno", "domino's", "dove", "dr pepper", "eas", "enfagrow", "enfamil", "enfamil gentlease", "enfamil infant", "enfamil prosobee", "enova", "ensure plus", "equal", "evian", "farley", "farley candy", "french vanilla cafe", "frito's", "fritolay", "fruit splashers", "fudgsicle", "fuze", "gatorade", "gatorade g performance o 2", "gatorade g2", "general mills", "gentlease", "gerber", "gerber good start gentle", "gerber good start soy", "gerolsteiner", "gerolsteiner brunnen gmbh & co. kg", "glaceau vitamin water revive fruit punch", "glutino", "goldfish", "goobers", "good start soy", "good start supreme", "graduates", "healthy choice", "heath bites", "heinz home style", "hershey", "hershey's", "hershey's almond joy bites", "hershey's golden almond solitaires", "hershey's pot of gold", "hersheys", "hi-c flashin' fruit punch", "honey bunches of oats", "hormel", "hormel always tender", "hormel cure", "hormel pillow pak", "house foods", "isomil", "kc masterpiece", "kellogg", "kfc", "kit kat", "kit kat big kat", "klondike", "krackel", "kraft", "kraft mayo light mayonnaise", "kraft miracle whip free", "lil crunchies", "lipil", "lipton brisk", "m&m mars", "m&m's", "m&m's minis", "malt-o-meal", "mars", "mars snackfood us", "mcdonald's", "mead johnson", "mezzetta", "milky way", "milky way midnight", "minute maid", "minute maid lemonada", "monster", "mori-nu", "motts", "mounds", "mr. goodbar", "muscle milk", "nabisco", "naked juice", "naked juice blue machine", "naked juice green machine", "naked juice mighty mango", "napa valley bistro", "natreon", "naya", "nestea", "nestle", "nestle boost plus", "nestle crunch", "nutramigen", "o's", "ocean spray", "ocean spray cran cherry", "ocean spray cran grape", "ocean spray cran lemonade", "ocean spray cran pomegranate", "ocean spray cran raspberry", "ocean spray diet cran cherry", "odwalla", "odwalla original superfood", "oh henry!", "olive garden", "on the border", "open pit", "oscar mayer", "ovaltine", "ovaltine classic malt", "pam", "payday", "pbm products", "pediasure", "pepperidge farm", "pepsi", "pepsico quaker", "perrier", "pillsbury", "pizza hut", "poland spring", "pop'ables", "popeyes", "popsicle", "popsicle scribblers", "post", "powerade", "powerade zero", "powerade zero ion4", "propel zero", "prosobee", "protect plus", "quaker", "quaker oats", "quaker/mother's", "raisinets", "real lemon", "real medleys", "reese's", "reese's bites", "reese's fast break", "reese's nutrageous", "reese's pieces", "reesesticks", "rolo", "schiff tiger's milk bar", "silk", "similac", "similac advance", "similac isomil soy", "similac sensitive", "skittles", "skittles sours original", "skor", "slim-a-bear", "slimfast", "smart balance light buttery spread", "smart balance omega plus light", "smart balance omega plus spread", "smart balance regular buttery spread", "smart beat smart squeeze", "smart beat super light", "smart soup", "smucker's magic shell", "snapple", "snickers", "snickers cruncher", "snickers munch", "spam", "spam lite", "special dark", "splenda", "sprite", "starburst", "subway", "sun country", "sunchips", "sunkist", "swanson", "sweet baby ray's", "symphony", "t.g.i. friday's", "tabasco", "taco bell", "the coca-cola company", "tinkyada", "toblerone", "tootsie roll", "tostitos", "tuong ot sriracha", "twix", "twizzlers", "twizzlers cherry bites", "twizzlers nibs cherry bits", "udi's", "uncle ben's", "uncle bens", "unilever", "v8 splash", "v8 splash juice drinks", "v8 splash smoothies", "v8 v- fusion", "v8 v-fusion", "v8 v-fusion juices", "van's", "vitasoy", "vitasoy usa", "vitasoy usa azumaya", "vitasoy usa nasoya", "vitasoy usa organic nasoya", "vitasoy usa, nasoya", "vitasoy usa, organic nasoya", "wagyu", "wendy's", "whatchamacallit", "wheatena", "yogurt melts", "york", "york bites", "zespri sungold", "zevia"],
+  "unaccentedVietnamese": ["ai", "anh", "axit", "ba", "ban", "bang", "bao", "bay", "bia", "ca", "cam", "canxi", "cao", "caramen", "cay", "chai", "chanh", "chao", "chay", "chia", "chim", "cho", "chua", "chung", "con", "cong", "cu", "cua", "cung", "da", "dai", "dinh", "do", "dong", "dung", "em", "enzym", "florua", "ga", "gai", "gan", "gia", "giai", "hai", "hay", "heo", "hoa", "hoang", "hon", "hun", "hy", "kali", "kem", "khai", "khi", "khoai", "khoanh", "khu", "khung", "kim", "kinh", "la", "lai", "lam", "lan", "lang", "lanh", "latinh", "lau", "leo", "linh", "liu", "lon", "ly", "ma", "mai", "me", "men", "minh", "mua", "na", "nai", "nam", "nang", "nga", "ngay", "ngon", "nha", "nhanh", "nheo", "nho", "ninh", "non", "nui", "ong", "oxy", "pa", "panh", "pha", "phi", "pho", "phong", "qua", "quanh", "quay", "que", "quy", "ra", "rang", "rau", "ri", "ria", "riu", "rong", "sa", "sam", "sao", "sau", "sen", "sinh", "so", "su", "sunfat", "sung", "ta", "tam", "tan", "tay", "te", "tham", "thanh", "thao", "thay", "theo", "thi", "thu", "tia", "tim", "tin", "tinh", "to", "trang", "trong", "trung", "tu", "vai", "vang", "vani", "ve", "vi", "voi", "vua", "xanh", "xay", "xen", "xi", "xoong"],
+  "retainedNames": ["a", "abiyuch", "adobo", "agutuk", "alaska", "alfredo", "ancho", "andes", "anise", "anjou", "ara", "arizona", "armenia", "ascorbic", "aspartame", "ataulfo", "azuki", "b", "babassu", "bagel", "balsamic", "barbera", "barfi", "bartlett", "beerwurst", "berliner", "bibb", "bibimbap", "bicarbonat", "bina", "biryani", "biscayne", "bizon", "black russian", "bloody mary", "bluefish", "bockwurst", "bollilo", "bologna", "borage", "bosc", "boston", "bouillabaisse", "bourgogne", "boysen", "brandy", "brandy alexander", "bratwurst", "braunschweiger", "brazil", "brosme", "brownie", "burfi", "burgundy", "burrito", "butterfish", "butterscotch", "c", "cabernet franc", "cabernet sauvignon", "cacao", "caesar", "caffein", "california", "calo", "calzone", "canada", "cannellini", "canola", "cape cod", "cappuccino", "caraway", "carignane", "carob", "carrageen", "casaba", "casino", "catalina", "cayenne", "ceviche", "chapati", "chardonnay", "cheddar", "chenin blanc", "chervil", "chile", "chili", "chinook", "chipotle", "choice", "chokecherry", "cholesterol", "chop suey", "chorizo", "chowchow", "chum", "cisco", "claret", "clementine", "clorua", "cm", "cola", "colby", "cordon bleu", "cornish", "cos", "couscous", "cream of tartar", "creole", "crimini", "crisphead", "crowder", "crème de menthe", "cuba", "cumin", "cupcake", "d", "daiquiri", "denver", "dha", "diglycerid", "divinity", "dungeness", "durum", "e", "einkorn", "el salvador", "emi-tsunomata", "empanada", "emu", "epazote", "eppaw", "fajita", "falafel", "farro", "firni", "flan", "florida", "fondant", "fonio", "fordhook", "frankfurt", "fructose", "fudge", "fuji", "fuki", "fume blanc", "fuzzy navel", "g", "gala", "gamay", "gefilte", "gefiltefish", "gelatin", "gewurztraminer", "gimlet", "gin", "gin fizz", "glucose", "glug", "gluten", "golden delicious", "granny smith", "granola", "great northern", "green goddess", "greenland", "grenadine", "greyhound", "grigio", "guar", "guisada", "gumbo", "halavah", "harvard", "hass", "haupia", "hawaii", "hayacas", "honeycrisp", "horchata", "hubbard", "hummus", "hungary", "hush puppies", "hydro", "iceberg", "idli", "inch", "ireland", "jagerbomb", "jalapeño", "jamaica", "jambalaya", "k", "kaiser", "kamikaze", "kanpyo", "kefir", "keikitos", "khorasan", "kibby", "kielbasa", "kiwano", "kiwi", "komatsuna", "kosher", "koyadofu", "lactoza", "ladoo", "lasagna", "latte", "lebanon", "lecithin", "lemberger", "lesueur", "lima", "ling", "lingcod", "linoleic", "linolenic", "liverwurst", "lo mein", "logan", "lomi", "long island iced tea", "louisiana", "lox", "lulo", "lupin", "mai tai", "maitake", "mamey", "mammea", "manhattan", "manicotti", "manzanilla", "margarita", "marie", "marinara", "marsala", "marseille", "martini", "masa", "masa harina", "matzo", "mayonnaise", "medjool", "melba", "menhaden", "merlot", "mesquite", "mg", "minestrone", "mint julep", "miso", "ml", "mm", "mocha", "mojito", "monterey", "moscow mule", "moth", "mother's loaf", "mouvedre", "mozzarella", "muenster", "muffin", "muller thurgau", "muscadine", "muscat", "naan", "nacho", "nachos", "nance", "natal", "natri", "natto", "new england", "new york", "new zealand", "nfsmi", "nigari", "nori", "o'brien", "ocean pout", "ohelo", "old fashioned", "oleic", "olestra", "omega", "oogruk", "opossum", "orange blossom", "orange roughy", "oregano", "osso buco", "ounce", "paella", "pak choi", "pan de torta", "pan dulce", "papad", "paprika", "paratha", "parmesan", "parmigiana", "pasilla", "pasteles", "pastelitos de guava", "pastrami", "patagonia", "pe tsai", "pectin", "pepeao", "pepperoni", "pesto", "petite sirah", "phosphat", "phyllo", "picnic", "pilaf", "pimento", "pinot blanc", "pinot gris", "pinot noir", "pioppini", "pita", "pizza", "piña colada", "poblano", "poi", "popover", "portabella", "praline", "pretzel", "propionat", "provolone", "puerto rico", "pumpernickel", "quesadilla salvadorena", "quinoa", "radicchio", "ramen", "ranch", "rapini", "ravioli", "red delicious", "rennin", "ricotta", "riesling", "rob roy", "rockefeller", "rocket", "roma", "romaine", "roquefort", "roti", "rowal", "royal red", "ruby red", "rum", "russet", "rusty nail", "sable", "saccharin", "sake", "salad", "salami", "salisbury", "salsa", "salsa verde", "salsify", "saltine", "sangiovese", "santa fe", "sauvignon blanc", "savory", "savoy", "scallopini", "scotland", "scrapple", "screwdriver", "scup", "seabreeze", "seatrout", "select", "semillon", "semolina", "serenata", "serrano", "seven and seven", "shellie", "sherbet", "shortcake", "shoshone bannock", "singapore sling", "sloppy joe", "smelt", "soba", "sofrito", "somen", "sorbet", "sorbitol", "spelt", "spirulina", "sriracha", "steller", "sterol", "stroganoff", "strudel", "succotash", "sucralose", "sulfat", "surimi", "suriname", "sushi", "swisswurst", "syrah", "syria", "t", "taco", "taffy", "tahiti", "tamale", "tamari", "tart", "tartare", "tartaric", "teff", "tempeh", "tendergreen", "tequila", "tequila sunrise", "teriyaki", "thermidor", "thompson", "thousand island", "tofu plus", "tom collins", "tomatillo", "tommy atkins", "tonic", "tortellini", "tortilla", "tostada", "trans", "trifle", "triticale", "trolley", "truffle", "tteokbokki", "turbinado", "ucuuba", "urad", "usa", "usda", "valencia", "virginia", "vitamin", "vodka", "wakame", "walleye", "wapiti", "wasabi", "wellington", "whelk", "whey", "whiskey", "whiskey sour", "whisky", "white russian", "whitefish", "whiting", "xitrat", "yachtwurst", "yautia", "yokan", "zinfandel", "ô long"],
+  "brands": ["100 grand", "3 musketeers", "3 musketeers truffle crisp", "5th avenue", "abbott", "abbott nutrition", "after eight", "alimentum advance", "almond joy", "amber", "amp", "ancient harvest", "andrea's", "applebee's", "aquafina", "archway home style cookies", "arizona", "baby ruth", "balance", "benecol light spread", "betty crocker fruit roll ups", "bimbo bakeries usa panque casero", "bit-o'-honey", "bolthouse farms", "bolthouse farms berry boost", "bolthouse farms daily greens", "bolthouse farms green goodness", "breyers", "brownberry", "bud light", "budweiser", "budweiser select", "bull's-eye", "burger king", "butterfinger", "butterfinger crisp", "calistoga", "campbell's", "campbell's chunky", "canola harvest soft spread", "caramel nut rush", "caramello", "carrabba's italian grill", "cha! by texas pete", "chick-fil-a", "chobani", "chunky", "classico", "clif bar", "coca-cola", "cocoavia", "combos", "concord", "continental mills", "cornnuts", "cracker barrel", "cream of wheat", "creamsicle", "crunchmaster multi-grain crisps", "crystal geyser", "cytosport", "dannon", "dannon oikos", "dasani", "de boles", "denny's", "digiorno", "domino's", "dove", "dr pepper", "eas", "enfagrow", "enfamil", "enfamil gentlease", "enfamil infant", "enfamil prosobee", "enova", "ensure plus", "equal", "evian", "explosive pizza", "farley", "farley candy", "farley fruit snacks", "french vanilla cafe", "frito's", "fritolay", "fruit splashers", "fudgsicle", "fuze", "gamesa sabrosas", "gatorade", "gatorade g performance o 2", "gatorade g2", "general mills", "gentlease", "george weston bakeries", "gerber", "gerber good start gentle", "gerber good start soy", "gerolsteiner", "gerolsteiner brunnen gmbh & co. kg", "glaceau vitamin water revive fruit punch", "glutino", "goldfish", "goobers", "good start soy", "good start supreme", "goya crackers", "graduates", "hain celestial group", "harvest cheddar", "healthy choice", "heath bites", "heinz home style", "heinz weight watcher", "hershey", "hershey's", "hershey's almond joy bites", "hershey's golden almond solitaires", "hershey's pot of gold", "hersheys", "hi-c flashin' fruit punch", "honey bunches of oats", "hormel", "hormel always tender", "hormel cure", "hormel pillow pak", "house foods", "interstate brands corp", "isomil", "kashi golean", "kashi tlc bar", "kc masterpiece", "keebler chocolate graham selects", "kellogg", "kellogg's", "kfc", "kit kat", "kit kat big kat", "klondike", "krackel", "kraft", "kraft foods", "kraft mayo light mayonnaise", "kraft miracle whip free", "krusteaz", "kudos", "la moderna rikis cream crackers", "la ricura", "lil crunchies", "lipil", "lipton brisk", "little debbie nutty bars", "luna bar nutz over chocolate", "m&m mars", "m&m's", "m&m's minis", "malt-o-meal", "mars", "mars snackfood us", "martha white foods", "martha white's", "mary's gone crackers", "mcdonald's", "mckee baking", "mead johnson", "mezzetta", "milky way", "milky way midnight", "minute maid", "minute maid lemonada", "mission foods mission", "monster", "mori-nu", "motts", "mounds", "mr. goodbar", "muscle milk", "nabisco", "nabisco grahams crackers", "nabisco oreo crunchies", "nabisco ritz crackers", "nabisco snackwell's", "naked juice", "naked juice blue machine", "naked juice green machine", "naked juice mighty mango", "napa valley bistro", "natreon", "nature valley", "nature valley chewy trail mix", "nature valley sweet&salty nut", "naya", "nestea", "nestle", "nestle boost plus", "nestle crunch", "nutramigen", "nutri-grain", "o's", "ocean spray", "ocean spray cran cherry", "ocean spray cran grape", "ocean spray cran lemonade", "ocean spray cran pomegranate", "ocean spray cran raspberry", "ocean spray diet cran cherry", "odwalla", "odwalla original superfood", "oh henry!", "olive garden", "on the border", "open pit", "oscar mayer", "ovaltine", "ovaltine classic malt", "pam", "payday", "pbm products", "pediasure", "pepperidge farm", "pepsi", "pepsico quaker", "perrier", "pillsbury", "pillsbury golden layer", "pillsbury grands", "pizza hut", "poland spring", "pop'ables", "popeyes", "popsicle", "popsicle scribblers", "post", "power bar", "powerade", "powerade zero", "powerade zero ion4", "propel zero", "prosobee", "protect plus", "quaker", "quaker dipps", "quaker oats", "quaker/mother's", "raisinets", "ready crust", "real lemon", "real medleys", "reese's", "reese's bites", "reese's fast break", "reese's nutrageous", "reese's pieces", "reesesticks", "rice krispies treats", "rolo", "rudi's gluten-free bakery", "sage valley", "salpora de arroz con azucar", "schar", "schiff tiger's milk bar", "shake n bake original recipe", "silk", "similac", "similac advance", "similac isomil soy", "similac sensitive", "skittles", "skittles sours original", "skor", "slim-a-bear", "slim-fast optima", "slimfast", "smart balance light buttery spread", "smart balance omega plus light", "smart balance omega plus spread", "smart balance regular buttery spread", "smart beat smart squeeze", "smart beat super light", "smart soup", "smucker's magic shell", "snapple", "snickers", "snickers cruncher", "snickers marathon", "snickers marathon multigrain crunch bar", "snickers munch", "south beach", "spam", "spam lite", "special dark", "splenda", "sprite", "starburst", "stove top", "subway", "sun country", "sunchips", "sunkist", "swanson", "sweet baby ray's", "symphony", "t.g.i. friday's", "tabasco", "taco bell", "terra chips", "the coca-cola company", "thomas", "tinkyada", "toblerone", "tootsie roll", "tostitos", "tuong ot sriracha", "twix", "twizzlers", "twizzlers cherry bites", "twizzlers nibs cherry bits", "udi's", "uncle ben's", "uncle bens", "unilever", "v8 splash", "v8 splash juice drinks", "v8 splash smoothies", "v8 v- fusion", "v8 v-fusion", "v8 v-fusion juices", "van's", "van's the perfect 10", "vitasoy", "vitasoy usa", "vitasoy usa azumaya", "vitasoy usa nasoya", "vitasoy usa organic nasoya", "vitasoy usa, nasoya", "vitasoy usa, organic nasoya", "wagyu", "wendy's", "whatchamacallit", "wheatena", "wonder", "yogurt melts", "york", "york bites", "zespri sungold", "zevia", "zone perfect classic crunch bar"],
   "terms": {
     "bread, pita": "bánh mì dẹt pita",
     "beverages, fruit punch drink": "đồ uống pha vị trái cây hỗn hợp",
@@ -1853,6 +1853,1234 @@
     "young pods with seeds": "quả non còn hạt"
   },
   "overrides": {
+    "usda_167590": {
+      "nameEn": "Andrea's, Gluten Free Soft Dinner Roll",
+      "nameVi": "Bánh mì mềm ăn kèm Andrea's, không gluten"
+    },
+    "usda_175071": {
+      "nameEn": "Archway Home Style Cookies, Chocolate Chip Ice Box",
+      "nameVi": "Bánh quy Archway Home Style Cookies với vụn sô cô la, từ bột ủ lạnh"
+    },
+    "usda_173245": {
+      "nameEn": "Archway Home Style Cookies, Coconut Macaroon",
+      "nameVi": "Bánh quy dừa Archway Home Style Cookies"
+    },
+    "usda_173246": {
+      "nameEn": "Archway Home Style Cookies, Date Filled Oatmeal",
+      "nameVi": "Bánh quy yến mạch nhân chà là Archway Home Style Cookies"
+    },
+    "usda_173247": {
+      "nameEn": "Archway Home Style Cookies, Dutch Cocoa",
+      "nameVi": "Bánh quy ca cao kiềm hóa Archway Home Style Cookies"
+    },
+    "usda_173248": {
+      "nameEn": "Archway Home Style Cookies, Frosty Lemon",
+      "nameVi": "Bánh quy vị chanh vàng phủ đường Archway Home Style Cookies"
+    },
+    "usda_173249": {
+      "nameEn": "Archway Home Style Cookies, Iced Molasses",
+      "nameVi": "Bánh quy mật rỉ phủ đường Archway Home Style Cookies"
+    },
+    "usda_175072": {
+      "nameEn": "Archway Home Style Cookies, Iced Oatmeal",
+      "nameVi": "Bánh quy yến mạch phủ đường Archway Home Style Cookies"
+    },
+    "usda_175075": {
+      "nameEn": "Archway Home Style Cookies, Oatmeal Raisin",
+      "nameVi": "Bánh quy yến mạch nho khô Archway Home Style Cookies"
+    },
+    "usda_173250": {
+      "nameEn": "Archway Home Style Cookies, Old Fashioned Molasses",
+      "nameVi": "Bánh quy mật rỉ kiểu truyền thống Archway Home Style Cookies"
+    },
+    "usda_173251": {
+      "nameEn": "Archway Home Style Cookies, Old Fashioned Windmill Cookies",
+      "nameVi": "Bánh quy hình cối xay gió kiểu truyền thống Archway Home Style Cookies"
+    },
+    "usda_173253": {
+      "nameEn": "Archway Home Style Cookies, Raspberry Filled",
+      "nameVi": "Bánh quy nhân mâm xôi Archway Home Style Cookies"
+    },
+    "usda_175077": {
+      "nameEn": "Archway Home Style Cookies, Reduced Fat Ginger Snaps",
+      "nameVi": "Bánh quy gừng giòn giảm béo Archway Home Style Cookies"
+    },
+    "usda_175076": {
+      "nameEn": "Archway Home Style Cookies, Strawberry Filled",
+      "nameVi": "Bánh quy nhân dâu tây Archway Home Style Cookies"
+    },
+    "usda_175070": {
+      "nameEn": "Archway Home Style Cookies, Sugar Free Oatmeal",
+      "nameVi": "Bánh quy yến mạch không đường Archway Home Style Cookies"
+    },
+    "usda_175078": {
+      "nameEn": "Artificial Blueberry Muffin Mix, dry",
+      "nameVi": "Bột khô trộn sẵn làm bánh nướng nhỏ vị việt quất nhân tạo"
+    },
+    "usda_172664": {
+      "nameEn": "Bagels, cinnamon-raisin",
+      "nameVi": "Bánh mì vòng bagel quế và nho khô"
+    },
+    "usda_172665": {
+      "nameEn": "Bagels, cinnamon-raisin, toasted",
+      "nameVi": "Bánh mì vòng bagel quế và nho khô, nướng giòn"
+    },
+    "usda_174899": {
+      "nameEn": "Bagels, plain, enriched, with calcium propionate (includes onion, poppy, sesame)",
+      "nameVi": "Bánh mì vòng bagel bổ sung vi chất, có canxi propionat, gồm cả loại hành tây, hạt anh túc hoặc mè"
+    },
+    "usda_174900": {
+      "nameEn": "Bagels, plain, enriched, with calcium propionate (includes onion, poppy, sesame), toasted",
+      "nameVi": "Bánh mì vòng bagel nướng giòn, bổ sung vi chất, có canxi propionat, gồm cả loại hành tây, hạt anh túc hoặc mè"
+    },
+    "usda_175049": {
+      "nameEn": "Bagels, plain, enriched, without calcium propionate (includes onion, poppy, sesame)",
+      "nameVi": "Bánh mì vòng bagel bổ sung vi chất, không có canxi propionat, gồm cả loại hành tây, hạt anh túc hoặc mè"
+    },
+    "usda_175050": {
+      "nameEn": "Bagels, plain, unenriched, with calcium propionate (includes onion, poppy, sesame)",
+      "nameVi": "Bánh mì vòng bagel không bổ sung vi chất, có canxi propionat, gồm cả loại hành tây, hạt anh túc hoặc mè"
+    },
+    "usda_175051": {
+      "nameEn": "Bagels, plain, unenriched, without calcium propionate(includes onion, poppy, sesame)",
+      "nameVi": "Bánh mì vòng bagel không bổ sung vi chất, không có canxi propionat, gồm cả loại hành tây, hạt anh túc hoặc mè"
+    },
+    "usda_172671": {
+      "nameEn": "Biscuits, mixed grain, refrigerated dough",
+      "nameVi": "Bột nhào bảo quản lạnh làm bánh mì nở nhanh đa ngũ cốc"
+    },
+    "usda_174908": {
+      "nameEn": "Bread, cornbread, dry mix, enriched (includes corn muffin mix)",
+      "nameVi": "Bột khô làm bánh mì bắp, bổ sung vi chất, gồm cả bột làm bánh bắp cỡ nhỏ"
+    },
+    "usda_174909": {
+      "nameEn": "Bread, cornbread, dry mix, prepared with 2% milk, 80% margarine, and eggs",
+      "nameVi": "Bánh mì bắp từ bột trộn sẵn, pha sữa 2% béo, bơ thực vật 80% béo và trứng"
+    },
+    "usda_172815": {
+      "nameEn": "Bread, cornbread, dry mix, unenriched (includes corn muffin mix)",
+      "nameVi": "Bột khô làm bánh mì bắp, không bổ sung vi chất, gồm cả bột làm bánh bắp cỡ nhỏ"
+    },
+    "usda_172672": {
+      "nameEn": "Bread, cracked-wheat",
+      "nameVi": "Bánh mì lúa mì xay vỡ"
+    },
+    "usda_174928": {
+      "nameEn": "Bread, crumbs, dry, grated, plain",
+      "nameVi": "Vụn bánh mì khô xay, nguyên vị"
+    },
+    "usda_172806": {
+      "nameEn": "Bread, crumbs, dry, grated, seasoned",
+      "nameVi": "Vụn bánh mì khô xay, có gia vị"
+    },
+    "usda_174911": {
+      "nameEn": "Bread, french or vienna, toasted (includes sourdough)",
+      "nameVi": "Bánh mì Pháp hoặc kiểu Viên nướng giòn, gồm cả bánh mì men chua"
+    },
+    "usda_174099": {
+      "nameEn": "Bread, gluten-free, white, made with potato extract, rice starch, and rice flour",
+      "nameVi": "Bánh mì trắng không gluten từ chiết xuất khoai tây, tinh bột gạo và bột gạo"
+    },
+    "usda_174912": {
+      "nameEn": "Bread, irish soda, prepared from recipe",
+      "nameVi": "Bánh mì Ireland nở bằng muối nở, làm theo công thức"
+    },
+    "usda_168013": {
+      "nameEn": "Bread, multi-grain (includes whole-grain)",
+      "nameVi": "Bánh mì đa ngũ cốc, gồm cả loại nguyên hạt"
+    },
+    "usda_174914": {
+      "nameEn": "Bread, multi-grain, toasted (includes whole-grain)",
+      "nameVi": "Bánh mì đa ngũ cốc nướng giòn, gồm cả loại nguyên hạt"
+    },
+    "usda_167935": {
+      "nameEn": "Bread, pan dulce, sweet yeast bread",
+      "nameVi": "Bánh mì ngọt lên men kiểu pan dulce"
+    },
+    "usda_174076": {
+      "nameEn": "Bread, paratha, whole wheat, commercially prepared, frozen",
+      "nameVi": "Bánh mì dẹt paratha nguyên cám, làm sẵn, đông lạnh"
+    },
+    "usda_167527": {
+      "nameEn": "Bread, pound cake type, pan de torta salvadoran",
+      "nameVi": "Bánh bông lan bơ kiểu pan de torta của El Salvador"
+    },
+    "usda_174917": {
+      "nameEn": "Bread, protein (includes gluten)",
+      "nameVi": "Bánh mì giàu đạm, gồm cả loại có gluten"
+    },
+    "usda_172809": {
+      "nameEn": "Bread, protein, (includes gluten), toasted",
+      "nameVi": "Bánh mì giàu đạm nướng giòn, gồm cả loại có gluten"
+    },
+    "usda_174078": {
+      "nameEn": "Bread, roll, Mexican, bollilo",
+      "nameVi": "Bánh mì ổ nhỏ kiểu México (bollilo)"
+    },
+    "usda_167526": {
+      "nameEn": "Bread, salvadoran sweet cheese (quesadilla salvadorena)",
+      "nameVi": "Bánh phô mai ngọt kiểu El Salvador (quesadilla salvadorena)"
+    },
+    "usda_174924": {
+      "nameEn": "Bread, white, commercially prepared (includes soft bread crumbs)",
+      "nameVi": "Bánh mì trắng bán sẵn, gồm cả vụn bánh mì mềm"
+    },
+    "usda_172826": {
+      "nameEn": "Bread, white, commercially prepared, toasted, low sodium no salt",
+      "nameVi": "Bánh mì trắng bán sẵn nướng giòn, ít natri, không muối"
+    },
+    "usda_174926": {
+      "nameEn": "Bread, white, prepared from recipe, made with nonfat dry milk",
+      "nameVi": "Bánh mì trắng làm theo công thức có sữa bột tách béo"
+    },
+    "usda_174933": {
+      "nameEn": "Cake, cherry fudge with chocolate frosting",
+      "nameVi": "Bánh mềm đậm vị sô cô la và anh đào, phủ kem sô cô la"
+    },
+    "usda_174934": {
+      "nameEn": "Cake, chocolate, commercially prepared with chocolate frosting, in-store bakery",
+      "nameVi": "Bánh sô cô la phủ kem sô cô la, làm tại quầy bánh"
+    },
+    "usda_174936": {
+      "nameEn": "Cake, coffeecake, creme-filled with chocolate frosting",
+      "nameVi": "Bánh ngọt ăn cùng cà phê, nhân kem, phủ kem sô cô la"
+    },
+    "usda_174939": {
+      "nameEn": "Cake, fruitcake, commercially prepared",
+      "nameVi": "Bánh trái cây bán sẵn"
+    },
+    "usda_172703": {
+      "nameEn": "Cake, pineapple upside-down, prepared from recipe",
+      "nameVi": "Bánh dứa úp ngược làm theo công thức"
+    },
+    "usda_167937": {
+      "nameEn": "Cake, pound, Bimbo Bakeries USA, Panque Casero, home baked style",
+      "nameVi": "Bánh bông lan bơ kiểu nhà làm Bimbo Bakeries USA Panque Casero"
+    },
+    "usda_174940": {
+      "nameEn": "Cake, pound, commercially prepared, other than all butter, enriched",
+      "nameVi": "Bánh bông lan bơ bán sẵn, không làm hoàn toàn bằng bơ, bổ sung vi chất"
+    },
+    "usda_175053": {
+      "nameEn": "Cake, pound, commercially prepared, other than all butter, unenriched",
+      "nameVi": "Bánh bông lan bơ bán sẵn, không làm hoàn toàn bằng bơ, không bổ sung vi chất"
+    },
+    "usda_174941": {
+      "nameEn": "Cake, shortcake, biscuit-type, prepared from recipe",
+      "nameVi": "Bánh shortcake dạng bánh mì nở nhanh, làm theo công thức"
+    },
+    "usda_174082": {
+      "nameEn": "Cake, snack cakes, creme-filled, chocolate with frosting, low-fat, with added fiber",
+      "nameVi": "Bánh ngọt sô cô la ăn vặt nhân kem, có lớp phủ, ít béo, bổ sung chất xơ"
+    },
+    "usda_174943": {
+      "nameEn": "Cake, snack cakes, creme-filled, sponge",
+      "nameVi": "Bánh bông lan ăn vặt nhân kem"
+    },
+    "usda_171839": {
+      "nameEn": "Cake, snack cakes, not chocolate, with icing or filling, low-fat, with added fiber",
+      "nameVi": "Bánh ngọt ăn vặt không phải vị sô cô la, có lớp phủ đường hoặc nhân, ít béo, bổ sung chất xơ"
+    },
+    "usda_172705": {
+      "nameEn": "Cake, white, dry mix, special dietary (includes lemon-flavored)",
+      "nameVi": "Bột khô làm bánh bông lan trắng cho chế độ ăn đặc biệt, gồm cả loại vị chanh vàng"
+    },
+    "usda_172698": {
+      "nameEn": "Cake, white, prepared from recipe with coconut frosting",
+      "nameVi": "Bánh bông lan trắng phủ kem dừa, làm theo công thức"
+    },
+    "usda_174944": {
+      "nameEn": "Cake, yellow, commercially prepared, with chocolate frosting, in-store bakery",
+      "nameVi": "Bánh bông lan vàng phủ kem sô cô la, làm tại quầy bánh"
+    },
+    "usda_174945": {
+      "nameEn": "Cake, yellow, commercially prepared, with vanilla frosting",
+      "nameVi": "Bánh bông lan vàng bán sẵn, phủ kem vani"
+    },
+    "usda_167940": {
+      "nameEn": "Cinnamon buns, frosted (includes honey buns)",
+      "nameVi": "Bánh cuộn quế phủ kem đường, gồm cả bánh cuộn mật ong"
+    },
+    "usda_173256": {
+      "nameEn": "Continental Mills, Krusteaz Almond Poppyseed Muffin Mix, Artificially Flavored, dry",
+      "nameVi": "Bột khô Continental Mills Krusteaz làm bánh nướng nhỏ vị hạnh nhân và hạt anh túc, hương nhân tạo"
+    },
+    "usda_174079": {
+      "nameEn": "Cookie, butter or sugar, with chocolate icing or filling",
+      "nameVi": "Bánh quy bơ hoặc bánh quy đường, phủ kem sô cô la hoặc có nhân sô cô la"
+    },
+    "usda_174080": {
+      "nameEn": "Cookie, chocolate, with icing or coating",
+      "nameVi": "Bánh quy sô cô la có lớp phủ kem đường hoặc lớp áo cứng"
+    },
+    "usda_171835": {
+      "nameEn": "Cookie, vanilla with caramel, coconut, and chocolate coating",
+      "nameVi": "Bánh quy vani với caramen, dừa và lớp phủ sô cô la"
+    },
+    "usda_171866": {
+      "nameEn": "Cookies, chocolate cream covered biscuit sticks",
+      "nameVi": "Que bánh quy phủ kem sô cô la"
+    },
+    "usda_174951": {
+      "nameEn": "Cookies, fudge, cake-type (includes trolley cakes)",
+      "nameVi": "Bánh quy mềm đậm vị sô cô la, gồm cả bánh kiểu trolley"
+    },
+    "usda_171859": {
+      "nameEn": "Cookies, gluten-free, lemon wafer",
+      "nameVi": "Bánh xốp chanh vàng không gluten"
+    },
+    "usda_172821": {
+      "nameEn": "Cookies, ladyfingers, without lemon juice and rind",
+      "nameVi": "Bánh quy sâm panh, không nước cốt và vỏ chanh vàng"
+    },
+    "usda_171867": {
+      "nameEn": "Cookies, Marie biscuit",
+      "nameVi": "Bánh quy Marie"
+    },
+    "usda_172723": {
+      "nameEn": "Cookies, marshmallow, chocolate-coated (includes marshmallow pies)",
+      "nameVi": "Bánh quy kẹo xốp phủ sô cô la, gồm cả bánh kẹp kẹo xốp"
+    },
+    "usda_174971": {
+      "nameEn": "Cookies, sugar, commercially prepared, regular (includes vanilla)",
+      "nameVi": "Bánh quy đường bán sẵn loại thường, gồm cả vị vani"
+    },
+    "usda_174973": {
+      "nameEn": "Cookies, vanilla wafers, lower fat",
+      "nameVi": "Bánh xốp vani giảm béo"
+    },
+    "usda_172750": {
+      "nameEn": "Cracker, meal",
+      "nameVi": "Vụn bánh quy mặn xay"
+    },
+    "usda_167925": {
+      "nameEn": "Crackers, cheese, sandwich-type with cheese filling",
+      "nameVi": "Bánh quy giòn vị phô mai kẹp nhân phô mai"
+    },
+    "usda_174976": {
+      "nameEn": "Crackers, cheese, sandwich-type with peanut butter filling",
+      "nameVi": "Bánh quy giòn vị phô mai kẹp nhân bơ đậu phộng"
+    },
+    "usda_167530": {
+      "nameEn": "Crackers, cream, Gamesa Sabrosas",
+      "nameVi": "Bánh quy giòn kem Gamesa Sabrosas"
+    },
+    "usda_167531": {
+      "nameEn": "Crackers, cream, La Moderna Rikis Cream Crackers",
+      "nameVi": "Bánh quy giòn kem La Moderna Rikis Cream Crackers"
+    },
+    "usda_174098": {
+      "nameEn": "Crackers, flavored, fish-shaped",
+      "nameVi": "Bánh quy giòn hình cá, có gia vị"
+    },
+    "usda_174104": {
+      "nameEn": "Crackers, gluten-free, multi-seeded and multigrain",
+      "nameVi": "Bánh quy giòn không gluten từ nhiều loại hạt và ngũ cốc"
+    },
+    "usda_174103": {
+      "nameEn": "Crackers, gluten-free, multigrain and vegetable, made with corn starch and white rice flour",
+      "nameVi": "Bánh quy giòn đa ngũ cốc và rau củ không gluten, từ tinh bột bắp và bột gạo trắng"
+    },
+    "usda_174978": {
+      "nameEn": "Crackers, melba toast, rye (includes pumpernickel)",
+      "nameVi": "Lát bánh mì lúa mạch đen nướng giòn kiểu Melba, gồm cả bánh pumpernickel"
+    },
+    "usda_174981": {
+      "nameEn": "Crackers, rusk toast",
+      "nameVi": "Bánh mì lát sấy giòn hai lần"
+    },
+    "usda_172743": {
+      "nameEn": "Crackers, rye, sandwich-type with cheese filling",
+      "nameVi": "Bánh quy lúa mạch đen kẹp nhân phô mai"
+    },
+    "usda_172744": {
+      "nameEn": "Crackers, rye, wafers, plain",
+      "nameVi": "Bánh quy lúa mạch đen lát mỏng, nguyên vị"
+    },
+    "usda_172745": {
+      "nameEn": "Crackers, rye, wafers, seasoned",
+      "nameVi": "Bánh quy lúa mạch đen lát mỏng, có gia vị"
+    },
+    "usda_175056": {
+      "nameEn": "Crackers, saltines, low salt (includes oyster, soda, soup)",
+      "nameVi": "Bánh quy giòn saltine ít muối, gồm cả loại ăn với hàu, dùng muối nở hoặc ăn với súp"
+    },
+    "usda_175057": {
+      "nameEn": "Crackers, saltines, unsalted tops (includes oyster, soda, soup)",
+      "nameVi": "Bánh quy giòn saltine không rắc muối mặt, gồm cả loại ăn với hàu, dùng muối nở hoặc ăn với súp"
+    },
+    "usda_167942": {
+      "nameEn": "Crackers, saltines, whole wheat (includes multi-grain)",
+      "nameVi": "Bánh quy giòn saltine nguyên cám, gồm cả loại đa ngũ cốc"
+    },
+    "usda_167529": {
+      "nameEn": "Crackers, snack, Goya Crackers",
+      "nameVi": "Bánh quy giòn ăn vặt Goya Crackers"
+    },
+    "usda_174983": {
+      "nameEn": "Crackers, standard snack-type, sandwich, with cheese filling",
+      "nameVi": "Bánh quy giòn ăn vặt loại thường, kẹp nhân phô mai"
+    },
+    "usda_171854": {
+      "nameEn": "Crackers, toast thins, low sodium",
+      "nameVi": "Bánh mì nướng lát mỏng giòn, ít natri"
+    },
+    "usda_172747": {
+      "nameEn": "Crackers, wheat, sandwich, with cheese filling",
+      "nameVi": "Bánh quy lúa mì kẹp nhân phô mai"
+    },
+    "usda_171855": {
+      "nameEn": "Crackers, whole grain, sandwich-type, with peanut butter filling",
+      "nameVi": "Bánh quy ngũ cốc nguyên hạt kẹp nhân bơ đậu phộng"
+    },
+    "usda_174986": {
+      "nameEn": "Cream puff shell, prepared from recipe",
+      "nameVi": "Vỏ bánh su kem, làm theo công thức"
+    },
+    "usda_172751": {
+      "nameEn": "Croutons, plain",
+      "nameVi": "Bánh mì nướng giòn cắt hạt lựu, nguyên vị"
+    },
+    "usda_167591": {
+      "nameEn": "Crunchmaster, Multi-Grain Crisps, Snack Crackers, Gluten-Free",
+      "nameVi": "Bánh quy giòn đa ngũ cốc Crunchmaster Multi-Grain Crisps, không gluten"
+    },
+    "usda_172755": {
+      "nameEn": "Danish pastry, fruit, enriched (includes apple, cinnamon, raisin, lemon, raspberry, strawberry)",
+      "nameVi": "Bánh ngàn lớp kiểu Đan Mạch nhân trái cây, bổ sung vi chất, gồm vị táo, quế, nho khô, chanh vàng, mâm xôi hoặc dâu tây"
+    },
+    "usda_172825": {
+      "nameEn": "Danish pastry, fruit, unenriched (includes apple, cinnamon, raisin, strawberry)",
+      "nameVi": "Bánh ngàn lớp kiểu Đan Mạch nhân trái cây, không bổ sung vi chất, gồm vị táo, quế, nho khô hoặc dâu tây"
+    },
+    "usda_174993": {
+      "nameEn": "Doughnuts, cake-type, chocolate, sugared or glazed",
+      "nameVi": "Bánh vòng chiên bột bông lan vị sô cô la, phủ đường hoặc lớp áo đường"
+    },
+    "usda_174992": {
+      "nameEn": "Doughnuts, cake-type, plain, sugared or glazed",
+      "nameVi": "Bánh vòng chiên bột bông lan nguyên vị, phủ đường hoặc lớp áo đường"
+    },
+    "usda_172756": {
+      "nameEn": "Doughnuts, french crullers, glazed",
+      "nameVi": "Bánh vòng chiên xoắn kiểu Pháp phủ đường bóng"
+    },
+    "usda_172758": {
+      "nameEn": "Doughnuts, yeast-leavened, glazed, enriched (includes honey buns)",
+      "nameVi": "Bánh vòng chiên bột lên men phủ đường, bổ sung vi chất, gồm cả bánh cuộn mật ong"
+    },
+    "usda_175062": {
+      "nameEn": "Doughnuts, yeast-leavened, glazed, unenriched (includes honey buns)",
+      "nameVi": "Bánh vòng chiên bột lên men phủ đường, không bổ sung vi chất, gồm cả bánh cuộn mật ong"
+    },
+    "usda_172759": {
+      "nameEn": "Doughnuts, yeast-leavened, with jelly filling",
+      "nameVi": "Bánh chiên bột lên men nhân mứt thạch"
+    },
+    "usda_175063": {
+      "nameEn": "English muffins, plain, enriched, without calcium propionate(includes sourdough)",
+      "nameVi": "Bánh mì dẹt kiểu Anh nguyên vị, bổ sung vi chất, không canxi propionat, gồm cả loại men chua"
+    },
+    "usda_172828": {
+      "nameEn": "English muffins, plain, unenriched, with calcium propionate (includes sourdough)",
+      "nameVi": "Bánh mì dẹt kiểu Anh nguyên vị, không bổ sung vi chất, có canxi propionat, gồm cả loại men chua"
+    },
+    "usda_173238": {
+      "nameEn": "English muffins, plain, unenriched, without calcium propionate (includes sourdough)",
+      "nameVi": "Bánh mì dẹt kiểu Anh nguyên vị, không bổ sung vi chất, không canxi propionat, gồm cả loại men chua"
+    },
+    "usda_173254": {
+      "nameEn": "George Weston Bakeries, Brownberry Sage and Onion Stuffing Mix, dry",
+      "nameVi": "Bột khô làm nhân nhồi vị xô thơm và hành tây George Weston Bakeries Brownberry"
+    },
+    "usda_167515": {
+      "nameEn": "George Weston Bakeries, Thomas English Muffins",
+      "nameVi": "Bánh mì dẹt kiểu Anh Thomas của George Weston Bakeries"
+    },
+    "usda_167592": {
+      "nameEn": "Glutino, Gluten Free Cookies, Chocolate Vanilla Creme",
+      "nameVi": "Bánh quy Glutino nhân kem sô cô la và vani, không gluten"
+    },
+    "usda_167593": {
+      "nameEn": "Glutino, Gluten Free Cookies, Vanilla Creme",
+      "nameVi": "Bánh quy Glutino nhân kem vani, không gluten"
+    },
+    "usda_168002": {
+      "nameEn": "Glutino, Gluten Free Wafers, Lemon Flavored",
+      "nameVi": "Bánh xốp Glutino vị chanh vàng, không gluten"
+    },
+    "usda_168003": {
+      "nameEn": "Glutino, Gluten Free Wafers, Milk Chocolate",
+      "nameVi": "Bánh xốp Glutino vị sô cô la sữa, không gluten"
+    },
+    "usda_167922": {
+      "nameEn": "Heinz, Weight Watcher, Chocolate Eclair, frozen",
+      "nameVi": "Bánh su dài sô cô la Heinz Weight Watcher, đông lạnh"
+    },
+    "usda_174999": {
+      "nameEn": "Hush puppies, prepared from recipe",
+      "nameVi": "Viên bột bắp chiên kiểu hush puppies, làm theo công thức"
+    },
+    "usda_175000": {
+      "nameEn": "Ice cream cones, cake or wafer-type",
+      "nameVi": "Vỏ ốc quế đựng kem loại bột bánh hoặc bánh xốp"
+    },
+    "usda_175001": {
+      "nameEn": "Ice cream cones, sugar, rolled-type",
+      "nameVi": "Vỏ ốc quế đựng kem từ bánh đường cuộn"
+    },
+    "usda_167923": {
+      "nameEn": "Interstate Brands Corp, Wonder Hamburger Rolls",
+      "nameVi": "Bánh mì tròn kẹp thịt Wonder của Interstate Brands Corp"
+    },
+    "usda_173255": {
+      "nameEn": "Keebler, Keebler Chocolate Graham SELECTS",
+      "nameVi": "Bánh quy bột mì nguyên cám sô cô la Keebler Chocolate Graham SELECTS"
+    },
+    "usda_167936": {
+      "nameEn": "Keikitos (muffins), Latino bakery item",
+      "nameVi": "Bánh nướng nhỏ kiểu Mỹ Latinh (Keikitos)"
+    },
+    "usda_167514": {
+      "nameEn": "Kraft Foods, Shake N Bake Original Recipe, Coating for Pork, dry",
+      "nameVi": "Bột áo thịt heo khô Kraft Foods Shake N Bake Original Recipe"
+    },
+    "usda_175079": {
+      "nameEn": "Kraft, Stove Top Stuffing Mix Chicken Flavor",
+      "nameVi": "Hỗn hợp làm nhân nhồi vị gà Kraft Stove Top"
+    },
+    "usda_172803": {
+      "nameEn": "Leavening agents, baking powder, double-acting, sodium aluminum sulfate",
+      "nameVi": "Bột nở hai tác động, có natri nhôm sulfat"
+    },
+    "usda_172804": {
+      "nameEn": "Leavening agents, baking powder, double-acting, straight phosphate",
+      "nameVi": "Bột nở hai tác động, dùng phosphat"
+    },
+    "usda_175040": {
+      "nameEn": "Leavening agents, baking soda",
+      "nameVi": "Muối nở (natri bicarbonat)"
+    },
+    "usda_175041": {
+      "nameEn": "Leavening agents, cream of tartar",
+      "nameVi": "Bột axit tartaric dạng muối kali (cream of tartar)"
+    },
+    "usda_175042": {
+      "nameEn": "Leavening agents, yeast, baker's, compressed",
+      "nameVi": "Men làm bánh mì dạng nén"
+    },
+    "usda_175081": {
+      "nameEn": "Martha White Foods, Martha White's Buttermilk Biscuit Mix, dry",
+      "nameVi": "Bột khô Martha White's làm bánh mì nở nhanh từ sữa bơ, của Martha White Foods"
+    },
+    "usda_175080": {
+      "nameEn": "Martha White Foods, Martha White's Chewy Fudge Brownie Mix, dry",
+      "nameVi": "Bột khô Martha White's làm bánh sô cô la mềm dẻo, của Martha White Foods"
+    },
+    "usda_168004": {
+      "nameEn": "Mary's Gone Crackers, Original Crackers, Organic Gluten Free",
+      "nameVi": "Bánh quy giòn Mary's Gone Crackers vị nguyên bản, hữu cơ, không gluten"
+    },
+    "usda_173257": {
+      "nameEn": "Mckee Baking, Little Debbie Nutty Bars, Wafers with Peanut Butter, Chocolate Covered",
+      "nameVi": "Bánh xốp Little Debbie Nutty Bars kẹp bơ đậu phộng phủ sô cô la, của Mckee Baking"
+    },
+    "usda_175082": {
+      "nameEn": "Mission Foods, Mission Flour Tortillas, Soft Taco, 8 inch",
+      "nameVi": "Bánh dẹt bột mì Mission Foods Mission cho taco mềm, đường kính khoảng 20 cm"
+    },
+    "usda_174996": {
+      "nameEn": "Muffins, English, mixed-grain (includes granola)",
+      "nameVi": "Bánh mì dẹt kiểu Anh đa ngũ cốc, gồm cả loại có ngũ cốc nướng giòn"
+    },
+    "usda_174995": {
+      "nameEn": "Muffins, English, plain, toasted, enriched, with calcium propionate (includes sourdough)",
+      "nameVi": "Bánh mì dẹt kiểu Anh nguyên vị, nướng giòn, bổ sung vi chất, có canxi propionat, gồm cả loại men chua"
+    },
+    "usda_174997": {
+      "nameEn": "Muffins, English, raisin-cinnamon (includes apple-cinnamon)",
+      "nameVi": "Bánh mì dẹt kiểu Anh vị nho khô và quế, gồm cả vị táo và quế"
+    },
+    "usda_172760": {
+      "nameEn": "Muffins, English, raisin-cinnamon, toasted (includes apple-cinnamon)",
+      "nameVi": "Bánh mì dẹt kiểu Anh vị nho khô và quế, nướng giòn, gồm cả vị táo và quế"
+    },
+    "usda_175083": {
+      "nameEn": "Nabisco, Nabisco Grahams Crackers",
+      "nameVi": "Bánh quy bột mì nguyên cám Nabisco Grahams Crackers"
+    },
+    "usda_175084": {
+      "nameEn": "Nabisco, Nabisco Oreo Crunchies, Cookie Crumb Topping",
+      "nameVi": "Vụn bánh quy rắc mặt Nabisco Oreo Crunchies"
+    },
+    "usda_173258": {
+      "nameEn": "Nabisco, Nabisco Ritz Crackers",
+      "nameVi": "Bánh quy giòn Nabisco Ritz Crackers"
+    },
+    "usda_167924": {
+      "nameEn": "Nabisco, Nabisco Snackwell's Fat Free Devil's Food Cookie Cakes",
+      "nameVi": "Bánh quy mềm sô cô la đậm Nabisco Snackwell's, không béo"
+    },
+    "usda_167938": {
+      "nameEn": "Pan Dulce, La Ricura, Salpora de Arroz con Azucar, cookie-like, contains wheat flour and rice flour",
+      "nameVi": "Bánh ngọt La Ricura Salpora de Arroz con Azucar dạng bánh quy, có bột mì và bột gạo"
+    },
+    "usda_172771": {
+      "nameEn": "Pancakes plain, frozen, ready-to-heat (includes buttermilk)",
+      "nameVi": "Bánh kếp nguyên vị đông lạnh, chỉ cần hâm, gồm cả loại có sữa bơ"
+    },
+    "usda_172772": {
+      "nameEn": "Pancakes, plain, dry mix, complete (includes buttermilk)",
+      "nameVi": "Bột khô trộn đủ thành phần làm bánh kếp nguyên vị, gồm cả loại có sữa bơ"
+    },
+    "usda_175006": {
+      "nameEn": "Pancakes, plain, dry mix, complete, prepared",
+      "nameVi": "Bánh kếp nguyên vị đã làm từ bột khô trộn đủ thành phần"
+    },
+    "usda_175007": {
+      "nameEn": "Pancakes, plain, dry mix, incomplete (includes buttermilk)",
+      "nameVi": "Bột khô làm bánh kếp nguyên vị, cần thêm nguyên liệu, gồm cả loại có sữa bơ"
+    },
+    "usda_167926": {
+      "nameEn": "Pancakes, plain, frozen, ready-to-heat, microwave (includes buttermilk)",
+      "nameVi": "Bánh kếp nguyên vị đông lạnh hâm bằng lò vi sóng, gồm cả loại có sữa bơ"
+    },
+    "usda_167528": {
+      "nameEn": "Pastry, Pastelitos de Guava (guava pastries)",
+      "nameVi": "Bánh ngàn lớp nhân ổi (Pastelitos de Guava)"
+    },
+    "usda_168006": {
+      "nameEn": "Pepperidge Farm, Goldfish, Baked Snack Crackers, Explosive Pizza",
+      "nameVi": "Bánh quy cá nướng Pepperidge Farm Goldfish vị pizza đậm (Explosive Pizza)"
+    },
+    "usda_172791": {
+      "nameEn": "Phyllo dough",
+      "nameVi": "Bột cán lá mỏng phyllo"
+    },
+    "usda_167521": {
+      "nameEn": "Pie Crust, Cookie-type, Chocolate, Ready Crust",
+      "nameVi": "Vỏ bánh nướng làm sẵn Ready Crust từ bánh quy sô cô la"
+    },
+    "usda_167520": {
+      "nameEn": "Pie Crust, Cookie-type, Graham Cracker, Ready Crust",
+      "nameVi": "Vỏ bánh nướng làm sẵn Ready Crust từ bánh quy bột mì nguyên cám"
+    },
+    "usda_167931": {
+      "nameEn": "Pie crust, deep dish, frozen, baked, made with enriched flour",
+      "nameVi": "Vỏ bánh nướng lòng sâu đông lạnh, đã nướng, từ bột mì bổ sung vi chất"
+    },
+    "usda_167523": {
+      "nameEn": "Pie crust, deep dish, frozen, unbaked, made with enriched flour",
+      "nameVi": "Vỏ bánh nướng lòng sâu đông lạnh, chưa nướng, từ bột mì bổ sung vi chất"
+    },
+    "usda_175011": {
+      "nameEn": "Pie, apple, commercially prepared, enriched flour",
+      "nameVi": "Bánh táo nướng bán sẵn từ bột mì bổ sung vi chất"
+    },
+    "usda_173239": {
+      "nameEn": "Pie, apple, commercially prepared, unenriched flour",
+      "nameVi": "Bánh táo nướng bán sẵn từ bột mì không bổ sung vi chất"
+    },
+    "usda_175014": {
+      "nameEn": "Pie, chocolate creme, commercially prepared",
+      "nameVi": "Bánh nhân kem sô cô la bán sẵn"
+    },
+    "usda_175015": {
+      "nameEn": "Pie, chocolate mousse, prepared from mix, no-bake type",
+      "nameVi": "Bánh nhân kem sô cô la đánh xốp, làm từ bột pha sẵn, không cần nướng"
+    },
+    "usda_175016": {
+      "nameEn": "Pie, coconut creme, commercially prepared",
+      "nameVi": "Bánh nhân kem dừa bán sẵn"
+    },
+    "usda_172782": {
+      "nameEn": "Pie, coconut custard, commercially prepared",
+      "nameVi": "Bánh nhân kem trứng dừa bán sẵn"
+    },
+    "usda_175019": {
+      "nameEn": "Pie, mince, prepared from recipe",
+      "nameVi": "Bánh nướng nhân trái cây khô băm và gia vị, làm theo công thức"
+    },
+    "usda_172789": {
+      "nameEn": "Pie, vanilla cream, prepared from recipe",
+      "nameVi": "Bánh nhân kem vani, làm theo công thức"
+    },
+    "usda_167512": {
+      "nameEn": "Pillsbury Golden Layer Buttermilk Biscuits, Artificial Flavor, refrigerated dough",
+      "nameVi": "Bột nhào lạnh Pillsbury Golden Layer làm bánh mì nở nhanh vị sữa bơ nhân tạo"
+    },
+    "usda_167921": {
+      "nameEn": "Pillsbury Grands, Buttermilk Biscuits, refrigerated dough",
+      "nameVi": "Bột nhào lạnh Pillsbury Grands làm bánh mì nở nhanh với sữa bơ"
+    },
+    "usda_173260": {
+      "nameEn": "Pillsbury, Chocolate Chip Cookies, refrigerated dough",
+      "nameVi": "Bột nhào lạnh Pillsbury làm bánh quy vụn sô cô la"
+    },
+    "usda_167513": {
+      "nameEn": "Pillsbury, Cinnamon Rolls with Icing, refrigerated dough",
+      "nameVi": "Bột nhào lạnh Pillsbury làm bánh cuộn quế, có kem phủ đường"
+    },
+    "usda_173261": {
+      "nameEn": "Pillsbury, Crusty French Loaf, refrigerated dough",
+      "nameVi": "Bột nhào lạnh Pillsbury làm bánh mì Pháp vỏ giòn"
+    },
+    "usda_172792": {
+      "nameEn": "Popovers, dry mix, enriched",
+      "nameVi": "Bột khô làm bánh nướng phồng popover, bổ sung vi chất"
+    },
+    "usda_175066": {
+      "nameEn": "Popovers, dry mix, unenriched",
+      "nameVi": "Bột khô làm bánh nướng phồng popover, không bổ sung vi chất"
+    },
+    "usda_172790": {
+      "nameEn": "Puff pastry, frozen, ready-to-bake",
+      "nameVi": "Bột bánh ngàn lớp đông lạnh, loại chỉ cần nướng"
+    },
+    "usda_172793": {
+      "nameEn": "Rolls, dinner, plain, commercially prepared (includes brown-and-serve)",
+      "nameVi": "Bánh mì nhỏ ăn kèm bán sẵn, nguyên vị, gồm cả loại nướng sơ"
+    },
+    "usda_171861": {
+      "nameEn": "Rolls, gluten-free, white, made with brown rice flour, tapioca starch, and potato starch",
+      "nameVi": "Bánh mì ổ nhỏ trắng không gluten từ bột gạo lứt, tinh bột sắn và tinh bột khoai tây"
+    },
+    "usda_171863": {
+      "nameEn": "Rolls, gluten-free, white, made with brown rice flour, tapioca starch, and sorghum flour",
+      "nameVi": "Bánh mì ổ nhỏ trắng không gluten từ bột gạo lứt, tinh bột sắn và bột cao lương"
+    },
+    "usda_174089": {
+      "nameEn": "Rolls, hamburger or hot dog, wheat/cracked wheat",
+      "nameVi": "Bánh mì kẹp thịt hoặc xúc xích từ lúa mì hoặc lúa mì xay vỡ"
+    },
+    "usda_172797": {
+      "nameEn": "Rolls, hamburger or hotdog, mixed-grain",
+      "nameVi": "Bánh mì kẹp thịt hoặc xúc xích từ nhiều loại ngũ cốc"
+    },
+    "usda_172796": {
+      "nameEn": "Rolls, hamburger or hotdog, plain",
+      "nameVi": "Bánh mì kẹp thịt hoặc xúc xích nguyên vị"
+    },
+    "usda_175031": {
+      "nameEn": "Rolls, hard (includes kaiser)",
+      "nameVi": "Bánh mì ổ nhỏ vỏ cứng, gồm cả bánh kiểu Kaiser"
+    },
+    "usda_167597": {
+      "nameEn": "Rudi's, Gluten-Free Bakery, Original Sandwich Bread",
+      "nameVi": "Bánh mì lát kẹp nhân Rudi's Gluten-Free Bakery, nguyên bản, không gluten"
+    },
+    "usda_168007": {
+      "nameEn": "Sage Valley, Gluten Free Vanilla Sandwich Cookies",
+      "nameVi": "Bánh quy Sage Valley kẹp nhân vani, không gluten"
+    },
+    "usda_168008": {
+      "nameEn": "Schar, Gluten-Free, Classic White Rolls",
+      "nameVi": "Bánh mì trắng ổ nhỏ Schar loại truyền thống, không gluten"
+    },
+    "usda_168009": {
+      "nameEn": "Schar, Gluten-Free, Wheat-Free, Classic White Bread",
+      "nameVi": "Bánh mì trắng Schar loại truyền thống, không gluten và không lúa mì"
+    },
+    "usda_172798": {
+      "nameEn": "Sweet rolls, cinnamon, refrigerated dough with frosting",
+      "nameVi": "Bột nhào lạnh làm bánh cuộn quế ngọt, có kem phủ đường"
+    },
+    "usda_172799": {
+      "nameEn": "Sweet rolls, cinnamon, refrigerated dough with frosting, baked",
+      "nameVi": "Bánh cuộn quế ngọt phủ kem đường, đã nướng từ bột nhào lạnh"
+    },
+    "usda_172800": {
+      "nameEn": "Taco shells, baked",
+      "nameVi": "Vỏ taco nướng"
+    },
+    "usda_175067": {
+      "nameEn": "Taco shells, baked, without added salt",
+      "nameVi": "Vỏ taco nướng, không thêm muối"
+    },
+    "usda_175069": {
+      "nameEn": "Tart, breakfast, low fat",
+      "nameVi": "Bánh tart ăn sáng, ít béo"
+    },
+    "usda_172801": {
+      "nameEn": "Toaster pastries, brown-sugar-cinnamon",
+      "nameVi": "Bánh nhân đường nâu và quế để hâm bằng máy nướng bánh"
+    },
+    "usda_175035": {
+      "nameEn": "Toaster pastries, fruit (includes apple, blueberry, cherry, strawberry)",
+      "nameVi": "Bánh nhân trái cây để hâm bằng máy nướng bánh, gồm vị táo, việt quất, anh đào hoặc dâu tây"
+    },
+    "usda_167927": {
+      "nameEn": "Toaster Pastries, fruit, frosted (include apples, blueberry, cherry, strawberry)",
+      "nameVi": "Bánh nhân trái cây phủ đường để hâm bằng máy nướng bánh, gồm vị táo, việt quất, anh đào hoặc dâu tây"
+    },
+    "usda_167928": {
+      "nameEn": "Toaster pastries, fruit, toasted (include apple, blueberry, cherry, strawberry)",
+      "nameVi": "Bánh nhân trái cây đã hâm bằng máy nướng bánh, gồm vị táo, việt quất, anh đào hoặc dâu tây"
+    },
+    "usda_167525": {
+      "nameEn": "Tostada shells, corn",
+      "nameVi": "Vỏ bánh bắp giòn kiểu tostada"
+    },
+    "usda_168010": {
+      "nameEn": "Udi's, Gluten Free, Classic French Dinner Rolls",
+      "nameVi": "Bánh mì ổ nhỏ kiểu Pháp Udi's, không gluten"
+    },
+    "usda_167598": {
+      "nameEn": "Udi's, Gluten Free, Soft & Delicious White Sandwich Bread",
+      "nameVi": "Bánh mì lát trắng mềm Udi's, không gluten"
+    },
+    "usda_167599": {
+      "nameEn": "Udi's, Gluten Free, Soft & Hearty Whole Grain Bread",
+      "nameVi": "Bánh mì lát nguyên hạt mềm Udi's, không gluten"
+    },
+    "usda_167600": {
+      "nameEn": "Udi's, Gluten Free, Whole Grain Dinner Rolls",
+      "nameVi": "Bánh mì ổ nhỏ nguyên hạt Udi's, không gluten"
+    },
+    "usda_167601": {
+      "nameEn": "Van's, Gluten Free, Totally Original Pancakes",
+      "nameVi": "Bánh kếp Van's vị nguyên bản, không gluten"
+    },
+    "usda_168011": {
+      "nameEn": "Van's, Gluten Free, Totally Original Waffles",
+      "nameVi": "Bánh kẹp ô vuông Van's vị nguyên bản, không gluten"
+    },
+    "usda_168012": {
+      "nameEn": "Van's, The Perfect 10, Crispy Six Whole Grain + Four Seed Baked Crackers, Gluten Free",
+      "nameVi": "Bánh quy nướng giòn Van's The Perfect 10 từ sáu loại ngũ cốc nguyên hạt và bốn loại hạt, không gluten"
+    },
+    "usda_175048": {
+      "nameEn": "Waffles, plain, frozen, ready -to-heat, toasted",
+      "nameVi": "Bánh kẹp ô vuông nguyên vị, đông lạnh rồi nướng hâm"
+    },
+    "usda_172802": {
+      "nameEn": "Wonton wrappers (includes egg roll wrappers)",
+      "nameVi": "Vỏ hoành thánh, gồm cả vỏ cuốn chả giò"
+    },
+    "usda_169063": {
+      "nameEn": "Breakfast bars, oats, sugar, raisins, coconut (include granola bar)",
+      "nameVi": "Thanh ăn sáng yến mạch, đường, nho khô và dừa, gồm cả thanh ngũ cốc nướng"
+    },
+    "usda_168860": {
+      "nameEn": "Cheese puffs and twists, corn based, baked, low fat",
+      "nameVi": "Bánh bắp xốp hoặc xoắn vị phô mai, nướng, ít béo"
+    },
+    "usda_174787": {
+      "nameEn": "Formulated bar, LUNA BAR, NUTZ OVER CHOCOLATE",
+      "nameVi": "Thanh dinh dưỡng LUNA BAR NUTZ OVER CHOCOLATE vị hạt và sô cô la"
+    },
+    "usda_174782": {
+      "nameEn": "Formulated bar, MARS SNACKFOOD US, COCOAVIA, Chocolate Almond Snack Bar",
+      "nameVi": "Thanh ăn vặt sô cô la hạnh nhân MARS SNACKFOOD US COCOAVIA"
+    },
+    "usda_173138": {
+      "nameEn": "Formulated bar, MARS SNACKFOOD US, COCOAVIA, Chocolate Blueberry Snack Bar",
+      "nameVi": "Thanh ăn vặt sô cô la việt quất MARS SNACKFOOD US COCOAVIA"
+    },
+    "usda_174780": {
+      "nameEn": "Formulated bar, MARS SNACKFOOD US, SNICKERS MARATHON Chewy Chocolate Peanut Bar",
+      "nameVi": "Thanh dai sô cô la đậu phộng MARS SNACKFOOD US SNICKERS MARATHON"
+    },
+    "usda_173132": {
+      "nameEn": "Formulated bar, MARS SNACKFOOD US, SNICKERS MARATHON Double Chocolate Nut Bar",
+      "nameVi": "Thanh hạt vị sô cô la đậm MARS SNACKFOOD US SNICKERS MARATHON"
+    },
+    "usda_173136": {
+      "nameEn": "Formulated bar, MARS SNACKFOOD US, SNICKERS MARATHON Energy Bar, all flavors",
+      "nameVi": "Thanh năng lượng MARS SNACKFOOD US SNICKERS MARATHON, mọi vị"
+    },
+    "usda_173134": {
+      "nameEn": "Formulated bar, MARS SNACKFOOD US, SNICKERS MARATHON Honey Nut Oat Bar",
+      "nameVi": "Thanh yến mạch, mật ong và hạt MARS SNACKFOOD US SNICKERS MARATHON"
+    },
+    "usda_174781": {
+      "nameEn": "Formulated bar, MARS SNACKFOOD US, SNICKERS MARATHON MULTIGRAIN CRUNCH BAR",
+      "nameVi": "Thanh đa ngũ cốc giòn MARS SNACKFOOD US SNICKERS MARATHON MULTIGRAIN CRUNCH BAR"
+    },
+    "usda_174786": {
+      "nameEn": "Formulated bar, MARS SNACKFOOD US, SNICKERS MARATHON Protein Performance Bar, Caramel Nut Rush",
+      "nameVi": "Thanh đạm MARS SNACKFOOD US SNICKERS MARATHON vị caramen và hạt (Caramel Nut Rush)"
+    },
+    "usda_173137": {
+      "nameEn": "Formulated bar, POWER BAR, chocolate",
+      "nameVi": "Thanh dinh dưỡng POWER BAR vị sô cô la"
+    },
+    "usda_173139": {
+      "nameEn": "Formulated bar, SLIM-FAST OPTIMA meal bar, milk chocolate peanut",
+      "nameVi": "Thanh thay bữa SLIM-FAST OPTIMA vị sô cô la sữa và đậu phộng"
+    },
+    "usda_173158": {
+      "nameEn": "Formulated Bar, SOUTH BEACH protein bar",
+      "nameVi": "Thanh đạm SOUTH BEACH"
+    },
+    "usda_174792": {
+      "nameEn": "Formulated bar, ZONE PERFECT CLASSIC CRUNCH BAR, mixed flavors",
+      "nameVi": "Thanh giòn ZONE PERFECT CLASSIC CRUNCH BAR, nhiều vị"
+    },
+    "usda_168095": {
+      "nameEn": "Granola bar, soft, milk chocolate coated, peanut butter",
+      "nameVi": "Thanh ngũ cốc nướng mềm vị bơ đậu phộng, phủ sô cô la sữa"
+    },
+    "usda_168139": {
+      "nameEn": "Popcorn, microwave, low fat and sodium",
+      "nameVi": "Bắp rang dùng lò vi sóng, ít béo và ít natri"
+    },
+    "usda_173141": {
+      "nameEn": "Popcorn, microwave, regular (butter) flavor, made with palm oil",
+      "nameVi": "Bắp rang vi sóng vị bơ loại thường, dùng dầu cọ"
+    },
+    "usda_169685": {
+      "nameEn": "Popcorn, sugar syrup/caramel, fat-free",
+      "nameVi": "Bắp rang phủ nước đường hoặc caramen, không béo"
+    },
+    "usda_173006": {
+      "nameEn": "Rice and Wheat cereal bar",
+      "nameVi": "Thanh ngũ cốc từ gạo và lúa mì"
+    },
+    "usda_173159": {
+      "nameEn": "Snack, BALANCE, original bar",
+      "nameVi": "Thanh ăn vặt BALANCE, vị nguyên bản"
+    },
+    "usda_174803": {
+      "nameEn": "Snack, Mixed Berry Bar",
+      "nameVi": "Thanh ăn vặt vị quả mọng hỗn hợp"
+    },
+    "usda_173156": {
+      "nameEn": "Snack, Pretzel, hard chocolate coated",
+      "nameVi": "Bánh xoắn pretzel cứng phủ sô cô la"
+    },
+    "usda_167536": {
+      "nameEn": "Snacks, beef jerky, chopped and formed",
+      "nameVi": "Thịt bò khô băm và ép định hình"
+    },
+    "usda_168850": {
+      "nameEn": "Snacks, beef sticks, smoked",
+      "nameVi": "Que thịt bò hun khói"
+    },
+    "usda_174798": {
+      "nameEn": "Snacks, candy bits, yogurt covered with vitamin C",
+      "nameVi": "Viên kẹo phủ sữa chua có vitamin C"
+    },
+    "usda_174779": {
+      "nameEn": "Snacks, candy rolls, yogurt-covered, fruit flavored with high vitamin C",
+      "nameVi": "Kẹo cuộn vị trái cây phủ sữa chua, giàu vitamin C"
+    },
+    "usda_174799": {
+      "nameEn": "Snacks, CLIF BAR, mixed flavors",
+      "nameVi": "Thanh ăn vặt CLIF BAR, nhiều vị"
+    },
+    "usda_168857": {
+      "nameEn": "Snacks, corn cakes",
+      "nameVi": "Bánh bắp nén ăn vặt"
+    },
+    "usda_170647": {
+      "nameEn": "Snacks, corn cakes, very low sodium",
+      "nameVi": "Bánh bắp nén ăn vặt, rất ít natri"
+    },
+    "usda_170245": {
+      "nameEn": "Snacks, corn-based, extruded, chips, barbecue-flavor, made with enriched masa flour",
+      "nameVi": "Bánh bắp đùn giòn vị thịt nướng, từ bột bắp masa bổ sung vi chất"
+    },
+    "usda_167539": {
+      "nameEn": "Snacks, corn-based, extruded, cones, plain",
+      "nameVi": "Bánh bắp đùn hình nón, nguyên vị"
+    },
+    "usda_167948": {
+      "nameEn": "Snacks, corn-based, extruded, onion-flavor",
+      "nameVi": "Bánh bắp đùn vị hành tây"
+    },
+    "usda_167949": {
+      "nameEn": "Snacks, corn-based, extruded, puffs or twists, cheese-flavor",
+      "nameVi": "Bánh bắp đùn xốp hoặc xoắn vị phô mai"
+    },
+    "usda_170244": {
+      "nameEn": "Snacks, corn-based, extruded, puffs or twists, cheese-flavor, unenriched",
+      "nameVi": "Bánh bắp đùn xốp hoặc xoắn vị phô mai, không bổ sung vi chất"
+    },
+    "usda_169672": {
+      "nameEn": "Snacks, cornnuts, barbecue-flavor",
+      "nameVi": "Hạt bắp rang giòn vị thịt nướng"
+    },
+    "usda_169673": {
+      "nameEn": "Snacks, crisped rice bar, almond",
+      "nameVi": "Thanh gạo giòn hạnh nhân"
+    },
+    "usda_167951": {
+      "nameEn": "Snacks, crisped rice bar, chocolate chip",
+      "nameVi": "Thanh gạo giòn có vụn sô cô la"
+    },
+    "usda_168811": {
+      "nameEn": "Snacks, FARLEY CANDY, FARLEY Fruit Snacks, with vitamins A, C, and E",
+      "nameVi": "Kẹo dẻo trái cây FARLEY Fruit Snacks của FARLEY CANDY, có vitamin A, C và E"
+    },
+    "usda_174789": {
+      "nameEn": "Snacks, FRITOLAY, SUNCHIPS, Multigrain Snack, Harvest Cheddar flavor",
+      "nameVi": "Bánh giòn đa ngũ cốc FRITOLAY SUNCHIPS vị phô mai cheddar (Harvest Cheddar)"
+    },
+    "usda_174784": {
+      "nameEn": "Snacks, FRITOLAY, SUNCHIPS, Multigrain Snack, original flavor",
+      "nameVi": "Bánh giòn đa ngũ cốc FRITOLAY SUNCHIPS vị nguyên bản"
+    },
+    "usda_174788": {
+      "nameEn": "Snacks, FRITOLAY, SUNCHIPS, multigrain, French onion flavor",
+      "nameVi": "Bánh giòn đa ngũ cốc FRITOLAY SUNCHIPS vị hành tây kiểu Pháp"
+    },
+    "usda_169636": {
+      "nameEn": "Snacks, fruit leather, pieces, with vitamin C",
+      "nameVi": "Trái cây nghiền sấy dẻo cắt miếng, có vitamin C"
+    },
+    "usda_168808": {
+      "nameEn": "Snacks, GENERAL MILLS, BETTY CROCKER Fruit Roll Ups, berry flavored, with vitamin C",
+      "nameVi": "Trái cây nghiền sấy dẻo cuộn GENERAL MILLS BETTY CROCKER Fruit Roll Ups vị quả mọng, có vitamin C"
+    },
+    "usda_168861": {
+      "nameEn": "Snacks, granola bar, fruit-filled, nonfat",
+      "nameVi": "Thanh ngũ cốc nướng nhân trái cây, không béo"
+    },
+    "usda_174801": {
+      "nameEn": "Snacks, granola bar, GENERAL MILLS NATURE VALLEY, SWEET&SALTY NUT, peanut",
+      "nameVi": "Thanh ngũ cốc nướng GENERAL MILLS NATURE VALLEY SWEET&SALTY NUT vị đậu phộng"
+    },
+    "usda_173153": {
+      "nameEn": "Snacks, granola bar, GENERAL MILLS, NATURE VALLEY, CHEWY TRAIL MIX",
+      "nameVi": "Thanh ngũ cốc nướng dai GENERAL MILLS NATURE VALLEY CHEWY TRAIL MIX vị hạt và trái cây"
+    },
+    "usda_174802": {
+      "nameEn": "Snacks, granola bar, GENERAL MILLS, NATURE VALLEY, with yogurt coating",
+      "nameVi": "Thanh ngũ cốc nướng GENERAL MILLS NATURE VALLEY phủ sữa chua"
+    },
+    "usda_174793": {
+      "nameEn": "Snacks, granola bar, KASHI GOLEAN, chewy, mixed flavors",
+      "nameVi": "Thanh ngũ cốc nướng dai KASHI GOLEAN, nhiều vị"
+    },
+    "usda_173144": {
+      "nameEn": "Snacks, granola bar, KASHI GOLEAN, crunchy, mixed flavors",
+      "nameVi": "Thanh ngũ cốc nướng giòn KASHI GOLEAN, nhiều vị"
+    },
+    "usda_174794": {
+      "nameEn": "Snacks, granola bar, KASHI TLC Bar, chewy, mixed flavors",
+      "nameVi": "Thanh ngũ cốc nướng dai KASHI TLC Bar, nhiều vị"
+    },
+    "usda_174797": {
+      "nameEn": "Snacks, granola bar, KASHI TLC Bar, crunchy, mixed flavors",
+      "nameVi": "Thanh ngũ cốc nướng giòn KASHI TLC Bar, nhiều vị"
+    },
+    "usda_174800": {
+      "nameEn": "Snacks, granola bar, QUAKER, chewy, 90 Calorie Bar",
+      "nameVi": "Thanh ngũ cốc nướng dai QUAKER, 90 calo"
+    },
+    "usda_173154": {
+      "nameEn": "Snacks, granola bar, QUAKER, DIPPS, all flavors",
+      "nameVi": "Thanh ngũ cốc nướng QUAKER DIPPS, mọi vị"
+    },
+    "usda_173148": {
+      "nameEn": "Snacks, granola bars, soft, almond, confectioners coating",
+      "nameVi": "Thanh ngũ cốc nướng mềm vị hạnh nhân, có lớp phủ bánh kẹo"
+    },
+    "usda_167545": {
+      "nameEn": "Snacks, granola bars, soft, coated, milk chocolate coating, chocolate chip",
+      "nameVi": "Thanh ngũ cốc nướng mềm có vụn sô cô la và lớp phủ sô cô la sữa"
+    },
+    "usda_167547": {
+      "nameEn": "Snacks, granola bars, soft, coated, milk chocolate coating, peanut butter",
+      "nameVi": "Thanh ngũ cốc nướng mềm vị bơ đậu phộng và phủ sô cô la sữa"
+    },
+    "usda_169675": {
+      "nameEn": "Snacks, granola bars, soft, uncoated, chocolate chip, graham and marshmallow",
+      "nameVi": "Thanh ngũ cốc nướng mềm không phủ, có vụn sô cô la, bánh quy nguyên cám và kẹo xốp"
+    },
+    "usda_169676": {
+      "nameEn": "Snacks, granola bars, soft, uncoated, nut and raisin",
+      "nameVi": "Thanh ngũ cốc nướng mềm không phủ, có hạt và nho khô"
+    },
+    "usda_173146": {
+      "nameEn": "Snacks, granola bites, mixed flavors",
+      "nameVi": "Viên ngũ cốc nướng, nhiều vị"
+    },
+    "usda_169688": {
+      "nameEn": "Snacks, KELLOGG, KELLOGG'S Low Fat Granola Bar, Crunchy Almond/Brown Sugar",
+      "nameVi": "Thanh ngũ cốc nướng giòn ít béo KELLOGG KELLOGG'S vị hạnh nhân và đường nâu"
+    },
+    "usda_169687": {
+      "nameEn": "Snacks, KELLOGG, KELLOGG'S RICE KRISPIES TREATS Squares",
+      "nameVi": "Bánh gạo giòn miếng vuông KELLOGG KELLOGG'S RICE KRISPIES TREATS"
+    },
+    "usda_168862": {
+      "nameEn": "Snacks, KELLOGG, KELLOGG'S, NUTRI-GRAIN Cereal Bars, fruit",
+      "nameVi": "Thanh ngũ cốc trái cây KELLOGG KELLOGG'S NUTRI-GRAIN"
+    },
+    "usda_167950": {
+      "nameEn": "Snacks, KRAFT, CORNNUTS, plain",
+      "nameVi": "Hạt bắp giòn nguyên vị KRAFT CORNNUTS"
+    },
+    "usda_167964": {
+      "nameEn": "Snacks, M&M MARS, COMBOS Snacks Cheddar Cheese Pretzel",
+      "nameVi": "Bánh xoắn pretzel phô mai cheddar M&M MARS COMBOS"
+    },
+    "usda_169689": {
+      "nameEn": "Snacks, M&M MARS, KUDOS Whole Grain Bar, chocolate chip",
+      "nameVi": "Thanh ngũ cốc nguyên hạt M&M MARS KUDOS có vụn sô cô la"
+    },
+    "usda_173135": {
+      "nameEn": "Snacks, M&M MARS, KUDOS Whole Grain Bar, M&M's milk chocolate",
+      "nameVi": "Thanh ngũ cốc nguyên hạt M&M MARS KUDOS vị sô cô la sữa M&M's"
+    },
+    "usda_173133": {
+      "nameEn": "Snacks, M&M MARS, KUDOS Whole Grain Bars, peanut butter",
+      "nameVi": "Thanh ngũ cốc nguyên hạt M&M MARS KUDOS vị bơ đậu phộng"
+    },
+    "usda_173151": {
+      "nameEn": "Snacks, NUTRI-GRAIN FRUIT AND NUT BAR",
+      "nameVi": "Thanh trái cây và hạt NUTRI-GRAIN"
+    },
+    "usda_167958": {
+      "nameEn": "Snacks, oriental mix, rice-based",
+      "nameVi": "Hỗn hợp bánh giòn từ gạo kiểu châu Á"
+    },
+    "usda_173131": {
+      "nameEn": "Snacks, popcorn, microwave, 94% fat free",
+      "nameVi": "Bắp rang dùng lò vi sóng, 6% chất béo"
+    },
+    "usda_174785": {
+      "nameEn": "Snacks, popcorn, microwave, regular (butter) flavor, made with partially hydrogenated oil",
+      "nameVi": "Bắp rang vi sóng vị bơ loại thường, dùng dầu hydro hóa một phần"
+    },
+    "usda_167549": {
+      "nameEn": "Snacks, popcorn, oil-popped, microwave, regular flavor, no trans fat",
+      "nameVi": "Bắp rang vi sóng với dầu, vị thường, không có chất béo chuyển hóa"
+    },
+    "usda_170247": {
+      "nameEn": "Snacks, popcorn, oil-popped, white popcorn, salt added",
+      "nameVi": "Bắp trắng rang dầu, thêm muối"
+    },
+    "usda_168851": {
+      "nameEn": "Snacks, pork skins, barbecue-flavor",
+      "nameVi": "Da heo chiên giòn vị thịt nướng"
+    },
+    "usda_167961": {
+      "nameEn": "Snacks, pork skins, plain",
+      "nameVi": "Da heo chiên giòn nguyên vị"
+    },
+    "usda_174804": {
+      "nameEn": "Snacks, potato chips, made from dried potatoes (preformed), multigrain",
+      "nameVi": "Bánh giòn đa ngũ cốc và khoai tây sấy, đã tạo hình"
+    },
+    "usda_167554": {
+      "nameEn": "Snacks, potato chips, made from dried potatoes, sour-cream and onion-flavor",
+      "nameVi": "Bánh khoai tây giòn từ khoai sấy, vị kem chua và hành tây"
+    },
+    "usda_170248": {
+      "nameEn": "Snacks, potato chips, plain, made with partially hydrogenated soybean oil, salted",
+      "nameVi": "Khoai tây lát giòn nguyên vị chiên dầu đậu nành hydro hóa một phần, có muối"
+    },
+    "usda_170648": {
+      "nameEn": "Snacks, potato chips, plain, made with partially hydrogenated soybean oil, unsalted",
+      "nameVi": "Khoai tây lát giòn nguyên vị chiên dầu đậu nành hydro hóa một phần, không muối"
+    },
+    "usda_167963": {
+      "nameEn": "Snacks, potato chips, sour-cream-and-onion-flavor",
+      "nameVi": "Khoai tây lát giòn vị kem chua và hành tây"
+    },
+    "usda_174806": {
+      "nameEn": "Snacks, Pretzels, gluten- free made with cornstarch and potato flour",
+      "nameVi": "Bánh xoắn pretzel không gluten từ tinh bột bắp và bột khoai tây"
+    },
+    "usda_167556": {
+      "nameEn": "Snacks, pretzels, hard, confectioner's coating, chocolate-flavor",
+      "nameVi": "Bánh xoắn pretzel cứng có lớp phủ vị sô cô la dùng cho bánh kẹo"
+    },
+    "usda_170650": {
+      "nameEn": "Snacks, pretzels, hard, plain, made with unenriched flour, salted",
+      "nameVi": "Bánh xoắn pretzel cứng nguyên vị từ bột không bổ sung vi chất, có muối"
+    },
+    "usda_170651": {
+      "nameEn": "Snacks, pretzels, hard, plain, made with unenriched flour, unsalted",
+      "nameVi": "Bánh xoắn pretzel cứng nguyên vị từ bột không bổ sung vi chất, không muối"
+    },
+    "usda_167965": {
+      "nameEn": "Snacks, pretzels, hard, whole-wheat including both salted and unsalted",
+      "nameVi": "Bánh xoắn pretzel cứng nguyên cám, gồm cả loại có muối và không muối"
+    },
+    "usda_167966": {
+      "nameEn": "Snacks, rice cracker brown rice, plain",
+      "nameVi": "Bánh gạo lứt giòn nguyên vị"
+    },
+    "usda_168856": {
+      "nameEn": "Snacks, sesame sticks, wheat-based, salted",
+      "nameVi": "Que bánh mì giòn rắc mè, có muối"
+    },
+    "usda_170653": {
+      "nameEn": "Snacks, sesame sticks, wheat-based, unsalted",
+      "nameVi": "Que bánh mì giòn rắc mè, không muối"
+    },
+    "usda_173160": {
+      "nameEn": "Snacks, shrimp cracker",
+      "nameVi": "Bánh phồng tôm"
+    },
+    "usda_169635": {
+      "nameEn": "Snacks, SUNKIST, SUNKIST Fruit Roll, strawberry, with vitamins A, C, and E",
+      "nameVi": "Trái cây nghiền sấy dẻo cuộn SUNKIST vị dâu tây, có vitamin A, C và E"
+    },
+    "usda_174783": {
+      "nameEn": "Snacks, sweet potato chips, unsalted",
+      "nameVi": "Khoai lang lát giòn không muối"
+    },
+    "usda_168137": {
+      "nameEn": "Snacks, tortilla chips, light (baked with less oil)",
+      "nameVi": "Bánh bắp tortilla giòn loại nhẹ, nướng với ít dầu"
+    },
+    "usda_168863": {
+      "nameEn": "Snacks, tortilla chips, low fat, made with olestra, nacho cheese",
+      "nameVi": "Bánh bắp tortilla giòn ít béo vị phô mai nacho, dùng olestra"
+    },
+    "usda_167559": {
+      "nameEn": "Snacks, tortilla chips, nacho cheese",
+      "nameVi": "Bánh bắp tortilla giòn vị phô mai nacho"
+    },
+    "usda_170256": {
+      "nameEn": "Snacks, tortilla chips, nacho-flavor, made with enriched masa flour",
+      "nameVi": "Bánh bắp tortilla giòn vị nacho, làm từ bột bắp masa bổ sung vi chất"
+    },
+    "usda_168858": {
+      "nameEn": "Snacks, tortilla chips, nacho-flavor, reduced fat",
+      "nameVi": "Bánh bắp tortilla giòn vị nacho, giảm béo"
+    },
+    "usda_167558": {
+      "nameEn": "Snacks, tortilla chips, plain, white corn, salted",
+      "nameVi": "Bánh tortilla bắp trắng giòn nguyên vị, có muối"
+    },
+    "usda_167560": {
+      "nameEn": "Snacks, tortilla chips, ranch-flavor",
+      "nameVi": "Bánh bắp tortilla giòn vị xốt kem thảo mộc kiểu ranch"
+    },
+    "usda_167970": {
+      "nameEn": "Snacks, tortilla chips, taco-flavor",
+      "nameVi": "Bánh bắp tortilla giòn vị gia vị taco"
+    },
+    "usda_168116": {
+      "nameEn": "Snacks, tortilla chips, unsalted, white corn",
+      "nameVi": "Bánh tortilla bắp trắng giòn không muối"
+    },
+    "usda_167969": {
+      "nameEn": "Snacks, trail mix, regular, with chocolate chips, salted nuts and seeds",
+      "nameVi": "Hỗn hợp ăn vặt loại thường có vụn sô cô la và các loại hạt ướp muối"
+    },
+    "usda_170655": {
+      "nameEn": "Snacks, trail mix, regular, with chocolate chips, unsalted nuts and seeds",
+      "nameVi": "Hỗn hợp ăn vặt loại thường có vụn sô cô la và các loại hạt không muối"
+    },
+    "usda_174791": {
+      "nameEn": "Snacks, vegetable chips, HAIN CELESTIAL GROUP, TERRA CHIPS",
+      "nameVi": "Rau củ lát giòn HAIN CELESTIAL GROUP TERRA CHIPS"
+    },
+    "usda_174796": {
+      "nameEn": "Snacks, vegetable chips, made from garden vegetables",
+      "nameVi": "Rau củ vườn lát giòn"
+    },
+    "usda_173152": {
+      "nameEn": "Snacks, yucca (cassava) chips, salted",
+      "nameVi": "Sắn lát giòn có muối"
+    },
     "usda_171307": {
       "nameEn": "Light ice cream, Creamsicle",
       "nameVi": "Kem Creamsicle loại nhẹ"
