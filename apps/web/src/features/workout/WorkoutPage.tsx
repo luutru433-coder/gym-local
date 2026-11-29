@@ -107,6 +107,11 @@ type ExercisePickerState =
   | { mode: "add" }
   | { mode: "replace"; exerciseId: string };
 
+function exerciseTracking(exercise: WorkoutSession["exercises"][number]) {
+  const { variantId, trackingProfileSnapshot, loadEntryModeSnapshot } = exercise;
+  return trackingProfileSnapshot ?? getTrackingProfile(variantId) ?? trackingProfileForLoadMode(variantId, loadEntryModeSnapshot);
+}
+
 export function WorkoutPage() {
   const navigate = useNavigate();
   const profile = useGymStore((state) => state.profile)!;
@@ -157,6 +162,8 @@ export function WorkoutPage() {
   const progress = activeSession ? sessionProgress(activeSession) : { completed: 0, total: 0, percent: 0 };
   const restRemaining = restLabel(activeSession?.restTimerEndsAt, now);
   const restEndsAt = activeSession?.restTimerEndsAt;
+  const running = activeSession && runningSet(activeSession);
+  const upcoming = activeSession && nextOpenSet(activeSession);
   const liveRecords = useMemo(
     () => activeSession ? sessionRecordSets(sessions, activeSession) : [],
     [sessions, activeSession]
@@ -201,9 +208,9 @@ export function WorkoutPage() {
   };
 
   const persist = async (session: WorkoutSession) => {
-    const focused = invalidWeightDraft && activeSession && !restEndsAt && !runningSet(activeSession) && nextOpenSet(activeSession);
-    if (focused && session.exercises.some((exercise) => exercise.id === focused.exercise.id && exercise.sets.some((set) => set.id === focused.set.id))) {
-      session = { ...session, activeExerciseId: focused.exercise.id };
+    if (invalidWeightDraft && upcoming && !restEndsAt && !running) {
+      const preferred = { ...session, activeExerciseId: upcoming.exercise.id };
+      if (nextOpenSet(preferred)?.set.id === upcoming.set.id) session = preferred;
     }
     setFailedSession(undefined);
     setActionError(undefined);
@@ -332,6 +339,11 @@ export function WorkoutPage() {
     }
   };
 
+  const closeExercisePicker = () => {
+    setExercisePicker(undefined);
+    setExerciseQuery("");
+  };
+
   const chooseVariant = (variant: ExerciseVariant) => {
     if (!activeSession) return;
     if (exercisePicker?.mode === "add") {
@@ -339,24 +351,21 @@ export function WorkoutPage() {
       const added = updated.exercises.at(-1);
       save(updated);
       setExpandedId(added?.id);
-      setExercisePicker(undefined);
-      setExerciseQuery("");
+      closeExercisePicker();
       return;
     }
     if (exercisePicker?.mode !== "replace") return;
     const current = activeSession.exercises.find((exercise) => exercise.id === exercisePicker.exerciseId);
     if (!current) return;
     if (current.variantId === variant.id) {
-      setExercisePicker(undefined);
-      setExerciseQuery("");
+      closeExercisePicker();
       return;
     }
     try {
       const updated = switchExerciseVariant(activeSession, current.id, variant);
       save(updated);
       setExpandedId(updated.activeExerciseId);
-      setExercisePicker(undefined);
-      setExerciseQuery("");
+      closeExercisePicker();
     } catch (error) {
       setActionError(error instanceof Error ? error.message : String(error));
     }
@@ -404,9 +413,7 @@ export function WorkoutPage() {
   }
 
   const describeSet = ({ exercise, set, setNumber }: SetRef) => {
-    const tracking = exercise.trackingProfileSnapshot
-      ?? getTrackingProfile(exercise.variantId)
-      ?? trackingProfileForLoadMode(exercise.variantId, exercise.loadEntryModeSnapshot);
+    const tracking = exerciseTracking(exercise);
     const mode = tracking.effortKind === "distance_duration" ? "distance" as const : tracking.effortKind === "duration" ? "timed" as const : "reps" as const;
     const previous = latestVariantHistory(sessions.filter((session) => session.id !== activeSession.id), exercise.variantId);
     const { suggestion, advice } = suggestFor(exercise, set, previous);
@@ -438,7 +445,7 @@ export function WorkoutPage() {
     const workingIndex = exercise.sets.slice(0, setNumber).filter((candidate) => candidate.type !== "warmup").length - 1;
     const prior = set.type === "warmup" ? undefined : previous[workingIndex];
     const view: FocusSet = {
-      id: set.id,
+      weightKey: `${set.id}:${exercise.variantId}`,
       exerciseName: localize(exercise.variantNameSnapshot, locale),
       exercisePosition: `${locale === "vi" ? "Bài" : "Exercise"} ${activeSession.exercises.findIndex((item) => item.id === exercise.id) + 1}/${activeSession.exercises.length}`,
       setNumber,
@@ -458,8 +465,6 @@ export function WorkoutPage() {
     return { view, mode, suggestion, filled, targetReps, rir };
   };
 
-  const running = runningSet(activeSession);
-  const upcoming = nextOpenSet(activeSession);
   const justDone = lastFinishedSet(activeSession);
   const plannedRest = restEndsAt ? restingExercise(activeSession)?.restSeconds ?? 90 : 0;
   const runningInfo = running ? describeSet(running) : undefined;
@@ -504,7 +509,14 @@ export function WorkoutPage() {
     completeSet(running.exercise.id, running.set.id, suggestion, extra);
   };
 
-  const allowMediaAction = () => !weightDraftStatus && useGymStore.getState().activeSession === activeSession;
+  const mediaAction = (action: () => void) => () => {
+    if (!weightDraftStatus && useGymStore.getState().activeSession === activeSession) action();
+  };
+
+  const openAddExercise = () => {
+    setExercisePicker({ mode: "add" });
+    setExerciseQuery("");
+  };
 
   const pickerExercise = exercisePicker?.mode === "replace"
     ? activeSession.exercises.find((exercise) => exercise.id === exercisePicker.exerciseId)
@@ -573,9 +585,9 @@ export function WorkoutPage() {
         now={now}
         restEndsAt={restEndsAt}
         plannedRest={plannedRest}
-        onStart={() => { if (allowMediaAction()) startFocusSet(); }}
-        onEnd={() => { if (allowMediaAction()) endFocusSet(); }}
-        onSkip={() => { if (allowMediaAction()) modifyRest(); }}
+        onStart={mediaAction(startFocusSet)}
+        onEnd={mediaAction(endFocusSet)}
+        onSkip={mediaAction(modifyRest)}
       />
 
       <nav className="exercise-jump" aria-label={locale === "vi" ? "Các bài trong buổi tập" : "Workout exercises"}>
@@ -583,7 +595,7 @@ export function WorkoutPage() {
           const done = exercise.sets.every((set) => set.completedAt);
           return <button type="button" key={exercise.id} className={expandedId === exercise.id ? "exercise-jump__item exercise-jump__item--active" : "exercise-jump__item"} aria-pressed={expandedId === exercise.id} onClick={() => { setExpandedId(exercise.id); document.getElementById(exercise.id)?.scrollIntoView({ behavior: "smooth", block: "start" }); }}><span>{done ? <Check size={14} /> : index + 1}</span><small>{localize(exercise.movementNameSnapshot, locale)}</small>{supersetMembers(activeSession, exercise.id).length ? <b className="exercise-jump__superset" aria-label={`Superset ${exercise.supersetGroup}`}>{exercise.supersetGroup}</b> : null}</button>;
         })}
-        <button type="button" className="exercise-jump__add" onClick={() => { setExercisePicker({ mode: "add" }); setExerciseQuery(""); }}><Plus size={17} />{locale === "vi" ? "Thêm bài" : "Add exercise"}</button>
+        <button type="button" className="exercise-jump__add" onClick={openAddExercise}><Plus size={17} />{locale === "vi" ? "Thêm bài" : "Add exercise"}</button>
       </nav>
 
       <main className="workout-content">
@@ -592,7 +604,7 @@ export function WorkoutPage() {
             <Dumbbell size={30} aria-hidden="true" />
             <h2>{locale === "vi" ? "Buổi tập đã sẵn sàng" : "Your workout is ready"}</h2>
             <p>{locale === "vi" ? "Thêm bài đầu tiên. Bạn có thể đổi thiết bị hoặc thêm bài khác bất cứ lúc nào." : "Add your first exercise. You can switch equipment or add another movement at any time."}</p>
-            <Button onClick={() => { setExercisePicker({ mode: "add" }); setExerciseQuery(""); }}><Plus size={17} />{locale === "vi" ? "Thêm bài tập" : "Add exercise"}</Button>
+            <Button onClick={openAddExercise}><Plus size={17} />{locale === "vi" ? "Thêm bài tập" : "Add exercise"}</Button>
           </Card>
         ) : null}
         {activeSession.exercises.map((exercise, exerciseIndex) => {
@@ -603,9 +615,7 @@ export function WorkoutPage() {
            const superset = supersetMembers(activeSession, exercise.id);
            const supersetNext = superset.length ? nextInSupersetRound(activeSession, exercise.id) : undefined;
            const supersetPartners = superset.filter((member) => member.id !== exercise.id).map((member) => localize(member.variantNameSnapshot, locale)).join(" + ");
-           const trackingProfile = exercise.trackingProfileSnapshot
-             ?? getTrackingProfile(exercise.variantId)
-             ?? trackingProfileForLoadMode(exercise.variantId, exercise.loadEntryModeSnapshot);
+           const trackingProfile = exerciseTracking(exercise);
            const progression = suggestDoubleProgression(sessions, exercise.variantId, defaultProgressionRule);
            const distanceMode = trackingProfile.effortKind === "distance_duration";
            const timedMode = trackingProfile.effortKind === "duration";
@@ -625,13 +635,14 @@ export function WorkoutPage() {
                    : trackingProfile.loadEntryMode === "bodyweight_plus"
                      ? (locale === "vi" ? "Kg thêm" : "Added kg")
                      : (locale === "vi" ? "Mức tạ kg" : "Load kg");
+           const durationFieldLabel = locale === "vi" ? "Thời gian giây" : "Duration sec";
            const effortFieldLabel = distanceMode
              ? (locale === "vi" ? "Quãng đường m" : "Distance m")
              : timedMode
-               ? (locale === "vi" ? "Thời gian giây" : "Duration sec")
+               ? durationFieldLabel
                : (locale === "vi" ? "Số lần" : "Reps");
            const intensityFieldLabel = distanceMode
-             ? (locale === "vi" ? "Thời gian giây" : "Duration sec")
+             ? durationFieldLabel
              : "RIR";
           return (
             <Card id={exercise.id} key={exercise.id} className={expanded ? "workout-exercise workout-exercise--expanded" : "workout-exercise"} data-exercise-reorder-item>
@@ -806,7 +817,7 @@ export function WorkoutPage() {
         </Card>
       </main>
 
-      <Modal open={Boolean(exercisePicker)} title={exercisePicker?.mode === "add" ? (locale === "vi" ? "Thêm bài tập" : "Add exercise") : (locale === "vi" ? "Đổi máy / dụng cụ" : "Switch equipment")} onClose={() => { setExercisePicker(undefined); setExerciseQuery(""); }}>
+      <Modal open={Boolean(exercisePicker)} title={exercisePicker?.mode === "add" ? (locale === "vi" ? "Thêm bài tập" : "Add exercise") : (locale === "vi" ? "Đổi máy / dụng cụ" : "Switch equipment")} onClose={closeExercisePicker}>
         {exercisePicker ? (
           <div className="live-exercise-picker">
             <p>{exercisePicker.mode === "replace"

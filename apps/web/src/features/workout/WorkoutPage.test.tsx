@@ -530,7 +530,7 @@ describe("live workout editing", () => {
     const weight = screen.getByRole("textbox", { name: "Khối lượng (kg/tay)" });
     await user.clear(weight);
     await user.type(weight, "22,5 kg");
-    await user.click(screen.getByRole("button", { name: "Thêm bài", exact: true }));
+    await user.click(screen.getByRole("button", { name: "Thêm bài" }));
     const picker = await screen.findByRole("dialog", { name: "Thêm bài tập" });
     await user.click(within(picker).getByText(getVariant("chest_press__barbell")!.name.vi, { exact: true }));
 
@@ -543,10 +543,42 @@ describe("live workout editing", () => {
     expect(weight).toHaveAttribute("aria-invalid", "true");
     expect(screen.getByRole("button", { name: "Bắt đầu set 1" })).toBeDisabled();
 
-    const exerciseList = within(screen.getByRole("navigation", { name: "Các bài trong buổi tập" }));
-    await user.click(exerciseList.getAllByRole("button")[0]);
+    await user.click(screen.getByRole("button", { name: new RegExp(live.exercises[0].variantNameSnapshot.vi) }));
     expect(screen.getByRole("button", { name: "Hoàn tất set 1" })).toBeDisabled();
-    expect(savedSession().exercises[0].sets[0]).toMatchObject({ weightKg: 20, completedAt: undefined });
+    expect(savedSession().exercises[0].sets[0].weightKg).toBe(20);
+    expect(savedSession().exercises[0].sets[0].completedAt).toBeUndefined();
+  });
+
+  it("clears the invalid weight draft when switching equipment without changing the set ID", async () => {
+    const user = userEvent.setup();
+    const live = session();
+    live.restTimerEndsAt = undefined;
+    live.exercises[0].sets[0] = { id: "set-one", type: "working", weightKg: 20, reps: 10 };
+    arrange(live);
+
+    const openPicker = async () => {
+      await user.click(screen.getByRole("button", { name: "Đổi máy / dụng cụ" }));
+      return within(await screen.findByRole("dialog", { name: "Đổi máy / dụng cụ" }));
+    };
+    const oldWeight = screen.getByRole("textbox", { name: "Khối lượng (kg/tay)" });
+    await user.clear(oldWeight);
+    await user.type(oldWeight, "22,5 kg");
+    const sameVariantPicker = await openPicker();
+    await user.click(sameVariantPicker.getByText(getVariant("chest_press__dumbbell")!.name.vi, { exact: true }));
+    expect(oldWeight).toHaveValue("22,5 kg");
+
+    const differentVariantPicker = await openPicker();
+    await user.click(differentVariantPicker.getByText(getVariant("chest_press__barbell")!.name.vi, { exact: true }));
+    const exercise = () => useGymStore.getState().activeSession!.exercises[0];
+    expect(exercise().variantId).toBe("chest_press__barbell");
+    expect(exercise().sets[0].id).toBe("set-one");
+    expect(exercise().sets[0].weightKg).toBeUndefined();
+    const newWeight = screen.getByRole("textbox", { name: "Khối lượng (kg)" });
+    expect(newWeight).toHaveValue("0");
+    expect(newWeight).not.toHaveAttribute("aria-invalid");
+    expect(screen.getByRole("button", { name: "Bắt đầu set 1" })).toBeEnabled();
+    await user.click(screen.getByRole("button", { name: "Tăng 2.5 kg" }));
+    expect(exercise().sets[0].weightKg).toBe(2.5);
   });
 
   it("does not record a running set at its old weight while an invalid edit remains", async () => {

@@ -15,7 +15,7 @@ export interface FocusNumber {
 }
 
 export interface FocusSet {
-  id: string;
+  weightKey: string;
   exerciseName: string;
   exercisePosition: string;
   setNumber: number;
@@ -58,15 +58,23 @@ interface Props {
   onToggleAlert: () => void;
 }
 
-function Stepper({ number, locale, disabled }: { number: FocusNumber; locale: "vi" | "en"; disabled?: boolean }) {
+function stepButton(number: FocusNumber, vi: boolean, decrease: boolean, disabled?: boolean, compact?: boolean) {
   if (!number.onStep || !number.step) return null;
   const step = number.step;
-  const amount = `${step} ${number.unit}`;
+  const delta = decrease ? -step : step;
+  const Icon = decrease ? Minus : Plus;
+  const action = vi ? (decrease ? "Giảm" : "Tăng") : (decrease ? "Decrease" : "Increase");
+  const amount = compact ? number.label : `${vi ? "" : "by "}${step} ${number.unit}`;
+  return <button type="button" disabled={disabled} aria-label={`${action} ${amount}`} onClick={() => number.onStep?.(delta)}>{compact ? <Icon size={15} /> : `${decrease ? "−" : "+"}${step}`}</button>;
+}
+
+function Stepper({ number, locale, disabled }: { number: FocusNumber; locale: "vi" | "en"; disabled?: boolean }) {
+  if (!number.onStep || !number.step) return null;
+  const vi = locale === "vi";
   return (
     <div className="focus-stepper">
-      {[-step, step].map((delta) => (
-        <button key={delta} type="button" disabled={disabled} aria-label={`${locale === "vi" ? (delta < 0 ? "Giảm" : "Tăng") : (delta < 0 ? "Decrease by" : "Increase by")} ${amount}`} onClick={() => number.onStep?.(delta)}>{delta < 0 ? "−" : "+"}{step}</button>
-      ))}
+      {stepButton(number, vi, true, disabled)}
+      {stepButton(number, vi, false, disabled)}
     </div>
   );
 }
@@ -83,7 +91,7 @@ function parseWeight(text: string): number | undefined {
 function WeightInput({ number, locale, weightDraft: { status, onStatusChange } }: { number: FocusNumber; locale: "vi" | "en"; weightDraft: WeightDraftControl }) {
   const [draft, setDraft] = useState<string>();
   const errorId = useId();
-  const invalid = status === "invalid";
+  const invalid = status === "invalid" && draft !== undefined;
   const value = String(draft ?? number.value);
   const vi = locale === "vi";
 
@@ -146,7 +154,7 @@ function Numbers({ set, locale, small, weightDraft }: { set: FocusSet; locale: "
     <div className={small ? "focus-numbers focus-numbers--small" : "focus-numbers"}>
       {set.load ? (
         <>
-          <div className="focus-number focus-number--load"><WeightInput key={set.id} number={set.load} locale={locale} weightDraft={weightDraft} /><small>{set.load.label}</small><Stepper number={set.load} locale={locale} disabled={weightDraft.status === "invalid"} /></div>
+          <div className="focus-number focus-number--load"><WeightInput key={set.weightKey} number={set.load} locale={locale} weightDraft={weightDraft} /><small>{set.load.label}</small><Stepper number={set.load} locale={locale} disabled={weightDraft.status === "invalid"} /></div>
           <span className="focus-numbers__times" aria-hidden="true">×</span>
         </>
       ) : null}
@@ -206,22 +214,26 @@ export function SetFocus({ locale, state, alertMuted, wakeLockSupported, lockScr
       <section className={`set-focus set-focus--${state.phase}${restDone ? " set-focus--rest-done" : ""}`} aria-label={vi ? "Set hiện tại" : "Current set"}>
         {headingSet ? <Heading set={headingSet} /> : null}
 
-        {state.phase === "ready" ? (
+        {state.phase === "ready" || state.phase === "running" ? (
           <>
-            <p className="focus-eyebrow">{vi ? `Set ${state.set.setNumber}` : `Set ${state.set.setNumber}`}{state.set.targetLabel ? ` · ${vi ? "mục tiêu" : "target"} ${state.set.targetLabel}` : ""}</p>
-            <Numbers set={state.set} locale={locale} weightDraft={weightDraft} />
-            {state.set.previousLabel ? <p className="focus-hint">{vi ? "Lần trước" : "Last time"} <b>{state.set.previousLabel}</b></p> : null}
-            {state.set.adviceLabel ? <p className="focus-hint">{vi ? "Gợi ý hôm nay" : "Today's suggestion"} <b>{state.set.adviceLabel}</b></p> : null}
-          </>
-        ) : null}
-
-        {state.phase === "running" ? (
-          <>
-            <p className="focus-eyebrow focus-eyebrow--live"><span aria-hidden="true">●</span> {vi ? `Đang tập set ${state.set.setNumber}` : `Set ${state.set.setNumber} in progress`}</p>
-            <div className="focus-stopwatch" role="timer" aria-label={`${vi ? "Thời gian set" : "Set time"}: ${state.elapsed} ${vi ? "giây" : "seconds"}`}>{clock(state.elapsed)}</div>
-            <Numbers set={state.set} locale={locale} weightDraft={weightDraft} small />
-            {!state.canEnd ? <p className="focus-hint focus-hint--warn">{vi ? "Nhập số lần trước khi kết thúc set." : "Enter the reps before ending the set."}</p> : null}
-            <button type="button" className="focus-link" disabled={invalidWeight} onClick={onCancelSet}>{vi ? "Chưa tập, huỷ bấm giờ" : "Not started yet, cancel timing"}</button>
+            {state.phase === "running" ? (
+              <>
+                <p className="focus-eyebrow focus-eyebrow--live"><span aria-hidden="true">●</span> {vi ? `Đang tập set ${state.set.setNumber}` : `Set ${state.set.setNumber} in progress`}</p>
+                <div className="focus-stopwatch" role="timer" aria-label={`${vi ? "Thời gian set" : "Set time"}: ${state.elapsed} ${vi ? "giây" : "seconds"}`}>{clock(state.elapsed)}</div>
+              </>
+            ) : <p className="focus-eyebrow">Set {state.set.setNumber}{state.set.targetLabel ? ` · ${vi ? "mục tiêu" : "target"} ${state.set.targetLabel}` : ""}</p>}
+            <Numbers set={state.set} locale={locale} weightDraft={weightDraft} small={state.phase === "running"} />
+            {state.phase === "running" ? (
+              <>
+                {!state.canEnd ? <p className="focus-hint focus-hint--warn">{vi ? "Nhập số lần trước khi kết thúc set." : "Enter the reps before ending the set."}</p> : null}
+                <button type="button" className="focus-link" disabled={invalidWeight} onClick={onCancelSet}>{vi ? "Chưa tập, huỷ bấm giờ" : "Not started yet, cancel timing"}</button>
+              </>
+            ) : (
+              <>
+                {state.set.previousLabel ? <p className="focus-hint">{vi ? "Lần trước" : "Last time"} <b>{state.set.previousLabel}</b></p> : null}
+                {state.set.adviceLabel ? <p className="focus-hint">{vi ? "Gợi ý hôm nay" : "Today's suggestion"} <b>{state.set.adviceLabel}</b></p> : null}
+              </>
+            )}
           </>
         ) : null}
 
@@ -259,18 +271,12 @@ export function SetFocus({ locale, state, alertMuted, wakeLockSupported, lockScr
                 <div>
                   {[state.done.load, state.done.effort, state.done.rir].map((number) => {
                     if (!number) return null;
-                    const step = (decrease: boolean) => {
-                      if (!number.onStep || !number.step) return null;
-                      const delta = decrease ? -number.step : number.step;
-                      const Icon = decrease ? Minus : Plus;
-                      const label = vi ? (decrease ? "Giảm" : "Tăng") : (decrease ? "Decrease" : "Increase");
-                      return <button type="button" disabled={invalidWeight && Boolean(number.onValueChange)} aria-label={`${label} ${number.label}`} onClick={() => number.onStep?.(delta)}><Icon size={15} /></button>;
-                    };
+                    const disabled = invalidWeight && Boolean(number.onValueChange);
                     return (
                       <span className="focus-edit" key={number.label}>
-                        {step(true)}
-                        <b>{number.onValueChange ? <WeightInput key={state.done?.id} number={number} locale={locale} weightDraft={weightDraft} /> : number.value}<i>{number.label}</i></b>
-                        {step(false)}
+                        {stepButton(number, vi, true, disabled, true)}
+                        <b>{number.onValueChange ? <WeightInput key={state.done?.weightKey} number={number} locale={locale} weightDraft={weightDraft} /> : number.value}<i>{number.label}</i></b>
+                        {stepButton(number, vi, false, disabled, true)}
                       </span>
                     );
                   })}
