@@ -5,6 +5,10 @@
 - Starting a workout in another tab resumes the workout already in progress instead of creating a duplicate. Sets logged in either tab are saved together, and finishing the workout closes it in the other tab. App updates wait until the workout is finished, even when requested from a different tab.
 - If a finished workout changes in another tab while you are editing it, the editor keeps your draft open and asks you to reopen the workout before saving. If it was deleted, the editor explains why you can no longer save it.
 
+## Unreleased — Faster startup with restore points
+
+- Startup checks whether a backup restore can be undone without loading the saved data from previous restore points.
+
 ## Unreleased — Retry when local data can't be read
 
 - If the app can't read your data on startup, it now shows a **Try again** button instead of the first-run setup, so a temporary read error can no longer lead to your profile being replaced. Setup also refuses to overwrite a profile that already exists.

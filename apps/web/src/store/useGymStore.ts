@@ -41,6 +41,7 @@ import {
   getNutritionPackRecord,
   getProfile,
   getSettings,
+  hasRecoveryPoint,
   initializeDatabase,
   listBodyMetrics,
   listCustomExercises,
@@ -50,7 +51,6 @@ import {
   listMealPlans,
   listPantryItems,
   listPrograms,
-  listRecoveryPoints,
   listRecipes,
   listRoutines,
   listSessions,
@@ -193,7 +193,7 @@ export function nutritionPackRecordAfterFailedInstall(
 }
 
 async function loadSnapshot() {
-  const [profile, routines, programs, sessions, activeSession, foods, meals, recipes, waterEntries, foodPreferences, pantryItems, mealPlans, bodyMetrics, customExercises, settings, recoveryPoints] = await Promise.all([
+  const [profile, routines, programs, sessions, activeSession, foods, meals, recipes, waterEntries, foodPreferences, pantryItems, mealPlans, bodyMetrics, customExercises, settings, recoveryAvailable] = await Promise.all([
     getProfile(),
     listRoutines(),
     listPrograms(),
@@ -209,10 +209,10 @@ async function loadSnapshot() {
     listBodyMetrics(),
     listCustomExercises(),
     getSettings(),
-    listRecoveryPoints()
+    hasRecoveryPoint()
   ]);
   setCustomExercises(customExercises.movements, customExercises.variants);
-  return { profile, routines, programs, sessions, activeSession, foods, meals, recipes, waterEntries, foodPreferences, pantryItems, mealPlans, bodyMetrics, customMovements: customExercises.movements, customVariants: customExercises.variants, settings, recoveryAvailable: recoveryPoints.length > 0 };
+  return { profile, routines, programs, sessions, activeSession, foods, meals, recipes, waterEntries, foodPreferences, pantryItems, mealPlans, bodyMetrics, customMovements: customExercises.movements, customVariants: customExercises.variants, settings, recoveryAvailable };
 }
 
 let lastPersistedActiveSession: WorkoutSession | undefined;
