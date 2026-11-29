@@ -43,6 +43,10 @@ export function vietnameseFoodName(id: string) {
   return (ingredientNames as Record<string, [name: string, ...aliases: string[]]>)[id];
 }
 
+export function fallbackVietnameseFoodName(id: string, translationStatus: unknown): string | undefined {
+  return translationStatus === "reviewed" ? undefined : vietnameseFoodName(id)?.[0];
+}
+
 function matchesName(query: string[], name: string) {
   const words = foodSearchWords(name).map(foldFoodSearchWord);
   return query.every((token) => words.some((word) => word.startsWith(token)));

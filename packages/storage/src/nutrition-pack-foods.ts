@@ -1,5 +1,5 @@
 import { exactFoodNameRank, foldFoodSearchWord, foodSearchWords, nutritionPackSearchQueries, wholeFoodNameRank } from "./nutrition-pack-search";
-import { estimateVietnameseDish, vietnameseFoodName, vietnameseFoodsMatching } from "./vietnamese-food-names";
+import { estimateVietnameseDish, fallbackVietnameseFoodName, vietnameseFoodName, vietnameseFoodsMatching } from "./vietnamese-food-names";
 
 export function searchNutritionPackFoods(
   readRows: (sql: string, bind: Record<string, string | number>) => Record<string, unknown>[],
@@ -41,7 +41,7 @@ export function searchNutritionPackFoods(
       && dish.names.some((name) => wholeFoodNameRank(name, query) === 0));
   const ingredientRows = overlay.ingredients.flatMap((id) => {
     const row = overlayById.get(id);
-    return row && (!exactDish || [String(row.name_en), ...(vietnameseFoodName(id) ?? [])]
+    return row && (!exactDish || [String(row.name_vi), String(row.name_en), ...(vietnameseFoodName(id) ?? [])]
       .some((name) => wholeFoodNameRank(name, query) < 3)) ? [row] : [];
   });
   const wholeRank = "min(gym_food_whole_name_rank(f.name_vi, $query), gym_food_whole_name_rank(f.name_en, $query))";
@@ -70,13 +70,16 @@ export function searchNutritionPackFoods(
     .map((row) => [String(row.id), row]));
   const results = [...uniqueRows.values()].map((row) => {
     const names = row.source === "usda_fdc" && vietnameseFoodName(String(row.id));
-    return names ? {
+    if (!names) return row;
+    const fallbackName = fallbackVietnameseFoodName(String(row.id), row.translation_status);
+    if (!fallbackName) return { ...row, search_aliases: names.filter((name) => name !== row.name_vi) };
+    return {
       ...row,
-      name_vi: names[0],
+      name_vi: fallbackName,
       search_aliases: names.slice(1),
       translation_status: "reviewed",
       translation_reviewed_at: "2026-11-29"
-    } : row;
+    };
   });
   const wholeRankFor = (row: Record<string, unknown>) => Math.min(
     wholeFoodNameRank(String(row.name_vi), query), wholeFoodNameRank(String(row.name_en), query),

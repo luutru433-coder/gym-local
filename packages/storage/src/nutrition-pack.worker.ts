@@ -6,7 +6,7 @@ import { bytesToHex } from "@noble/hashes/utils.js";
 import { APP_VERSIONS, type NutritionPackManifest } from "@gym/contracts";
 import { searchNutritionPackFoods } from "./nutrition-pack-foods";
 import { exactFoodNameRank, nutritionPackSearchQueries, wholeFoodNameRank } from "./nutrition-pack-search";
-import { vietnameseFoodName } from "./vietnamese-food-names";
+import { fallbackVietnameseFoodName } from "./vietnamese-food-names";
 import { commitStagedNutritionPack, downloadNutritionPack, nutritionPackTransferSizeMatches, obsoletePackFileAfterActivation } from "./providers/nutrition-pack";
 
 const LEGACY_PACK_FILENAME = "/gym-local-nutrition.sqlite3";
@@ -456,7 +456,8 @@ async function recipes() {
   });
   const ingredientRows = db.exec({
     sql: `SELECT ri.recipe_id, ri.position, ri.food_id, ri.query, ri.grams,
-      ri.role, ri.group_id, ri.is_required, f.name_vi, f.name_en
+      ri.role, ri.group_id, ri.is_required, f.name_vi, f.name_en,
+      ${schemaVersion >= 3 ? "f.translation_status" : "NULL AS translation_status"}
       FROM recipe_ingredients ri JOIN foods f ON f.id=ri.food_id
       ORDER BY ri.recipe_id, ri.position`,
     rowMode: "object",
@@ -476,8 +477,8 @@ async function recipes() {
     schemaVersion,
     sourcePackVersion: metadata.version,
     recipes: recipeRows,
-    ingredients: ingredientRows.map((row) => {
-      const name = vietnameseFoodName(String(row.food_id))?.[0];
+    ingredients: ingredientRows.map(({ translation_status, ...row }) => {
+      const name = fallbackVietnameseFoodName(String(row.food_id), translation_status);
       return name ? { ...row, name_vi: name } : row;
     }),
     tags: tagRows,
