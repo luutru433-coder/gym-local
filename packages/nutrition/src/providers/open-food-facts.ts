@@ -27,7 +27,7 @@ const coreNutrients = ["calories", "protein", "carbs", "fat"] as const;
 const volumeUnitInMl = new Map([["ml", 1], ["cl", 10], ["dl", 100], ["l", 1000]]);
 
 function labelVolumes(label = ""): number[] {
-  return Array.from(label.toLowerCase().matchAll(/(\d+(?:[.,]\d+)?)\s*(ml|cl|dl|l)\b/g), ([, value, unit]) =>
+  return Array.from(label.toLowerCase().matchAll(/(\d+(?:[.,]\d+)?|[.,]\d+)\s*(ml|cl|dl|l)\b/g), ([, value, unit]) =>
     Number(value.replace(",", ".")) * (volumeUnitInMl.get(unit) ?? 1)
   );
 }
@@ -88,7 +88,7 @@ function toOpenFoodFactsCandidate(product: OpenFoodFactsProduct, barcode: string
   const explicitGramServing = servingGrams !== undefined && Array.from(
     (product.serving_size ?? "").matchAll(/(\d+(?:[.,]\d+)?)\s*g\b/gi)
   ).some(([, value]) => Number(value.replace(",", ".")) === servingGrams)
-    && servingVolumes.length === 0 && ![...packageVolumes, ...nameVolumes].includes(servingGrams);
+    && servingVolumes.length === 0 && ![...packageVolumes, ...nameVolumes].some((volume) => Math.abs(volume - servingGrams) < 1e-6);
   const nutriments = volumeBased ? {} : product.nutriments ?? {};
   const calories = nutrientValue(nutriments, "energy-kcal") ?? nutrientValue(nutriments, "energy-kj", 1 / 4.184);
   const protein = nutrientValue(nutriments, "proteins");

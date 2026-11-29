@@ -222,4 +222,18 @@ describe("barcode provider fallback", () => {
       missingCoreNutrients: []
     });
   });
+
+  it.each([".33 L", ",33 L"])("does not turn a %s package into a 330 g serving", async (quantity) => {
+    const { lookupOpenFoodFactsBarcode } = await import("./open-food-facts");
+    vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(Response.json({
+      product: {
+        code: upc, product_name: "Soda", quantity, serving_size: "330 g", serving_quantity: 330,
+        serving_quantity_unit: "g", nutriments: { "energy-kcal_100g": 45 }
+      }
+    }));
+    await expect(lookupOpenFoodFactsBarcode(upc)).resolves.toMatchObject({
+      servingGrams: undefined,
+      missingCoreNutrients: ["calories", "protein", "carbs", "fat"]
+    });
+  });
 });
