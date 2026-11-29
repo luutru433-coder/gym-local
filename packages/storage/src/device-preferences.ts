@@ -39,7 +39,7 @@ export function setLockScreenTimerEnabled(enabled: boolean): void {
 
 const CALORIE_CHECK_DISMISSED_KEY = "gym-local.calorie-check.dismissed-weigh-in";
 
-/** Weigh-in day (YYYY-MM-DD) whose calorie target suggestion the user ignored; the next weigh-in brings a new one. */
+/** Weigh-in (`YYYY-MM-DD:kg`) whose calorie target suggestion the user ignored; a new or corrected weight brings a new one. */
 export function calorieCheckDismissedWeighIn(): string | undefined {
   try {
     return globalThis.localStorage?.getItem(CALORIE_CHECK_DISMISSED_KEY) ?? undefined;
@@ -48,9 +48,9 @@ export function calorieCheckDismissedWeighIn(): string | undefined {
   }
 }
 
-export function dismissCalorieCheck(weighInDate: string): void {
+export function dismissCalorieCheck(weighIn: string): void {
   try {
-    globalThis.localStorage?.setItem(CALORIE_CHECK_DISMISSED_KEY, weighInDate);
+    globalThis.localStorage?.setItem(CALORIE_CHECK_DISMISSED_KEY, weighIn);
   } catch {
     // The suggestion simply shows again on the next visit when storage is unavailable.
   }

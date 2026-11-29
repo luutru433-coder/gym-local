@@ -18,7 +18,7 @@ function profile(locale: "vi" | "en"): Profile {
     id: "profile", displayName: "Minh", locale, units: "metric", experience: "intermediate", daysPerWeek: 4,
     locations: [], onboardingComplete: true, biologicalSex: "male", age: 30, heightCm: 175, weightKg: 75,
     activityFactor: 1.55, goal: "general", createdAt: "2026-08-01T00:00:00.000Z", updatedAt: "2026-08-01T00:00:00.000Z",
-    nutritionTarget: { calories: 2500, protein: 105, carbs: 364, fat: 69, waterMl: 2625, formulaVersion: 2, source: "estimated", confirmedAt: "2026-08-01T00:00:00.000Z" }
+    nutritionTarget: { calories: 2500, protein: 120, carbs: 349, fat: 69, waterMl: 2625, formulaVersion: 2, source: "estimated", confirmedAt: "2026-08-01T00:00:00.000Z" }
   } as Profile;
 }
 
@@ -72,6 +72,14 @@ describe("CalorieTargetCard", () => {
 
     cleanup();
     render(<CalorieTargetCard trend={weightTrend([-20, -13, -6, -1, 0].map((offset) => ({ date: day(offset), value: 75 })))} />);
+    expect(screen.getByRole("button", { name: "Use new target" })).toBeInTheDocument();
+  });
+
+  it("brings an ignored suggestion back when the same day's weight is corrected", async () => {
+    const { user } = setup("en", 2300);
+    await user.click(screen.getByRole("button", { name: "Ignore" }));
+    cleanup();
+    render(<CalorieTargetCard trend={weightTrend([-20, -13, -6].map((offset) => ({ date: day(offset), value: 75 })).concat({ date: day(-1), value: 74.5 }))} />);
     expect(screen.getByRole("button", { name: "Use new target" })).toBeInTheDocument();
   });
 

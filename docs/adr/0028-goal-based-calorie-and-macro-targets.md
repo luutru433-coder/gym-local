@@ -14,7 +14,8 @@ The owner wants calories and macros to follow body weight for fat loss, muscle g
 - Macros (`goalMacros`): protein 2.0 g/kg for fat loss, 1.8 for muscle gain and strength, 1.6 for maintenance; fat 25 % of calories and never under 15 %; carbs take the rest. When calories are tight, carbs give way first, then fat down to 15 %, protein last.
 - Calorie floor 1200 kcal for women and 1500 kcal for men (1200 when sex is not set). A target the user already set lower is never raised to it.
 - `suggestCalorieTarget` adds the goal's weekly change to the measured expenditure (logged intake vs smoothed weight change), re-splits macros at the latest trend weight, and still moves at most 300 kcal per suggestion.
-- The Progress card is anchored to the latest weigh-in: its window ends the day after the latest weight, so it only changes when a new weight is entered. "Ignore" hides it until the next weigh-in (device preference `gym-local.calorie-check.dismissed-weigh-in`).
+- The Progress card is anchored to the latest weigh-in: its window ends on the latest weigh-in day (that day's diary is not counted), so it only changes when a new weight is entered, not overnight. "Ignore" hides it until a new or corrected weight (device preference `gym-local.calorie-check.dismissed-weigh-in`, stored as `date:kg`).
+- A suggestion is also offered when calories hold within 50 kcal but protein moves by 10 g or more.
 - Until there are 3 weigh-ins over 14 days and 10 logged days, the card offers the formula target at the newly entered weight instead. Accepting either suggestion saves the confirmed target and the new weight to the profile.
 - Every suggestion waits for the user's tap; nothing changes on its own. It is an estimate, not medical advice.
 - No schema, database or backup change. v1 targets ask for confirmation again, as for any formula version change.

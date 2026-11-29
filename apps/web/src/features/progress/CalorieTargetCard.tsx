@@ -13,12 +13,6 @@ function localDateKey(date: Date): string {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 }
 
-function nextDay(date: string): string {
-  const next = new Date(`${date}T12:00:00`);
-  next.setDate(next.getDate() + 1);
-  return localDateKey(next);
-}
-
 /** Formula target at the newly entered weight, used until there is enough diary data to measure expenditure. */
 function estimateAtWeight(profile: Profile, weightKg: number): NutritionTarget | undefined {
   const { biologicalSex, age, heightCm, activityFactor, goal } = profile;
@@ -47,14 +41,16 @@ export function CalorieTargetCard({ trend }: { trend: WeightTrendPoint[] }) {
   const [today] = useState(() => localDateKey(new Date()));
   const [dismissedWeighIn, setDismissedWeighIn] = useState(() => calorieCheckDismissedWeighIn());
   const [saving, setSaving] = useState(false);
-  const [accepted, setAccepted] = useState<number>();
+  const [accepted, setAccepted] = useState<{ weighIn: string; calories: number }>();
   const [failed, setFailed] = useState(false);
 
   const latest = trend.at(-1);
   const latestWeightKg = latest ? Math.round(latest.value * 10) / 10 : undefined;
   const currentTarget = profile.nutritionTarget?.confirmedAt ? profile.nutritionTarget : undefined;
   // Anchored to the latest weigh-in, so the suggestion only changes when a new weight is entered.
-  const anchor = latest && nextDay(latest.date) < today ? nextDay(latest.date) : today;
+  const anchor = latest?.date ?? today;
+  const weighInKey = latest ? `${latest.date}:${latest.value}` : undefined;
+  const acceptedCalories = accepted && accepted.weighIn === weighInKey ? accepted.calories : undefined;
   const result = suggestCalorieTarget({
     trend,
     meals,
@@ -65,12 +61,12 @@ export function CalorieTargetCard({ trend }: { trend: WeightTrendPoint[] }) {
   });
   const estimate = result.status === "insufficient" && latestWeightKg !== undefined ? estimateAtWeight(profile, latestWeightKg) : undefined;
   const fallback = estimate && (!currentTarget || Math.abs(estimate.calories - currentTarget.calories) >= TARGET_ADJUSTMENT_MIN_STEP_KCAL || estimate.protein !== currentTarget.protein) ? estimate : undefined;
-  const dismissed = Boolean(latest && dismissedWeighIn === latest.date);
+  const dismissed = Boolean(weighInKey && dismissedWeighIn === weighInKey);
 
   const dismiss = () => {
-    if (!latest) return;
-    dismissCalorieCheck(latest.date);
-    setDismissedWeighIn(latest.date);
+    if (!weighInKey) return;
+    dismissCalorieCheck(weighInKey);
+    setDismissedWeighIn(weighInKey);
   };
 
   const save = async (next: NutritionTarget) => {
@@ -78,7 +74,7 @@ export function CalorieTargetCard({ trend }: { trend: WeightTrendPoint[] }) {
     setFailed(false);
     try {
       await updateProfile({ ...profile, weightKg: latestWeightKg !== undefined && latestWeightKg >= 35 && latestWeightKg <= 350 ? latestWeightKg : profile.weightKg, nutritionTarget: confirmNutritionTarget(next), updatedAt: new Date().toISOString() });
-      setAccepted(next.calories);
+      if (weighInKey) setAccepted({ weighIn: weighInKey, calories: next.calories });
       dismiss();
     } catch {
       setFailed(true);
@@ -87,8 +83,8 @@ export function CalorieTargetCard({ trend }: { trend: WeightTrendPoint[] }) {
     }
   };
 
-  const suggestion = (from: number | undefined, next: NutritionTarget, label: string) => accepted !== undefined
-    ? <Notice tone="success">{vi ? `Đã đổi mục tiêu thành ${formatNumber(accepted, locale, 0)} kcal/ngày.` : `Target changed to ${formatNumber(accepted, locale, 0)} kcal/day.`}</Notice>
+  const suggestion = (from: number | undefined, next: NutritionTarget, label: string) => acceptedCalories !== undefined
+    ? <Notice tone="success">{vi ? `Đã đổi mục tiêu thành ${formatNumber(acceptedCalories, locale, 0)} kcal/ngày.` : `Target changed to ${formatNumber(acceptedCalories, locale, 0)} kcal/day.`}</Notice>
     : dismissed
       ? <p className="calorie-check__text">{vi ? "Đã bỏ qua gợi ý. App sẽ tính lại khi bạn nhập cân mới." : "Suggestion ignored. The app recalculates when you enter a new weight."}</p>
       : <div className="calorie-check__suggestion">
@@ -133,7 +129,7 @@ export function CalorieTargetCard({ trend }: { trend: WeightTrendPoint[] }) {
         <div><dt>{vi ? "Mục tiêu" : "Goal pace"}</dt><dd>{signed(result.goalWeeklyChangeKg, locale, 2)} {vi ? "kg/tuần" : "kg/wk"}</dd></div>
         <div><dt>{vi ? "Tiêu hao ước tính" : "Est. expenditure"}</dt><dd>{formatNumber(result.estimatedExpenditure, locale, 0)} kcal</dd></div>
       </dl>
-      {result.status === "on_track" && accepted === undefined
+      {result.status === "on_track" && acceptedCalories === undefined
         ? <p className="calorie-check__text">{vi ? `Mục tiêu hiện tại ${formatNumber(result.currentCalories, locale, 0)} kcal/ngày vẫn phù hợp với số liệu của bạn.` : `Your current target of ${formatNumber(result.currentCalories, locale, 0)} kcal/day still fits your data.`}</p>
         : suggestion(result.currentCalories, result.suggestedTarget, vi ? "Gợi ý mục tiêu" : "Suggested target")}
       <p className="fine-print">{vi
