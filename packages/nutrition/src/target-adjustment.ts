@@ -8,6 +8,8 @@ export const TARGET_ADJUSTMENT_MIN_LOGGED_DAYS = 10;
 /** Largest change one suggestion makes, so a noisy fortnight cannot swing the target. */
 export const TARGET_ADJUSTMENT_MAX_STEP_KCAL = 300;
 export const TARGET_ADJUSTMENT_MIN_STEP_KCAL = 50;
+/** A protein change this large is worth saving even when calories barely move. */
+export const TARGET_ADJUSTMENT_MIN_PROTEIN_STEP_G = 10;
 
 export interface TargetAdjustmentTrendPoint {
   date: string;
@@ -108,7 +110,8 @@ export function suggestCalorieTarget(input: TargetAdjustmentInput): TargetAdjust
     source: "manual"
   };
   return {
-    status: Math.abs(suggestedCalories - currentCalories) < TARGET_ADJUSTMENT_MIN_STEP_KCAL ? "on_track" : "adjust",
+    status: Math.abs(suggestedCalories - currentCalories) < TARGET_ADJUSTMENT_MIN_STEP_KCAL
+      && Math.abs(suggestedTarget.protein - input.target.protein) < TARGET_ADJUSTMENT_MIN_PROTEIN_STEP_G ? "on_track" : "adjust",
     fromDate: first.date.slice(0, 10),
     toDate: last.date.slice(0, 10),
     averageIntake: Math.round(averageIntake),
