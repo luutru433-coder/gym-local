@@ -72,8 +72,8 @@ function LoadFailure({ message, onRetry }: { message: string; onRetry: () => voi
       <span className="boot-screen__mark"><AlertTriangle size={30} /></span>
       <strong>GYMLOCAL</strong>
       <h1 lang="vi">Không đọc được dữ liệu trên thiết bị</h1>
-      <p lang="vi">Dữ liệu của bạn chưa bị thay đổi. Hãy thử lại.</p>
-      <p lang="en">Your local data couldn't be read. Nothing was changed. Please try again.</p>
+      <p lang="vi">Hồ sơ và nhật ký của bạn không bị ghi đè. Hãy thử lại.</p>
+      <p lang="en">Your local data couldn't be read. Your profile and logs were not overwritten. Please try again.</p>
       <code>{message}</code>
       <button type="button" className="button button--primary" onClick={onRetry}><RotateCcw size={17} /><span lang="vi">Thử lại</span> / <span lang="en">Try again</span></button>
     </div>
