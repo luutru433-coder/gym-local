@@ -91,6 +91,7 @@ interface GymState {
   ready: boolean;
   busy: boolean;
   error?: string;
+  loadError?: string;
   notice?: string;
   profile?: Profile;
   routines: Routine[];
@@ -239,14 +240,15 @@ export const useGymStore = create<GymState>((set, get) => ({
   sessionSaveRevision: 0,
 
   async hydrate() {
-    set({ busy: true, error: undefined });
+    set({ busy: true, error: undefined, loadError: undefined });
     try {
       await initializeDatabase();
       const snapshot = await loadSnapshot();
       lastPersistedActiveSession = snapshot.activeSession;
       set({ ...snapshot, ready: true, busy: false, sessionSaveStatus: "idle" });
     } catch (error) {
-      set({ ready: true, busy: false, error: messageFrom(error) });
+      // A failed read says nothing about whether a profile exists, so it must never lead to onboarding.
+      set({ busy: false, loadError: messageFrom(error) });
     }
   },
 
