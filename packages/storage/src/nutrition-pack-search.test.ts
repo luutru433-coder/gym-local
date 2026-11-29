@@ -1,6 +1,6 @@
 // @vitest-environment node
 
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
@@ -98,12 +98,26 @@ describe("Vietnamese names on the released pack", () => {
   });
 
   it("uses the overlay for legacy bilingual labels but keeps reviewed Vietnamese qualifiers", () => {
-    const legacyRow = {
-      id: "usda_2707124", source: "usda_fdc", translation_status: "reviewed",
-      name_vi: "Súp (Soup, pho, with meat)", name_en: "Soup, pho, with meat"
-    };
-    const [result] = searchNutritionPackFoods(() => [legacyRow], 3, "phở có thịt", 30);
-    expect(result).toMatchObject({ name_vi: "Phở có thịt", search_aliases: ["pho with meat"] });
+    const db = new DatabaseSync(":memory:");
+    try {
+      db.exec(readFileSync(new URL("../../../content/nutrition-pack-schema-v3.sql", import.meta.url), "utf8"));
+      db.exec(`
+        INSERT INTO foods (id, name_vi, name_en, source, translation_status, calories, protein, carbs, fat, data_quality)
+        VALUES ('usda_2707124', 'Súp (Soup, pho, with meat)', 'Soup, pho, with meat', 'usda_fdc', 'reviewed', 0, 0, 0, 0, 'partial');
+        CREATE VIRTUAL TABLE food_fts USING fts5(name_vi, name_en, aliases, tokenize='unicode61 remove_diacritics 2');
+        INSERT INTO food_fts (rowid, name_vi, name_en, aliases) SELECT rowid, name_vi, name_en, '' FROM foods;
+      `);
+      db.function("gym_food_name_rank", (name, query) => exactFoodNameRank(String(name), String(query)));
+      db.function("gym_food_whole_name_rank", (name, query) => wholeFoodNameRank(String(name), String(query)));
+      for (const query of ["phở", "pho", "phở có thịt"]) {
+        const results = searchNutritionPackFoods((sql, bind) => db.prepare(sql).all(bind), 3, query, 30);
+        expect(results, query).toEqual([expect.objectContaining({
+          id: "usda_2707124", name_vi: "Phở có thịt", search_aliases: ["pho with meat"]
+        })]);
+      }
+    } finally {
+      db.close();
+    }
     expect(fallbackVietnameseFoodName("usda_2708403", "reviewed", {
       name_vi: "Cơm trắng (không rõ có thêm chất béo hay không)", name_en: "Cooked white rice"
     })).toBeUndefined();
