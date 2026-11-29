@@ -15,6 +15,17 @@ export function foldFoodSearchWord(value: string): string {
   return value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/đ/g, "d");
 }
 
+export function exactFoodNameRank(name: string, query: string): number {
+  const words = foodSearchWords(name).map((word) => word.toLowerCase());
+  const tokens = foodSearchWords(query).slice(0, 8).map((word) => word.toLowerCase());
+  const matches = (word: string, token: string) => token === foldFoodSearchWord(token)
+    ? foldFoodSearchWord(word).startsWith(token)
+    : word.startsWith(token);
+  const start = words.findIndex((_word, index) => tokens.every((token, offset) => matches(words[index + offset] ?? "", token)));
+  if (start >= 0) return start === 0 ? 0 : 1;
+  return tokens.every((token) => words.some((word) => matches(word, token))) ? 2 : 3;
+}
+
 /**
  * Builds the FTS5 expressions for one food search. Results are ranked by how
  * closely a display name follows what was typed, so "thit ga" lists foods

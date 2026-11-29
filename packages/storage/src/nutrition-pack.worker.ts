@@ -4,7 +4,7 @@ import sqlite3InitModule, { type Database, type SAHPoolUtil } from "@sqlite.org/
 import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
 import { APP_VERSIONS, type NutritionPackManifest } from "@gym/contracts";
-import { nutritionPackSearchQueries } from "./nutrition-pack-search";
+import { exactFoodNameRank, foldFoodSearchWord, foodSearchWords, nutritionPackSearchQueries } from "./nutrition-pack-search";
 import { estimateVietnameseDish, vietnameseFoodName, vietnameseFoodsMatching } from "./vietnamese-food-names";
 import { commitStagedNutritionPack, downloadNutritionPack, nutritionPackTransferSizeMatches, obsoletePackFileAfterActivation } from "./providers/nutrition-pack";
 
@@ -411,12 +411,21 @@ async function install(id: string, manifest: NutritionPackManifest) {
   }
 }
 
+const accentRankingDatabases = new WeakSet<Database>();
+
 async function search(query: string, limit: number) {
   const db = await openDatabase();
   if (!db) throw new Error("Offline nutrition pack is not installed");
   const schemaVersion = Number(readMetadata(db).schema_version);
   const queries = nutritionPackSearchQueries(String(query));
   if (!queries) return [];
+  const hasAccents = foodSearchWords(query).some((word) => word.toLowerCase() !== foldFoodSearchWord(word));
+  if (hasAccents && !accentRankingDatabases.has(db)) {
+    db.createFunction("gym_food_name_rank", { deterministic: true, xFunc: (_ctx, name, input) =>
+      exactFoodNameRank(String(name), String(input))
+    });
+    accentRankingDatabases.add(db);
+  }
   const schema3Columns = schemaVersion >= 3
     ? `, f.source_dataset_id, f.source_dataset_version, f.source_license_id,
       f.translation_status, f.translation_reviewed_at`
@@ -448,7 +457,7 @@ async function search(query: string, limit: number) {
     sql: `SELECT ${columns}
       FROM food_fts JOIN foods f ON f.rowid = food_fts.rowid
       WHERE food_fts MATCH $match ${visibilityFilter}
-      ORDER BY CASE
+      ORDER BY ${hasAccents ? "gym_food_name_rank(f.name_vi, $query)," : ""} CASE
           WHEN f.rowid IN (SELECT rowid FROM food_fts WHERE food_fts MATCH $nameStart) THEN 0
           WHEN f.rowid IN (SELECT rowid FROM food_fts WHERE food_fts MATCH $namePhrase) THEN 1
           ELSE 2
@@ -460,6 +469,7 @@ async function search(query: string, limit: number) {
       $match: queries.match,
       $nameStart: queries.nameStart,
       $namePhrase: queries.namePhrase,
+      ...(hasAccents ? { $query: query } : {}),
       $limit: maxResults
     },
     rowMode: "object",
@@ -467,7 +477,7 @@ async function search(query: string, limit: number) {
   });
   const uniqueRows = new Map([...dishRows, ...ingredientRows, ...indexedRows]
     .map((row) => [String(row.id), row]));
-  return [...uniqueRows.values()].slice(0, maxResults).map((row) => {
+  const results = [...uniqueRows.values()].map((row) => {
     const names = row.source === "usda_fdc" && vietnameseFoodName(String(row.id));
     return names ? {
       ...row,
@@ -477,6 +487,10 @@ async function search(query: string, limit: number) {
       translation_reviewed_at: "2026-11-29"
     } : row;
   });
+  if (hasAccents) results.sort((a, b) =>
+    exactFoodNameRank(String(a.name_vi), query) - exactFoodNameRank(String(b.name_vi), query)
+  );
+  return results.slice(0, maxResults);
 }
 
 async function recipes() {

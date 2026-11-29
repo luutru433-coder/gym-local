@@ -1,6 +1,6 @@
 import { DatabaseSync } from "node:sqlite";
 import { describe, expect, it } from "vitest";
-import { nutritionPackSearchQueries } from "./nutrition-pack-search";
+import { exactFoodNameRank, nutritionPackSearchQueries } from "./nutrition-pack-search";
 import { estimateVietnameseDish, vietnameseDishEstimates, vietnameseFoodName, vietnameseFoodsMatching } from "./vietnamese-food-names";
 
 describe("nutritionPackSearchQueries", () => {
@@ -54,6 +54,13 @@ describe("nutritionPackSearchQueries", () => {
     } finally {
       db.close();
     }
+  });
+
+  it("ranks the typed Vietnamese tone ahead of alternate folded names", () => {
+    expect(exactFoodNameRank("Dầu ô liu", "dầu")).toBe(0);
+    expect(exactFoodNameRank("Đậu que, đã nấu với dầu", "dầu")).toBe(1);
+    expect(exactFoodNameRank("Đậu đỏ", "dầu")).toBe(3);
+    expect(exactFoodNameRank("Đậu hũ mềm", "ĐẬU hu")).toBe(0);
   });
 });
 
