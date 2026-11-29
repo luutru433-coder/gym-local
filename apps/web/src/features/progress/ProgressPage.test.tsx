@@ -126,9 +126,10 @@ describe("editing history", () => {
       await user.click(within(dialog).getByRole("button", { name: "Lưu số đo" }));
       await waitFor(() => expect(addBodyMetric).toHaveBeenLastCalledWith(expect.objectContaining({ date: "2026-11-27" })));
 
+      vi.setSystemTime(new Date("2026-11-29T17:30:00.000Z"));
       await user.click(screen.getByRole("button", { name: "Thêm số đo" }));
       dialog = screen.getByRole("dialog", { name: "Thêm số đo cơ thể" });
-      expect(dialog.querySelector("input[type=date]")).toHaveValue("2026-11-29");
+      expect(dialog.querySelector("input[type=date]")).toHaveValue("2026-11-30");
     } finally {
       vi.useRealTimers();
       if (originalTimeZone === undefined) delete process.env.TZ;
