@@ -41,7 +41,7 @@ describe("RecoveryMapCard soreness", () => {
     const chest = screen.getByRole("group", { name: "Ngực" });
     await userEvent.click(within(chest).getByRole("button", { name: "Vẫn còn đau" }));
 
-    await waitFor(() => expect(updatePastSession).toHaveBeenCalledWith({ ...session, soreness: { chest: 4 } }));
+    await waitFor(() => expect(updatePastSession).toHaveBeenCalledWith({ ...session, soreness: { chest: 4 } }, session));
   });
 
   it("shows the saved answer, clears it on a second tap, and has no questions without a recent workout", async () => {
@@ -52,7 +52,7 @@ describe("RecoveryMapCard soreness", () => {
     const stillSore = within(screen.getByRole("group", { name: "Chest" })).getByRole("button", { name: "Still sore" });
     expect(stillSore).toHaveAttribute("aria-pressed", "true");
     await userEvent.click(stillSore);
-    await waitFor(() => expect(updatePastSession).toHaveBeenCalledWith({ ...session, soreness: {} }));
+    await waitFor(() => expect(updatePastSession).toHaveBeenCalledWith({ ...session, soreness: {} }, session));
 
     view.rerender(<RecoveryMapCard locale="en" sessions={[]} />);
     expect(screen.queryByRole("group", { name: "Chest" })).toBeNull();
@@ -67,6 +67,6 @@ describe("RecoveryMapCard soreness", () => {
     await userEvent.click(within(screen.getByRole("group", { name: "Chest" })).getByRole("button", { name: "Still sore" }));
     await userEvent.click(within(screen.getByRole("group", { name: "Quads" })).getByRole("button", { name: "Not sore" }));
 
-    expect(updatePastSession).toHaveBeenLastCalledWith({ ...session, soreness: { chest: 4, quadriceps: 1 } });
+    expect(updatePastSession).toHaveBeenLastCalledWith({ ...session, soreness: { chest: 4, quadriceps: 1 } }, session);
   });
 });

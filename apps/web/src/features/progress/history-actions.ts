@@ -9,8 +9,8 @@ export async function removeBodyMetric(id: string): Promise<void> {
   useGymStore.setState({ bodyMetrics: await listBodyMetrics() });
 }
 
-export async function updatePastSession(session: WorkoutSession): Promise<void> {
-  await updateFinishedSession(session);
+export async function updatePastSession(session: WorkoutSession, base: WorkoutSession): Promise<void> {
+  await updateFinishedSession(session, base);
   useGymStore.setState({ sessions: await listSessions() });
 }
 

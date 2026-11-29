@@ -950,14 +950,14 @@ describe("IndexedDB schema and recovery", () => {
     await saveSession(past, db);
     await saveSession(active, db);
 
-    await updateFinishedSession({ ...past, startedAt: "2026-08-08T01:00:00.000Z", finishedAt: "2026-08-08T01:45:00.000Z", notes: "fixed" }, db);
+    await updateFinishedSession({ ...past, startedAt: "2026-08-08T01:00:00.000Z", finishedAt: "2026-08-08T01:45:00.000Z", notes: "fixed" }, past, db);
     expect((await db.sessions.get(past.id))).toMatchObject({ startedAt: "2026-08-08T01:00:00.000Z", notes: "fixed" });
     expect((await getActiveSession(db))?.id).toBe(active.id);
 
-    await expect(updateFinishedSession({ ...active, finishedAt: "2026-08-10T02:00:00.000Z" }, db)).rejects.toThrow("Only finished workouts");
-    await expect(updateFinishedSession(active, db)).rejects.toThrow("Only finished workouts");
-    await expect(updateFinishedSession({ ...past, finishedAt: "2026-08-09T00:00:00.000Z" }, db)).rejects.toThrow("cannot finish before");
-    await expect(updateFinishedSession({ ...past, id: "session_missing" }, db)).rejects.toThrow("Only finished workouts");
+    await expect(updateFinishedSession({ ...active, finishedAt: "2026-08-10T02:00:00.000Z" }, active, db)).rejects.toThrow("Only finished workouts");
+    await expect(updateFinishedSession(active, active, db)).rejects.toThrow("Only finished workouts");
+    await expect(updateFinishedSession({ ...past, finishedAt: "2026-08-09T00:00:00.000Z" }, past, db)).rejects.toThrow("cannot finish before");
+    await expect(updateFinishedSession({ ...past, id: "session_missing" }, { ...past, id: "session_missing" }, db)).rejects.toThrow("Only finished workouts");
     await expect(deleteFinishedSession(active.id, db)).rejects.toThrow("unfinished workout");
     expect((await db.sessions.get(active.id))?.finishedAt).toBeUndefined();
 
@@ -965,6 +965,22 @@ describe("IndexedDB schema and recovery", () => {
     await deleteFinishedSession(past.id, db);
     expect((await listSessions(db)).map((session) => session.id)).toEqual([active.id]);
     expect((await getActiveSession(db))?.id).toBe(active.id);
+  });
+
+  it("preserves a late set when history is edited from a stale finished workout", async () => {
+    const db = makeDatabase();
+    const initial = addExerciseBlock(createFreestyleSession(), getVariant("chest_press__dumbbell")!, { setCount: 1 });
+    await saveStartedSession(initial, db);
+    const { session: finished } = await saveCompletedSessionAndAdvanceProgram({ ...initial, finishedAt: initial.startedAt }, db, initial);
+    const [exercise] = initial.exercises;
+    const logged = { ...exercise.sets[0], reps: 10, completedAt: initial.startedAt };
+    await saveSession({ ...initial, exercises: [{ ...exercise, sets: [logged] }] }, db, initial);
+
+    await updateFinishedSession({ ...finished, notes: "history correction" }, finished, db);
+
+    expect(await listSessions(db)).toMatchObject([
+      { finishedAt: finished.finishedAt, notes: "history correction", exercises: [{ sets: [logged] }] }
+    ]);
   });
 
   it("updates a body measurement in place and deletes it", async () => {

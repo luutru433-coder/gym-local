@@ -60,7 +60,7 @@ export function SessionEditModal({ session, locale, onClose }: { session: Workou
     setSaving(true);
     setError(undefined);
     try {
-      await updatePastSession(applySessionDraft(session, draft));
+      await updatePastSession(applySessionDraft(session, draft), session);
       onClose();
     } catch (caught) {
       setError(messageFrom(caught, locale));

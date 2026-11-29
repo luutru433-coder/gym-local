@@ -1,17 +1,20 @@
 import type { WorkoutSession } from "@gym/contracts";
 import { assertFiniteRecord, gymDb, queueSessionWrite, type GymDatabase } from "./index";
+import { mergeWorkoutSession } from "./workout-merge";
 
 /**
- * Rewrites a workout that is already finished. The active-session pointer and
+ * Applies a correction to a workout that is already finished. The active-session pointer and
  * program day are left alone, so correcting history never disturbs a live workout.
  */
-export async function updateFinishedSession(session: WorkoutSession, db: GymDatabase = gymDb): Promise<void> {
+export async function updateFinishedSession(session: WorkoutSession, base: WorkoutSession, db: GymDatabase = gymDb): Promise<void> {
   assertFiniteRecord(session, "session");
   await queueSessionWrite(() => db.transaction("rw", db.sessions, async () => {
     const existing = await db.sessions.get(session.id);
-    if (!existing?.finishedAt || !session.finishedAt) throw new Error("Only finished workouts can be edited");
+    if (!existing?.finishedAt || !session.finishedAt || base.id !== session.id || !base.finishedAt) throw new Error("Only finished workouts can be edited");
     if (session.finishedAt < session.startedAt) throw new Error("Workout cannot finish before it starts");
-    await db.sessions.put(session);
+    const merged = mergeWorkoutSession(base, session, existing);
+    if (!merged.finishedAt || merged.finishedAt < merged.startedAt) throw new Error("Workout cannot finish before it starts");
+    await db.sessions.put(merged);
   }));
 }
 

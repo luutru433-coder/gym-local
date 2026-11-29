@@ -47,7 +47,7 @@ export function RecoveryMapCard({ locale, sessions }: { locale: "vi" | "en"; ses
     else soreness[muscle] = score;
     pending.current = { sessionId: session.id, soreness };
     try {
-      await updatePastSession({ ...session, soreness });
+      await updatePastSession({ ...session, soreness }, session);
       setSaveError(false);
     } catch {
       pending.current = undefined;
