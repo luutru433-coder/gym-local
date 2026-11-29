@@ -19,6 +19,8 @@ describe("goal targets", () => {
     const tight = goalMacros(1200, "fat_loss", 150);
     expect(tight).toEqual({ calories: 1200, protein: 255, carbs: 0, fat: 20 });
     expect(tight.protein * 4 + tight.fat * 9).toBeLessThanOrEqual(1200);
+    const odd = goalMacros(1210, "fat_loss", 150);
+    expect(odd.fat * 9).toBeGreaterThanOrEqual(1210 * 0.15);
   });
 
   it("uses a higher calorie floor for men", () => {

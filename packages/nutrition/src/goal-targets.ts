@@ -52,7 +52,7 @@ export function goalWeeklyChangeKg(goal: Goal, weightKg: number): number {
  * When calories are too low for that, carbs give way first, then fat down to 15 %, and protein last.
  */
 export function goalMacros(calories: number, goal: Goal, weightKg: number): GoalMacros {
-  const minFat = Math.round((calories * TARGET_MIN_FAT_SHARE) / 9);
+  const minFat = Math.ceil((calories * TARGET_MIN_FAT_SHARE) / 9);
   const protein = Math.max(0, Math.min(Math.round(weightKg * GOAL_PROTEIN_G_PER_KG[goal]), Math.floor((calories - minFat * 9) / 4)));
   const fat = Math.max(0, Math.min(Math.round((calories * TARGET_FAT_SHARE) / 9), Math.floor((calories - protein * 4) / 9)));
   const carbs = Math.max(0, Math.round((calories - protein * 4 - fat * 9) / 4));
