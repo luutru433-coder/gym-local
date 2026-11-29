@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "unaccentedVietnamese": ["ai", "anh", "axit", "ba", "ban", "bang", "bao", "bay", "bia", "ca", "cam", "canxi", "cao", "caramen", "cay", "chai", "chanh", "chao", "chay", "chia", "chim", "cho", "chua", "chung", "con", "cong", "cu", "cua", "cung", "da", "dai", "dinh", "do", "dong", "dung", "em", "enzym", "florua", "ga", "gai", "gan", "gia", "giai", "hai", "hay", "heo", "hoa", "hoang", "hon", "hun", "hy", "kali", "kem", "khai", "khi", "khoai", "khoanh", "khu", "khung", "kim", "kinh", "la", "lai", "lam", "lan", "lang", "lanh", "latinh", "lau", "leo", "linh", "liu", "lon", "ly", "ma", "mai", "me", "men", "minh", "mua", "na", "nai", "nam", "nang", "nga", "ngay", "ngon", "nha", "nhanh", "nheo", "nho", "ninh", "non", "nui", "ong", "oxy", "pa", "pha", "phi", "pho", "phong", "qua", "quanh", "quay", "que", "quy", "ra", "rang", "rau", "ri", "ria", "riu", "rong", "sa", "sam", "sao", "sau", "sen", "sinh", "so", "su", "sunfat", "sung", "ta", "tam", "tan", "tay", "te", "tham", "thanh", "thao", "thay", "theo", "thi", "thu", "tia", "tim", "tin", "tinh", "to", "trang", "trong", "trung", "tu", "vai", "vang", "vani", "ve", "vi", "voi", "vua", "xanh", "xay", "xen", "xi", "xoong"],
-  "retainedNames": ["a", "abiyuch", "adobo", "agutuk", "alaska", "alfredo", "ancho", "andes", "anise", "anjou", "ara", "arizona", "armenia", "ascorbic", "aspartame", "ataulfo", "azuki", "b", "babassu", "bagel", "balsamic", "barbera", "bartlett", "beerwurst", "berliner", "bibb", "bibimbap", "bina", "biryani", "biscayne", "bizon", "black russian", "bloody mary", "bluefish", "bockwurst", "bologna", "borage", "bosc", "boston", "bouillabaisse", "bourgogne", "boysen", "brandy", "brandy alexander", "bratwurst", "braunschweiger", "brazil", "brosme", "brownie", "burgundy", "burrito", "butterfish", "butterscotch", "c", "cabernet franc", "cabernet sauvignon", "cacao", "caesar", "caffein", "california", "calo", "calzone", "canada", "cannellini", "canola", "cape cod", "cappuccino", "caraway", "carignane", "carob", "carrageen", "casaba", "casino", "catalina", "cayenne", "ceviche", "chapati", "chardonnay", "cheddar", "chenin blanc", "chervil", "chile", "chili", "chinook", "chipotle", "choice", "chokecherry", "cholesterol", "chop suey", "chorizo", "chowchow", "chum", "cisco", "claret", "clementine", "clorua", "cola", "colby", "cordon bleu", "cornish", "cos", "couscous", "creole", "crimini", "crisphead", "crowder", "crème de menthe", "cuba", "cumin", "cupcake", "d", "daiquiri", "denver", "dha", "diglycerid", "dungeness", "durum", "e", "einkorn", "el salvador", "emi-tsunomata", "empanada", "emu", "epazote", "eppaw", "fajita", "falafel", "farro", "flan", "florida", "fonio", "fordhook", "frankfurt", "fructose", "fudge", "fuji", "fuki", "fume blanc", "fuzzy navel", "g", "gala", "gamay", "gefilte", "gefiltefish", "gewurztraminer", "gimlet", "gin", "gin fizz", "glucose", "glug", "gluten", "golden delicious", "granny smith", "granola", "great northern", "green goddess", "greenland", "greyhound", "grigio", "guisada", "gumbo", "harvard", "hass", "hawaii", "hayacas", "honeycrisp", "horchata", "hubbard", "hummus", "hungary", "hydro", "iceberg", "idli", "inch", "jagerbomb", "jalapeño", "jamaica", "jambalaya", "k", "kamikaze", "kanpyo", "kefir", "khorasan", "kibby", "kielbasa", "kiwano", "kiwi", "komatsuna", "kosher", "koyadofu", "lactoza", "lasagna", "latte", "lebanon", "lecithin", "lemberger", "lesueur", "lima", "ling", "lingcod", "linoleic", "linolenic", "liverwurst", "lo mein", "logan", "lomi", "long island iced tea", "louisiana", "lox", "lulo", "lupin", "mai tai", "maitake", "mamey", "mammea", "manhattan", "manicotti", "manzanilla", "margarita", "marinara", "marsala", "marseille", "martini", "masa harina", "matzo", "mayonnaise", "medjool", "melba", "menhaden", "merlot", "mesquite", "mg", "minestrone", "mint julep", "miso", "ml", "mm", "mocha", "mojito", "monterey", "moscow mule", "moth", "mother's loaf", "mouvedre", "mozzarella", "muenster", "muffin", "muller thurgau", "muscadine", "muscat", "naan", "nachos", "nance", "natal", "natri", "natto", "new england", "new york", "new zealand", "nigari", "nori", "o'brien", "ocean pout", "ohelo", "old fashioned", "oleic", "olestra", "omega", "oogruk", "opossum", "orange blossom", "orange roughy", "oregano", "osso buco", "ounce", "paella", "pak choi", "papad", "paprika", "parmesan", "parmigiana", "pasilla", "pasteles", "pastrami", "patagonia", "pe tsai", "pepeao", "pepperoni", "pesto", "petite sirah", "picnic", "pilaf", "pimento", "pinot blanc", "pinot gris", "pinot noir", "pioppini", "pita", "pizza", "piña colada", "poblano", "poi", "portabella", "pretzel", "propionat", "provolone", "puerto rico", "pumpernickel", "quinoa", "radicchio", "ramen", "ranch", "rapini", "ravioli", "red delicious", "rennin", "ricotta", "riesling", "rob roy", "rockefeller", "rocket", "roma", "romaine", "roquefort", "roti", "rowal", "royal red", "ruby red", "rum", "russet", "rusty nail", "sable", "saccharin", "sake", "salad", "salami", "salisbury", "salsa", "salsa verde", "salsify", "sangiovese", "santa fe", "sauvignon blanc", "savory", "savoy", "scallopini", "scotland", "scrapple", "screwdriver", "scup", "seabreeze", "seatrout", "select", "semillon", "semolina", "serenata", "serrano", "seven and seven", "shellie", "shoshone bannock", "singapore sling", "sloppy joe", "smelt", "soba", "sofrito", "somen", "spelt", "spirulina", "sriracha", "steller", "sterol", "stroganoff", "strudel", "succotash", "surimi", "suriname", "sushi", "swisswurst", "syrah", "syria", "t", "taco", "tahiti", "tamale", "tamari", "tartare", "teff", "tempeh", "tendergreen", "tequila", "tequila sunrise", "teriyaki", "thermidor", "thompson", "thousand island", "tofu plus", "tom collins", "tomatillo", "tommy atkins", "tonic", "tortellini", "tortilla", "trans", "triticale", "truffle", "tteokbokki", "ucuuba", "urad", "usda", "valencia", "virginia", "vitamin", "vodka", "wakame", "walleye", "wapiti", "wasabi", "wellington", "whelk", "whey", "whiskey", "whiskey sour", "whisky", "white russian", "whitefish", "whiting", "yachtwurst", "yautia", "yokan", "zinfandel", "ô long"],
-  "brands": ["abbott", "abbott nutrition", "alimentum advance", "amber", "amp", "ancient harvest", "applebee's", "aquafina", "archway home style cookies", "arizona", "benecol light spread", "bolthouse farms", "bolthouse farms berry boost", "bolthouse farms daily greens", "bolthouse farms green goodness", "breyers", "bud light", "budweiser", "budweiser select", "bull's-eye", "burger king", "calistoga", "campbell's", "campbell's chunky", "canola harvest soft spread", "carrabba's italian grill", "cha! by texas pete", "chick-fil-a", "chobani", "classico", "coca-cola", "concord", "cracker barrel", "cream of wheat", "crystal geyser", "cytosport", "dannon", "dannon oikos", "dasani", "de boles", "denny's", "digiorno", "domino's", "dr pepper", "eas", "enfagrow", "enfamil", "enfamil gentlease", "enfamil infant", "enfamil prosobee", "enova", "ensure plus", "evian", "farley", "farley candy", "french vanilla cafe", "frito's", "fritolay", "fruit splashers", "fuze", "gatorade", "gatorade g performance o 2", "gatorade g2", "general mills", "gentlease", "gerber", "gerber good start gentle", "gerber good start soy", "gerolsteiner", "gerolsteiner brunnen gmbh & co. kg", "glaceau vitamin water revive fruit punch", "glutino", "goldfish", "good start soy", "good start supreme", "graduates", "healthy choice", "heinz home style", "hi-c flashin' fruit punch", "honey bunches of oats", "hormel", "hormel always tender", "hormel cure", "hormel pillow pak", "house foods", "isomil", "kc masterpiece", "kellogg", "kfc", "klondike", "kraft", "kraft mayo light mayonnaise", "kraft miracle whip free", "lil crunchies", "lipil", "lipton brisk", "m&m mars", "malt-o-meal", "mars snackfood us", "mcdonald's", "mead johnson", "mezzetta", "minute maid", "minute maid lemonada", "monster", "mori-nu", "motts", "muscle milk", "nabisco", "naked juice", "naked juice blue machine", "naked juice green machine", "naked juice mighty mango", "napa valley bistro", "natreon", "naya", "nestea", "nestle", "nestle boost plus", "nutramigen", "o's", "ocean spray", "ocean spray cran cherry", "ocean spray cran grape", "ocean spray cran lemonade", "ocean spray cran pomegranate", "ocean spray cran raspberry", "ocean spray diet cran cherry", "odwalla", "odwalla original superfood", "olive garden", "on the border", "open pit", "oscar mayer", "ovaltine", "ovaltine classic malt", "pam", "pbm products", "pediasure", "pepperidge farm", "pepsi", "pepsico quaker", "perrier", "pillsbury", "pizza hut", "poland spring", "popeyes", "post", "powerade", "powerade zero", "powerade zero ion4", "propel zero", "prosobee", "protect plus", "quaker", "quaker oats", "quaker/mother's", "real lemon", "real medleys", "silk", "similac", "similac advance", "similac isomil soy", "similac sensitive", "slimfast", "smart balance light buttery spread", "smart balance omega plus light", "smart balance omega plus spread", "smart balance regular buttery spread", "smart beat smart squeeze", "smart beat super light", "smart soup", "snapple", "spam", "spam lite", "sprite", "starburst", "subway", "sun country", "sunchips", "sunkist", "swanson", "sweet baby ray's", "t.g.i. friday's", "tabasco", "taco bell", "the coca-cola company", "tinkyada", "tostitos", "tuong ot sriracha", "udi's", "uncle ben's", "uncle bens", "unilever", "v8 splash", "v8 splash juice drinks", "v8 splash smoothies", "v8 v- fusion", "v8 v-fusion", "v8 v-fusion juices", "van's", "vitasoy", "vitasoy usa", "vitasoy usa azumaya", "vitasoy usa nasoya", "vitasoy usa organic nasoya", "vitasoy usa, nasoya", "vitasoy usa, organic nasoya", "wagyu", "wendy's", "wheatena", "yogurt melts", "zespri sungold", "zevia"],
+  "retainedNames": ["a", "abiyuch", "adobo", "agutuk", "alaska", "alfredo", "ancho", "andes", "anise", "anjou", "ara", "arizona", "armenia", "ascorbic", "aspartame", "ataulfo", "azuki", "b", "babassu", "bagel", "balsamic", "barbera", "barfi", "bartlett", "beerwurst", "berliner", "bibb", "bibimbap", "bina", "biryani", "biscayne", "bizon", "black russian", "bloody mary", "bluefish", "bockwurst", "bologna", "borage", "bosc", "boston", "bouillabaisse", "bourgogne", "boysen", "brandy", "brandy alexander", "bratwurst", "braunschweiger", "brazil", "brosme", "brownie", "burfi", "burgundy", "burrito", "butterfish", "butterscotch", "c", "cabernet franc", "cabernet sauvignon", "cacao", "caesar", "caffein", "california", "calo", "calzone", "canada", "cannellini", "canola", "cape cod", "cappuccino", "caraway", "carignane", "carob", "carrageen", "casaba", "casino", "catalina", "cayenne", "ceviche", "chapati", "chardonnay", "cheddar", "chenin blanc", "chervil", "chile", "chili", "chinook", "chipotle", "choice", "chokecherry", "cholesterol", "chop suey", "chorizo", "chowchow", "chum", "cisco", "claret", "clementine", "clorua", "cola", "colby", "cordon bleu", "cornish", "cos", "couscous", "creole", "crimini", "crisphead", "crowder", "crème de menthe", "cuba", "cumin", "cupcake", "d", "daiquiri", "denver", "dha", "diglycerid", "divinity", "dungeness", "durum", "e", "einkorn", "el salvador", "emi-tsunomata", "empanada", "emu", "epazote", "eppaw", "fajita", "falafel", "farro", "firni", "flan", "florida", "fondant", "fonio", "fordhook", "frankfurt", "fructose", "fudge", "fuji", "fuki", "fume blanc", "fuzzy navel", "g", "gala", "gamay", "gefilte", "gefiltefish", "gelatin", "gewurztraminer", "gimlet", "gin", "gin fizz", "glucose", "glug", "gluten", "golden delicious", "granny smith", "granola", "great northern", "green goddess", "greenland", "grenadine", "greyhound", "grigio", "guar", "guisada", "gumbo", "halavah", "harvard", "hass", "haupia", "hawaii", "hayacas", "honeycrisp", "horchata", "hubbard", "hummus", "hungary", "hydro", "iceberg", "idli", "inch", "jagerbomb", "jalapeño", "jamaica", "jambalaya", "k", "kamikaze", "kanpyo", "kefir", "khorasan", "kibby", "kielbasa", "kiwano", "kiwi", "komatsuna", "kosher", "koyadofu", "lactoza", "ladoo", "lasagna", "latte", "lebanon", "lecithin", "lemberger", "lesueur", "lima", "ling", "lingcod", "linoleic", "linolenic", "liverwurst", "lo mein", "logan", "lomi", "long island iced tea", "louisiana", "lox", "lulo", "lupin", "mai tai", "maitake", "mamey", "mammea", "manhattan", "manicotti", "manzanilla", "margarita", "marinara", "marsala", "marseille", "martini", "masa harina", "matzo", "mayonnaise", "medjool", "melba", "menhaden", "merlot", "mesquite", "mg", "minestrone", "mint julep", "miso", "ml", "mm", "mocha", "mojito", "monterey", "moscow mule", "moth", "mother's loaf", "mouvedre", "mozzarella", "muenster", "muffin", "muller thurgau", "muscadine", "muscat", "naan", "nachos", "nance", "natal", "natri", "natto", "new england", "new york", "new zealand", "nfsmi", "nigari", "nori", "o'brien", "ocean pout", "ohelo", "old fashioned", "oleic", "olestra", "omega", "oogruk", "opossum", "orange blossom", "orange roughy", "oregano", "osso buco", "ounce", "paella", "pak choi", "papad", "paprika", "parmesan", "parmigiana", "pasilla", "pasteles", "pastrami", "patagonia", "pe tsai", "pectin", "pepeao", "pepperoni", "pesto", "petite sirah", "picnic", "pilaf", "pimento", "pinot blanc", "pinot gris", "pinot noir", "pioppini", "pita", "pizza", "piña colada", "poblano", "poi", "portabella", "praline", "pretzel", "propionat", "provolone", "puerto rico", "pumpernickel", "quinoa", "radicchio", "ramen", "ranch", "rapini", "ravioli", "red delicious", "rennin", "ricotta", "riesling", "rob roy", "rockefeller", "rocket", "roma", "romaine", "roquefort", "roti", "rowal", "royal red", "ruby red", "rum", "russet", "rusty nail", "sable", "saccharin", "sake", "salad", "salami", "salisbury", "salsa", "salsa verde", "salsify", "sangiovese", "santa fe", "sauvignon blanc", "savory", "savoy", "scallopini", "scotland", "scrapple", "screwdriver", "scup", "seabreeze", "seatrout", "select", "semillon", "semolina", "serenata", "serrano", "seven and seven", "shellie", "sherbet", "shoshone bannock", "singapore sling", "sloppy joe", "smelt", "soba", "sofrito", "somen", "sorbet", "sorbitol", "spelt", "spirulina", "sriracha", "steller", "sterol", "stroganoff", "strudel", "succotash", "sucralose", "surimi", "suriname", "sushi", "swisswurst", "syrah", "syria", "t", "taco", "taffy", "tahiti", "tamale", "tamari", "tartare", "teff", "tempeh", "tendergreen", "tequila", "tequila sunrise", "teriyaki", "thermidor", "thompson", "thousand island", "tofu plus", "tom collins", "tomatillo", "tommy atkins", "tonic", "tortellini", "tortilla", "trans", "trifle", "triticale", "truffle", "tteokbokki", "turbinado", "ucuuba", "urad", "usda", "valencia", "virginia", "vitamin", "vodka", "wakame", "walleye", "wapiti", "wasabi", "wellington", "whelk", "whey", "whiskey", "whiskey sour", "whisky", "white russian", "whitefish", "whiting", "xitrat", "yachtwurst", "yautia", "yokan", "zinfandel", "ô long"],
+  "brands": ["100 grand", "3 musketeers", "3 musketeers truffle crisp", "5th avenue", "abbott", "abbott nutrition", "after eight", "alimentum advance", "almond joy", "amber", "amp", "ancient harvest", "applebee's", "aquafina", "archway home style cookies", "arizona", "baby ruth", "benecol light spread", "bit-o'-honey", "bolthouse farms", "bolthouse farms berry boost", "bolthouse farms daily greens", "bolthouse farms green goodness", "breyers", "bud light", "budweiser", "budweiser select", "bull's-eye", "burger king", "butterfinger", "butterfinger crisp", "calistoga", "campbell's", "campbell's chunky", "canola harvest soft spread", "caramello", "carrabba's italian grill", "cha! by texas pete", "chick-fil-a", "chobani", "chunky", "classico", "coca-cola", "cocoavia", "concord", "cracker barrel", "cream of wheat", "creamsicle", "crystal geyser", "cytosport", "dannon", "dannon oikos", "dasani", "de boles", "denny's", "digiorno", "domino's", "dove", "dr pepper", "eas", "enfagrow", "enfamil", "enfamil gentlease", "enfamil infant", "enfamil prosobee", "enova", "ensure plus", "equal", "evian", "farley", "farley candy", "french vanilla cafe", "frito's", "fritolay", "fruit splashers", "fudgsicle", "fuze", "gatorade", "gatorade g performance o 2", "gatorade g2", "general mills", "gentlease", "gerber", "gerber good start gentle", "gerber good start soy", "gerolsteiner", "gerolsteiner brunnen gmbh & co. kg", "glaceau vitamin water revive fruit punch", "glutino", "goldfish", "goobers", "good start soy", "good start supreme", "graduates", "healthy choice", "heath bites", "heinz home style", "hershey", "hershey's", "hershey's almond joy bites", "hershey's golden almond solitaires", "hershey's pot of gold", "hersheys", "hi-c flashin' fruit punch", "honey bunches of oats", "hormel", "hormel always tender", "hormel cure", "hormel pillow pak", "house foods", "isomil", "kc masterpiece", "kellogg", "kfc", "kit kat", "kit kat big kat", "klondike", "krackel", "kraft", "kraft mayo light mayonnaise", "kraft miracle whip free", "lil crunchies", "lipil", "lipton brisk", "m&m mars", "m&m's", "m&m's minis", "malt-o-meal", "mars", "mars snackfood us", "mcdonald's", "mead johnson", "mezzetta", "milky way", "milky way midnight", "minute maid", "minute maid lemonada", "monster", "mori-nu", "motts", "mounds", "mr. goodbar", "muscle milk", "nabisco", "naked juice", "naked juice blue machine", "naked juice green machine", "naked juice mighty mango", "napa valley bistro", "natreon", "naya", "nestea", "nestle", "nestle boost plus", "nestle crunch", "nutramigen", "o's", "ocean spray", "ocean spray cran cherry", "ocean spray cran grape", "ocean spray cran lemonade", "ocean spray cran pomegranate", "ocean spray cran raspberry", "ocean spray diet cran cherry", "odwalla", "odwalla original superfood", "oh henry!", "olive garden", "on the border", "open pit", "oscar mayer", "ovaltine", "ovaltine classic malt", "pam", "payday", "pbm products", "pediasure", "pepperidge farm", "pepsi", "pepsico quaker", "perrier", "pillsbury", "pizza hut", "poland spring", "pop'ables", "popeyes", "popsicle", "popsicle scribblers", "post", "powerade", "powerade zero", "powerade zero ion4", "propel zero", "prosobee", "protect plus", "quaker", "quaker oats", "quaker/mother's", "raisinets", "real lemon", "real medleys", "reese's", "reese's bites", "reese's fast break", "reese's nutrageous", "reese's pieces", "reesesticks", "rolo", "schiff tiger's milk bar", "silk", "similac", "similac advance", "similac isomil soy", "similac sensitive", "skittles", "skittles sours original", "skor", "slim-a-bear", "slimfast", "smart balance light buttery spread", "smart balance omega plus light", "smart balance omega plus spread", "smart balance regular buttery spread", "smart beat smart squeeze", "smart beat super light", "smart soup", "smucker's magic shell", "snapple", "snickers", "snickers cruncher", "snickers munch", "spam", "spam lite", "special dark", "splenda", "sprite", "starburst", "subway", "sun country", "sunchips", "sunkist", "swanson", "sweet baby ray's", "symphony", "t.g.i. friday's", "tabasco", "taco bell", "the coca-cola company", "tinkyada", "toblerone", "tootsie roll", "tostitos", "tuong ot sriracha", "twix", "twizzlers", "twizzlers cherry bites", "twizzlers nibs cherry bits", "udi's", "uncle ben's", "uncle bens", "unilever", "v8 splash", "v8 splash juice drinks", "v8 splash smoothies", "v8 v- fusion", "v8 v-fusion", "v8 v-fusion juices", "van's", "vitasoy", "vitasoy usa", "vitasoy usa azumaya", "vitasoy usa nasoya", "vitasoy usa organic nasoya", "vitasoy usa, nasoya", "vitasoy usa, organic nasoya", "wagyu", "wendy's", "whatchamacallit", "wheatena", "yogurt melts", "york", "york bites", "zespri sungold", "zevia"],
   "terms": {
     "bread, pita": "bánh mì dẹt pita",
     "beverages, fruit punch drink": "đồ uống pha vị trái cây hỗn hợp",
@@ -1853,6 +1853,1146 @@
     "young pods with seeds": "quả non còn hạt"
   },
   "overrides": {
+    "usda_171307": {
+      "nameEn": "Light ice cream, Creamsicle",
+      "nameVi": "Kem Creamsicle loại nhẹ"
+    },
+    "usda_2710348": {
+      "nameEn": "Chocolate candy with dried fruit",
+      "nameVi": "Kẹo sô cô la với trái cây sấy khô"
+    },
+    "usda_2710365": {
+      "nameEn": "Chocolate candy, candy shell",
+      "nameVi": "Kẹo sô cô la phủ vỏ đường giòn"
+    },
+    "usda_2710366": {
+      "nameEn": "Chocolate candy, candy shell with nuts",
+      "nameVi": "Kẹo sô cô la có hạt, phủ vỏ đường giòn"
+    },
+    "usda_2710341": {
+      "nameEn": "Chocolate candy, caramel filled",
+      "nameVi": "Kẹo sô cô la nhân caramen"
+    },
+    "usda_2710342": {
+      "nameEn": "Chocolate candy, caramel filled with nuts",
+      "nameVi": "Kẹo sô cô la nhân caramen và hạt"
+    },
+    "usda_2710343": {
+      "nameEn": "Chocolate candy, coconut filled",
+      "nameVi": "Kẹo sô cô la nhân dừa"
+    },
+    "usda_2710332": {
+      "nameEn": "Chocolate candy, cookie filled",
+      "nameVi": "Kẹo sô cô la nhân bánh quy"
+    },
+    "usda_2710344": {
+      "nameEn": "Chocolate candy, cream filled",
+      "nameVi": "Kẹo sô cô la nhân kem"
+    },
+    "usda_2710345": {
+      "nameEn": "Chocolate candy, nougat filled",
+      "nameVi": "Kẹo sô cô la nhân kẹo hạnh phúc"
+    },
+    "usda_2710346": {
+      "nameEn": "Chocolate candy, nougat filled with nuts",
+      "nameVi": "Kẹo sô cô la nhân kẹo hạnh phúc có hạt"
+    },
+    "usda_2710336": {
+      "nameEn": "Dark chocolate candy",
+      "nameVi": "Kẹo sô cô la đen"
+    },
+    "usda_2710338": {
+      "nameEn": "Dark chocolate candy with nuts",
+      "nameVi": "Kẹo sô cô la đen có hạt"
+    },
+    "usda_2710363": {
+      "nameEn": "Candy, cotton",
+      "nameVi": "Kẹo bông gòn"
+    },
+    "usda_2710364": {
+      "nameEn": "Candy, fruit flavored pieces",
+      "nameVi": "Kẹo viên vị trái cây"
+    },
+    "usda_2710367": {
+      "nameEn": "Candy, fruit snacks",
+      "nameVi": "Kẹo dẻo trái cây ăn vặt"
+    },
+    "usda_2710359": {
+      "nameEn": "Candy, gummy",
+      "nameVi": "Kẹo dẻo"
+    },
+    "usda_2710352": {
+      "nameEn": "Candy, licorice",
+      "nameVi": "Kẹo cam thảo"
+    },
+    "usda_2710361": {
+      "nameEn": "Candy, lollipop",
+      "nameVi": "Kẹo mút"
+    },
+    "usda_2710358": {
+      "nameEn": "Candy, mint",
+      "nameVi": "Kẹo bạc hà"
+    },
+    "usda_2710350": {
+      "nameEn": "Candy, non chocolate, other, NFS",
+      "nameVi": "Kẹo không có sô cô la, loại khác không rõ"
+    },
+    "usda_2710370": {
+      "nameEn": "Candy, non chocolate, sugar free",
+      "nameVi": "Kẹo không có sô cô la, không đường"
+    },
+    "usda_2710355": {
+      "nameEn": "Candy, nougat with nuts",
+      "nameVi": "Kẹo hạnh phúc có hạt"
+    },
+    "usda_2710357": {
+      "nameEn": "Candy, peanut brittle",
+      "nameVi": "Kẹo lạc giòn"
+    },
+    "usda_2710334": {
+      "nameEn": "Candy, sprinkles",
+      "nameVi": "Kẹo đường hạt nhỏ rắc trang trí"
+    },
+    "usda_2710369": {
+      "nameEn": "Candy, taffy",
+      "nameVi": "Kẹo dai kéo sợi kiểu taffy"
+    },
+    "usda_2710362": {
+      "nameEn": "Cough drops",
+      "nameVi": "Kẹo ngậm dịu họng"
+    },
+    "usda_2710351": {
+      "nameEn": "Ladoo, round ball",
+      "nameVi": "Bánh ngọt dạng viên kiểu Ấn Độ (Ladoo)"
+    },
+    "usda_2710339": {
+      "nameEn": "White chocolate candy",
+      "nameVi": "Kẹo sô cô la trắng"
+    },
+    "usda_2710322": {
+      "nameEn": "Freezer pop",
+      "nameVi": "Que đá ngọt đông lạnh trong ống"
+    },
+    "usda_2709312": {
+      "nameEn": "Frozen fruit juice bar",
+      "nameVi": "Que đá từ nước ép trái cây"
+    },
+    "usda_2709313": {
+      "nameEn": "Frozen fruit juice bar, no sugar added",
+      "nameVi": "Que đá từ nước ép trái cây, không thêm đường"
+    },
+    "usda_2710312": {
+      "nameEn": "Gelatin salad with vegetables",
+      "nameVi": "Rau củ trộn đông thạch gelatin"
+    },
+    "usda_2710317": {
+      "nameEn": "Italian Ice",
+      "nameVi": "Đá bào ngọt kiểu Ý"
+    },
+    "usda_2710318": {
+      "nameEn": "Italian Ice, no sugar added",
+      "nameVi": "Đá bào ngọt kiểu Ý, không thêm đường"
+    },
+    "usda_2710320": {
+      "nameEn": "Popsicle",
+      "nameVi": "Kem đá que Popsicle"
+    },
+    "usda_2710321": {
+      "nameEn": "Popsicle, no sugar added",
+      "nameVi": "Kem đá que Popsicle, không thêm đường"
+    },
+    "usda_2710323": {
+      "nameEn": "Snow cone",
+      "nameVi": "Đá bào rưới xi rô trong cốc hình nón"
+    },
+    "usda_2710324": {
+      "nameEn": "Snow cone, no sugar added",
+      "nameVi": "Đá bào rưới xi rô trong cốc hình nón, không thêm đường"
+    },
+    "usda_2709314": {
+      "nameEn": "Sorbet",
+      "nameVi": "Kem trái cây không sữa kiểu sorbet"
+    },
+    "usda_2710315": {
+      "nameEn": "Yokan",
+      "nameVi": "Thạch đậu ngọt kiểu Nhật (Yokan)"
+    },
+    "usda_2710309": {
+      "nameEn": "Bean paste, sweetened",
+      "nameVi": "Đậu nghiền ngọt"
+    },
+    "usda_2709278": {
+      "nameEn": "Blueberry pie filling",
+      "nameVi": "Nhân bánh nướng vị việt quất"
+    },
+    "usda_2709230": {
+      "nameEn": "Cherry pie filling",
+      "nameVi": "Nhân bánh nướng vị anh đào"
+    },
+    "usda_2710294": {
+      "nameEn": "Chocolate dip",
+      "nameVi": "Xốt chấm sô cô la"
+    },
+    "usda_2710289": {
+      "nameEn": "Chocolate hazelnut spread",
+      "nameVi": "Kem phết sô cô la và hạt phỉ"
+    },
+    "usda_2710295": {
+      "nameEn": "Dessert dip",
+      "nameVi": "Xốt chấm cho món tráng miệng"
+    },
+    "usda_2710302": {
+      "nameEn": "Fruit butter",
+      "nameVi": "Mứt trái cây nghiền cô đặc dạng phết"
+    },
+    "usda_2710307": {
+      "nameEn": "Guava paste",
+      "nameVi": "Mứt ổi đặc dạng khối"
+    },
+    "usda_2710306": {
+      "nameEn": "Jam or jelly, fruit juice sweetened",
+      "nameVi": "Mứt hoặc thạch trái cây tạo ngọt bằng nước ép"
+    },
+    "usda_2710300": {
+      "nameEn": "Jelly",
+      "nameVi": "Mứt thạch từ nước trái cây"
+    },
+    "usda_2709169": {
+      "nameEn": "Lemon pie filling",
+      "nameVi": "Nhân bánh nướng vị chanh vàng"
+    },
+    "usda_2710303": {
+      "nameEn": "Marmalade",
+      "nameVi": "Mứt quả có múi kèm vỏ"
+    },
+    "usda_2710278": {
+      "nameEn": "Simple syrup",
+      "nameVi": "Nước đường pha đơn giản"
+    },
+    "usda_2710279": {
+      "nameEn": "Strawberry drink syrup",
+      "nameVi": "Xi rô dâu tây pha nước uống"
+    },
+    "usda_2710308": {
+      "nameEn": "Sweet potato paste",
+      "nameVi": "Khoai lang nghiền dạng đặc"
+    },
+    "usda_2705700": {
+      "nameEn": "Barfi or Burfi, Indian dessert",
+      "nameVi": "Bánh sữa ngọt kiểu Ấn Độ (Barfi hoặc Burfi)"
+    },
+    "usda_2705684": {
+      "nameEn": "Creme brulee",
+      "nameVi": "Kem trứng nướng phủ đường cháy"
+    },
+    "usda_2705682": {
+      "nameEn": "Custard",
+      "nameVi": "Kem trứng sữa"
+    },
+    "usda_2705686": {
+      "nameEn": "Firni, Indian pudding",
+      "nameVi": "Chè sữa nấu bột gạo kiểu Ấn Độ (Firni)"
+    },
+    "usda_2710316": {
+      "nameEn": "Haupia",
+      "nameVi": "Thạch cốt dừa kiểu Hawaii (Haupia)"
+    },
+    "usda_2709306": {
+      "nameEn": "Lime souffle",
+      "nameVi": "Bánh trứng nướng phồng vị chanh xanh"
+    },
+    "usda_2707297": {
+      "nameEn": "Meringues",
+      "nameVi": "Bánh lòng trắng trứng đánh bông nướng giòn"
+    },
+    "usda_2705698": {
+      "nameEn": "Mousse",
+      "nameVi": "Kem tráng miệng đánh xốp"
+    },
+    "usda_2705701": {
+      "nameEn": "Trifle",
+      "nameVi": "Món tráng miệng xếp lớp bánh bông lan, kem và trái cây kiểu trifle"
+    },
+    "usda_2710262": {
+      "nameEn": "Sugar substitute and sugar blend",
+      "nameVi": "Hỗn hợp đường và chất thay thế đường"
+    },
+    "usda_2710266": {
+      "nameEn": "Sugar substitute, monk fruit, powder",
+      "nameVi": "Chất tạo ngọt từ quả la hán, dạng bột"
+    },
+    "usda_2710270": {
+      "nameEn": "Sugar substitute, saccharin, liquid",
+      "nameVi": "Chất tạo ngọt saccharin dạng lỏng"
+    },
+    "usda_2710269": {
+      "nameEn": "Sugar substitute, saccharin, powder",
+      "nameVi": "Chất tạo ngọt saccharin dạng bột"
+    },
+    "usda_2710264": {
+      "nameEn": "Sugar substitute, stevia, powder",
+      "nameVi": "Chất tạo ngọt từ cỏ ngọt, dạng bột"
+    },
+    "usda_2710263": {
+      "nameEn": "Sugar substitute, sucralose, powder",
+      "nameVi": "Chất tạo ngọt sucralose dạng bột"
+    },
+    "usda_169584": {
+      "nameEn": "Baking chocolate, MARS SNACKFOOD US, M&M's Milk Chocolate Mini Baking Bits",
+      "nameVi": "Viên sô cô la sữa MARS SNACKFOOD US M&M's cỡ nhỏ dùng làm bánh"
+    },
+    "usda_169581": {
+      "nameEn": "Baking chocolate, MARS SNACKFOOD US, M&M's Semisweet Chocolate Mini Baking Bits",
+      "nameVi": "Viên sô cô la hơi ngọt MARS SNACKFOOD US M&M's cỡ nhỏ dùng làm bánh"
+    },
+    "usda_167985": {
+      "nameEn": "Candies, 5TH AVENUE Candy Bar",
+      "nameVi": "Thanh kẹo 5TH AVENUE"
+    },
+    "usda_167562": {
+      "nameEn": "Candies, ALMOND JOY Candy Bar",
+      "nameVi": "Thanh kẹo ALMOND JOY"
+    },
+    "usda_167975": {
+      "nameEn": "Candies, CARAMELLO Candy Bar",
+      "nameVi": "Thanh kẹo CARAMELLO"
+    },
+    "usda_167973": {
+      "nameEn": "Candies, carob, unsweetened",
+      "nameVi": "Kẹo quả carob, không thêm chất tạo ngọt"
+    },
+    "usda_169881": {
+      "nameEn": "Candies, chocolate covered, low sugar or low calorie",
+      "nameVi": "Kẹo phủ sô cô la, ít đường hoặc ít calo"
+    },
+    "usda_170274": {
+      "nameEn": "Candies, chocolate, dark, NFS (45-59% cacao solids 90%; 60-69% cacao solids 5%; 70-85% cacao solids 5%)",
+      "nameVi": "Kẹo sô cô la đen không rõ loại (90% mẫu chứa 45–59% ca cao; 5% mẫu chứa 60–69%; 5% mẫu chứa 70–85%)"
+    },
+    "usda_170282": {
+      "nameEn": "Candies, coconut bar, not chocolate covered",
+      "nameVi": "Thanh kẹo dừa không phủ sô cô la"
+    },
+    "usda_170275": {
+      "nameEn": "Candies, crispy bar with peanut butter filling",
+      "nameVi": "Thanh kẹo giòn nhân bơ đậu phộng"
+    },
+    "usda_169634": {
+      "nameEn": "Candies, dark chocolate coated coffee beans",
+      "nameVi": "Hạt cà phê phủ sô cô la đen"
+    },
+    "usda_168846": {
+      "nameEn": "Candies, divinity, prepared-from-recipe",
+      "nameVi": "Kẹo đường xốp từ lòng trắng trứng kiểu divinity, làm theo công thức"
+    },
+    "usda_167986": {
+      "nameEn": "Candies, fondant, prepared-from-recipe",
+      "nameVi": "Kẹo đường dẻo mịn kiểu fondant, làm theo công thức"
+    },
+    "usda_170279": {
+      "nameEn": "Candies, fruit snacks, with high vitamin C",
+      "nameVi": "Kẹo dẻo trái cây ăn vặt giàu vitamin C"
+    },
+    "usda_168817": {
+      "nameEn": "Candies, fudge, chocolate marshmallow, with nuts, prepared-by-recipe",
+      "nameVi": "Kẹo sô cô la mềm với kẹo xốp và hạt, làm theo công thức"
+    },
+    "usda_169061": {
+      "nameEn": "Candies, gum drops, no sugar or low calorie (sorbitol)",
+      "nameVi": "Kẹo thạch viên ít calo hoặc không đường, dùng sorbitol"
+    },
+    "usda_167989": {
+      "nameEn": "Candies, gumdrops, starch jelly pieces",
+      "nameVi": "Kẹo thạch viên làm từ tinh bột"
+    },
+    "usda_167996": {
+      "nameEn": "Candies, halavah, plain",
+      "nameVi": "Kẹo halavah nguyên vị"
+    },
+    "usda_169880": {
+      "nameEn": "Candies, hard, dietetic or low calorie (sorbitol)",
+      "nameVi": "Kẹo cứng ăn kiêng hoặc ít calo, dùng sorbitol"
+    },
+    "usda_168801": {
+      "nameEn": "Candies, HEATH BITES",
+      "nameVi": "Kẹo miếng nhỏ HEATH BITES"
+    },
+    "usda_167979": {
+      "nameEn": "Candies, HERSHEY'S GOLDEN ALMOND SOLITAIRES",
+      "nameVi": "Kẹo sô cô la hạnh nhân HERSHEY'S GOLDEN ALMOND SOLITAIRES"
+    },
+    "usda_169622": {
+      "nameEn": "Candies, HERSHEY'S MILK CHOCOLATE WITH ALMOND BITES",
+      "nameVi": "Kẹo miếng nhỏ sô cô la sữa hạnh nhân HERSHEY'S"
+    },
+    "usda_169579": {
+      "nameEn": "Candies, HERSHEY'S POT OF GOLD Almond Bar",
+      "nameVi": "Thanh kẹo hạnh nhân HERSHEY'S POT OF GOLD"
+    },
+    "usda_168757": {
+      "nameEn": "Candies, HERSHEY'S SKOR Toffee Bar",
+      "nameVi": "Thanh kẹo bơ đường giòn HERSHEY'S SKOR"
+    },
+    "usda_169627": {
+      "nameEn": "Candies, HERSHEY'S, ALMOND JOY BITES",
+      "nameVi": "Kẹo miếng nhỏ HERSHEY'S ALMOND JOY BITES"
+    },
+    "usda_169629": {
+      "nameEn": "Candies, HERSHEY, KIT KAT BIG KAT Bar",
+      "nameVi": "Thanh bánh xốp HERSHEY KIT KAT BIG KAT"
+    },
+    "usda_169628": {
+      "nameEn": "Candies, HERSHEY, REESESTICKS crispy wafers, peanut butter, milk chocolate",
+      "nameVi": "Bánh xốp giòn HERSHEY REESESTICKS, bơ đậu phộng và sô cô la sữa"
+    },
+    "usda_170680": {
+      "nameEn": "Candies, HERSHEYS, PAYDAY Bar",
+      "nameVi": "Thanh kẹo HERSHEYS PAYDAY"
+    },
+    "usda_167546": {
+      "nameEn": "Candies, honey-combed, with peanut butter",
+      "nameVi": "Kẹo giòn dạng tổ ong có bơ đậu phộng"
+    },
+    "usda_167991": {
+      "nameEn": "Candies, jellybeans",
+      "nameVi": "Kẹo thạch hình hạt đậu"
+    },
+    "usda_167992": {
+      "nameEn": "Candies, KIT KAT Wafer Bar",
+      "nameVi": "Thanh bánh xốp KIT KAT"
+    },
+    "usda_167993": {
+      "nameEn": "Candies, KRACKEL Chocolate Bar",
+      "nameVi": "Thanh sô cô la KRACKEL"
+    },
+    "usda_170676": {
+      "nameEn": "Candies, M&M MARS 3 MUSKETEERS Truffle Crisp",
+      "nameVi": "Kẹo sô cô la nhân mềm vỏ giòn M&M MARS 3 MUSKETEERS Truffle Crisp"
+    },
+    "usda_170678": {
+      "nameEn": "Candies, M&M MARS Pretzel Chocolate Candies",
+      "nameVi": "Kẹo sô cô la nhân bánh quy xoắn M&M MARS"
+    },
+    "usda_168767": {
+      "nameEn": "Candies, MARS SNACKFOOD US, 3 MUSKETEERS Bar",
+      "nameVi": "Thanh kẹo MARS SNACKFOOD US 3 MUSKETEERS"
+    },
+    "usda_169652": {
+      "nameEn": "Candies, MARS SNACKFOOD US, COCOAVIA Blueberry and Almond Chocolate Bar",
+      "nameVi": "Thanh sô cô la việt quất và hạnh nhân MARS SNACKFOOD US COCOAVIA"
+    },
+    "usda_169651": {
+      "nameEn": "Candies, MARS SNACKFOOD US, COCOAVIA Chocolate Bar",
+      "nameVi": "Thanh sô cô la MARS SNACKFOOD US COCOAVIA"
+    },
+    "usda_170670": {
+      "nameEn": "Candies, MARS SNACKFOOD US, COCOAVIA Chocolate Covered Almonds",
+      "nameVi": "Hạnh nhân phủ sô cô la MARS SNACKFOOD US COCOAVIA"
+    },
+    "usda_169653": {
+      "nameEn": "Candies, MARS SNACKFOOD US, COCOAVIA Crispy Chocolate Bar",
+      "nameVi": "Thanh sô cô la giòn MARS SNACKFOOD US COCOAVIA"
+    },
+    "usda_168805": {
+      "nameEn": "Candies, MARS SNACKFOOD US, DOVE Dark Chocolate",
+      "nameVi": "Sô cô la đen MARS SNACKFOOD US DOVE"
+    },
+    "usda_168804": {
+      "nameEn": "Candies, MARS SNACKFOOD US, DOVE Milk Chocolate",
+      "nameVi": "Sô cô la sữa MARS SNACKFOOD US DOVE"
+    },
+    "usda_168108": {
+      "nameEn": "Candies, MARS SNACKFOOD US, M&M's Almond Chocolate Candies",
+      "nameVi": "Kẹo sô cô la hạnh nhân MARS SNACKFOOD US M&M's"
+    },
+    "usda_168814": {
+      "nameEn": "Candies, MARS SNACKFOOD US, M&M's Crispy Chocolate Candies",
+      "nameVi": "Kẹo sô cô la nhân giòn MARS SNACKFOOD US M&M's"
+    },
+    "usda_169583": {
+      "nameEn": "Candies, MARS SNACKFOOD US, M&M's Milk Chocolate Candies",
+      "nameVi": "Kẹo sô cô la sữa MARS SNACKFOOD US M&M's"
+    },
+    "usda_169591": {
+      "nameEn": "Candies, MARS SNACKFOOD US, M&M's MINIs Milk Chocolate Candies",
+      "nameVi": "Kẹo sô cô la sữa MARS SNACKFOOD US M&M's MINIs"
+    },
+    "usda_167689": {
+      "nameEn": "Candies, MARS SNACKFOOD US, M&M's Peanut Butter Chocolate Candies",
+      "nameVi": "Kẹo sô cô la nhân bơ đậu phộng MARS SNACKFOOD US M&M's"
+    },
+    "usda_169582": {
+      "nameEn": "Candies, MARS SNACKFOOD US, M&M's Peanut Chocolate Candies",
+      "nameVi": "Kẹo sô cô la nhân đậu phộng MARS SNACKFOOD US M&M's"
+    },
+    "usda_167994": {
+      "nameEn": "Candies, MARS SNACKFOOD US, MARS Almond Bar",
+      "nameVi": "Thanh kẹo hạnh nhân MARS SNACKFOOD US MARS"
+    },
+    "usda_168756": {
+      "nameEn": "Candies, MARS SNACKFOOD US, MILKY WAY Bar",
+      "nameVi": "Thanh kẹo MARS SNACKFOOD US MILKY WAY"
+    },
+    "usda_168806": {
+      "nameEn": "Candies, MARS SNACKFOOD US, MILKY WAY Caramels, milk chocolate covered",
+      "nameVi": "Kẹo caramen phủ sô cô la sữa MARS SNACKFOOD US MILKY WAY"
+    },
+    "usda_168807": {
+      "nameEn": "Candies, MARS SNACKFOOD US, MILKY WAY Caramels. dark chocolate covered",
+      "nameVi": "Kẹo caramen phủ sô cô la đen MARS SNACKFOOD US MILKY WAY"
+    },
+    "usda_167701": {
+      "nameEn": "Candies, MARS SNACKFOOD US, MILKY WAY Midnight Bar",
+      "nameVi": "Thanh kẹo MARS SNACKFOOD US MILKY WAY Midnight"
+    },
+    "usda_169645": {
+      "nameEn": "Candies, MARS SNACKFOOD US, POP'ABLES 3 MUSKETEERS Brand Bite Size Candies",
+      "nameVi": "Kẹo viên vừa miệng MARS SNACKFOOD US POP'ABLES 3 MUSKETEERS"
+    },
+    "usda_169644": {
+      "nameEn": "Candies, MARS SNACKFOOD US, POP'ABLES MILKY WAY Brand Bite Size Candies",
+      "nameVi": "Kẹo viên vừa miệng MARS SNACKFOOD US POP'ABLES MILKY WAY"
+    },
+    "usda_169643": {
+      "nameEn": "Candies, MARS SNACKFOOD US, POP'ABLES SNICKERS Brand Bite Size Candies",
+      "nameVi": "Kẹo viên vừa miệng MARS SNACKFOOD US POP'ABLES SNICKERS"
+    },
+    "usda_168843": {
+      "nameEn": "Candies, MARS SNACKFOOD US, SKITTLES Original Bite Size Candies",
+      "nameVi": "Kẹo viên nhỏ MARS SNACKFOOD US SKITTLES vị nguyên bản"
+    },
+    "usda_168842": {
+      "nameEn": "Candies, MARS SNACKFOOD US, SKITTLES Sours Original",
+      "nameVi": "Kẹo chua MARS SNACKFOOD US SKITTLES Sours Original"
+    },
+    "usda_169667": {
+      "nameEn": "Candies, MARS SNACKFOOD US, SKITTLES Tropical Bite Size Candies",
+      "nameVi": "Kẹo viên nhỏ MARS SNACKFOOD US SKITTLES vị trái cây nhiệt đới"
+    },
+    "usda_168840": {
+      "nameEn": "Candies, MARS SNACKFOOD US, SKITTLES Wild Berry Bite Size Candies",
+      "nameVi": "Kẹo viên nhỏ MARS SNACKFOOD US SKITTLES vị quả mọng dại"
+    },
+    "usda_168818": {
+      "nameEn": "Candies, MARS SNACKFOOD US, SNICKERS Almond bar",
+      "nameVi": "Thanh kẹo hạnh nhân MARS SNACKFOOD US SNICKERS"
+    },
+    "usda_169589": {
+      "nameEn": "Candies, MARS SNACKFOOD US, SNICKERS Bar",
+      "nameVi": "Thanh kẹo MARS SNACKFOOD US SNICKERS"
+    },
+    "usda_169663": {
+      "nameEn": "Candies, MARS SNACKFOOD US, SNICKERS CRUNCHER",
+      "nameVi": "Kẹo giòn MARS SNACKFOOD US SNICKERS CRUNCHER"
+    },
+    "usda_169639": {
+      "nameEn": "Candies, MARS SNACKFOOD US, SNICKERS MUNCH bar",
+      "nameVi": "Thanh kẹo MARS SNACKFOOD US SNICKERS MUNCH"
+    },
+    "usda_169646": {
+      "nameEn": "Candies, MARS SNACKFOOD US, STARBURST Fruit Chews, Fruit and Creme",
+      "nameVi": "Kẹo dai MARS SNACKFOOD US STARBURST vị trái cây và kem"
+    },
+    "usda_169590": {
+      "nameEn": "Candies, MARS SNACKFOOD US, STARBURST Fruit Chews, Original fruits",
+      "nameVi": "Kẹo dai MARS SNACKFOOD US STARBURST vị trái cây nguyên bản"
+    },
+    "usda_168823": {
+      "nameEn": "Candies, MARS SNACKFOOD US, STARBURST Fruit Chews, Tropical fruits",
+      "nameVi": "Kẹo dai MARS SNACKFOOD US STARBURST vị trái cây nhiệt đới"
+    },
+    "usda_169647": {
+      "nameEn": "Candies, MARS SNACKFOOD US, STARBURST Sour Fruit Chews",
+      "nameVi": "Kẹo dai chua MARS SNACKFOOD US STARBURST vị trái cây"
+    },
+    "usda_168768": {
+      "nameEn": "Candies, MARS SNACKFOOD US, TWIX Caramel Cookie Bars",
+      "nameVi": "Thanh bánh quy caramen MARS SNACKFOOD US TWIX"
+    },
+    "usda_168102": {
+      "nameEn": "Candies, MARS SNACKFOOD US, TWIX chocolate fudge cookie bars",
+      "nameVi": "Thanh bánh quy kẹo sô cô la mềm MARS SNACKFOOD US TWIX"
+    },
+    "usda_168769": {
+      "nameEn": "Candies, MARS SNACKFOOD US, TWIX Peanut Butter Cookie Bars",
+      "nameVi": "Thanh bánh quy bơ đậu phộng MARS SNACKFOOD US TWIX"
+    },
+    "usda_169637": {
+      "nameEn": "Candies, milk chocolate coated coffee beans",
+      "nameVi": "Hạt cà phê phủ sô cô la sữa"
+    },
+    "usda_168001": {
+      "nameEn": "Candies, milk chocolate coated peanuts",
+      "nameVi": "Đậu phộng phủ sô cô la sữa"
+    },
+    "usda_169576": {
+      "nameEn": "Candies, milk chocolate coated raisins",
+      "nameVi": "Nho khô phủ sô cô la sữa"
+    },
+    "usda_168759": {
+      "nameEn": "Candies, MOUNDS Candy Bar",
+      "nameVi": "Thanh kẹo MOUNDS"
+    },
+    "usda_168760": {
+      "nameEn": "Candies, MR. GOODBAR Chocolate Bar",
+      "nameVi": "Thanh sô cô la MR. GOODBAR"
+    },
+    "usda_168761": {
+      "nameEn": "Candies, NESTLE, 100 GRAND Bar",
+      "nameVi": "Thanh kẹo NESTLE 100 GRAND"
+    },
+    "usda_168766": {
+      "nameEn": "Candies, NESTLE, AFTER EIGHT Mints",
+      "nameVi": "Kẹo bạc hà NESTLE AFTER EIGHT"
+    },
+    "usda_167582": {
+      "nameEn": "Candies, NESTLE, BABY RUTH Bar",
+      "nameVi": "Thanh kẹo NESTLE BABY RUTH"
+    },
+    "usda_167564": {
+      "nameEn": "Candies, NESTLE, BIT-O'-HONEY Candy Chews",
+      "nameVi": "Kẹo dai NESTLE BIT-O'-HONEY"
+    },
+    "usda_167565": {
+      "nameEn": "Candies, NESTLE, BUTTERFINGER Bar",
+      "nameVi": "Thanh kẹo NESTLE BUTTERFINGER"
+    },
+    "usda_170278": {
+      "nameEn": "Candies, NESTLE, BUTTERFINGER Crisp",
+      "nameVi": "Kẹo giòn NESTLE BUTTERFINGER Crisp"
+    },
+    "usda_167586": {
+      "nameEn": "Candies, NESTLE, CHUNKY Bar",
+      "nameVi": "Thanh kẹo NESTLE CHUNKY"
+    },
+    "usda_168762": {
+      "nameEn": "Candies, NESTLE, CRUNCH Bar and Dessert Topping",
+      "nameVi": "Kẹo thanh hoặc kẹo phủ món tráng miệng NESTLE CRUNCH"
+    },
+    "usda_167581": {
+      "nameEn": "Candies, NESTLE, GOOBERS Chocolate Covered Peanuts",
+      "nameVi": "Đậu phộng phủ sô cô la NESTLE GOOBERS"
+    },
+    "usda_167997": {
+      "nameEn": "Candies, NESTLE, OH HENRY! Bar",
+      "nameVi": "Thanh kẹo NESTLE OH HENRY!"
+    },
+    "usda_169587": {
+      "nameEn": "Candies, NESTLE, RAISINETS Chocolate Covered Raisins",
+      "nameVi": "Nho khô phủ sô cô la NESTLE RAISINETS"
+    },
+    "usda_169060": {
+      "nameEn": "Candies, nougat, with almonds",
+      "nameVi": "Kẹo hạnh phúc có hạnh nhân"
+    },
+    "usda_169585": {
+      "nameEn": "Candies, peanut bar",
+      "nameVi": "Thanh kẹo đậu phộng"
+    },
+    "usda_169586": {
+      "nameEn": "Candies, peanut brittle, prepared-from-recipe",
+      "nameVi": "Kẹo lạc giòn làm theo công thức"
+    },
+    "usda_168791": {
+      "nameEn": "Candies, praline, prepared-from-recipe",
+      "nameVi": "Kẹo hạt bọc đường kiểu praline, làm theo công thức"
+    },
+    "usda_169623": {
+      "nameEn": "Candies, REESE'S BITES",
+      "nameVi": "Kẹo miếng nhỏ REESE'S BITES"
+    },
+    "usda_170669": {
+      "nameEn": "Candies, REESE's Fast Break, milk chocolate, peanut butter, soft nougats, candy bar",
+      "nameVi": "Thanh kẹo REESE's Fast Break với sô cô la sữa, bơ đậu phộng và nhân kẹo hạnh phúc mềm"
+    },
+    "usda_169624": {
+      "nameEn": "Candies, REESE'S NUTRAGEOUS Candy Bar",
+      "nameVi": "Thanh kẹo REESE'S NUTRAGEOUS"
+    },
+    "usda_168763": {
+      "nameEn": "Candies, REESE'S Peanut Butter Cups",
+      "nameVi": "Kẹo cốc bơ đậu phộng REESE'S"
+    },
+    "usda_168764": {
+      "nameEn": "Candies, REESE'S PIECES Candy",
+      "nameVi": "Kẹo viên REESE'S PIECES"
+    },
+    "usda_169630": {
+      "nameEn": "Candies, REESE'S, FAST BREAK, milk chocolate peanut butter and soft nougats",
+      "nameVi": "Kẹo REESE'S FAST BREAK với sô cô la sữa, bơ đậu phộng và nhân kẹo hạnh phúc mềm"
+    },
+    "usda_168765": {
+      "nameEn": "Candies, ROLO Caramels in Milk Chocolate",
+      "nameVi": "Kẹo caramen phủ sô cô la sữa ROLO"
+    },
+    "usda_167976": {
+      "nameEn": "Candies, semisweet chocolate",
+      "nameVi": "Sô cô la hơi ngọt"
+    },
+    "usda_169690": {
+      "nameEn": "Candies, semisweet chocolate, made with butter",
+      "nameVi": "Sô cô la hơi ngọt làm với bơ"
+    },
+    "usda_169588": {
+      "nameEn": "Candies, sesame crunch",
+      "nameVi": "Kẹo mè giòn"
+    },
+    "usda_170658": {
+      "nameEn": "Candies, soft fruit and nut squares",
+      "nameVi": "Kẹo miếng vuông mềm từ trái cây và hạt"
+    },
+    "usda_169592": {
+      "nameEn": "Candies, SPECIAL DARK Chocolate Bar",
+      "nameVi": "Thanh sô cô la SPECIAL DARK"
+    },
+    "usda_170656": {
+      "nameEn": "Candies, sugar-coated almonds",
+      "nameVi": "Hạnh nhân bọc đường"
+    },
+    "usda_167977": {
+      "nameEn": "Candies, sweet chocolate",
+      "nameVi": "Sô cô la ngọt"
+    },
+    "usda_167978": {
+      "nameEn": "Candies, sweet chocolate coated fondant",
+      "nameVi": "Kẹo đường dẻo mịn phủ sô cô la ngọt"
+    },
+    "usda_167984": {
+      "nameEn": "Candies, SYMPHONY Milk Chocolate Bar",
+      "nameVi": "Thanh sô cô la sữa SYMPHONY"
+    },
+    "usda_169670": {
+      "nameEn": "Candies, taffy, prepared-from-recipe",
+      "nameVi": "Kẹo dai kéo sợi kiểu taffy, làm theo công thức"
+    },
+    "usda_167947": {
+      "nameEn": "Candies, TOBLERONE, milk chocolate with honey and almond nougat",
+      "nameVi": "Sô cô la sữa TOBLERONE với mật ong và kẹo hạnh phúc hạnh nhân"
+    },
+    "usda_169671": {
+      "nameEn": "Candies, toffee, prepared-from-recipe",
+      "nameVi": "Kẹo bơ đường giòn làm theo công thức"
+    },
+    "usda_167971": {
+      "nameEn": "Candies, TOOTSIE ROLL, chocolate-flavor roll",
+      "nameVi": "Kẹo cuộn TOOTSIE ROLL vị sô cô la"
+    },
+    "usda_169580": {
+      "nameEn": "Candies, truffles, prepared-from-recipe",
+      "nameVi": "Viên sô cô la nhân mềm kiểu truffle, làm theo công thức"
+    },
+    "usda_167563": {
+      "nameEn": "Candies, TWIZZLERS CHERRY BITES",
+      "nameVi": "Kẹo miếng nhỏ vị anh đào TWIZZLERS CHERRY BITES"
+    },
+    "usda_167983": {
+      "nameEn": "Candies, TWIZZLERS NIBS CHERRY BITS",
+      "nameVi": "Kẹo miếng nhỏ vị anh đào TWIZZLERS NIBS CHERRY BITS"
+    },
+    "usda_167583": {
+      "nameEn": "Candies, TWIZZLERS Strawberry Twists Candy",
+      "nameVi": "Kẹo xoắn vị dâu tây TWIZZLERS"
+    },
+    "usda_168770": {
+      "nameEn": "Candies, WHATCHAMACALLIT Candy Bar",
+      "nameVi": "Thanh kẹo WHATCHAMACALLIT"
+    },
+    "usda_167571": {
+      "nameEn": "Candies, white chocolate",
+      "nameVi": "Sô cô la trắng"
+    },
+    "usda_168776": {
+      "nameEn": "Candies, YORK BITES",
+      "nameVi": "Kẹo miếng nhỏ YORK BITES"
+    },
+    "usda_167982": {
+      "nameEn": "Candies, YORK Peppermint Pattie",
+      "nameVi": "Kẹo miếng dẹt vị bạc hà cay YORK"
+    },
+    "usda_169882": {
+      "nameEn": "Chewing gum, sugarless",
+      "nameVi": "Kẹo cao su không đường"
+    },
+    "usda_170271": {
+      "nameEn": "Chocolate, dark, 45- 59% cacao solids",
+      "nameVi": "Sô cô la đen có 45–59% chất khô ca cao"
+    },
+    "usda_170272": {
+      "nameEn": "Chocolate, dark, 60-69% cacao solids",
+      "nameVi": "Sô cô la đen có 60–69% chất khô ca cao"
+    },
+    "usda_170273": {
+      "nameEn": "Chocolate, dark, 70-85% cacao solids",
+      "nameVi": "Sô cô la đen có 70–85% chất khô ca cao"
+    },
+    "usda_170657": {
+      "nameEn": "Cocoa, dry powder, hi-fat or breakfast, processed with alkali",
+      "nameVi": "Bột ca cao khô loại nhiều béo hoặc loại dùng pha uống sáng, đã kiềm hóa"
+    },
+    "usda_168774": {
+      "nameEn": "Cocoa, dry powder, unsweetened, HERSHEY'S European Style Cocoa",
+      "nameVi": "Bột ca cao HERSHEY'S kiểu châu Âu, không thêm chất tạo ngọt"
+    },
+    "usda_169594": {
+      "nameEn": "Cocoa, dry powder, unsweetened, processed with alkali",
+      "nameVi": "Bột ca cao đã kiềm hóa, không thêm chất tạo ngọt"
+    },
+    "usda_169601": {
+      "nameEn": "Desserts, apple crisp, prepared-from-recipe",
+      "nameVi": "Táo nướng phủ vụn bột giòn, làm theo công thức"
+    },
+    "usda_169595": {
+      "nameEn": "Desserts, egg custard, baked, prepared-from-recipe",
+      "nameVi": "Kem trứng nướng, làm theo công thức"
+    },
+    "usda_168777": {
+      "nameEn": "Desserts, mousse, chocolate, prepared-from-recipe",
+      "nameVi": "Kem sô cô la đánh xốp, làm theo công thức"
+    },
+    "usda_168794": {
+      "nameEn": "Desserts, rennin, tablets, unsweetened",
+      "nameVi": "Men làm đông sữa rennin dạng viên, không thêm chất tạo ngọt"
+    },
+    "usda_169618": {
+      "nameEn": "Frostings, coconut-nut, ready-to-eat",
+      "nameVi": "Kem phủ bánh vị dừa và hạt, dùng ngay"
+    },
+    "usda_169619": {
+      "nameEn": "Frostings, cream cheese-flavor, ready-to-eat",
+      "nameVi": "Kem phủ bánh vị phô mai kem, dùng ngay"
+    },
+    "usda_168852": {
+      "nameEn": "Frostings, glaze, chocolate, prepared-from-recipe, with butter, NFSMI Recipe No. C-32",
+      "nameVi": "Lớp phủ bóng sô cô la có bơ, theo công thức NFSMI C-32"
+    },
+    "usda_169668": {
+      "nameEn": "Frostings, glaze, prepared-from-recipe",
+      "nameVi": "Lớp phủ bóng cho bánh, làm theo công thức"
+    },
+    "usda_168803": {
+      "nameEn": "Frostings, white, fluffy, dry mix",
+      "nameVi": "Bột pha kem phủ bánh trắng đánh xốp"
+    },
+    "usda_169626": {
+      "nameEn": "Frostings, white, fluffy, dry mix, prepared with water",
+      "nameVi": "Kem phủ bánh trắng đánh xốp, pha từ bột với nước"
+    },
+    "usda_169632": {
+      "nameEn": "Frozen novelties, fruit and juice bars",
+      "nameVi": "Que đá trái cây và nước ép"
+    },
+    "usda_168130": {
+      "nameEn": "Frozen novelties, ice cream type, chocolate or caramel covered, with nuts",
+      "nameVi": "Kem đông lạnh có hạt, phủ sô cô la hoặc caramen"
+    },
+    "usda_167683": {
+      "nameEn": "Frozen novelties, ice cream type, vanilla ice cream, light, no sugar added, chocolate coated",
+      "nameVi": "Kem vani loại nhẹ không thêm đường, phủ sô cô la"
+    },
+    "usda_168812": {
+      "nameEn": "Frozen novelties, ice type, italian, restaurant-prepared",
+      "nameVi": "Đá bào ngọt kiểu Ý làm tại nhà hàng"
+    },
+    "usda_168847": {
+      "nameEn": "Frozen novelties, ice type, pineapple-coconut",
+      "nameVi": "Đá ngọt đông lạnh vị dứa và dừa"
+    },
+    "usda_168813": {
+      "nameEn": "Frozen novelties, ice type, pop",
+      "nameVi": "Kem đá que"
+    },
+    "usda_168132": {
+      "nameEn": "Frozen novelties, ice type, pop, with low calorie sweetener",
+      "nameVi": "Kem đá que dùng chất tạo ngọt ít calo"
+    },
+    "usda_170259": {
+      "nameEn": "Frozen novelties, ice type, sugar free, orange, cherry, and grape POPSICLE pops",
+      "nameVi": "Kem đá que POPSICLE vị cam, anh đào và nho, không đường"
+    },
+    "usda_170255": {
+      "nameEn": "Frozen novelties, juice type, POPSICLE SCRIBBLERS",
+      "nameVi": "Kem que nước ép POPSICLE SCRIBBLERS"
+    },
+    "usda_170665": {
+      "nameEn": "Frozen novelties, KLONDIKE, SLIM-A-BEAR Chocolate Cone",
+      "nameVi": "Kem ốc quế sô cô la KLONDIKE SLIM-A-BEAR"
+    },
+    "usda_170260": {
+      "nameEn": "Frozen novelties, KLONDIKE, SLIM-A-BEAR Fudge Bar, 98% fat free, no sugar added",
+      "nameVi": "Kem thanh sô cô la mềm KLONDIKE SLIM-A-BEAR, 2% chất béo, không thêm đường"
+    },
+    "usda_170666": {
+      "nameEn": "Frozen novelties, KLONDIKE, SLIM-A-BEAR Vanilla Sandwich",
+      "nameVi": "Kem vani kẹp bánh KLONDIKE SLIM-A-BEAR"
+    },
+    "usda_170667": {
+      "nameEn": "Frozen novelties, KLONDIKE, SLIM-A-BEAR, No Sugar Added, Stickless Bar",
+      "nameVi": "Kem thanh không que KLONDIKE SLIM-A-BEAR, không thêm đường"
+    },
+    "usda_170266": {
+      "nameEn": "Frozen novelties, No Sugar Added CREAMSICLE Pops",
+      "nameVi": "Kem que CREAMSICLE, không thêm đường"
+    },
+    "usda_170258": {
+      "nameEn": "Frozen novelties, No Sugar Added, FUDGSICLE pops",
+      "nameVi": "Kem que FUDGSICLE, không thêm đường"
+    },
+    "usda_170267": {
+      "nameEn": "Frozen novelties, Sugar Free, CREAMSICLE Pops",
+      "nameVi": "Kem que CREAMSICLE, không đường"
+    },
+    "usda_168103": {
+      "nameEn": "Frozen yogurts, chocolate, nonfat milk, sweetened without sugar",
+      "nameVi": "Sữa chua đông lạnh vị sô cô la từ sữa tách béo, tạo ngọt không dùng đường"
+    },
+    "usda_168848": {
+      "nameEn": "Frozen yogurts, chocolate, soft-serve",
+      "nameVi": "Kem sữa chua mềm vị sô cô la"
+    },
+    "usda_169692": {
+      "nameEn": "Gelatin desserts, dry mix, reduced calorie, with aspartame, added phosphorus, potassium, sodium, vitamin C",
+      "nameVi": "Bột pha thạch giảm năng lượng, dùng aspartame, bổ sung phốt pho, kali, natri và vitamin C"
+    },
+    "usda_169693": {
+      "nameEn": "Gelatin desserts, dry mix, reduced calorie, with aspartame, no added sodium",
+      "nameVi": "Bột pha thạch giảm năng lượng, dùng aspartame, không thêm natri"
+    },
+    "usda_169691": {
+      "nameEn": "Gelatin desserts, dry mix, with added ascorbic acid, sodium-citrate and salt",
+      "nameVi": "Bột pha thạch bổ sung vitamin C, natri xitrat và muối"
+    },
+    "usda_169599": {
+      "nameEn": "Gelatins, dry powder, unsweetened",
+      "nameVi": "Bột gelatin không thêm chất tạo ngọt"
+    },
+    "usda_169045": {
+      "nameEn": "Gums, seed gums (includes locust bean, guar)",
+      "nameVi": "Chất làm đặc chiết từ hạt, gồm hạt carob và hạt guar"
+    },
+    "usda_170269": {
+      "nameEn": "Ice creams, BREYERS, 98% Fat Free Chocolate",
+      "nameVi": "Kem sô cô la BREYERS, 2% chất béo"
+    },
+    "usda_170661": {
+      "nameEn": "Ice creams, BREYERS, 98% Fat Free Vanilla",
+      "nameVi": "Kem vani BREYERS, 2% chất béo"
+    },
+    "usda_170268": {
+      "nameEn": "Ice creams, BREYERS, All Natural Light French Chocolate",
+      "nameVi": "Kem sô cô la kiểu Pháp BREYERS, loại nhẹ, nguyên liệu tự nhiên"
+    },
+    "usda_170660": {
+      "nameEn": "Ice creams, BREYERS, All Natural Light French Vanilla",
+      "nameVi": "Kem vani kiểu Pháp BREYERS, loại nhẹ, nguyên liệu tự nhiên"
+    },
+    "usda_170663": {
+      "nameEn": "Ice creams, BREYERS, All Natural Light Mint Chocolate Chip",
+      "nameVi": "Kem bạc hà với vụn sô cô la BREYERS, loại nhẹ, nguyên liệu tự nhiên"
+    },
+    "usda_170261": {
+      "nameEn": "Ice creams, BREYERS, All Natural Light Vanilla",
+      "nameVi": "Kem vani BREYERS, loại nhẹ, nguyên liệu tự nhiên"
+    },
+    "usda_170662": {
+      "nameEn": "Ice creams, BREYERS, All Natural Light Vanilla Chocolate Strawberry",
+      "nameVi": "Kem ba vị vani, sô cô la và dâu tây BREYERS, loại nhẹ, nguyên liệu tự nhiên"
+    },
+    "usda_170262": {
+      "nameEn": "Ice creams, BREYERS, No Sugar Added, Butter Pecan",
+      "nameVi": "Kem bơ hồ đào BREYERS, không thêm đường"
+    },
+    "usda_170668": {
+      "nameEn": "Ice creams, BREYERS, No Sugar Added, Chocolate Caramel",
+      "nameVi": "Kem sô cô la caramen BREYERS, không thêm đường"
+    },
+    "usda_170263": {
+      "nameEn": "Ice creams, BREYERS, No Sugar Added, French Vanilla",
+      "nameVi": "Kem vani kiểu Pháp BREYERS, không thêm đường"
+    },
+    "usda_170664": {
+      "nameEn": "Ice creams, BREYERS, No Sugar Added, Vanilla Chocolate Strawberry",
+      "nameVi": "Kem ba vị vani, sô cô la và dâu tây BREYERS, không thêm đường"
+    },
+    "usda_170265": {
+      "nameEn": "Ice creams, BREYERS, No Sugar Added, Vanilla Fudge Twirl",
+      "nameVi": "Kem vani vân xốt sô cô la BREYERS, không thêm đường"
+    },
+    "usda_168136": {
+      "nameEn": "Ice creams, chocolate, rich",
+      "nameVi": "Kem sô cô la đậm vị, loại béo"
+    },
+    "usda_167981": {
+      "nameEn": "Ice creams, french vanilla, soft-serve",
+      "nameVi": "Kem mềm vani kiểu Pháp"
+    },
+    "usda_170270": {
+      "nameEn": "Ice creams, regular, low carbohydrate, chocolate",
+      "nameVi": "Kem sô cô la loại thường, ít chất bột đường"
+    },
+    "usda_170671": {
+      "nameEn": "Ice creams, regular, low carbohydrate, vanilla",
+      "nameVi": "Kem vani loại thường, ít chất bột đường"
+    },
+    "usda_167573": {
+      "nameEn": "Ice creams, vanilla, rich",
+      "nameVi": "Kem vani đậm vị, loại béo"
+    },
+    "usda_170645": {
+      "nameEn": "Jams and preserves, apricot",
+      "nameVi": "Mứt mơ"
+    },
+    "usda_169058": {
+      "nameEn": "Jams and preserves, no sugar (with sodium saccharin), any flavor",
+      "nameVi": "Mứt trái cây không đường dùng saccharin natri, mọi vị"
+    },
+    "usda_167706": {
+      "nameEn": "Jams, preserves, marmalade, reduced sugar",
+      "nameVi": "Mứt trái cây hoặc mứt quả có múi kèm vỏ, giảm đường"
+    },
+    "usda_170280": {
+      "nameEn": "Jams, preserves, marmalades, sweetened with fruit juice",
+      "nameVi": "Mứt trái cây hoặc mứt quả có múi kèm vỏ, tạo ngọt bằng nước ép"
+    },
+    "usda_169879": {
+      "nameEn": "Jellies, no sugar (with sodium saccharin), any flavors",
+      "nameVi": "Mứt thạch trái cây không đường dùng saccharin natri, mọi vị"
+    },
+    "usda_168145": {
+      "nameEn": "Jellies, reduced sugar, home preserved",
+      "nameVi": "Mứt thạch trái cây giảm đường, làm tại nhà"
+    },
+    "usda_167686": {
+      "nameEn": "Milk dessert, frozen, milk-fat free, chocolate",
+      "nameVi": "Món sữa đông lạnh vị sô cô la, không có chất béo sữa"
+    },
+    "usda_167682": {
+      "nameEn": "Pectin, liquid",
+      "nameVi": "Pectin dạng lỏng"
+    },
+    "usda_168821": {
+      "nameEn": "Pectin, unsweetened, dry mix",
+      "nameVi": "Bột pectin pha sẵn, không thêm chất tạo ngọt"
+    },
+    "usda_168824": {
+      "nameEn": "Pie fillings, canned, cherry",
+      "nameVi": "Nhân bánh nướng vị anh đào đóng hộp"
+    },
+    "usda_169062": {
+      "nameEn": "Pie fillings, cherry, low calorie",
+      "nameVi": "Nhân bánh nướng vị anh đào ít calo"
+    },
+    "usda_168146": {
+      "nameEn": "Puddings, all flavors except chocolate, low calorie, instant, dry mix",
+      "nameVi": "Bột pha kem tráng miệng ăn liền ít calo, mọi vị trừ sô cô la"
+    },
+    "usda_167741": {
+      "nameEn": "Puddings, all flavors except chocolate, low calorie, regular, dry mix",
+      "nameVi": "Bột nấu kem tráng miệng ít calo loại thường, mọi vị trừ sô cô la"
+    },
+    "usda_170242": {
+      "nameEn": "Puddings, lemon, dry mix, regular, with added oil, potassium, sodium",
+      "nameVi": "Bột nấu kem tráng miệng vị chanh vàng, loại thường, bổ sung dầu, kali và natri"
+    },
+    "usda_167946": {
+      "nameEn": "SCHIFF,TIGER'S MILK BAR",
+      "nameVi": "Thanh dinh dưỡng SCHIFF TIGER'S MILK BAR"
+    },
+    "usda_167577": {
+      "nameEn": "Sherbet, orange",
+      "nameVi": "Kem trái cây vị cam kiểu sherbet"
+    },
+    "usda_167540": {
+      "nameEn": "Snacks, fruit leather, pieces",
+      "nameVi": "Trái cây nghiền sấy dẻo cắt miếng"
+    },
+    "usda_170674": {
+      "nameEn": "Sugar, turbinado",
+      "nameVi": "Đường mía thô dạng hạt lớn kiểu turbinado"
+    },
+    "usda_746784": {
+      "nameEn": "Sugars, granulated",
+      "nameVi": "Đường cát"
+    },
+    "usda_170679": {
+      "nameEn": "Sweetener, herbal extract powder from Stevia leaf",
+      "nameVi": "Bột chiết xuất lá cỏ ngọt"
+    },
+    "usda_170672": {
+      "nameEn": "Sweeteners, for baking, brown, contains sugar and sucralose",
+      "nameVi": "Chất tạo ngọt màu nâu dùng làm bánh nướng, có đường và sucralose"
+    },
+    "usda_170673": {
+      "nameEn": "Sweeteners, for baking, contains sugar and sucralose",
+      "nameVi": "Hỗn hợp đường và sucralose dùng làm bánh nướng"
+    },
+    "usda_170675": {
+      "nameEn": "Sweeteners, sugar substitute, granulated, brown",
+      "nameVi": "Chất thay thế đường nâu dạng hạt"
+    },
+    "usda_169657": {
+      "nameEn": "Sweeteners, tabletop, aspartame, EQUAL, packets",
+      "nameVi": "Chất tạo ngọt aspartame EQUAL đóng gói nhỏ"
+    },
+    "usda_169896": {
+      "nameEn": "Sweeteners, tabletop, fructose, dry, powder",
+      "nameVi": "Chất tạo ngọt fructose dạng bột khô"
+    },
+    "usda_168142": {
+      "nameEn": "Sweeteners, tabletop, fructose, liquid",
+      "nameVi": "Chất tạo ngọt fructose dạng lỏng"
+    },
+    "usda_169072": {
+      "nameEn": "Sweeteners, tabletop, saccharin (sodium saccharin)",
+      "nameVi": "Chất tạo ngọt saccharin dạng muối natri"
+    },
+    "usda_170257": {
+      "nameEn": "Sweeteners, tabletop, sucralose, SPLENDA packets",
+      "nameVi": "Chất tạo ngọt sucralose SPLENDA đóng gói nhỏ"
+    },
+    "usda_167743": {
+      "nameEn": "Syrup, Cane",
+      "nameVi": "Xi rô mía"
+    },
+    "usda_170276": {
+      "nameEn": "Syrup, maple, Canadian",
+      "nameVi": "Xi rô cây phong Canada"
+    },
+    "usda_168835": {
+      "nameEn": "Syrups, chocolate, fudge-type",
+      "nameVi": "Xi rô sô cô la dạng sánh đặc"
+    },
+    "usda_168834": {
+      "nameEn": "Syrups, chocolate, HERSHEY'S Genuine Chocolate Flavored Lite Syrup",
+      "nameVi": "Xi rô sô cô la loại nhẹ HERSHEY'S"
+    },
+    "usda_170677": {
+      "nameEn": "Syrups, chocolate, HERSHEY'S Sugar free, Genuine Chocolate Flavored, Lite Syrup",
+      "nameVi": "Xi rô sô cô la loại nhẹ HERSHEY'S, không đường"
+    },
+    "usda_169659": {
+      "nameEn": "Syrups, corn, high-fructose",
+      "nameVi": "Xi rô bắp giàu fructose"
+    },
+    "usda_168088": {
+      "nameEn": "Syrups, grenadine",
+      "nameVi": "Xi rô lựu kiểu grenadine"
+    },
+    "usda_169660": {
+      "nameEn": "Syrups, malt",
+      "nameVi": "Xi rô mạch nha"
+    },
+    "usda_168839": {
+      "nameEn": "Syrups, table blends, corn, refiner, and sugar",
+      "nameVi": "Xi rô hỗn hợp từ bắp, xi rô tinh luyện và đường"
+    },
+    "usda_170646": {
+      "nameEn": "Syrups, table blends, pancake, with 2% maple, with added potassium",
+      "nameVi": "Xi rô dùng với bánh kếp, chứa 2% xi rô cây phong, bổ sung kali"
+    },
+    "usda_167956": {
+      "nameEn": "Topping, SMUCKER'S MAGIC SHELL",
+      "nameVi": "Lớp phủ món tráng miệng đông cứng giòn SMUCKER'S MAGIC SHELL"
+    },
     "usda_172345": {
       "nameEn": "Animal fat, bacon grease",
       "nameVi": "Mỡ chảy ra khi rán thịt heo muối xông khói"
