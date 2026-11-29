@@ -89,7 +89,7 @@ function toOpenFoodFactsCandidate(product: OpenFoodFactsProduct, barcode: string
     name: name ? { vi: name, en: name } : { vi: `Mã vạch ${code}`, en: `Barcode ${code}` },
     brand: product.brands,
     servingLabel: product.serving_size,
-    servingGrams: product.serving_quantity_unit === "g" && (product.serving_quantity ?? 0) > 0 ? product.serving_quantity : undefined,
+    servingGrams: !volumeBased && servingUnit === "g" && (product.serving_quantity ?? 0) > 0 ? product.serving_quantity : undefined,
     per100g: {
       calories: calories ?? undefined,
       protein: protein ?? undefined,

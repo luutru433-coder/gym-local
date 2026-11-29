@@ -179,6 +179,7 @@ describe("barcode provider fallback", () => {
     });
     await expect(lookupFoodByBarcode("8935217400195")).resolves.toMatchObject({
       name: { vi: "Sữa TH true milk có đường bịch 220ml" },
+      servingGrams: undefined,
       missingCoreNutrients: ["calories", "protein", "carbs", "fat"]
     });
     await expect(lookupFoodByBarcode(upc, { usdaApiKey: "test-only" })).resolves.toMatchObject({
