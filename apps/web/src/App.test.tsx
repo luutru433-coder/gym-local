@@ -510,3 +510,54 @@ describe("custom exercises", () => {
     expect(getVariant(variant.id)).toBeDefined();
   });
 });
+
+describe("startup read failure", () => {
+  it("offers a retry instead of onboarding and keeps the stored profile", async () => {
+    const user = userEvent.setup();
+    const timestamp = "2026-08-12T10:00:00.000Z";
+    const stored: Profile = {
+      id: "profile",
+      displayName: "Lưu",
+      locale: "vi",
+      units: "metric",
+      goal: "strength",
+      experience: "intermediate",
+      daysPerWeek: 4,
+      locations: [],
+      onboardingComplete: true,
+      createdAt: timestamp,
+      updatedAt: timestamp
+    };
+    await initializeDatabase();
+    await saveProfile(stored);
+    await saveSession({ id: "session_done", startedAt: timestamp, finishedAt: timestamp, exercises: [] });
+
+    let failures = 1;
+    const failOnce = (record: unknown) => {
+      if (failures > 0) {
+        failures -= 1;
+        throw new Error("simulated read failure");
+      }
+      return record;
+    };
+    gymDb.sessions.hook("reading", failOnce);
+
+    try {
+      render(<App />);
+
+      expect(await screen.findByRole("alert")).toHaveTextContent("simulated read failure");
+      expect(screen.queryByRole("heading", { name: "Tập thông minh hơn. Dữ liệu vẫn là của bạn." })).not.toBeInTheDocument();
+      expect(screen.queryByLabelText("Tên hiển thị")).not.toBeInTheDocument();
+      expect(useGymStore.getState().profile).toBeUndefined();
+
+      await user.click(screen.getByRole("button", { name: /Thử lại/ }));
+
+      expect(await screen.findByRole("heading", { name: /Chào Lưu/ })).toBeInTheDocument();
+      expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+      expect(useGymStore.getState().profile).toEqual(await getProfile());
+      expect(await getProfile()).toMatchObject({ ...stored, updatedAt: expect.any(String) });
+    } finally {
+      gymDb.sessions.hook("reading").unsubscribe(failOnce);
+    }
+  });
+});

@@ -14,6 +14,7 @@ import {
   getActiveSession,
   getProfile,
   initializeDatabase,
+  getSettings,
   deleteProgram,
   listBodyMetrics,
   listSessions,
@@ -353,6 +354,33 @@ describe("IndexedDB schema and recovery", () => {
     await expect(saveInitialSetup(profile(), [routine()], db)).rejects.toThrow("simulated routine failure");
 
     expect(await getProfile(db)).toBeUndefined();
+    expect(await db.routines.count()).toBe(0);
+  });
+
+  it("reopens the database on the next initialization after a failed open", async () => {
+    const db = makeDatabase();
+    const open = vi.spyOn(indexedDB, "open").mockImplementationOnce(() => {
+      throw new Error("simulated open failure");
+    });
+
+    try {
+      await expect(initializeDatabase(db)).rejects.toThrow("simulated open failure");
+      await initializeDatabase(db);
+    } finally {
+      open.mockRestore();
+    }
+
+    expect(await getSettings(db)).toMatchObject({ id: "app" });
+  });
+
+  it("refuses to replace a profile that already finished onboarding", async () => {
+    const db = makeDatabase();
+    await initializeDatabase(db);
+    await saveProfile({ ...profile(), id: "restored_profile" }, db);
+
+    await expect(saveInitialSetup({ ...profile(), displayName: "New device" }, [routine()], db)).rejects.toThrow("A profile already exists");
+
+    expect(await db.profiles.toArray()).toMatchObject([{ id: "restored_profile", displayName: "Local lifter" }]);
     expect(await db.routines.count()).toBe(0);
   });
 
