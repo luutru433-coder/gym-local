@@ -71,7 +71,7 @@ export function searchNutritionPackFoods(
   const results = [...uniqueRows.values()].map((row) => {
     const names = row.source === "usda_fdc" && vietnameseFoodName(String(row.id));
     if (!names) return row;
-    const fallbackName = fallbackVietnameseFoodName(String(row.id), row.translation_status);
+    const fallbackName = fallbackVietnameseFoodName(String(row.id), row.translation_status, row);
     if (!fallbackName) return { ...row, search_aliases: names.filter((name) => name !== row.name_vi) };
     return {
       ...row,

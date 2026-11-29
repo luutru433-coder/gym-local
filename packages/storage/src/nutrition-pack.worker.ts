@@ -478,7 +478,7 @@ async function recipes() {
     sourcePackVersion: metadata.version,
     recipes: recipeRows,
     ingredients: ingredientRows.map(({ translation_status, ...row }) => {
-      const name = fallbackVietnameseFoodName(String(row.food_id), translation_status);
+      const name = fallbackVietnameseFoodName(String(row.food_id), translation_status, row);
       return name ? { ...row, name_vi: name } : row;
     }),
     tags: tagRows,

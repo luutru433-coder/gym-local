@@ -43,8 +43,16 @@ export function vietnameseFoodName(id: string) {
   return (ingredientNames as Record<string, [name: string, ...aliases: string[]]>)[id];
 }
 
-export function fallbackVietnameseFoodName(id: string, translationStatus: unknown): string | undefined {
-  return translationStatus === "reviewed" ? undefined : vietnameseFoodName(id)?.[0];
+export function fallbackVietnameseFoodName(
+  id: string,
+  translationStatus: unknown,
+  packNames?: { name_vi?: unknown; name_en?: unknown }
+): string | undefined {
+  const nameVi = packNames?.name_vi;
+  const nameEn = packNames?.name_en;
+  const isBilingual = typeof nameVi === "string" && typeof nameEn === "string" && nameEn.length > 0
+    && nameVi.endsWith(` (${nameEn})`);
+  return translationStatus === "reviewed" && !isBilingual ? undefined : vietnameseFoodName(id)?.[0];
 }
 
 function matchesName(query: string[], name: string) {

@@ -97,6 +97,18 @@ describe("Vietnamese names on the released pack", () => {
     expect(fallbackVietnameseFoodName("usda_2708403", "unreviewed")).toBe("Cơm trắng");
   });
 
+  it("uses the overlay for legacy bilingual labels but keeps reviewed Vietnamese qualifiers", () => {
+    const legacyRow = {
+      id: "usda_2707124", source: "usda_fdc", translation_status: "reviewed",
+      name_vi: "Súp (Soup, pho, with meat)", name_en: "Soup, pho, with meat"
+    };
+    const [result] = searchNutritionPackFoods(() => [legacyRow], 3, "phở có thịt", 30);
+    expect(result).toMatchObject({ name_vi: "Phở có thịt", search_aliases: ["pho with meat"] });
+    expect(fallbackVietnameseFoodName("usda_2708403", "reviewed", {
+      name_vi: "Cơm trắng (không rõ có thêm chất béo hay không)", name_en: "Cooked white rice"
+    })).toBeUndefined();
+  });
+
   it("estimates per 100g from all ingredients and keeps missing micronutrients unknown", () => {
     const dish = vietnameseDishEstimates[0];
     const rows = new Map(Object.keys(dish.ingredients).map((id) => [id, { calories: 100, protein: 10, carbs: 15, fat: 0 }]));
