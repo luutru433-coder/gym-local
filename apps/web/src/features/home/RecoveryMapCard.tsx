@@ -36,22 +36,27 @@ export function RecoveryMapCard({ locale, sessions }: { locale: "vi" | "en"; ses
   const weeklySets = new Map(muscleRecoveryMap(sessions, now).map((item) => [item.muscle, item.weeklySets]));
   const prompt = sorenessPrompt(finished, now);
   const [saveError, setSaveError] = useState(false);
-  const pending = useRef<{ sessionId: string; soreness: NonNullable<WorkoutSession["soreness"]> } | undefined>(undefined);
+  const pending = useRef<{ sessionId: string; save: Promise<WorkoutSession> } | undefined>(undefined);
   const rate = async (muscle: MuscleRecoveryView["muscle"], score: SorenessScore) => {
     const session = sessions.find((item) => item.id === prompt?.sessionId);
     if (!session) return;
-    // Answers tapped before the previous save has come back build on it, not on the stale prop.
-    const base = pending.current?.sessionId === session.id ? pending.current.soreness : session.soreness;
-    const soreness = { ...base };
-    if (soreness[muscle] === score) delete soreness[muscle];
-    else soreness[muscle] = score;
-    pending.current = { sessionId: session.id, soreness };
+    const previous = pending.current?.sessionId === session.id ? pending.current.save : Promise.resolve(session);
+    const save = previous.then(async (base) => {
+      const soreness = { ...base.soreness };
+      if (soreness[muscle] === score) delete soreness[muscle];
+      else soreness[muscle] = score;
+      const edited = { ...base, soreness };
+      await updatePastSession(edited, base);
+      return edited;
+    });
+    pending.current = { sessionId: session.id, save };
     try {
-      await updatePastSession({ ...session, soreness }, session);
+      await save;
       setSaveError(false);
     } catch {
-      pending.current = undefined;
       setSaveError(true);
+    } finally {
+      if (pending.current?.save === save) pending.current = undefined;
     }
   };
   const muscles = (status: MuscleRecoveryStatus) => recovery.filter((item) => item.status === status).map((item) => item.muscle);

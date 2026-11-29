@@ -61,12 +61,17 @@ describe("RecoveryMapCard soreness", () => {
   it("keeps the first answer when a second muscle is rated before the first save comes back", async () => {
     const session = finishedSession();
     session.exercises.push({ ...session.exercises[0], id: "exercise-two", movementId: "squat" });
-    updatePastSession.mockReturnValue(new Promise(() => undefined));
+    let finishFirstSave!: () => void;
+    const firstSave = new Promise<void>((resolve) => { finishFirstSave = resolve; });
+    updatePastSession.mockResolvedValue(undefined).mockReturnValueOnce(firstSave);
     render(<RecoveryMapCard locale="en" sessions={[session]} />);
 
     await userEvent.click(within(screen.getByRole("group", { name: "Chest" })).getByRole("button", { name: "Still sore" }));
     await userEvent.click(within(screen.getByRole("group", { name: "Quads" })).getByRole("button", { name: "Not sore" }));
 
-    expect(updatePastSession).toHaveBeenLastCalledWith({ ...session, soreness: { chest: 4, quadriceps: 1 } }, session);
+    const firstAnswer = { ...session, soreness: { chest: 4 } };
+    expect(updatePastSession).toHaveBeenCalledExactlyOnceWith(firstAnswer, session);
+    finishFirstSave();
+    await waitFor(() => expect(updatePastSession).toHaveBeenLastCalledWith({ ...session, soreness: { chest: 4, quadriceps: 1 } }, firstAnswer));
   });
 });
