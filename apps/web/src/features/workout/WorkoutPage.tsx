@@ -53,7 +53,7 @@ import { recordKindsLabel } from "./recordLabels";
 import { WorkoutSummary } from "./WorkoutSummary";
 import { ReadinessCheckInCard, WarmupFeelPicker } from "./ReadinessCheckIn";
 import { clock } from "./clock";
-import { SetFocus, type FocusNumber, type FocusSet, type FocusState, type WeightDraftStatus } from "./SetFocus";
+import { SetFocus, type FocusNumber, type FocusSet, type FocusState, type WeightDraft } from "./SetFocus";
 import { WorkoutMedia } from "./WorkoutMedia";
 import "./WorkoutPage.css";
 
@@ -112,6 +112,15 @@ function exerciseTracking(exercise: WorkoutSession["exercises"][number]) {
   return trackingProfileSnapshot ?? getTrackingProfile(variantId) ?? trackingProfileForLoadMode(variantId, loadEntryModeSnapshot);
 }
 
+const weightKey = (set: SetLog, exercise: WorkoutSession["exercises"][number]) => `${set.id}:${exercise.variantId}`;
+
+function findDraftSet(session: WorkoutSession, key: string): SetRef | undefined {
+  for (const exercise of session.exercises) {
+    const index = exercise.sets.findIndex((set) => !set.completedAt && weightKey(set, exercise) === key);
+    if (index !== -1) return { exercise, set: exercise.sets[index], setNumber: index + 1 };
+  }
+}
+
 export function WorkoutPage() {
   const navigate = useNavigate();
   const profile = useGymStore((state) => state.profile)!;
@@ -132,7 +141,8 @@ export function WorkoutPage() {
   const [actionError, setActionError] = useState<string>();
   const [barWeights, setBarWeights] = useState<Record<string, number>>({});
   const [summary, setSummary] = useState<{ session: WorkoutSession; records: SessionRecordSet[] }>();
-  const [weightDraftStatus, setWeightDraftStatus] = useState<WeightDraftStatus>();
+  const [weightDraft, setWeightDraft] = useState<WeightDraft>();
+  const weightDraftStatus = weightDraft?.status;
   const invalidWeightDraft = weightDraftStatus === "invalid" || weightDraftStatus === "pending";
   const [restAlertMuted, setRestAlertMutedState] = useState(isRestAlertMuted);
   const availableEquipment = profile.locations.find((location) => location.id === profile.activeLocationId)?.equipment ?? [];
@@ -163,7 +173,6 @@ export function WorkoutPage() {
   const restRemaining = restLabel(activeSession?.restTimerEndsAt, now);
   const restEndsAt = activeSession?.restTimerEndsAt;
   const running = activeSession && runningSet(activeSession);
-  const upcoming = activeSession && nextOpenSet(activeSession);
   const liveRecords = useMemo(
     () => activeSession ? sessionRecordSets(sessions, activeSession) : [],
     [sessions, activeSession]
@@ -208,10 +217,6 @@ export function WorkoutPage() {
   };
 
   const persist = async (session: WorkoutSession) => {
-    if (invalidWeightDraft && upcoming && !restEndsAt && !running) {
-      const preferred = { ...session, activeExerciseId: upcoming.exercise.id };
-      if (nextOpenSet(preferred)?.set.id === upcoming.set.id) session = preferred;
-    }
     setFailedSession(undefined);
     setActionError(undefined);
     try {
@@ -412,16 +417,21 @@ export function WorkoutPage() {
     );
   }
 
+  const next = nextOpenSet(activeSession);
+  const draftSet = weightDraft && !restEndsAt && !running ? findDraftSet(activeSession, weightDraft.key) : undefined;
+  const upcoming = draftSet ?? next;
+
   const describeSet = ({ exercise, set, setNumber }: SetRef) => {
     const tracking = exerciseTracking(exercise);
     const mode = tracking.effortKind === "distance_duration" ? "distance" as const : tracking.effortKind === "duration" ? "timed" as const : "reps" as const;
     const previous = latestVariantHistory(sessions.filter((session) => session.id !== activeSession.id), exercise.variantId);
     const { suggestion, advice } = suggestFor(exercise, set, previous);
     const filled = { ...set, ...applySetSuggestion(set, suggestion) };
-    const patch = (values: SetSuggestion & Pick<SetLog, "rir">) => set.completedAt
-      // Correcting a finished set must not move the workout back to its block (supersets).
-      ? save({ ...updateSet(activeSession, exercise.id, set.id, values), activeExerciseId: activeSession.activeExerciseId })
-      : patchSet(exercise.id, set.id, values);
+    const patch = (values: SetSuggestion & Pick<SetLog, "rir">) => {
+      const updated = updateSet(activeSession, exercise.id, set.id, values);
+      if (set.completedAt || (draftSet?.set === set && next?.set !== set)) updated.activeExerciseId = activeSession.activeExerciseId;
+      save(updated);
+    };
     const targetReps = set.targetMaxReps ?? set.targetMinReps;
     const repRange = set.targetMinReps !== undefined && set.targetMaxReps !== undefined && set.targetMinReps !== set.targetMaxReps
       ? `${set.targetMinReps}–${set.targetMaxReps}`
@@ -445,7 +455,7 @@ export function WorkoutPage() {
     const workingIndex = exercise.sets.slice(0, setNumber).filter((candidate) => candidate.type !== "warmup").length - 1;
     const prior = set.type === "warmup" ? undefined : previous[workingIndex];
     const view: FocusSet = {
-      weightKey: `${set.id}:${exercise.variantId}`,
+      weightKey: weightKey(set, exercise),
       exerciseName: localize(exercise.variantNameSnapshot, locale),
       exercisePosition: `${locale === "vi" ? "Bài" : "Exercise"} ${activeSession.exercises.findIndex((item) => item.id === exercise.id) + 1}/${activeSession.exercises.length}`,
       setNumber,
@@ -569,7 +579,7 @@ export function WorkoutPage() {
         alertMuted={restAlertMuted}
         wakeLockSupported={"wakeLock" in navigator}
         lockScreenTimerEnabled={isLockScreenTimerEnabled() && Boolean(navigator.mediaSession) && typeof MediaMetadata !== "undefined"}
-        weightDraft={{ status: weightDraftStatus, onStatusChange: setWeightDraftStatus }}
+        weightDraft={{ status: weightDraftStatus, onStatusChange: setWeightDraft }}
         onStart={startFocusSet}
         onEnd={endFocusSet}
         onCancelSet={() => { if (!invalidWeightDraft) save(cancelRunningSet(activeSession)); }}

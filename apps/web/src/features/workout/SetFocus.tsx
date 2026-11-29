@@ -35,11 +35,14 @@ export type FocusState =
   | { phase: "rest"; remaining: number; total: number; overtime: number; done?: FocusSet & { workSeconds?: number; rir: FocusNumber }; next?: FocusSet }
   | { phase: "finished" };
 
-export type WeightDraftStatus = "valid" | "pending" | "invalid" | undefined;
+export interface WeightDraft {
+  key: string;
+  status: "valid" | "pending" | "invalid";
+}
 
 interface WeightDraftControl {
-  status: WeightDraftStatus;
-  onStatusChange: (status: WeightDraftStatus) => void;
+  status: WeightDraft["status"] | undefined;
+  onStatusChange: (draft: WeightDraft | undefined) => void;
 }
 
 interface Props {
@@ -88,7 +91,7 @@ function parseWeight(text: string): number | undefined {
   return weight <= maxTypedWeightKg ? weight : undefined;
 }
 
-function WeightInput({ number, locale, weightDraft: { status, onStatusChange } }: { number: FocusNumber; locale: "vi" | "en"; weightDraft: WeightDraftControl }) {
+function WeightInput({ weightKey, number, locale, weightDraft: { status, onStatusChange } }: { weightKey: string; number: FocusNumber; locale: "vi" | "en"; weightDraft: WeightDraftControl }) {
   const [draft, setDraft] = useState<string>();
   const errorId = useId();
   const invalid = status === "invalid" && draft !== undefined;
@@ -116,13 +119,13 @@ function WeightInput({ number, locale, weightDraft: { status, onStatusChange } }
         onChange={(event) => {
           const text = event.currentTarget.value;
           setDraft(text);
-          onStatusChange(parseWeight(text) !== undefined ? "valid" : invalid ? "invalid" : "pending");
+          onStatusChange({ key: weightKey, status: parseWeight(text) !== undefined ? "valid" : invalid ? "invalid" : "pending" });
         }}
         onBlur={() => {
           if (draft === undefined) return;
           const weight = parseWeight(draft);
           if (weight === undefined) {
-            onStatusChange("invalid");
+            onStatusChange({ key: weightKey, status: "invalid" });
           } else {
             discard();
             number.onValueChange?.(weight);
@@ -154,7 +157,7 @@ function Numbers({ set, locale, small, weightDraft }: { set: FocusSet; locale: "
     <div className={small ? "focus-numbers focus-numbers--small" : "focus-numbers"}>
       {set.load ? (
         <>
-          <div className="focus-number focus-number--load"><WeightInput key={set.weightKey} number={set.load} locale={locale} weightDraft={weightDraft} /><small>{set.load.label}</small><Stepper number={set.load} locale={locale} disabled={weightDraft.status === "invalid"} /></div>
+          <div className="focus-number focus-number--load"><WeightInput key={set.weightKey} weightKey={set.weightKey} number={set.load} locale={locale} weightDraft={weightDraft} /><small>{set.load.label}</small><Stepper number={set.load} locale={locale} disabled={weightDraft.status === "invalid"} /></div>
           <span className="focus-numbers__times" aria-hidden="true">×</span>
         </>
       ) : null}
@@ -181,6 +184,7 @@ export function SetFocus({ locale, state, alertMuted, wakeLockSupported, lockScr
   const vi = locale === "vi";
   const invalidWeight = weightDraft.status === "invalid";
   const restDone = state.phase === "rest" && state.remaining === 0;
+  const doneWeightKey = state.phase === "rest" ? state.done?.weightKey : undefined;
   const headingSet = state.phase === "rest" ? (state.done ?? state.next) : state.phase === "finished" ? undefined : state.set;
 
   let action: { label: string; detail?: string; onClick: () => void; tone: "start" | "end" | "ghost"; icon: "play" | "stop" | "check"; disabled?: boolean };
@@ -275,7 +279,7 @@ export function SetFocus({ locale, state, alertMuted, wakeLockSupported, lockScr
                     return (
                       <span className="focus-edit" key={number.label}>
                         {stepButton(number, vi, true, disabled, true)}
-                        <b>{number.onValueChange ? <WeightInput key={state.done?.weightKey} number={number} locale={locale} weightDraft={weightDraft} /> : number.value}<i>{number.label}</i></b>
+                        <b>{number.onValueChange && doneWeightKey ? <WeightInput key={doneWeightKey} weightKey={doneWeightKey} number={number} locale={locale} weightDraft={weightDraft} /> : number.value}<i>{number.label}</i></b>
                         {stepButton(number, vi, false, disabled, true)}
                       </span>
                     );

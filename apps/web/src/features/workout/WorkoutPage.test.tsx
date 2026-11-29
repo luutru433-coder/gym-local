@@ -538,7 +538,7 @@ describe("live workout editing", () => {
     expect(savedSession().exercises).toHaveLength(2);
     await user.selectOptions(screen.getByRole("combobox", { name: "Loại của set 1" }), "drop");
     expect(savedSession().exercises[1].sets[0].type).toBe("drop");
-    expect(savedSession().activeExerciseId).toBe("exercise-one");
+    expect(savedSession().activeExerciseId).toBe(savedSession().exercises[1].id);
     expect(weight).toHaveValue("22,5 kg");
     expect(weight).toHaveAttribute("aria-invalid", "true");
     expect(screen.getByRole("button", { name: "Bắt đầu set 1" })).toBeDisabled();
@@ -547,6 +547,37 @@ describe("live workout editing", () => {
     expect(screen.getByRole("button", { name: "Hoàn tất set 1" })).toBeDisabled();
     expect(savedSession().exercises[0].sets[0].weightKg).toBe(20);
     expect(savedSession().exercises[0].sets[0].completedAt).toBeUndefined();
+  });
+
+  it.each(["discard", "fix"] as const)("respects the reordered exercises after choosing to %s an invalid weight", async (action) => {
+    const user = userEvent.setup();
+    const live = session();
+    live.restTimerEndsAt = undefined;
+    live.exercises[0].sets.forEach((set) => { set.completedAt = timestamp; });
+    const edited = { ...session().exercises[0], id: "edited", sets: [{ id: "edit-set", type: "working" as const, weightKg: 20 }] };
+    const moved = { ...session("squat__barbell").exercises[0], id: "moved", sets: [{ id: "move-set", type: "working" as const, weightKg: 40 }] };
+    live.exercises.push(edited, moved);
+    arrange(live);
+
+    const weight = screen.getByRole("textbox", { name: "Khối lượng (kg/tay)" });
+    await user.clear(weight);
+    await user.type(weight, "22,5 kg");
+    await user.click(screen.getByRole("button", { name: new RegExp(moved.variantNameSnapshot.vi) }));
+    await user.click(screen.getByRole("button", { name: "Đưa bài lên trước" }));
+    expect(weight).toHaveValue("22,5 kg");
+    expect(weight).toHaveAttribute("aria-invalid", "true");
+
+    if (action === "discard") {
+      await user.click(screen.getByRole("button", { name: "Hủy sửa mức tạ" }));
+    } else {
+      await user.clear(weight);
+      await user.type(weight, "22,5{Enter}");
+    }
+    expect(screen.getByRole("textbox", { name: "Khối lượng (kg)" })).toHaveValue("40");
+    const saved = useGymStore.getState().activeSession!;
+    expect(saved.activeExerciseId).toBe(live.activeExerciseId);
+    expect(saved.exercises.map((exercise) => exercise.id)).toEqual(["exercise-one", "moved", "edited"]);
+    expect(saved.exercises[2].sets[0].weightKg).toBe(action === "discard" ? 20 : 22.5);
   });
 
   it("clears the invalid weight draft when switching equipment without changing the set ID", async () => {
