@@ -201,6 +201,10 @@ export function WorkoutPage() {
   };
 
   const persist = async (session: WorkoutSession) => {
+    const focused = invalidWeightDraft && activeSession && !restEndsAt && !runningSet(activeSession) && nextOpenSet(activeSession);
+    if (focused && session.exercises.some((exercise) => exercise.id === focused.exercise.id && exercise.sets.some((set) => set.id === focused.set.id))) {
+      session = { ...session, activeExerciseId: focused.exercise.id };
+    }
     setFailedSession(undefined);
     setActionError(undefined);
     try {
@@ -243,7 +247,7 @@ export function WorkoutPage() {
   };
 
   const toggleComplete = (exerciseId: string, setId: string, suggestion?: SetSuggestion) => {
-    if (!activeSession) return;
+    if (!activeSession || invalidWeightDraft) return;
     const set = activeSession.exercises.find((item) => item.id === exerciseId)?.sets.find((item) => item.id === setId);
     if (!set) return;
     if (set.completedAt) save(reopenSet(activeSession, exerciseId, setId));
@@ -777,7 +781,7 @@ export function WorkoutPage() {
                             : <input disabled={Boolean(set.completedAt)} aria-label={`Set ${setNumber}, RIR`} inputMode="numeric" min="0" max="10" step="1" value={set.rir ?? ""} placeholder={String(set.targetRir ?? 2)} onChange={(event) => patchSet(exercise.id, set.id, { rir: nonNegativeInteger(event.target.value, 10) })} />}
                           </label>
                           <div className="set-row__actions">
-                            <button type="button" className="set-complete" disabled={!set.completedAt && (!canComplete || weightDraftStatus === "invalid")} onClick={() => toggleComplete(exercise.id, set.id, suggestion)} aria-label={completeLabel} aria-pressed={Boolean(set.completedAt)} title={!set.completedAt && !canComplete ? (locale === "vi" ? "Nhập số lần, quãng đường hoặc thời gian trước" : "Enter reps, distance, or duration first") : undefined}><Check size={19} aria-hidden="true" /></button>
+                            <button type="button" className="set-complete" disabled={weightDraftStatus === "invalid" || (!set.completedAt && !canComplete)} onClick={() => toggleComplete(exercise.id, set.id, suggestion)} aria-label={completeLabel} aria-pressed={Boolean(set.completedAt)} title={!set.completedAt && !canComplete ? (locale === "vi" ? "Nhập số lần, quãng đường hoặc thời gian trước" : "Enter reps, distance, or duration first") : undefined}><Check size={19} aria-hidden="true" /></button>
                             <button type="button" className="set-remove" disabled={Boolean(set.completedAt)} onClick={() => deleteSet(exercise.id, set.id)} aria-label={locale === "vi" ? `Xóa set ${setNumber}` : `Remove set ${setNumber}`} title={set.completedAt ? (locale === "vi" ? "Bỏ hoàn tất trước khi xóa set" : "Undo completion before removing this set") : undefined}><Trash2 size={17} /></button>
                           </div>
                         </div>
