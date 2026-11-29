@@ -8,3 +8,4 @@
 *.sqlite3 binary
 *.zip binary
 public/exercise-animations/** -diff linguist-generated=true
+public/barcodes-vietnam.json linguist-generated=true

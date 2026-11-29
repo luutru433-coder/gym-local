@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — Vietnam barcode lookup
+
+- Barcode scans check saved foods and a preloaded Vietnam-market catalog first, then look online for misses. Both app languages show the source's product name without translation.
+- Open Food Facts online lookup needs no setup. FoodData Central is an optional fallback for misses or incomplete online data with a free USDA API key that is not saved. Missing calories and macros still need to be filled from the product label.
+
 ## Unreleased — Workouts and updates across tabs
 
 - Starting a workout in another tab resumes the workout already in progress instead of creating a duplicate. Sets logged in either tab are saved together, and finishing the workout closes it in the other tab. App updates wait until the workout is finished, even when requested from a different tab.

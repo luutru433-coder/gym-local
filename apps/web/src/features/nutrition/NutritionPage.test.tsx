@@ -178,6 +178,24 @@ describe("food barcode camera", () => {
 });
 
 describe("food barcode lookup", () => {
+  it("selects a saved barcode hit with its serving and does not save the product again", async () => {
+    const user = userEvent.setup();
+    const addFood = vi.spyOn(useGymStore.getState(), "addFood");
+    vi.mocked(useGymStore.getState().lookupBarcodeFood).mockResolvedValueOnce({
+      ...food, barcode: "8935217464647", servingGrams: 40, servingLabel: "1 pack", brand: "Original Brand"
+    });
+    render(<NutritionPage />);
+
+    await user.click(screen.getByRole("button", { name: "Add lunch" }));
+    await user.type(screen.getByLabelText("Hoặc nhập mã vạch"), "8935217464647");
+    await user.click(screen.getByRole("button", { name: "Tra cứu" }));
+
+    expect(await screen.findByLabelText("Khối lượng (g)")).toHaveValue("40");
+    expect(screen.getByText("Original Brand · 1 pack")).toBeVisible();
+    expect(addFood).not.toHaveBeenCalled();
+    addFood.mockRestore();
+  });
+
   it("shows a friendly failure and keeps a not-found result separate on retry", async () => {
     const user = userEvent.setup();
     const rawError = "Invalid input: expected number, received string";

@@ -14,7 +14,6 @@ import {
   dailyNutritionWithMicronutrients,
   estimateNutritionTarget,
   findFoodByBarcode,
-  lookupFoodByBarcode,
   nutritionTargetNeedsConfirmation,
   parseNutritionNumber,
   rankFoodsByPreference,
@@ -24,6 +23,7 @@ import {
   validateMealInput,
   type FoodLookupCandidate
 } from "./index";
+import { lookupOpenFoodFactsBarcode } from "./providers/open-food-facts";
 
 afterEach(() => vi.restoreAllMocks());
 
@@ -94,7 +94,7 @@ describe("nutrition", () => {
       status: 1,
       product: { code: "12345678", product_name: "Product", nutriments: { "energy-kcal_100g": 100, proteins_100g: 2, fat_100g: 1 } }
     }), { status: 200, headers: { "content-type": "application/json" } }));
-    const candidate = await lookupFoodByBarcode("12345678");
+    const candidate = await lookupOpenFoodFactsBarcode("12345678");
     expect(candidate?.per100g.carbs).toBeUndefined();
     expect(candidate?.missingCoreNutrients).toEqual(["carbs"]);
   });
@@ -103,20 +103,22 @@ describe("nutrition", () => {
     const product = {
       code: "3017620422003",
       product_name: "Nutella",
+      product_name_vi: "A different display name",
       serving_quantity: 15,
+      serving_quantity_unit: "g",
       nutriments: { "energy-kcal_100g": 539, proteins_100g: 6.3, carbohydrates_100g: 57.5, fat_100g: 30.9 }
     };
     vi.spyOn(globalThis, "fetch")
       .mockResolvedValueOnce(Response.json({ status: "success", product }))
       .mockResolvedValueOnce(Response.json({ status: "success", product: { ...product, serving_quantity: "15" } }));
 
-    await expect(lookupFoodByBarcode(product.code)).resolves.toMatchObject({
+    await expect(lookupOpenFoodFactsBarcode(product.code)).resolves.toMatchObject({
       barcode: product.code,
       name: { vi: "Nutella", en: "Nutella" },
       servingGrams: 15,
       missingCoreNutrients: []
     });
-    await expect(lookupFoodByBarcode(product.code)).rejects.toMatchObject({
+    await expect(lookupOpenFoodFactsBarcode(product.code)).rejects.toMatchObject({
       issues: [expect.objectContaining({ code: "invalid_type", path: ["product", "serving_quantity"] })]
     });
   });
@@ -179,6 +181,7 @@ describe("nutrition", () => {
     expect(() => createWaterEntry(250, "2026-02-30")).toThrow("date");
     const food = { ...createCustomFood("Milk", { calories: 60, protein: 3, carbs: 5, fat: 3 }), barcode: "0123456789012" };
     expect(findFoodByBarcode([food], "0 123 456 789 012")?.id).toBe(food.id);
+    expect(findFoodByBarcode([food], "123456789012")?.id).toBe(food.id);
     expect(findFoodByBarcode([food], "1234567890123")).toBeUndefined();
   });
 

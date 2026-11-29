@@ -21,6 +21,7 @@ import type {
 import { cloneRoutineTemplate, createFreestyleSession, createSessionFromRoutine, finishSession } from "@gym/workouts";
 import {
   installNutritionPack,
+  findFoodByBarcode,
   generateOfflineMealPlan,
   loadNutritionPackManifest,
   lookupFoodByBarcode,
@@ -161,7 +162,7 @@ interface GymState {
   installOfflineNutritionPack: () => Promise<void>;
   removeOfflineNutritionPack: () => Promise<void>;
   searchOfflineNutritionFoods: (query: string) => Promise<FoodItem[]>;
-  lookupBarcodeFood: (barcode: string) => Promise<FoodLookupCandidate | undefined>;
+  lookupBarcodeFood: (barcode: string, usdaApiKey?: string) => Promise<FoodItem | FoodLookupCandidate | undefined>;
   addBodyMetric: (metric: BodyMetric) => Promise<void>;
   restore: (data: BackupPayload["data"]) => Promise<void>;
   undoRestore: () => Promise<boolean>;
@@ -479,8 +480,8 @@ export const useGymStore = create<GymState>((set, get) => ({
     return searchOfflineFoods(query);
   },
 
-  lookupBarcodeFood(barcode) {
-    return lookupFoodByBarcode(barcode);
+  async lookupBarcodeFood(barcode, usdaApiKey) {
+    return findFoodByBarcode(get().foods, barcode) ?? lookupFoodByBarcode(barcode, { usdaApiKey });
   },
 
   clearNotice: () => set({ notice: undefined }),

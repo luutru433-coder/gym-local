@@ -25,3 +25,19 @@ it("checks restore-point existence without listing snapshots on startup, restore
   expect(hasRecoveryPoint).toHaveBeenCalledTimes(3);
   expect(listRecoveryPoints).not.toHaveBeenCalled();
 });
+
+it("reuses an exact saved product before fetching any barcode data", async () => {
+  const food = {
+    id: "saved-upc",
+    barcode: "0016000275287",
+    name: { vi: "Tên đã sửa", en: "Edited name" },
+    per100g: { calories: 120, protein: 4, carbs: 22, fat: 1 },
+    source: "open_food_facts" as const,
+    updatedAt: "2026-11-29T00:00:00.000Z"
+  };
+  await storage.gymDb.open();
+  await useGymStore.getState().addFood(food);
+  const fetchMock = vi.spyOn(globalThis, "fetch");
+  await expect(useGymStore.getState().lookupBarcodeFood("016000275287", "test-only")).resolves.toEqual(food);
+  expect(fetchMock).not.toHaveBeenCalled();
+});
