@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — Vietnamese food search
+
+- Search the offline food catalog and saved foods with or without Vietnamese accents, including đ/Đ, or use the original English names. Search hides matching duplicate entries without merging distinct barcode products or editing saved foods.
+- Common dishes and ingredients have reviewed Vietnamese names, including gỏi cuốn and bánh tráng, and the catalog includes USDA ingredient-based estimates for phở bò and cơm tấm sườn trứng. No new nutrition-pack download is required.
+
 ## Unreleased — Workouts and updates across tabs
 
 - Starting a workout in another tab resumes the workout already in progress instead of creating a duplicate. Sets logged in either tab are saved together, and finishing the workout closes it in the other tab. App updates wait until the workout is finished, even when requested from a different tab.

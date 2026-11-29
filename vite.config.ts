@@ -23,6 +23,7 @@ export default defineConfig(({ mode }) => ({
       "@gym/workouts/set-timer": fromRoot("./packages/workouts/src/set-timer.ts"),
       "@gym/workouts": fromRoot("./packages/workouts/src/index.ts"),
       "@gym/nutrition/trends": fromRoot("./packages/nutrition/src/trends.ts"),
+      "@gym/nutrition/food-search": fromRoot("./packages/nutrition/src/food-search.ts"),
       "@gym/nutrition": fromRoot("./packages/nutrition/src/index.ts"),
       "@gym/progress": fromRoot("./packages/progress/src/index.ts"),
       "@gym/storage/device": fromRoot("./packages/storage/src/device-preferences.ts"),

@@ -7,22 +7,28 @@ export type NutritionPackSearchQueries = {
   namePhrase: string;
 };
 
+export function foodSearchWords(value: string): string[] {
+  return value.normalize("NFC").match(/[\p{L}\p{N}_]+/gu) ?? [];
+}
+
+export function foldFoodSearchWord(value: string): string {
+  return value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/đ/g, "d");
+}
+
 /**
  * Builds the FTS5 expressions for one food search. Results are ranked by how
  * closely a display name follows what was typed, so "thit ga" lists foods
  * named "Thịt gà…" before foods that only mention both words somewhere.
  */
 export function nutritionPackSearchQueries(query: string): NutritionPackSearchQueries | null {
-  const tokens = query
-    .normalize("NFC")
-    .replace(/["'():*^{}[\]+]/g, " ")
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 8);
+  const tokens = foodSearchWords(query).slice(0, 8);
   if (!tokens.length) return null;
   const phrases = dStrokeSpellings(tokens).map((spelling) => `${spelling.map((token) => `"${token}"`).join(" + ")} *`);
   return {
-    match: tokens.map((token) => `"${token}"*`).join(" "),
+    match: tokens.map((token) => {
+      const alternate = alternateDStroke(token);
+      return alternate ? `("${token}"* OR "${alternate}"*)` : `"${token}"*`;
+    }).join(tokens.some(alternateDStroke) ? " AND " : " "),
     // The outer brackets keep the column filter on every spelling, not only the first.
     nameStart: `{name_vi name_en} : (${phrases.map((phrase) => `(^ ${phrase})`).join(" OR ")})`,
     namePhrase: `{name_vi name_en} : (${phrases.map((phrase) => `(${phrase})`).join(" OR ")})`
@@ -31,17 +37,22 @@ export function nutritionPackSearchQueries(query: string): NutritionPackSearchQu
 
 const MAX_D_STROKE_WORDS = 3;
 
+function alternateDStroke(token: string): string | undefined {
+  if (/^d/i.test(token)) return `đ${token.slice(1)}`;
+  if (/^đ/i.test(token)) return `d${token.slice(1)}`;
+}
+
 /**
  * The tokenizer folds Vietnamese tone and vowel marks but not "đ", so a name
- * column never matches "dau" against "đậu". Unaccented typing is covered by
- * also trying "đ" for each word that starts with "d".
+ * column never matches "dau" against "đậu". Try both spellings for the name
+ * phrase, capping combinations for unusually long queries.
  */
 function dStrokeSpellings(tokens: string[]): string[][] {
-  const positions = tokens.flatMap((token, index) => (/^d/i.test(token) ? [index] : [])).slice(0, MAX_D_STROKE_WORDS);
+  const positions = tokens.flatMap((token, index) => (alternateDStroke(token) ? [index] : [])).slice(0, MAX_D_STROKE_WORDS);
   return Array.from({ length: 2 ** positions.length }, (_, mask) =>
     tokens.map((token, index) => {
       const bit = positions.indexOf(index);
-      return bit >= 0 && mask & (1 << bit) ? `đ${token.slice(1)}` : token;
+      return bit >= 0 && mask & (1 << bit) ? alternateDStroke(token)! : token;
     })
   );
 }

@@ -299,6 +299,24 @@ describe("fast meal logging", () => {
     expect(search).toHaveBeenCalledTimes(1);
   });
 
+  it("shows one result for the same dish saved locally and found in the pack", async () => {
+    const user = userEvent.setup();
+    useGymStore.setState({
+      foods: [{ ...packFood, id: "saved-pho", source: "custom" }],
+      nutritionPackRecord: { id: "nutrition-pack", status: "ready", version: "2026.11.1", bytesDownloaded: 1 },
+      searchOfflineNutritionFoods: vi.fn().mockImplementation(async (query: string) =>
+        query === "pho bo" ? [packFood, { ...rice, name: { vi: "Phở bò kèm cơm", en: "Beef pho with rice" } }] : [])
+    });
+    render(<NutritionPage />);
+
+    await user.click(screen.getByRole("button", { name: "Add lunch" }));
+    await user.type(screen.getByRole("searchbox", { name: "Tìm thực phẩm" }), "pho bo");
+
+    expect(await screen.findByText("Phở bò kèm cơm")).toBeVisible();
+    expect(screen.getAllByText("Phở bò")).toHaveLength(1);
+    expect(screen.getByRole("button", { name: "Yêu thích Phở bò" })).toBeVisible();
+  });
+
   it("lists recently logged foods first and logs the last amount in one tap", async () => {
     const user = userEvent.setup();
     useGymStore.setState({

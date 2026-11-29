@@ -586,39 +586,6 @@ export function recordFoodUse(
   });
 }
 
-export function normalizeFoodSearchText(value: string): string {
-  return value
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[đĐ]/g, "d")
-    .toLowerCase()
-    .trim();
-}
-
-export function rankFoodsByPreference(
-  foods: FoodItem[],
-  preferences: FoodPreference[],
-  locale: NutritionLocale,
-  query = ""
-): FoodItem[] {
-  const preferenceByFoodId = new Map(preferences.map((preference) => [preference.foodId, preference]));
-  const normalizedQuery = normalizeFoodSearchText(query);
-  const visible = normalizedQuery
-    ? foods.filter((food) => [food.name.vi, food.name.en, ...(food.aliases ?? []), food.brand ?? ""]
-      .some((value) => normalizeFoodSearchText(value).includes(normalizedQuery)))
-    : foods;
-  return [...visible].sort((left, right) => {
-    const leftPreference = preferenceByFoodId.get(left.id);
-    const rightPreference = preferenceByFoodId.get(right.id);
-    const recent = (rightPreference?.lastUsedAt ?? "").localeCompare(leftPreference?.lastUsedAt ?? "");
-    if (recent) return recent;
-    if (Boolean(leftPreference?.favorite) !== Boolean(rightPreference?.favorite)) return leftPreference?.favorite ? -1 : 1;
-    const useCount = (rightPreference?.useCount ?? 0) - (leftPreference?.useCount ?? 0);
-    if (useCount) return useCount;
-    return left.name[locale].localeCompare(right.name[locale], locale);
-  });
-}
-
 export function normalizeBarcode(value: string): string {
   const barcode = value.replace(/\D/g, "");
   if (barcode.length < 8 || barcode.length > 14) throw new Error("Invalid barcode");
