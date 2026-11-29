@@ -77,7 +77,7 @@ export function CalorieTargetCard({ trend }: { trend: WeightTrendPoint[] }) {
     setSaving(true);
     setFailed(false);
     try {
-      await updateProfile({ ...profile, weightKg: latestWeightKg ?? profile.weightKg, nutritionTarget: confirmNutritionTarget(next), updatedAt: new Date().toISOString() });
+      await updateProfile({ ...profile, weightKg: latestWeightKg !== undefined && latestWeightKg >= 35 && latestWeightKg <= 350 ? latestWeightKg : profile.weightKg, nutritionTarget: confirmNutritionTarget(next), updatedAt: new Date().toISOString() });
       setAccepted(next.calories);
       dismiss();
     } catch {
