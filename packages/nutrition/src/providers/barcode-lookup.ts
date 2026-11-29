@@ -3,13 +3,27 @@ import type { FoodLookupCandidate } from "../index";
 import { lookupOpenFoodFactsBarcode, lookupVietnamBarcode } from "./open-food-facts";
 import { lookupUsdaBarcode } from "./usda-fooddata-central";
 
+function lookupLocal(barcode: string, signal?: AbortSignal): Promise<FoodLookupCandidate | undefined> {
+  const lookup = lookupVietnamBarcode(barcode).catch(() => undefined);
+  if (!signal) return lookup;
+
+  return new Promise((resolve, reject) => {
+    const onAbort = () => reject(signal.reason);
+    signal.addEventListener("abort", onAbort, { once: true });
+    void lookup.then((candidate) => {
+      signal.removeEventListener("abort", onAbort);
+      resolve(candidate);
+    });
+  });
+}
+
 export async function lookupFoodByBarcode(
   value: string,
   { signal, usdaApiKey }: { signal?: AbortSignal; usdaApiKey?: string } = {}
 ): Promise<FoodLookupCandidate | undefined> {
   const barcode = normalizeBarcode(value);
   signal?.throwIfAborted();
-  const local = await lookupVietnamBarcode(barcode).catch(() => undefined);
+  const local = await lookupLocal(barcode, signal);
   signal?.throwIfAborted();
   if (local) return local;
 
