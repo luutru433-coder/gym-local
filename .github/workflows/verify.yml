@@ -22,6 +22,17 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Download and verify the released nutrition pack for integration tests
+        env:
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          version=$(node -p 'require("./public/nutrition-pack-manifest.json").version')
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          pack_name="gym-local-nutrition-$version.sqlite3"
+          pack_db="$RUNNER_TEMP/$pack_name"
+          curl --fail --location --retry 3 "https://github.com/$REPOSITORY/releases/download/nutrition-v$version/$pack_name" --output "$pack_db"
+          python scripts/verify-nutrition-pack.py --db "$pack_db" --manifest public/nutrition-pack-manifest.json
+          echo "GYM_NUTRITION_PACK_DB=$pack_db" >> "$GITHUB_ENV"
       - run: pnpm run verify
       - run: pnpm run media:health
       - name: Upload verification reports
