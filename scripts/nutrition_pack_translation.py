@@ -68,7 +68,7 @@ class VietnameseFoodTranslations:
         self.max_segments = max((term.count(",") + 1 for term in self.terms), default=1)
         self.overrides = content["overrides"]
         self.brands = set(content.get("brands", []))
-        self.brand_prefixes = sorted(self.brands, key=lambda name: (-len(name), name))
+        self.brand_prefixes = sorted(self.brands - self.terms.keys(), key=lambda name: (-len(name), name))
         retained = set(content["retainedNames"]) | self.brands
         self.allowed_words = set(content["unaccentedVietnamese"]) | {name for name in retained if WORDS.fullmatch(name)}
         self.retained_phrases = tuple(
@@ -103,10 +103,10 @@ class VietnameseFoodTranslations:
     def translate_phrase(self, phrase: str) -> str | None:
         phrase = " ".join(phrase.split())
         key = source_key(phrase)
-        if key in self.brands:
-            return phrase
         if key in self.terms:
             return self.terms[key]
+        if key in self.brands:
+            return phrase
         if key in self.base_terms:
             return self.base_terms[key]
         for brand in self.brand_prefixes:

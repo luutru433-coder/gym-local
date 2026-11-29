@@ -53,6 +53,18 @@ class VietnameseFoodTranslationsTest(unittest.TestCase):
         )
         self.assertIsNone(self.translations.translate_phrase("cheese with an unknown ingredient"))
 
+    def test_translates_generic_words_shared_with_brand_names(self) -> None:
+        for description, translated_text in (
+            ("Cereal, shredded wheat, plain", "lúa mì xé sợi"),
+            ("Soup, chicken, canned, chunky, ready-to-serve", "dạng còn miếng"),
+            ("Beverages, CAMPBELL'S CHUNKY", "CAMPBELL'S CHUNKY"),
+            ("Cereals, CREAM OF WHEAT, instant, dry", "CREAM OF WHEAT"),
+        ):
+            with self.subTest(description=description):
+                label, problems = self.translations.translate(food("usda_1", description))
+                self.assertEqual(problems, [])
+                self.assertIn(translated_text, label)
+
     def test_writes_frequency_and_accepted_ids_when_audit_fails(self) -> None:
         original_ids = [food(food_id, row["nameEn"]) for food_id, row in self.translations.overrides.items()]
         with TemporaryDirectory() as directory:
