@@ -622,6 +622,43 @@ describe("backup", () => {
     expect(csv).toContain(`"' =HYPERLINK(1)","' =HYPERLINK(1)","working","20","8","-1",""`);
   });
 
+  it("appends logged duration, distance, completion and variant ID to workout CSV rows", () => {
+    const finishedAt = "2026-08-10T01:20:00.000Z";
+    const holdCompletedAt = "2026-08-10T01:05:00.000Z";
+    const carryCompletedAt = "2026-08-10T01:10:00.000Z";
+    const plank = { vi: "Plank", en: "Plank" };
+    const carry = { vi: "Xách tạ đi bộ", en: "Farmer's carry" };
+    const csv = workoutCsv(emptyData({
+      sessions: [{
+        id: "session_csv",
+        startedAt: "2026-08-10T01:00:00.000Z",
+        finishedAt,
+        exercises: [
+          {
+            id: "block_plank", movementId: "plank", variantId: "plank__bodyweight",
+            movementNameSnapshot: plank, variantNameSnapshot: plank, loadEntryModeSnapshot: "duration_distance", restSeconds: 90,
+            sets: [{ id: "set_hold", type: "working", durationSeconds: 60, workSeconds: 65, completedAt: holdCompletedAt }]
+          },
+          {
+            id: "block_carry", movementId: "farmers_carry", variantId: "farmers_carry__dumbbell",
+            movementNameSnapshot: carry, variantNameSnapshot: carry, loadEntryModeSnapshot: "per_hand", restSeconds: 90,
+            sets: [
+              { id: "set_distance", type: "working", weightKg: 20, distanceMeters: 25.5, completedAt: carryCompletedAt },
+              { id: "set_incomplete", type: "working", weightKg: 20, durationSeconds: 0, distanceMeters: 0 }
+            ]
+          }
+        ]
+      }]
+    }));
+
+    expect(csv.split("\n")).toEqual([
+      '"session_id","date","movement","variant","set_type","weight_kg","reps","rir","rpe","duration_seconds","distance_meters","completed_at","variant_id"',
+      `"session_csv","${finishedAt}","Plank","Plank","working","","","","","60","","${holdCompletedAt}","plank__bodyweight"`,
+      `"session_csv","${finishedAt}","Farmer's carry","Farmer's carry","working","20","","","","","25.5","${carryCompletedAt}","farmers_carry__dumbbell"`,
+      `"session_csv","${finishedAt}","Farmer's carry","Farmer's carry","working","20","","","","0","0","","farmers_carry__dumbbell"`
+    ]);
+  });
+
   it("round-trips a session's superset label and rejects a non-text one", async () => {
     const name = { vi: "Đẩy ngực", en: "Chest press" };
     const block = (id: string, supersetGroup: unknown) => ({ id, movementId: "chest_press", variantId: "chest_press__dumbbell", movementNameSnapshot: name, variantNameSnapshot: name, loadEntryModeSnapshot: "per_hand" as const, restSeconds: 90, supersetGroup, sets: [] });
