@@ -32,7 +32,7 @@ Run the resolver tests with `python -m unittest discover -s scripts -p test_nutr
 
 ## Row-by-row translation batches
 
-The remaining rows are translated directly as source-keyed overrides, grouped using USDA's source food categories. The strict audit now accepts 11,331 of 12,532 rows; 1,201 still need work.
+The remaining rows are translated directly as source-keyed overrides, grouped using USDA's source food categories. The strict audit now accepts 11,635 of 12,532 rows; 897 still need work.
 
 | Batch | USDA food groups | Overrides | Spot check |
 | --- | --- | ---: | --- |
@@ -45,3 +45,4 @@ The remaining rows are translated directly as source-keyed overrides, grouped us
 | 7 | Baked Products; Snacks | 307 | [20 labels](vietnamese-pack-translation-overrides-batch7.tsv) |
 | 8 | Fast Foods; Breakfast Cereals; four related burger and cereal variants | 304 | [20 labels](vietnamese-pack-translation-overrides-batch8.tsv) |
 | 9 | Baby Foods; infant and toddler formulas; Dairy and Egg Products; cheese; eggs and omelets | 303 | [20 labels](vietnamese-pack-translation-overrides-batch9.tsv) |
+| 10 | American Indian/Alaska Native Foods; Nut and Seed Products; ready meals; poultry mixed dishes; Restaurant Foods | 304 | [20 labels](vietnamese-pack-translation-overrides-batch10.tsv) |

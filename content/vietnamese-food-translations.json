@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "unaccentedVietnamese": ["ai", "anh", "axit", "ba", "ban", "bang", "bao", "bay", "bia", "ca", "cam", "canxi", "cao", "caramen", "cay", "chai", "chanh", "chao", "chay", "chia", "chim", "cho", "chua", "chung", "con", "cong", "cu", "cua", "cung", "da", "dai", "dinh", "do", "dong", "dung", "em", "enzym", "florua", "ga", "gai", "gan", "gia", "giai", "hai", "hay", "heo", "hoa", "hoang", "hon", "hun", "hy", "kali", "kem", "khai", "khan", "khi", "khoai", "khoanh", "khu", "khung", "kim", "kinh", "la", "lai", "lam", "lan", "lang", "lanh", "latinh", "lau", "leo", "linh", "liu", "lon", "ly", "ma", "mai", "me", "men", "minh", "mua", "na", "nai", "nam", "nang", "nga", "ngay", "ngon", "nha", "nhai", "nhanh", "nheo", "nho", "ninh", "non", "nui", "ong", "oxy", "pa", "panh", "pao", "pha", "phi", "pho", "phong", "qua", "quanh", "quay", "que", "quy", "ra", "rang", "rau", "ri", "ria", "riu", "rong", "sa", "sam", "sao", "sau", "sen", "sinh", "so", "su", "sunfat", "sung", "ta", "tam", "tan", "tay", "te", "tham", "thanh", "thao", "thay", "theo", "thi", "thu", "tia", "tim", "tin", "tinh", "to", "trang", "trong", "trung", "tu", "vai", "vang", "vani", "ve", "vi", "voi", "vua", "xanh", "xay", "xe", "xen", "xi", "xoong"],
-  "retainedNames": ["a", "abiyuch", "adobo", "agutuk", "alaska", "alfredo", "ancho", "andes", "anise", "anjou", "ara", "arizona", "armenia", "ascorbic", "aspartame", "ataulfo", "axit amin", "azuki", "b", "babassu", "bagel", "balsamic", "barbera", "barfi", "bartlett", "beerwurst", "benedict", "berliner", "bibb", "bibimbap", "bicarbonat", "bina", "biryani", "biscayne", "bizon", "black russian", "bloody mary", "bluefish", "bockwurst", "bollilo", "bologna", "borage", "bosc", "boston", "bouillabaisse", "bourgogne", "boysen", "brandy", "brandy alexander", "bratwurst", "braunschweiger", "brazil", "brick", "brie", "brosme", "brownie", "burfi", "burgundy", "burrito", "butterfish", "butterscotch", "c", "cabernet franc", "cabernet sauvignon", "cacao", "caesar", "caffein", "california", "calo", "calzone", "camembert", "canada", "cannellini", "canola", "cape cod", "cappuccino", "caraway", "carignane", "carob", "carrageen", "casaba", "caseinat", "casino", "catalina", "cayenne", "ceviche", "chapati", "chardonnay", "cheddar", "chenin blanc", "chervil", "cheshire", "chile", "chili", "chinook", "chipotle", "choice", "chokecherry", "cholesterol", "chop suey", "chorizo", "chowchow", "chum", "cisco", "claret", "clementine", "clorua", "cm", "cola", "colby", "colby jack", "cordon bleu", "cornish", "cos", "cotija", "couscous", "cream of tartar", "creole", "crimini", "crisphead", "crowder", "crème de menthe", "cuba", "cumin", "cupcake", "d", "daiquiri", "denver", "dha", "diglycerid", "divinity", "dulce de leche", "dungeness", "durum", "e", "edam", "eggnog", "einkorn", "el salvador", "emi-tsunomata", "empanada", "emu", "epazote", "eppaw", "fajita", "falafel", "farina", "farro", "feta", "firni", "flan", "florida", "fondant", "fonio", "fontina", "fordhook", "frankfurt", "fructose", "fudge", "fuji", "fuki", "fume blanc", "fuzzy navel", "g", "gala", "gamay", "gefilte", "gefiltefish", "gelatin", "gewurztraminer", "ghee", "gimlet", "gin", "gin fizz", "gjetost", "glucose", "glucoza", "glug", "gluten", "golden delicious", "gouda", "granny smith", "granola", "great northern", "green goddess", "greenland", "grenadine", "greyhound", "grigio", "gruyere", "guar", "guisada", "gumbo", "halavah", "harvard", "hass", "haupia", "hawaii", "hayacas", "honeycrisp", "horchata", "hubbard", "huevos rancheros", "hummus", "hungary", "hush puppies", "hydro", "iceberg", "idli", "inch", "ireland", "jagerbomb", "jalapeño", "jamaica", "jambalaya", "k", "kaiser", "kamikaze", "kanpyo", "kefir", "keikitos", "key", "khorasan", "kibby", "kielbasa", "kiwano", "kiwi", "komatsuna", "kosher", "koyadofu", "lactoza", "ladoo", "lasagna", "latte", "lauric", "lebanon", "lecithin", "lemberger", "lesueur", "lima", "limburger", "ling", "lingcod", "linoleic", "linolenic", "liverwurst", "lo mein", "logan", "lomi", "long island iced tea", "louisiana", "lox", "lulo", "lupin", "mai tai", "maitake", "mamey", "mammea", "manhattan", "manicotti", "manzanilla", "margarita", "marie", "marinara", "marsala", "marseille", "martini", "masa", "masa harina", "matzo", "mayonnaise", "medjool", "melba", "menhaden", "merlot", "mesquite", "mg", "minestrone", "mint julep", "miso", "ml", "mm", "mocha", "mojito", "monterey", "monterey jack", "moscow mule", "moth", "mother's loaf", "mouvedre", "mozzarella", "muenster", "muffin", "muller thurgau", "muscadine", "muscat", "na uy", "naan", "nacho", "nachos", "nance", "natal", "natri", "natto", "neufchatel", "new england", "new york", "new zealand", "nfsmi", "nigari", "nori", "o'brien", "oaxaca", "ocean pout", "ohelo", "old fashioned", "oleic", "olestra", "omega", "oogruk", "opossum", "orange blossom", "orange roughy", "oregano", "osso buco", "ounce", "paella", "pak choi", "pan de torta", "pan dulce", "paneer", "papad", "paprika", "paratha", "parmesan", "parmigiana", "pasilla", "pasteles", "pastelitos de guava", "pastrami", "patagonia", "pe tsai", "pectin", "pepeao", "pepperoni", "pesto", "petite sirah", "phosphat", "phyllo", "picnic", "pilaf", "pimento", "pinot blanc", "pinot gris", "pinot noir", "pioppini", "pita", "pizza", "piña colada", "poblano", "poi", "popover", "port de salut", "port du salut", "portabella", "praline", "pretzel", "propionat", "provolone", "puerto rico", "pumpernickel", "quesadilla salvadorena", "queso anejo", "queso asadero", "queso blanco", "queso chihuahua", "queso cotija", "queso seco", "quinoa", "radicchio", "ramen", "ranch", "rapini", "ravioli", "red delicious", "redeye", "rennin", "ricotta", "riesling", "rob roy", "rockefeller", "rocket", "roma", "romaine", "romano", "roquefort", "roti", "rowal", "royal red", "ruby red", "rum", "russet", "rusty nail", "sable", "saccharin", "sake", "salad", "salami", "salisbury", "salsa", "salsa verde", "salsify", "saltine", "sangiovese", "santa fe", "sauvignon blanc", "savory", "savoy", "scallopini", "scotland", "scrapple", "screwdriver", "scup", "seabreeze", "seatrout", "select", "semillon", "semolina", "serenata", "serrano", "seven and seven", "shellie", "sherbet", "shortcake", "shoshone bannock", "singapore sling", "sloppy joe", "smelt", "soba", "sofrito", "somen", "sorbet", "sorbitol", "spelt", "spirulina", "sriracha", "steller", "sterol", "stroganoff", "strudel", "succotash", "sucralose", "sulfat", "surimi", "suriname", "sushi", "swisswurst", "syrah", "syria", "t", "taco", "taffy", "tahiti", "tamale", "tamari", "tart", "tartar", "tartare", "tartaric", "teff", "tempeh", "tendergreen", "tequila", "tequila sunrise", "teriyaki", "thermidor", "thompson", "thousand island", "tilsit", "tofu plus", "tom collins", "tomatillo", "tommy atkins", "tonic", "tortellini", "tortilla", "tostada", "trans", "trifle", "triticale", "trolley", "truffle", "tteokbokki", "turbinado", "ucuuba", "urad", "usa", "usda", "valencia", "virginia", "vitamin", "vodka", "wakame", "walleye", "wapiti", "wasabi", "wellington", "whelk", "whey", "whiskey", "whiskey sour", "whisky", "white russian", "whitefish", "whiting", "xitrat", "yachtwurst", "yautia", "yokan", "zinfandel", "zwieback", "×", "ô long"],
-  "brands": ["100 grand", "3 musketeers", "3 musketeers truffle crisp", "5th avenue", "abbott", "abbott nutrition", "advantage", "after eight", "alimentum advance", "almond joy", "alpen", "alpha-bits", "amber", "amp", "ancient harvest", "andrea's", "apple zings", "applebee's", "aquafina", "arby's", "archway home style cookies", "arizona", "b.l.t.", "baby mum mum", "baby ruth", "balance", "banana nut crunch", "barbara's puffins", "benecol light spread", "berry colossal crunch", "betty crocker fruit roll ups", "big breakfast", "big daddy's ls", "big mac", "bimbo bakeries usa panque casero", "bit-o'-honey", "blueberry mini spooners", "blueberry morning", "bolthouse farms", "bolthouse farms berry boost", "bolthouse farms daily greens", "bolthouse farms green goodness", "breyers", "brownberry", "bud light", "budweiser", "budweiser select", "bull's-eye", "burger king", "burrito supreme", "butterfinger", "butterfinger crisp", "calistoga", "campbell's", "campbell's chunky", "canola harvest soft spread", "cap'n crunch", "cap'n crunch's halloween crunch", "cap'n crunch's oops! all berries", "cap'n crunch's peanut butter crunch", "caramel nut rush", "caramello", "carrabba's italian grill", "cha! by texas pete", "cheerios", "chick-fil-a", "chick-n-strips", "chicken mcnuggets", "chobani", "chocolate marshmallow mateys", "christmas crunch", "chunky", "cinnamon toasters", "classic double", "classic single", "classico", "clif bar", "clif z bar", "coca-cola", "coco-roos", "cocoa dyno-bites", "cocoa pebbles", "cocoavia", "colossal crunch", "combos", "concord", "continental mills", "corn biscuits", "corn bursts", "corn flakes", "cornnuts", "cracker barrel", "cranberry almond crunch", "cream of wheat", "creamsicle", "crisp rice", "crispy hexagons", "crispy rice", "croissan'wich", "crunchberries", "crunchmaster multi-grain crisps", "crunchy bran", "crystal geyser", "cytosport", "dannon", "dannon oikos", "dasani", "dave's hot 'n juicy", "de boles", "denny's", "digiorno", "dinosaur eggs", "domino's", "double quarter pounder", "double stack", "double whopper", "dove", "dr pepper", "earths best", "eas", "egg mcmuffin", "enfacare", "enfagrow", "enfagrow premium", "enfagrow soy", "enfamil", "enfamil ar", "enfamil enspire", "enfamil for supplementing", "enfamil gentlease", "enfamil infant", "enfamil lipil next step", "enfamil premature", "enfamil premature 30 calories", "enfamil premature high protein 24 calories", "enfamil premium lipil", "enfamil prosobee", "enfamil reguline", "enova", "enspire", "ensure plus", "equal", "evian", "explosive pizza", "extravaganzza feast", "familia", "farley", "farley candy", "farley fruit snacks", "fiber 7", "filet-o-fish", "flax plus", "french vanilla cafe", "frito's", "fritolay", "frosted flakes", "frosted mini spooners", "frosty", "fruit splashers", "fruity dyno-bites", "fruity pebbles", "fudgsicle", "fuze", "gamesa sabrosas", "gatorade", "gatorade g performance o 2", "gatorade g2", "general mills", "gentle", "gentlease", "george weston bakeries", "gerber", "gerber 2nd foods", "gerber 3rd foods", "gerber good start gentle", "gerber good start soy", "gerber graduate fruit strips", "gerber graduates lil biscuits", "gerber graduates puffs", "gerber single grain", "gerolsteiner", "gerolsteiner brunnen gmbh & co. kg", "glaceau vitamin water revive fruit punch", "glutino", "golden crisp", "golden maple", "golden puffs", "goldfish", "goobers", "good start", "good start 2 gentle plus", "good start 2 protect plus", "good start 2 soy", "good start essentials soy", "good start protect plus", "good start soy", "good start supreme", "goya crackers", "graduates", "grape-nuts", "great grains", "hain celestial group", "harvest cheddar", "health valley", "healthy choice", "heath bites", "heinz home style", "heinz weight watcher", "hershey", "hershey's", "hershey's almond joy bites", "hershey's golden almond solitaires", "hershey's pot of gold", "hersheys", "hi-c flashin' fruit punch", "honey bunches of oats", "honey buzzers", "honey graham oh!s", "honey graham squares", "honey nut scooters", "honey nut shredded wheat", "honey nut toasty o's", "honeycomb", "hormel", "hormel always tender", "hormel cure", "hormel pillow pak", "house foods", "incaparina", "interstate brands corp", "isomil", "kashi golean", "kashi tlc bar", "kc masterpiece", "keebler chocolate graham selects", "kellogg", "kellogg's", "kfc", "king vitaman", "kit kat", "kit kat big kat", "klondike", "krackel", "kraft", "kraft breakstone's", "kraft breakstone's free", "kraft cheez whiz", "kraft cheez whiz light", "kraft foods", "kraft free singles", "kraft mayo light mayonnaise", "kraft miracle whip free", "kraft velveeta", "kraft velveeta light", "kretschmer", "krusteaz", "kudos", "la moderna rikis cream crackers", "la ricura", "life", "lifeway", "lil crunchies", "lipil", "lipton brisk", "little caesars", "little debbie nutty bars", "luna bar nutz over chocolate", "m&m mars", "m&m's", "m&m's minis", "malt-o-meal", "maple pecan crunch", "mars", "mars snackfood us", "marshmallow mateys", "martha white foods", "martha white's", "mary's gone crackers", "mcchicken", "mcdonald's", "mcflurry", "mcgriddles", "mckee baking", "mcmuffin", "mead johnson", "mezzetta", "milky way", "milky way midnight", "minute maid", "minute maid lemonada", "mission foods mission", "mom's best", "monster", "mori-nu", "mother's", "mother's cinnamon oat crunch", "mother's cocoa bumpers", "mother's graham bumpers", "mother's peanut butter bumpers", "motts", "mounds", "mr. goodbar", "muffin tops", "muscle milk", "muscle milk light", "nabisco", "nabisco grahams crackers", "nabisco oreo crunchies", "nabisco ritz crackers", "nabisco snackwell's", "nachos supreme", "naked juice", "naked juice blue machine", "naked juice green machine", "naked juice mighty mango", "napa valley bistro", "natreon", "nature valley", "nature valley chewy trail mix", "nature valley sweet&salty nut", "nature's path", "naya", "nestea", "nestle", "nestle boost plus", "nestle crunch", "next step prosobee", "next step prosobee lipil", "nido kinder", "nutramigen", "nutramigen aa", "nutramigen puramino", "nutramigen toddler with lgg", "nutramigen with lgg", "nutri-grain", "o's", "oat blenders", "oat bran flakes", "oat cinnamon life", "oat life", "oatmeal squares", "ocean spray", "ocean spray cran cherry", "ocean spray cran grape", "ocean spray cran lemonade", "ocean spray cran pomegranate", "ocean spray cran raspberry", "ocean spray diet cran cherry", "odwalla", "odwalla original superfood", "oh henry!", "olive garden", "on the border", "open pit", "oreo", "oscar mayer", "ovaltine", "ovaltine classic malt", "pam", "papa john's", "payday", "pbm products", "pediasure", "pepperidge farm", "pepsi", "pepsico quaker", "perrier", "pillsbury", "pillsbury golden layer", "pillsbury grands", "pizza hut", "poland spring", "pop'ables", "popcorn chicken", "popeyes", "popsicle", "popsicle scribblers", "post", "post selects", "power bar", "powerade", "powerade zero", "powerade zero ion4", "pregestimil", "pregestimil 20 calories", "pregestimil 24 calories", "propel zero", "prosobee", "protect plus", "puramino toddler", "quaker", "quaker dipps", "quaker oats", "quaker/mother's", "quarter pounder", "raisin bran", "raisinets", "ralston", "ranch snack wrap", "ready crust", "real lemon", "real medleys", "reddi wip", "reese's", "reese's bites", "reese's fast break", "reese's nutrageous", "reese's pieces", "reesesticks", "rice krispies treats", "rolo", "rudi's gluten-free bakery", "sage valley", "salpora de arroz con azucar", "schar", "schiff tiger's milk bar", "sensitivity", "shake n bake original recipe", "shredded wheat", "shredded wheat n' bran", "silk", "similac", "similac advance", "similac alimentum", "similac expert care diarrhea", "similac for spit up", "similac for spit-up", "similac go and grow", "similac isomil soy", "similac neosure", "similac pm 60/40", "similac sensitive", "skittles", "skittles sours original", "skor", "slim-a-bear", "slim-fast optima", "slimfast", "smart balance light buttery spread", "smart balance omega plus light", "smart balance omega plus spread", "smart balance regular buttery spread", "smart beat smart squeeze", "smart beat super light", "smart soup", "smartpizza", "smucker's magic shell", "snapple", "snickers", "snickers cruncher", "snickers marathon", "snickers marathon multigrain crunch bar", "snickers munch", "south beach", "spam", "spam lite", "special dark", "splenda", "sprite", "starburst", "stove top", "subway", "subway club", "sun country", "sunchips", "sunkist", "super supreme", "swanson", "sweet baby ray's", "sweet crunch/quisp", "symphony", "t.g.i. friday's", "tabasco", "taco bell", "tasteeos", "tender", "terra chips", "the coca-cola company", "the works", "thomas", "tinkyada", "toblerone", "tony's", "tootie fruities", "tootsie roll", "tostitos", "tuong ot sriracha", "twix", "twizzlers", "twizzlers cherry bites", "twizzlers nibs cherry bits", "udi's", "ultimate chicken grill", "uncle ben's", "uncle bens", "uncle sam cereal", "unilever", "v8 splash", "v8 splash juice drinks", "v8 splash smoothies", "v8 v- fusion", "v8 v-fusion", "v8 v-fusion juices", "van's", "van's the perfect 10", "vitasoy", "vitasoy usa", "vitasoy usa azumaya", "vitasoy usa nasoya", "vitasoy usa organic nasoya", "vitasoy usa, nasoya", "vitasoy usa, organic nasoya", "waffle crisp", "wagyu", "weetabix", "weight control", "wend'ys", "wendy's", "whatchamacallit", "wheat-fuls", "wheatena", "whole hearts", "whopper", "wonder", "yogurt melts", "york", "york bites", "zespri sungold", "zevia", "zone perfect classic crunch bar"],
+  "unaccentedVietnamese": ["ai", "anh", "axit", "ba", "ban", "bang", "bao", "bay", "bia", "ca", "cam", "canh", "canxi", "cao", "caramen", "cay", "chai", "chanh", "chao", "chay", "chia", "chim", "cho", "chua", "chung", "con", "cong", "cu", "cua", "cung", "da", "dai", "di", "dinh", "do", "dong", "dung", "em", "enzym", "florua", "ga", "gai", "gan", "gia", "giai", "hai", "hay", "heo", "hoa", "hoang", "hon", "hong", "hun", "hy", "kali", "kem", "khai", "khan", "khi", "khoai", "khoanh", "khu", "khung", "kim", "kinh", "la", "lai", "lam", "lan", "lang", "lanh", "latinh", "lau", "leo", "linh", "liu", "lon", "ly", "ma", "mai", "me", "men", "minh", "mua", "na", "nai", "nam", "nang", "nga", "ngay", "ngon", "nha", "nhai", "nhanh", "nheo", "nho", "ninh", "non", "nui", "ong", "oxy", "pa", "panh", "pao", "pha", "phi", "pho", "phong", "qua", "quanh", "quay", "que", "quy", "ra", "rang", "rau", "ri", "ria", "riu", "rong", "sa", "sam", "sao", "sau", "sen", "sinh", "so", "song", "su", "sunfat", "sung", "ta", "tam", "tan", "tay", "te", "tham", "thanh", "thao", "thay", "theo", "thi", "thu", "tia", "tim", "tin", "tinh", "to", "trang", "tro", "trong", "trung", "tu", "vai", "vang", "vani", "ve", "vi", "voi", "vua", "xanh", "xay", "xe", "xen", "xi", "xoong"],
+  "retainedNames": ["a", "abiyuch", "adobo", "agutuk", "alaska", "alfredo", "ancho", "andes", "anise", "anjou", "apache", "ara", "arepa", "arizona", "armenia", "ascorbic", "aspartame", "ataulfo", "axit amin", "azuki", "b", "babassu", "badufsuki", "bagel", "balsamic", "barbera", "barfi", "bartlett", "beerwurst", "beluga", "benedict", "berliner", "bibb", "bibimbap", "bicarbonat", "bina", "biryani", "biscayne", "bison", "bizon", "black russian", "bloody mary", "bluefish", "bockwurst", "bollilo", "bologna", "borage", "bosc", "boston", "bouillabaisse", "bourgogne", "boysen", "brandy", "brandy alexander", "bratwurst", "braunschweiger", "brazil", "brick", "brie", "broad whitefish", "brosme", "brownie", "bunuelos", "burfi", "burgundy", "burrito", "butterfish", "butterscotch", "c", "cabernet franc", "cabernet sauvignon", "cacao", "cacciatore", "caesar", "caffein", "california", "calo", "calzone", "camembert", "canada", "cannellini", "canola", "cape cod", "cappuccino", "caraway", "carignane", "carob", "carrageen", "casaba", "caseinat", "casino", "catalina", "cavatappi", "cayenne", "ceviche", "chapati", "chardonnay", "cheddar", "chenin blanc", "chervil", "cheshire", "chilchen", "chile", "chili", "chili con carne", "chinook", "chipotle", "choice", "chokecherry", "cholesterol", "chop suey", "chorizo", "chow mein", "chowchow", "chum", "cisco", "claret", "clementine", "clorua", "cm", "coho", "cola", "colby", "colby jack", "cordon bleu", "cornish", "cos", "cotija", "couscous", "cream of tartar", "creole", "crimini", "crisphead", "crowder", "crème de menthe", "cuba", "cumin", "cupcake", "d", "daiquiri", "denver", "dha", "diglycerid", "divan", "divinity", "dulce de leche", "dungeness", "durum", "e", "edam", "eggnog", "einkorn", "el salvador", "emi-tsunomata", "empanada", "emu", "epazote", "eppaw", "fajita", "falafel", "farina", "farro", "feta", "firni", "flan", "florida", "fondant", "fonio", "fontina", "fordhook", "frankfurt", "fricassee", "fructose", "fudge", "fuji", "fuki", "fume blanc", "fuzzy navel", "g", "gala", "gamay", "gefilte", "gefiltefish", "gelatin", "gewurztraminer", "ghee", "gimlet", "gin", "gin fizz", "gjetost", "glucose", "glucoza", "glug", "gluten", "golden delicious", "gouda", "granny smith", "granola", "great northern", "green goddess", "greenland", "grenadine", "greyhound", "grigio", "gruyere", "guar", "guisada", "gumbo", "halavah", "harvard", "hass", "haupia", "hawaii", "hayacas", "hickory", "hohoysi", "honeycrisp", "hopi", "horchata", "hubbard", "huckleberry", "huevos rancheros", "hummus", "hungary", "hush puppies", "hydro", "iceberg", "idli", "inch", "ireland", "jagerbomb", "jalapeño", "jamaica", "jambalaya", "k", "kaiser", "kamikaze", "kanpyo", "kefir", "keikitos", "key", "khorasan", "kibby", "kielbasa", "kiev", "kiwano", "kiwi", "klamath", "kneel down", "komatsuna", "kosher", "koyadofu", "labrador", "lactoza", "ladoo", "lasagna", "lasagne", "latte", "lauric", "lebanon", "lecithin", "lemberger", "lesueur", "lima", "limburger", "ling", "lingcod", "lingonberry", "linoleic", "linolenic", "liverwurst", "lo mein", "logan", "lomi", "long island iced tea", "louisiana", "lox", "lulo", "lupin", "mai tai", "maitake", "mamey", "mammea", "manhattan", "manicotti", "manzanilla", "margarita", "marie", "marinara", "marsala", "marseille", "martini", "masa", "masa harina", "mashu", "matzo", "mayonnaise", "medjool", "melba", "menhaden", "merlot", "mesquite", "mg", "minestrone", "mint julep", "miso", "ml", "mm", "mocha", "mojito", "mole", "monterey", "monterey jack", "moscow mule", "moth", "mother's loaf", "mouse nuts", "mouvedre", "mozzarella", "muenster", "muffin", "muktuk", "muller thurgau", "muscadine", "muscat", "na uy", "naan", "nacho", "nachos", "nance", "natal", "natri", "natto", "navajo", "neufchatel", "new england", "new york", "new zealand", "nfsmi", "nigari", "nori", "o'brien", "oaxaca", "ocean pout", "ohelo", "old fashioned", "oleic", "olestra", "omega", "oogruk", "oopah", "opossum", "orange blossom", "orange roughy", "oregano", "oregon", "osso buco", "ounce", "paella", "pak choi", "pan de torta", "pan dulce", "paneer", "papad", "paprika", "paratha", "parmesan", "parmigiana", "pasilla", "pasteles", "pastelitos de guava", "pastrami", "patagonia", "pe tsai", "pecan", "pectin", "pepeao", "pepperoni", "pesto", "petite sirah", "phosphat", "phyllo", "picnic", "piki", "pilaf", "pili", "pimento", "pinot blanc", "pinot gris", "pinot noir", "pinto", "pioppini", "pita", "pizza", "piña colada", "poblano", "poi", "popover", "port de salut", "port du salut", "portabella", "prairie turnip", "praline", "pretzel", "propionat", "provolone", "puerto rico", "pumpernickel", "pupusas", "quesadilla salvadorena", "queso anejo", "queso asadero", "queso blanco", "queso chihuahua", "queso cotija", "queso seco", "quinoa", "radicchio", "ramen", "ranch", "rapini", "ravioli", "red delicious", "redeye", "rennin", "ricotta", "riesling", "rob roy", "rockefeller", "rocket", "roma", "romaine", "romano", "roquefort", "roti", "rowal", "royal red", "ruby red", "rum", "russet", "rusty nail", "sable", "saccharin", "sake", "sakwavikaviki", "salad", "salami", "salisbury", "salmonberry", "salsa", "salsa verde", "salsify", "saltine", "sangiovese", "santa fe", "sauvignon blanc", "savory", "savoy", "scallopini", "scotland", "scrapple", "screwdriver", "scup", "seabreeze", "seatrout", "select", "semillon", "semolina", "serenata", "serrano", "seven and seven", "sheefish", "shellie", "sherbet", "shortcake", "shoshone bannock", "singapore sling", "sisymbrium", "sitka", "sloppy joe", "smelt", "soba", "sockeye", "sofrito", "somen", "somiviki", "sorbet", "sorbitol", "spaghetti", "spelt", "spirulina", "sriracha", "steelhead", "steller", "sterol", "stroganoff", "strudel", "succotash", "sucralose", "sulfat", "surimi", "suriname", "sushi", "swisswurst", "syrah", "syria", "t", "taco", "taffy", "tahini", "tahiti", "tamale", "tamales", "tamari", "tart", "tartar", "tartare", "tartaric", "teff", "tempeh", "tendergreen", "tennis bread", "tequila", "tequila sunrise", "teriyaki", "tetrazzini", "thermidor", "thompson", "thousand island", "tilsit", "tipnuk", "tofu plus", "tom collins", "tomatillo", "tommy atkins", "tonic", "tortellini", "tortilla", "tostada", "trans", "trifle", "triticale", "trolley", "truffle", "tteokbokki", "tunughnak", "turbinado", "ucuuba", "urad", "usa", "usda", "valencia", "virginia", "vitamin", "vodka", "wakame", "walleye", "wapiti", "wasabi", "wellington", "whelk", "whey", "whiskey", "whiskey sour", "whisky", "white russian", "whitefish", "whiting", "wocas", "xitrat", "yachtwurst", "yane", "yautia", "yokan", "zinfandel", "zwieback", "×", "à la king", "ô long"],
+  "brands": ["100 grand", "3 musketeers", "3 musketeers truffle crisp", "5th avenue", "abbott", "abbott nutrition", "advantage", "after eight", "alimentum advance", "almond joy", "alpen", "alpha-bits", "amber", "amp", "ancient harvest", "andrea's", "apple zings", "applebee's", "aquafina", "arby's", "archway home style cookies", "arizona", "b.l.t.", "baby mum mum", "baby ruth", "balance", "banana nut crunch", "banquet", "barbara's puffins", "benecol light spread", "berry colossal crunch", "betty crocker fruit roll ups", "big breakfast", "big daddy's ls", "big mac", "bimbo bakeries usa panque casero", "bit-o'-honey", "blueberry mini spooners", "blueberry morning", "bolthouse farms", "bolthouse farms berry boost", "bolthouse farms daily greens", "bolthouse farms green goodness", "breyers", "brownberry", "bud light", "budweiser", "budweiser select", "bull's-eye", "burger king", "burrito supreme", "butterfinger", "butterfinger crisp", "calistoga", "campbell's", "campbell's chunky", "canola harvest soft spread", "cap'n crunch", "cap'n crunch's halloween crunch", "cap'n crunch's oops! all berries", "cap'n crunch's peanut butter crunch", "caramel nut rush", "caramello", "carrabba's italian grill", "cha! by texas pete", "cheerios", "chick-fil-a", "chick-n-strips", "chicken mcnuggets", "chobani", "chocolate marshmallow mateys", "chosen roaster", "christmas crunch", "chunky", "cinnamon toasters", "classic double", "classic single", "classico", "clif bar", "clif z bar", "coca-cola", "coco-roos", "cocoa dyno-bites", "cocoa pebbles", "cocoavia", "colossal crunch", "combos", "concord", "continental mills", "corn biscuits", "corn bursts", "corn flakes", "cornnuts", "cracker barrel", "cranberry almond crunch", "cream of wheat", "creamsicle", "crisp rice", "crispy hexagons", "crispy rice", "croissan'wich", "crunchberries", "crunchmaster multi-grain crisps", "crunchy bran", "crystal geyser", "cytosport", "dannon", "dannon oikos", "dasani", "dave's hot 'n juicy", "de boles", "denny's", "digiorno", "dinosaur eggs", "domino's", "double crunch shrimp", "double quarter pounder", "double stack", "double whopper", "dove", "dr pepper", "earths best", "eas", "egg mcmuffin", "enfacare", "enfagrow", "enfagrow premium", "enfagrow soy", "enfamil", "enfamil ar", "enfamil enspire", "enfamil for supplementing", "enfamil gentlease", "enfamil infant", "enfamil lipil next step", "enfamil premature", "enfamil premature 30 calories", "enfamil premature high protein 24 calories", "enfamil premium lipil", "enfamil prosobee", "enfamil reguline", "enova", "enspire", "ensure plus", "equal", "evian", "explosive pizza", "extravaganzza feast", "familia", "farley", "farley candy", "farley fruit snacks", "fiber 7", "filet-o-fish", "flax plus", "french vanilla cafe", "frito's", "fritolay", "frosted flakes", "frosted mini spooners", "frosty", "fruit splashers", "fruity dyno-bites", "fruity pebbles", "fudgsicle", "fuze", "gamesa sabrosas", "gatorade", "gatorade g performance o 2", "gatorade g2", "general mills", "gentle", "gentlease", "george weston bakeries", "gerber", "gerber 2nd foods", "gerber 3rd foods", "gerber good start gentle", "gerber good start soy", "gerber graduate fruit strips", "gerber graduates lil biscuits", "gerber graduates puffs", "gerber single grain", "gerolsteiner", "gerolsteiner brunnen gmbh & co. kg", "glaceau vitamin water revive fruit punch", "glutino", "golden crisp", "golden maple", "golden puffs", "goldfish", "goobers", "good start", "good start 2 gentle plus", "good start 2 protect plus", "good start 2 soy", "good start essentials soy", "good start protect plus", "good start soy", "good start supreme", "goya crackers", "graduates", "grape-nuts", "great grains", "hain celestial group", "harvest cheddar", "health valley", "healthy choice", "heath bites", "heinz home style", "heinz weight watcher", "hershey", "hershey's", "hershey's almond joy bites", "hershey's golden almond solitaires", "hershey's pot of gold", "hersheys", "hi-c flashin' fruit punch", "honey bunches of oats", "honey buzzers", "honey graham oh!s", "honey graham squares", "honey nut scooters", "honey nut shredded wheat", "honey nut toasty o's", "honeycomb", "hormel", "hormel always tender", "hormel cure", "hormel pillow pak", "hot pockets", "hot pockets croissant pockets", "house foods", "hungry man", "incaparina", "interstate brands corp", "isomil", "jimmy dean", "kashi golean", "kashi tlc bar", "kc masterpiece", "keebler chocolate graham selects", "kellogg", "kellogg's", "kfc", "king vitaman", "kit kat", "kit kat big kat", "klondike", "krackel", "kraft", "kraft breakstone's", "kraft breakstone's free", "kraft cheez whiz", "kraft cheez whiz light", "kraft foods", "kraft free singles", "kraft mayo light mayonnaise", "kraft miracle whip free", "kraft velveeta", "kraft velveeta light", "kretschmer", "krusteaz", "kudos", "la moderna rikis cream crackers", "la ricura", "lean pockets", "life", "lifeway", "lil crunchies", "lipil", "lipton brisk", "little caesars", "little debbie nutty bars", "luna bar nutz over chocolate", "m&m mars", "m&m's", "m&m's minis", "malt-o-meal", "maple pecan crunch", "mars", "mars snackfood us", "marshmallow mateys", "martha white foods", "martha white's", "mary's gone crackers", "mcchicken", "mcdonald's", "mcflurry", "mcgriddles", "mckee baking", "mcmuffin", "mead johnson", "mezzetta", "milky way", "milky way midnight", "minute maid", "minute maid lemonada", "mission foods mission", "mom's best", "monster", "mori-nu", "mother's", "mother's cinnamon oat crunch", "mother's cocoa bumpers", "mother's graham bumpers", "mother's peanut butter bumpers", "motts", "mounds", "mr. goodbar", "muffin tops", "muscle milk", "muscle milk light", "nabisco", "nabisco grahams crackers", "nabisco oreo crunchies", "nabisco ritz crackers", "nabisco snackwell's", "nachos supreme", "naked juice", "naked juice blue machine", "naked juice green machine", "naked juice mighty mango", "napa valley bistro", "natreon", "nature valley", "nature valley chewy trail mix", "nature valley sweet&salty nut", "nature's path", "naya", "nestea", "nestle", "nestle boost plus", "nestle crunch", "next step prosobee", "next step prosobee lipil", "nido kinder", "nutramigen", "nutramigen aa", "nutramigen puramino", "nutramigen toddler with lgg", "nutramigen with lgg", "nutri-grain", "o's", "oat blenders", "oat bran flakes", "oat cinnamon life", "oat life", "oatmeal squares", "ocean spray", "ocean spray cran cherry", "ocean spray cran grape", "ocean spray cran lemonade", "ocean spray cran pomegranate", "ocean spray cran raspberry", "ocean spray diet cran cherry", "odwalla", "odwalla original superfood", "oh henry!", "olive garden", "on the border", "open pit", "oreo", "oscar mayer", "ovaltine", "ovaltine classic malt", "pam", "papa john's", "payday", "pbm products", "pediasure", "pepperidge farm", "pepsi", "pepsico quaker", "perrier", "pillsbury", "pillsbury golden layer", "pillsbury grands", "pizza hut", "planters", "poland spring", "pop'ables", "popcorn chicken", "popeyes", "popsicle", "popsicle scribblers", "post", "post selects", "power bar", "powerade", "powerade zero", "powerade zero ion4", "pregestimil", "pregestimil 20 calories", "pregestimil 24 calories", "propel zero", "prosobee", "protect plus", "puramino toddler", "quaker", "quaker dipps", "quaker oats", "quaker/mother's", "quarter pounder", "raisin bran", "raisinets", "ralston", "ranch snack wrap", "ready crust", "real lemon", "real medleys", "reddi wip", "reese's", "reese's bites", "reese's fast break", "reese's nutrageous", "reese's pieces", "reesesticks", "rice krispies treats", "rice-a-roni", "rolo", "rudi's gluten-free bakery", "sage valley", "salpora de arroz con azucar", "schar", "schiff tiger's milk bar", "sensitivity", "shake n bake original recipe", "shredded wheat", "shredded wheat n' bran", "silk", "similac", "similac advance", "similac alimentum", "similac expert care diarrhea", "similac for spit up", "similac for spit-up", "similac go and grow", "similac isomil soy", "similac neosure", "similac pm 60/40", "similac sensitive", "skittles", "skittles sours original", "skor", "slim-a-bear", "slim-fast optima", "slimfast", "smart balance light buttery spread", "smart balance omega plus light", "smart balance omega plus spread", "smart balance regular buttery spread", "smart beat smart squeeze", "smart beat super light", "smart soup", "smartpizza", "smucker's magic shell", "snapple", "snickers", "snickers cruncher", "snickers marathon", "snickers marathon multigrain crunch bar", "snickers munch", "south beach", "spam", "spam lite", "special dark", "splenda", "sprite", "starburst", "stove top", "subway", "subway club", "sun country", "sunchips", "sunkist", "super supreme", "swanson", "sweet baby ray's", "sweet crunch/quisp", "symphony", "t.g.i. friday's", "tabasco", "taco bell", "tasteeos", "tender", "terra chips", "the coca-cola company", "the works", "thomas", "tinkyada", "toblerone", "tony's", "tootie fruities", "tootsie roll", "tostitos", "tuong ot sriracha", "twix", "twizzlers", "twizzlers cherry bites", "twizzlers nibs cherry bits", "udi's", "ultimate chicken grill", "uncle ben's", "uncle bens", "uncle sam cereal", "unilever", "v8 splash", "v8 splash juice drinks", "v8 splash smoothies", "v8 v- fusion", "v8 v-fusion", "v8 v-fusion juices", "van's", "van's the perfect 10", "vitasoy", "vitasoy usa", "vitasoy usa azumaya", "vitasoy usa nasoya", "vitasoy usa organic nasoya", "vitasoy usa, nasoya", "vitasoy usa, organic nasoya", "waffle crisp", "wagyu", "weetabix", "weight control", "wend'ys", "wendy's", "whatchamacallit", "wheat-fuls", "wheatena", "whole hearts", "whopper", "wonder", "yogurt melts", "york", "york bites", "zespri sungold", "zevia", "zone perfect classic crunch bar"],
   "terms": {
     "bread, pita": "bánh mì dẹt pita",
     "beverages, fruit punch drink": "đồ uống pha vị trái cây hỗn hợp",
@@ -1853,6 +1853,1222 @@
     "young pods with seeds": "quả non còn hạt"
   },
   "overrides": {
+    "usda_168061": {
+      "nameEn": "Acorn stew (Apache)",
+      "nameVi": "Món hầm hạt sồi kiểu Apache"
+    },
+    "usda_168992": {
+      "nameEn": "Agave, cooked (Southwest)",
+      "nameVi": "Cây thùa nấu chín kiểu Tây Nam Hoa Kỳ"
+    },
+    "usda_168993": {
+      "nameEn": "Agave, dried (Southwest)",
+      "nameVi": "Cây thùa phơi khô kiểu Tây Nam Hoa Kỳ"
+    },
+    "usda_169814": {
+      "nameEn": "Agave, raw (Southwest)",
+      "nameVi": "Cây thùa sống kiểu Tây Nam Hoa Kỳ"
+    },
+    "usda_169823": {
+      "nameEn": "Agutuk, fish with shortening (Alaskan ice cream) (Alaska Native)",
+      "nameVi": "Kem Agutuk của người bản địa Alaska, làm từ cá và mỡ thực vật"
+    },
+    "usda_168976": {
+      "nameEn": "Agutuk, fish/berry with seal oil (Alaskan ice cream) (Alaska Native)",
+      "nameVi": "Kem Agutuk của người bản địa Alaska, làm từ cá và quả mọng với dầu hải cẩu"
+    },
+    "usda_168977": {
+      "nameEn": "Agutuk, meat-caribou (Alaskan ice cream) (Alaska Native)",
+      "nameVi": "Kem Agutuk của người bản địa Alaska, làm từ thịt tuần lộc"
+    },
+    "usda_168978": {
+      "nameEn": "Ascidians (tunughnak) (Alaska Native)",
+      "nameVi": "Hải tiêu tunughnak của người bản địa Alaska"
+    },
+    "usda_169794": {
+      "nameEn": "Bear, polar, meat, raw (Alaska Native)",
+      "nameVi": "Thịt gấu trắng Bắc Cực sống, theo cách dùng của người bản địa Alaska"
+    },
+    "usda_169830": {
+      "nameEn": "Bread, blue corn, somiviki (Hopi)",
+      "nameVi": "Bánh somiviki từ bắp xanh kiểu Hopi"
+    },
+    "usda_167633": {
+      "nameEn": "Bread, kneel down (Navajo)",
+      "nameVi": "Bánh bắp nướng kiểu kneel down của người Navajo"
+    },
+    "usda_167651": {
+      "nameEn": "Buffalo, free range, top round steak, cooked (Shoshone Bannock)",
+      "nameVi": "Bít tết nạc đùi trong của bò bison thả rông, nấu chín kiểu Shoshone Bannock"
+    },
+    "usda_169800": {
+      "nameEn": "Caribou, bone marrow, raw (Alaska Native)",
+      "nameVi": "Tủy xương tuần lộc sống, theo cách dùng của người bản địa Alaska"
+    },
+    "usda_169801": {
+      "nameEn": "Caribou, eye, raw (Alaska Native)",
+      "nameVi": "Mắt tuần lộc sống, theo cách dùng của người bản địa Alaska"
+    },
+    "usda_168050": {
+      "nameEn": "Caribou, hind quarter meat, raw (Alaska Native)",
+      "nameVi": "Thịt phần thân sau của tuần lộc, sống, theo cách dùng của người bản địa Alaska"
+    },
+    "usda_169822": {
+      "nameEn": "Caribou, hind quarter, meat, cooked (Alaska Native)",
+      "nameVi": "Thịt phần thân sau của tuần lộc, nấu chín kiểu bản địa Alaska"
+    },
+    "usda_167644": {
+      "nameEn": "Caribou, rump meat, half dried (Alaska Native)",
+      "nameVi": "Thịt mông tuần lộc phơi bán khô kiểu bản địa Alaska"
+    },
+    "usda_168049": {
+      "nameEn": "Caribou, shoulder meat, dried (Alaska Native)",
+      "nameVi": "Thịt vai tuần lộc phơi khô kiểu bản địa Alaska"
+    },
+    "usda_168994": {
+      "nameEn": "Cattail, Narrow Leaf Shoots (Northern Plains Indians)",
+      "nameVi": "Chồi cỏ nến lá hẹp, theo cách dùng của người bản địa vùng Đồng bằng Bắc Mỹ"
+    },
+    "usda_167630": {
+      "nameEn": "Chilchen (Red Berry Beverage) (Navajo)",
+      "nameVi": "Nước quả mọng đỏ Chilchen kiểu Navajo"
+    },
+    "usda_168986": {
+      "nameEn": "Chiton, leathery, gumboots (Alaska Native)",
+      "nameVi": "Động vật thân mềm song kinh da dai, theo cách dùng của người bản địa Alaska"
+    },
+    "usda_168999": {
+      "nameEn": "Chokecherries, raw, pitted (Northern Plains Indians)",
+      "nameVi": "Quả anh đào dại chát, sống, bỏ hạt, theo cách dùng của người bản địa vùng Đồng bằng Bắc Mỹ"
+    },
+    "usda_168058": {
+      "nameEn": "Chokecherries, raw, pitted (Shoshone Bannock)",
+      "nameVi": "Quả anh đào dại chát, sống, bỏ hạt, theo cách dùng của người Shoshone Bannock"
+    },
+    "usda_169802": {
+      "nameEn": "Cloudberries, raw (Alaska Native)",
+      "nameVi": "Quả mâm xôi vàng vùng lạnh, sống, theo cách dùng của người bản địa Alaska"
+    },
+    "usda_169803": {
+      "nameEn": "Cockles, raw (Alaska Native)",
+      "nameVi": "Sò tim sống, theo cách dùng của người bản địa Alaska"
+    },
+    "usda_167631": {
+      "nameEn": "Corn, dried (Navajo)",
+      "nameVi": "Bắp phơi khô kiểu Navajo"
+    },
+    "usda_167653": {
+      "nameEn": "Corn, dried, yellow (Northern Plains Indians)",
+      "nameVi": "Bắp vàng phơi khô kiểu bản địa vùng Đồng bằng Bắc Mỹ"
+    },
+    "usda_168037": {
+      "nameEn": "Corn, white, steamed (Navajo)",
+      "nameVi": "Bắp trắng hấp kiểu Navajo"
+    },
+    "usda_167656": {
+      "nameEn": "Corned beef and potatoes in tortilla (Apache)",
+      "nameVi": "Bánh tortilla kẹp bò muối và khoai tây kiểu Apache"
+    },
+    "usda_167628": {
+      "nameEn": "Cornmeal, blue (Navajo)",
+      "nameVi": "Bột bắp xanh kiểu Navajo"
+    },
+    "usda_168038": {
+      "nameEn": "Cornmeal, white (Navajo)",
+      "nameVi": "Bột bắp trắng kiểu Navajo"
+    },
+    "usda_168039": {
+      "nameEn": "Cornmeal, yellow (Navajo)",
+      "nameVi": "Bột bắp vàng kiểu Navajo"
+    },
+    "usda_169804": {
+      "nameEn": "Cranberries, wild, bush, raw (Alaska Native)",
+      "nameVi": "Nam việt quất dại mọc bụi, sống, theo cách dùng của người bản địa Alaska"
+    },
+    "usda_169805": {
+      "nameEn": "Cranberry, low bush or lingenberry, raw (Alaska Native)",
+      "nameVi": "Nam việt quất bụi thấp lingonberry, sống, theo cách dùng của người bản địa Alaska"
+    },
+    "usda_167622": {
+      "nameEn": "Deer (venison), sitka, raw (Alaska Native)",
+      "nameVi": "Thịt hươu đuôi đen Sitka sống, theo cách dùng của người bản địa Alaska"
+    },
+    "usda_167617": {
+      "nameEn": "Duck, scoter, white-winged, meat (Alaska Native)",
+      "nameVi": "Thịt vịt biển cánh trắng, theo cách dùng của người bản địa Alaska"
+    },
+    "usda_168055": {
+      "nameEn": "Elk, free range, ground, cooked patties (Shoshone Bannock)",
+      "nameVi": "Thịt hươu wapiti thả rông xay ép miếng, nấu chín kiểu Shoshone Bannock"
+    },
+    "usda_168057": {
+      "nameEn": "Elk, free range, roast, eye of round, cooked (Shoshone Bannock)",
+      "nameVi": "Thịt lõi nạc đùi hươu wapiti thả rông, quay chín kiểu Shoshone Bannock"
+    },
+    "usda_168988": {
+      "nameEn": "Fireweed, young leaves, raw (Alaska Native)",
+      "nameVi": "Lá non cây liễu thảo, sống, theo cách dùng của người bản địa Alaska"
+    },
+    "usda_169798": {
+      "nameEn": "Fish, blackfish, whole (Alaska Native)",
+      "nameVi": "Cá đen Alaska nguyên con, theo cách dùng của người bản địa Alaska"
+    },
+    "usda_168987": {
+      "nameEn": "Fish, devilfish, meat (Alaska Native)",
+      "nameVi": "Thịt bạch tuộc, theo cách dùng của người bản địa Alaska"
+    },
+    "usda_168989": {
+      "nameEn": "Fish, herring eggs on giant kelp, Pacific (Alaska Native)",
+      "nameVi": "Trứng cá trích Thái Bình Dương trên tảo bẹ khổng lồ, kiểu bản địa Alaska"
+    },
+    "usda_168990": {
+      "nameEn": "Fish, herring eggs, Pacific, dry (Alaska Native)",
+      "nameVi": "Trứng cá trích Thái Bình Dương phơi khô, kiểu bản địa Alaska"
+    },
+    "usda_169806": {
+      "nameEn": "Fish, herring eggs, Pacific, plain (Alaska Native)",
+      "nameVi": "Trứng cá trích Thái Bình Dương nguyên vị, kiểu bản địa Alaska"
+    },
+    "usda_169807": {
+      "nameEn": "Fish, herring, Pacific, flesh, air-dried, packed in oil (Alaska Native)",
+      "nameVi": "Thịt cá trích Thái Bình Dương hong khô rồi ngâm dầu, kiểu bản địa Alaska"
+    },
+    "usda_167639": {
+      "nameEn": "Fish, salmon, coho (silver), raw (Alaska Native)",
+      "nameVi": "Cá hồi bạc coho sống, theo cách dùng của người bản địa Alaska"
+    },
+    "usda_167615": {
+      "nameEn": "Fish, salmon, king, chinook, smoked, brined (Alaska Native)",
+      "nameVi": "Cá hồi vua chinook ngâm muối và xông khói kiểu bản địa Alaska"
+    },
+    "usda_167642": {
+      "nameEn": "Fish, salmon, red, canned, bones removed (Alaska Native)",
+      "nameVi": "Cá hồi đỏ đóng hộp, bỏ xương, kiểu bản địa Alaska"
+    },
+    "usda_168023": {
+      "nameEn": "Fish, salmon, tipnuk, fermented (Alaska Native)",
+      "nameVi": "Cá hồi lên men tipnuk kiểu bản địa Alaska"
+    },
+    "usda_167648": {
+      "nameEn": "Fish, sheefish, raw (Alaska Native)",
+      "nameVi": "Cá sheefish sống, theo cách dùng của người bản địa Alaska"
+    },
+    "usda_168034": {
+      "nameEn": "Fish, whitefish, broad, head, eyes, cheeks and soft bones (Alaska Native)",
+      "nameVi": "Đầu, mắt, má và xương mềm của cá thịt trắng broad whitefish, theo cách dùng của người bản địa Alaska"
+    },
+    "usda_167626": {
+      "nameEn": "Fish, whitefish, broad, liver (Alaska Native)",
+      "nameVi": "Gan cá thịt trắng broad whitefish, theo cách dùng của người bản địa Alaska"
+    },
+    "usda_167655": {
+      "nameEn": "Frybread, made with lard (Apache)",
+      "nameVi": "Bánh bột mì chiên bằng mỡ heo kiểu Apache"
+    },
+    "usda_167635": {
+      "nameEn": "Frybread, made with lard (Navajo)",
+      "nameVi": "Bánh bột mì chiên bằng mỡ heo kiểu Navajo"
+    },
+    "usda_169827": {
+      "nameEn": "Hazelnuts, beaked (Northern Plains Indians)",
+      "nameVi": "Hạt phỉ mỏ nhọn, theo cách dùng của người bản địa vùng Đồng bằng Bắc Mỹ"
+    },
+    "usda_169808": {
+      "nameEn": "Huckleberries, raw (Alaska Native)",
+      "nameVi": "Quả huckleberry sống, theo cách dùng của người bản địa Alaska"
+    },
+    "usda_169815": {
+      "nameEn": "Lambsquarters, steamed (Northern Plains Indians)",
+      "nameVi": "Rau cải dại chân ngỗng hấp kiểu bản địa vùng Đồng bằng Bắc Mỹ"
+    },
+    "usda_167608": {
+      "nameEn": "Mashu roots, raw (Alaska Native)",
+      "nameVi": "Rễ Mashu sống, theo cách dùng của người Navajo"
+    },
+    "usda_167629": {
+      "nameEn": "Melon, banana (Navajo)",
+      "nameVi": "Dưa dạng quả chuối kiểu Navajo"
+    },
+    "usda_168017": {
+      "nameEn": "Mouse nuts, roots (Alaska Native)",
+      "nameVi": "Rễ cây mouse nuts, theo cách dùng của người bản địa Alaska"
+    },
+    "usda_168018": {
+      "nameEn": "Mouse nuts, seedlings (Alaska Native)",
+      "nameVi": "Mầm cây mouse nuts, theo cách dùng của người bản địa Alaska"
+    },
+    "usda_167627": {
+      "nameEn": "Mush, blue corn with ash (Navajo)",
+      "nameVi": "Cháo bắp xanh nấu với tro kiểu Navajo"
+    },
+    "usda_167634": {
+      "nameEn": "Mutton, cooked, roasted (Navajo)",
+      "nameVi": "Thịt cừu quay chín kiểu Navajo"
+    },
+    "usda_167611": {
+      "nameEn": "Oil, bearded seal (Oogruk) (Alaska Native)",
+      "nameVi": "Dầu hải cẩu râu Oogruk kiểu bản địa Alaska"
+    },
+    "usda_167641": {
+      "nameEn": "Oil, spotted seal (Alaska Native)",
+      "nameVi": "Dầu hải cẩu đốm kiểu bản địa Alaska"
+    },
+    "usda_167612": {
+      "nameEn": "Oopah (tunicate), whole animal (Alaska Native)",
+      "nameVi": "Hải tiêu Oopah nguyên con, theo cách dùng của người bản địa Alaska"
+    },
+    "usda_167613": {
+      "nameEn": "Owl, horned, flesh, raw (Alaska Native)",
+      "nameVi": "Thịt cú sừng sống, theo cách dùng của người bản địa Alaska"
+    },
+    "usda_169004": {
+      "nameEn": "Piki bread, made from blue cornmeal (Hopi)",
+      "nameVi": "Bánh mỏng piki từ bột bắp xanh kiểu Hopi"
+    },
+    "usda_169821": {
+      "nameEn": "Pinon Nuts, roasted (Navajo)",
+      "nameVi": "Hạt thông piñon rang kiểu Navajo"
+    },
+    "usda_168996": {
+      "nameEn": "Prairie Turnips, boiled (Northern Plains Indians)",
+      "nameVi": "Củ prairie turnip luộc, kiểu bản địa vùng Đồng bằng Bắc Mỹ"
+    },
+    "usda_169818": {
+      "nameEn": "Prairie Turnips, raw (Northern Plains Indians)",
+      "nameVi": "Củ prairie turnip sống, theo cách dùng của người bản địa vùng Đồng bằng Bắc Mỹ"
+    },
+    "usda_169817": {
+      "nameEn": "Prickly pears, broiled (Northern Plains Indians)",
+      "nameVi": "Quả xương rồng lê gai nướng lửa trên kiểu bản địa vùng Đồng bằng Bắc Mỹ"
+    },
+    "usda_168998": {
+      "nameEn": "Rose Hips, wild (Northern Plains Indians)",
+      "nameVi": "Quả tầm xuân dại, theo cách dùng của người bản địa vùng Đồng bằng Bắc Mỹ"
+    },
+    "usda_169813": {
+      "nameEn": "Salmon, red (sockeye), filets with skin, smoked (Alaska Native)",
+      "nameVi": "Phi lê cá hồi đỏ sockeye còn da, xông khói kiểu bản địa Alaska"
+    },
+    "usda_168048": {
+      "nameEn": "Salmonberries, raw (Alaska Native)",
+      "nameVi": "Quả salmonberry sống, theo cách dùng của người bản địa Alaska"
+    },
+    "usda_167618": {
+      "nameEn": "Sea cucumber, yane (Alaska Native)",
+      "nameVi": "Hải sâm yane, theo cách dùng của người bản địa Alaska"
+    },
+    "usda_168053": {
+      "nameEn": "Seal, bearded (Oogruk), meat, low quadrant, raw (Alaska Native)",
+      "nameVi": "Thịt phần dưới của hải cẩu râu Oogruk, sống, theo cách dùng của người bản địa Alaska"
+    },
+    "usda_167650": {
+      "nameEn": "Seal, bearded (Oogruk), meat, partially dried (Alaska Native)",
+      "nameVi": "Thịt hải cẩu râu Oogruk phơi bán khô kiểu bản địa Alaska"
+    },
+    "usda_168026": {
+      "nameEn": "Seal, ringed, liver (Alaska Native)",
+      "nameVi": "Gan hải cẩu đeo vòng, theo cách dùng của người bản địa Alaska"
+    },
+    "usda_168025": {
+      "nameEn": "Seal, ringed, meat (Alaska Native)",
+      "nameVi": "Thịt hải cẩu đeo vòng, theo cách dùng của người bản địa Alaska"
+    },
+    "usda_168028": {
+      "nameEn": "Sourdock, young leaves (Alaska Native)",
+      "nameVi": "Lá non cây chút chít chua, theo cách dùng của người bản địa Alaska"
+    },
+    "usda_167632": {
+      "nameEn": "Squash, Indian, cooked, boiled (Navajo)",
+      "nameVi": "Bí bản địa luộc kiểu Navajo"
+    },
+    "usda_168040": {
+      "nameEn": "Squash, Indian, raw (Navajo)",
+      "nameVi": "Bí bản địa sống, theo cách dùng của người Navajo"
+    },
+    "usda_168060": {
+      "nameEn": "Steelhead trout, boiled, canned (Alaska Native)",
+      "nameVi": "Cá hồi vân di cư steelhead, luộc và đóng hộp kiểu bản địa Alaska"
+    },
+    "usda_168059": {
+      "nameEn": "Steelhead trout, dried, flesh (Shoshone Bannock)",
+      "nameVi": "Thịt cá hồi vân di cư steelhead phơi khô kiểu Shoshone Bannock"
+    },
+    "usda_168042": {
+      "nameEn": "Stew, dumpling with mutton (Navajo)",
+      "nameVi": "Thịt cừu hầm bánh bột kiểu Navajo"
+    },
+    "usda_168043": {
+      "nameEn": "Stew, hominy with mutton (Navajo)",
+      "nameVi": "Thịt cừu hầm bắp đã bóc vỏ kiềm kiểu Navajo"
+    },
+    "usda_168044": {
+      "nameEn": "Stew, mutton, corn, squash (Navajo)",
+      "nameVi": "Thịt cừu hầm bắp và bí kiểu Navajo"
+    },
+    "usda_169006": {
+      "nameEn": "Stew, pinto bean and hominy, badufsuki (Hopi)",
+      "nameVi": "Món hầm badufsuki từ đậu pinto và bắp đã bóc vỏ kiềm kiểu Hopi"
+    },
+    "usda_167637": {
+      "nameEn": "Stew, steamed corn (Navajo)",
+      "nameVi": "Món hầm bắp hấp kiểu Navajo"
+    },
+    "usda_168984": {
+      "nameEn": "Stew/soup, caribou (Alaska Native)",
+      "nameVi": "Canh hoặc món hầm thịt tuần lộc kiểu bản địa Alaska"
+    },
+    "usda_169819": {
+      "nameEn": "Stinging Nettles, blanched (Northern Plains Indians)",
+      "nameVi": "Rau tầm ma chần kiểu bản địa vùng Đồng bằng Bắc Mỹ"
+    },
+    "usda_167636": {
+      "nameEn": "Tamales (Navajo)",
+      "nameVi": "Bánh tamales kiểu Navajo"
+    },
+    "usda_169007": {
+      "nameEn": "Tamales, masa and pork filling (Hopi)",
+      "nameVi": "Bánh tamales bột bắp nhân thịt heo kiểu Hopi"
+    },
+    "usda_169828": {
+      "nameEn": "Tea, herbal, brewed, Hohoysi (Hopi)",
+      "nameVi": "Trà thảo mộc Hohoysi pha sẵn kiểu Hopi"
+    },
+    "usda_167620": {
+      "nameEn": "Tea, tundra, herb and laborador combination (Alaska Native)",
+      "nameVi": "Trà pha từ thảo mộc vùng lãnh nguyên và cây trà Labrador kiểu bản địa Alaska"
+    },
+    "usda_169811": {
+      "nameEn": "Tennis Bread, plain (Apache)",
+      "nameVi": "Bánh mì Tennis Bread nguyên vị kiểu Apache"
+    },
+    "usda_169829": {
+      "nameEn": "Tortilla, blue corn, Sakwavikaviki (Hopi)",
+      "nameVi": "Bánh tortilla bắp xanh Sakwavikaviki kiểu Hopi"
+    },
+    "usda_168041": {
+      "nameEn": "Tortilla, includes plain and from mutton sandwich (Navajo)",
+      "nameVi": "Bánh tortilla kiểu Navajo, gồm bánh không nhân và vỏ bánh kẹp thịt cừu"
+    },
+    "usda_168030": {
+      "nameEn": "Walrus, meat and subcutaneous fat raw (Alaska Native)",
+      "nameVi": "Thịt và mỡ dưới da hải mã sống, theo cách dùng của người bản địa Alaska"
+    },
+    "usda_169796": {
+      "nameEn": "Whale, beluga, eyes (Alaska Native)",
+      "nameVi": "Mắt cá voi trắng beluga, theo cách dùng của người bản địa Alaska"
+    },
+    "usda_168979": {
+      "nameEn": "Whale, beluga, flipper, raw (Alaska Native)",
+      "nameVi": "Vây bơi cá voi trắng beluga sống, theo cách dùng của người bản địa Alaska"
+    },
+    "usda_167624": {
+      "nameEn": "Whale, bowhead, skin and subcutaneous fat (muktuk) (Alaska Native)",
+      "nameVi": "Da và mỡ dưới da cá voi đầu cong (muktuk), theo cách dùng của người bản địa Alaska"
+    },
+    "usda_167623": {
+      "nameEn": "Whale, bowhead, subcutaneous fat (blubber) (Alaska Native)",
+      "nameVi": "Mỡ dưới da cá voi đầu cong, theo cách dùng của người bản địa Alaska"
+    },
+    "usda_168035": {
+      "nameEn": "Willow, leaves in oil (Alaska Native)",
+      "nameVi": "Lá liễu ngâm dầu kiểu bản địa Alaska"
+    },
+    "usda_168036": {
+      "nameEn": "Willow, young leaves, chopped (Alaska Native)",
+      "nameVi": "Lá liễu non thái nhỏ kiểu bản địa Alaska"
+    },
+    "usda_169826": {
+      "nameEn": "Wocas, dried seeds, Oregon, yellow pond lily (Klamath)",
+      "nameVi": "Hạt súng vàng Oregon Wocas phơi khô kiểu Klamath"
+    },
+    "usda_169005": {
+      "nameEn": "Wocas, tuber, cooked, Oregon, yellow pond lily (Klamath)",
+      "nameVi": "Củ súng vàng Oregon Wocas nấu chín kiểu Klamath"
+    },
+    "usda_169783": {
+      "nameEn": "BANQUET, Salisbury Steak With Gravy, family size, frozen, unprepared",
+      "nameVi": "Bít tết bò xay kiểu Salisbury BANQUET với xốt thịt, phần gia đình, đông lạnh, chưa hâm"
+    },
+    "usda_172090": {
+      "nameEn": "Beef macaroni with tomato sauce, frozen entree, reduced fat",
+      "nameVi": "Mì ống với bò và xốt cà chua, món đông lạnh giảm béo"
+    },
+    "usda_172093": {
+      "nameEn": "Beef Pot Pie, frozen entree, prepared",
+      "nameVi": "Bánh nướng nhân bò đông lạnh, đã làm nóng"
+    },
+    "usda_173330": {
+      "nameEn": "Beef stew, canned entree",
+      "nameVi": "Bò hầm đóng hộp"
+    },
+    "usda_173332": {
+      "nameEn": "Beef, corned beef hash, with potato, canned",
+      "nameVi": "Bò muối băm xào khoai tây, đóng hộp"
+    },
+    "usda_173331": {
+      "nameEn": "Chicken pot pie, frozen entree, prepared",
+      "nameVi": "Bánh nướng nhân gà đông lạnh, đã làm nóng"
+    },
+    "usda_172111": {
+      "nameEn": "Chicken, nuggets, dark and white meat, precooked, frozen, not reheated",
+      "nameVi": "Gà viên tẩm bột từ thịt trắng và thịt sẫm, nấu sẵn, đông lạnh, chưa hâm"
+    },
+    "usda_172112": {
+      "nameEn": "Chicken, nuggets, white meat, precooked, frozen, not reheated",
+      "nameVi": "Gà viên tẩm bột từ thịt trắng, nấu sẵn, đông lạnh, chưa hâm"
+    },
+    "usda_168961": {
+      "nameEn": "Chicken, thighs, frozen, breaded, reheated",
+      "nameVi": "Đùi gà tẩm vụn bánh mì đông lạnh, đã hâm"
+    },
+    "usda_172097": {
+      "nameEn": "Chili con carne with beans, canned entree",
+      "nameVi": "Món hầm cay thịt và đậu đóng hộp (chili con carne)"
+    },
+    "usda_172110": {
+      "nameEn": "Chili with beans, microwavable bowls",
+      "nameVi": "Món hầm cay với đậu trong tô dùng được trong lò vi sóng"
+    },
+    "usda_169779": {
+      "nameEn": "Dumpling, potato- or cheese-filled, frozen",
+      "nameVi": "Bánh bột nhân khoai tây hoặc phô mai, đông lạnh"
+    },
+    "usda_173327": {
+      "nameEn": "HOT POCKETS Ham 'N Cheese Stuffed Sandwich, frozen",
+      "nameVi": "Bánh mì nhồi giăm bông và phô mai HOT POCKETS, đông lạnh"
+    },
+    "usda_173326": {
+      "nameEn": "HOT POCKETS, CROISSANT POCKETS Chicken, Broccoli, and Cheddar Stuffed Sandwich, frozen",
+      "nameVi": "Bánh sừng bò HOT POCKETS CROISSANT POCKETS nhân gà, bông cải xanh và cheddar, đông lạnh"
+    },
+    "usda_172107": {
+      "nameEn": "HOT POCKETS, meatballs & mozzarella stuffed sandwich, frozen",
+      "nameVi": "Bánh mì nhồi thịt viên và phô mai mozzarella HOT POCKETS, đông lạnh"
+    },
+    "usda_169782": {
+      "nameEn": "HUNGRY MAN, Salisbury Steak With Gravy, frozen, unprepared",
+      "nameVi": "Bít tết bò xay kiểu Salisbury HUNGRY MAN với xốt thịt, đông lạnh, chưa hâm"
+    },
+    "usda_169784": {
+      "nameEn": "JIMMY DEAN, Sausage, Egg, and Cheese Breakfast Biscuit, frozen, unprepared",
+      "nameVi": "Bánh mì xốp kẹp xúc xích, trứng và phô mai JIMMY DEAN, đông lạnh, chưa hâm"
+    },
+    "usda_172101": {
+      "nameEn": "Lasagna with meat & sauce, low-fat, frozen entree",
+      "nameVi": "Mì lá lasagna thịt và xốt, ít béo, đông lạnh"
+    },
+    "usda_172108": {
+      "nameEn": "LEAN POCKETS, Ham N Cheddar",
+      "nameVi": "Bánh mì nhồi giăm bông và phô mai cheddar LEAN POCKETS"
+    },
+    "usda_172109": {
+      "nameEn": "Lean Pockets, Meatballs & Mozzarella",
+      "nameVi": "Bánh mì nhồi thịt viên và phô mai mozzarella Lean Pockets"
+    },
+    "usda_173340": {
+      "nameEn": "Macaroni and cheese dinner with dry sauce mix, boxed, uncooked",
+      "nameVi": "Mì ống phô mai đóng hộp giấy, có gói bột xốt, chưa nấu"
+    },
+    "usda_173337": {
+      "nameEn": "Macaroni and Cheese, canned, microwavable",
+      "nameVi": "Mì ống phô mai đóng hộp, dùng được trong lò vi sóng"
+    },
+    "usda_173341": {
+      "nameEn": "Macaroni and cheese, dry mix, prepared with 2% milk and 80% stick margarine from dry mix",
+      "nameVi": "Mì ống phô mai từ hỗn hợp khô, pha sữa 2% béo và bơ thực vật dạng thanh 80% béo"
+    },
+    "usda_169774": {
+      "nameEn": "Macaroni or noodles with cheese, made from reduced fat packaged mix, unprepared",
+      "nameVi": "Mì ống hoặc mì sợi phô mai từ gói hỗn hợp giảm béo, chưa pha chế"
+    },
+    "usda_169776": {
+      "nameEn": "Macaroni or noodles with cheese, microwaveable, unprepared",
+      "nameVi": "Mì ống hoặc mì sợi phô mai dùng cho lò vi sóng, chưa pha chế"
+    },
+    "usda_168954": {
+      "nameEn": "Pasta mix, classic beef, unprepared",
+      "nameVi": "Hỗn hợp mì vị bò cổ điển, chưa chế biến"
+    },
+    "usda_168953": {
+      "nameEn": "Pasta mix, classic cheeseburger macaroni, unprepared",
+      "nameVi": "Hỗn hợp mì ống vị bánh kẹp bò phô mai cổ điển, chưa chế biến"
+    },
+    "usda_168958": {
+      "nameEn": "Pasta mix, Italian four cheese lasagna, unprepared",
+      "nameVi": "Hỗn hợp mì lá lasagna kiểu Ý vị bốn loại phô mai, chưa chế biến"
+    },
+    "usda_168955": {
+      "nameEn": "Pasta mix, Italian lasagna, unprepared",
+      "nameVi": "Hỗn hợp mì lá lasagna kiểu Ý, chưa chế biến"
+    },
+    "usda_172091": {
+      "nameEn": "Pasta with Sliced Franks in Tomato Sauce, canned entree",
+      "nameVi": "Mì với xúc xích cắt lát trong xốt cà chua, đóng hộp"
+    },
+    "usda_168957": {
+      "nameEn": "Pizza rolls, frozen, unprepared",
+      "nameVi": "Bánh cuộn pizza đông lạnh, chưa chế biến"
+    },
+    "usda_169773": {
+      "nameEn": "Potsticker or wonton, pork and vegetable, frozen, unprepared",
+      "nameVi": "Sủi cảo áp chảo hoặc hoành thánh nhân heo và rau củ, đông lạnh, chưa chế biến"
+    },
+    "usda_173344": {
+      "nameEn": "Pulled pork in barbecue sauce",
+      "nameVi": "Thịt heo xé với xốt nướng"
+    },
+    "usda_172113": {
+      "nameEn": "Ravioli, cheese with tomato sauce, frozen, not prepared, includes regular and light entrees",
+      "nameVi": "Mì nhồi phô mai ravioli với xốt cà chua, đông lạnh chưa chế biến, gồm loại thường và nhẹ"
+    },
+    "usda_168952": {
+      "nameEn": "Rice and vermicelli mix, rice pilaf flavor, prepared with 80% margarine",
+      "nameVi": "Hỗn hợp cơm và mì sợi nhỏ vị cơm pilaf, nấu với bơ thực vật 80% béo"
+    },
+    "usda_168951": {
+      "nameEn": "Rice and vermicelli mix, rice pilaf flavor, unprepared",
+      "nameVi": "Hỗn hợp gạo và mì sợi nhỏ vị cơm pilaf, chưa nấu"
+    },
+    "usda_173339": {
+      "nameEn": "Rice bowl with chicken, frozen entree, prepared (includes fried, teriyaki, and sweet and sour varieties)",
+      "nameVi": "Cơm tô với gà, món đông lạnh đã hâm, gồm loại gà chiên, xốt teriyaki và chua ngọt"
+    },
+    "usda_169778": {
+      "nameEn": "Rice mix, cheese flavor, dry mix, unprepared",
+      "nameVi": "Hỗn hợp gạo khô vị phô mai, chưa nấu"
+    },
+    "usda_168964": {
+      "nameEn": "Rice mix, white and wild, flavored, unprepared",
+      "nameVi": "Hỗn hợp gạo trắng và gạo dại đã tẩm vị, chưa nấu"
+    },
+    "usda_173347": {
+      "nameEn": "RICE-A-RONI, chicken flavor, unprepared",
+      "nameVi": "Hỗn hợp gạo RICE-A-RONI vị gà, chưa nấu"
+    },
+    "usda_169781": {
+      "nameEn": "Sausage, egg and cheese breakfast biscuit",
+      "nameVi": "Bánh mì xốp kẹp xúc xích, trứng và phô mai cho bữa sáng"
+    },
+    "usda_169777": {
+      "nameEn": "Spanish rice mix, dry mix, prepared (with canola/vegetable oil blend or diced tomatoes and margarine)",
+      "nameVi": "Cơm kiểu Tây Ban Nha từ gói khô, nấu với hỗn hợp dầu cải và dầu thực vật hoặc cà chua xắt hạt lựu và bơ thực vật"
+    },
+    "usda_168959": {
+      "nameEn": "Spanish rice mix, dry mix, unprepared",
+      "nameVi": "Hỗn hợp gạo khô kiểu Tây Ban Nha, chưa nấu"
+    },
+    "usda_172094": {
+      "nameEn": "Tortellini, pasta with cheese filling, fresh-refrigerated, as purchased",
+      "nameVi": "Mì vòng tortellini nhân phô mai tươi, bảo quản lạnh, chưa nấu"
+    },
+    "usda_172092": {
+      "nameEn": "Turkey Pot Pie, frozen entree",
+      "nameVi": "Bánh nướng nhân gà tây đông lạnh"
+    },
+    "usda_173338": {
+      "nameEn": "Turkey, stuffing, mashed potatoes w/gravy, assorted vegetables, frozen, microwaved",
+      "nameVi": "Gà tây có nhân nhồi, khoai tây nghiền với xốt thịt và rau củ, đông lạnh, đã hâm bằng lò vi sóng"
+    },
+    "usda_169780": {
+      "nameEn": "Turnover, chicken- or turkey-, and vegetable-filled, reduced fat, frozen",
+      "nameVi": "Bánh gập nhân gà hoặc gà tây và rau củ, giảm béo, đông lạnh"
+    },
+    "usda_168962": {
+      "nameEn": "Turnover, meat- and cheese-filled, tomato-based sauce, reduced fat, frozen",
+      "nameVi": "Bánh gập nhân thịt và phô mai với xốt nền cà chua, giảm béo, đông lạnh"
+    },
+    "usda_168956": {
+      "nameEn": "Yellow rice with seasoning, dry packet mix, unprepared",
+      "nameVi": "Hỗn hợp gạo vàng tẩm gia vị dạng gói khô, chưa nấu"
+    },
+    "usda_170566": {
+      "nameEn": "Nuts, acorn flour, full fat",
+      "nameVi": "Bột hạt sồi nguyên béo"
+    },
+    "usda_170160": {
+      "nameEn": "Nuts, almond paste",
+      "nameVi": "Bột nhão hạnh nhân"
+    },
+    "usda_168592": {
+      "nameEn": "Nuts, almonds, honey roasted, unblanched",
+      "nameVi": "Hạnh nhân rang mật ong, còn vỏ lụa"
+    },
+    "usda_169420": {
+      "nameEn": "Nuts, almonds, oil roasted, with salt added, smoke flavor",
+      "nameVi": "Hạnh nhân rang dầu có thêm muối, vị khói"
+    },
+    "usda_170161": {
+      "nameEn": "Nuts, beechnuts, dried",
+      "nameVi": "Hạt dẻ gai phơi khô"
+    },
+    "usda_170569": {
+      "nameEn": "Nuts, brazilnuts, dried, unblanched",
+      "nameVi": "Hạt Brazil phơi khô, còn vỏ lụa"
+    },
+    "usda_170576": {
+      "nameEn": "Nuts, chestnuts, european, dried, unpeeled",
+      "nameVi": "Hạt dẻ châu Âu phơi khô, còn vỏ"
+    },
+    "usda_170574": {
+      "nameEn": "Nuts, chestnuts, european, raw, unpeeled",
+      "nameVi": "Hạt dẻ châu Âu sống, còn vỏ"
+    },
+    "usda_170580": {
+      "nameEn": "Nuts, coconut cream, raw (liquid expressed from grated meat)",
+      "nameVi": "Kem dừa sống, vắt từ cơm dừa nạo"
+    },
+    "usda_170170": {
+      "nameEn": "Nuts, coconut meat, dried (desiccated), not sweetened",
+      "nameVi": "Cơm dừa sấy khô, không thêm chất tạo ngọt"
+    },
+    "usda_170578": {
+      "nameEn": "Nuts, coconut meat, dried (desiccated), sweetened, flaked, canned",
+      "nameVi": "Cơm dừa sấy dạng mảnh, có thêm chất tạo ngọt, đóng hộp"
+    },
+    "usda_170173": {
+      "nameEn": "Nuts, coconut milk, canned (liquid expressed from grated meat and water)",
+      "nameVi": "Nước cốt dừa vắt từ cơm dừa nạo với nước, đóng hộp"
+    },
+    "usda_169409": {
+      "nameEn": "Nuts, coconut milk, frozen (liquid expressed from grated meat and water)",
+      "nameVi": "Nước cốt dừa vắt từ cơm dừa nạo với nước, đông lạnh"
+    },
+    "usda_170174": {
+      "nameEn": "Nuts, coconut water (liquid from coconuts)",
+      "nameVi": "Nước dừa trong quả"
+    },
+    "usda_169411": {
+      "nameEn": "Nuts, formulated, wheat-based, all flavors except macadamia, without salt",
+      "nameVi": "Hạt giả làm từ lúa mì, không thêm muối, mọi vị trừ mắc ca"
+    },
+    "usda_170180": {
+      "nameEn": "Nuts, formulated, wheat-based, unflavored, with salt added",
+      "nameVi": "Hạt giả làm từ lúa mì, nguyên vị, có thêm muối"
+    },
+    "usda_170177": {
+      "nameEn": "Nuts, hickorynuts, dried",
+      "nameVi": "Hạt hồ đào hickory phơi khô"
+    },
+    "usda_170181": {
+      "nameEn": "Nuts, mixed nuts, dry roasted, with peanuts, salt added, CHOSEN ROASTER",
+      "nameVi": "Hỗn hợp hạt CHOSEN ROASTER có đậu phộng, rang khô, thêm muối"
+    },
+    "usda_170586": {
+      "nameEn": "Nuts, mixed nuts, dry roasted, with peanuts, salt added, PLANTERS pistachio blend",
+      "nameVi": "Hỗn hợp hạt PLANTERS có hạt dẻ cười và đậu phộng, rang khô, thêm muối"
+    },
+    "usda_2346395": {
+      "nameEn": "Nuts, pecans, halves, raw",
+      "nameVi": "Hạt hồ đào pecan cắt đôi, sống"
+    },
+    "usda_170590": {
+      "nameEn": "Nuts, pilinuts, dried",
+      "nameVi": "Hạt pili phơi khô"
+    },
+    "usda_170592": {
+      "nameEn": "Nuts, pine nuts, pinyon, dried",
+      "nameVi": "Hạt thông piñon phơi khô"
+    },
+    "usda_2346392": {
+      "nameEn": "Nuts, pine nuts, raw",
+      "nameVi": "Hạt thông sống"
+    },
+    "usda_2346394": {
+      "nameEn": "Nuts, walnuts, English, halves, raw",
+      "nameVi": "Hạt óc chó Anh cắt đôi, sống"
+    },
+    "usda_170146": {
+      "nameEn": "Seeds, cottonseed flour, low fat (glandless)",
+      "nameVi": "Bột hạt bông không tuyến, ít béo"
+    },
+    "usda_170555": {
+      "nameEn": "Seeds, cottonseed flour, partially defatted (glandless)",
+      "nameVi": "Bột hạt bông không tuyến, đã tách một phần dầu"
+    },
+    "usda_170596": {
+      "nameEn": "Seeds, cottonseed kernels, roasted (glandless)",
+      "nameVi": "Nhân hạt bông không tuyến, rang"
+    },
+    "usda_170147": {
+      "nameEn": "Seeds, cottonseed meal, partially defatted (glandless)",
+      "nameVi": "Khô dầu hạt bông không tuyến, đã tách một phần dầu"
+    },
+    "usda_170148": {
+      "nameEn": "Seeds, hemp seed, hulled",
+      "nameVi": "Hạt gai dầu bóc vỏ"
+    },
+    "usda_170149": {
+      "nameEn": "Seeds, lotus seeds, dried",
+      "nameVi": "Hạt sen khô"
+    },
+    "usda_168591": {
+      "nameEn": "Seeds, lotus seeds, raw",
+      "nameVi": "Hạt sen sống"
+    },
+    "usda_170556": {
+      "nameEn": "Seeds, pumpkin and squash seed kernels, dried",
+      "nameVi": "Nhân hạt bí và bí ngô phơi khô"
+    },
+    "usda_169415": {
+      "nameEn": "Seeds, pumpkin and squash seed kernels, roasted, with salt added",
+      "nameVi": "Nhân hạt bí và bí ngô rang có thêm muối"
+    },
+    "usda_168601": {
+      "nameEn": "Seeds, pumpkin and squash seeds, whole, roasted, with salt added",
+      "nameVi": "Hạt bí và bí ngô nguyên hạt rang có thêm muối"
+    },
+    "usda_170188": {
+      "nameEn": "Seeds, pumpkin and squash seeds, whole, roasted, without salt",
+      "nameVi": "Hạt bí và bí ngô nguyên hạt rang không muối"
+    },
+    "usda_2515380": {
+      "nameEn": "Seeds, pumpkin seeds (pepitas), raw",
+      "nameVi": "Nhân hạt bí ngô sống"
+    },
+    "usda_170558": {
+      "nameEn": "Seeds, safflower seed kernels, dried",
+      "nameVi": "Nhân hạt hồng hoa phơi khô"
+    },
+    "usda_170559": {
+      "nameEn": "Seeds, safflower seed meal, partially defatted",
+      "nameVi": "Khô dầu hạt hồng hoa, đã tách một phần dầu"
+    },
+    "usda_169410": {
+      "nameEn": "Seeds, sesame butter, tahini, from raw and stone ground kernels",
+      "nameVi": "Bơ mè tahini từ nhân mè sống xay cối đá"
+    },
+    "usda_170189": {
+      "nameEn": "Seeds, sesame butter, tahini, from roasted and toasted kernels (most common type)",
+      "nameVi": "Bơ mè tahini từ nhân mè rang (loại phổ biến nhất)"
+    },
+    "usda_169406": {
+      "nameEn": "Seeds, sesame butter, tahini, from unroasted kernels (non-chemically removed seed coat)",
+      "nameVi": "Bơ mè tahini từ nhân mè chưa rang, tách vỏ không dùng hóa chất"
+    },
+    "usda_168604": {
+      "nameEn": "Seeds, sesame butter, tahini, type of kernels unspecified",
+      "nameVi": "Bơ mè tahini, không rõ loại nhân mè"
+    },
+    "usda_170192": {
+      "nameEn": "Seeds, sesame flour, high-fat",
+      "nameVi": "Bột mè giàu chất béo"
+    },
+    "usda_170561": {
+      "nameEn": "Seeds, sesame meal, partially defatted",
+      "nameVi": "Khô dầu mè, đã tách một phần dầu"
+    },
+    "usda_169416": {
+      "nameEn": "Seeds, sesame seed kernels, toasted, with salt added (decorticated)",
+      "nameVi": "Nhân mè bóc vỏ, rang, có thêm muối"
+    },
+    "usda_170152": {
+      "nameEn": "Seeds, sesame seed kernels, toasted, without salt added (decorticated)",
+      "nameVi": "Nhân mè bóc vỏ, rang, không thêm muối"
+    },
+    "usda_168587": {
+      "nameEn": "Seeds, sisymbrium sp. seeds, whole, dried",
+      "nameVi": "Hạt cây cải dại Sisymbrium, nguyên hạt, phơi khô"
+    },
+    "usda_168595": {
+      "nameEn": "Seeds, sunflower seed butter, with salt added (Includes foods for USDA's Food Distribution Program)",
+      "nameVi": "Bơ hạt hướng dương có thêm muối, gồm loại thuộc chương trình phân phối thực phẩm USDA"
+    },
+    "usda_170155": {
+      "nameEn": "Seeds, sunflower seed butter, without salt",
+      "nameVi": "Bơ hạt hướng dương không muối"
+    },
+    "usda_170156": {
+      "nameEn": "Seeds, sunflower seed flour, partially defatted",
+      "nameVi": "Bột hạt hướng dương đã tách một phần dầu"
+    },
+    "usda_169417": {
+      "nameEn": "Seeds, sunflower seed kernels from shell, dry roasted, with salt added",
+      "nameVi": "Nhân hạt hướng dương bóc vỏ, rang khô, có thêm muối"
+    },
+    "usda_2515381": {
+      "nameEn": "Seeds, sunflower seed, kernel, raw",
+      "nameVi": "Nhân hạt hướng dương sống"
+    },
+    "usda_169407": {
+      "nameEn": "Seeds, watermelon seed kernels, dried",
+      "nameVi": "Nhân hạt dưa hấu phơi khô"
+    },
+    "usda_2706817": {
+      "nameEn": "Asian chicken or turkey garden salad with crispy noodles, chicken and/or turkey, lettuce, fruit, nuts, crispy noodles, no dressing",
+      "nameVi": "Rau trộn kiểu Á với gà hoặc gà tây, xà lách, trái cây, các loại hạt và mì giòn, không xốt"
+    },
+    "usda_2706816": {
+      "nameEn": "Asian chicken or turkey garden salad, chicken and/or turkey, lettuce, fruit, nuts, no dressing",
+      "nameVi": "Rau trộn kiểu Á với gà hoặc gà tây, xà lách, trái cây và các loại hạt, không xốt"
+    },
+    "usda_2706434": {
+      "nameEn": "Barbecue chicken",
+      "nameVi": "Gà nướng xốt thịt nướng kiểu Mỹ"
+    },
+    "usda_2707116": {
+      "nameEn": "Chicken and vegetable entree with noodles and cream sauce, frozen meal",
+      "nameVi": "Suất gà và rau củ với mì và xốt kem, đông lạnh"
+    },
+    "usda_2707114": {
+      "nameEn": "Chicken and vegetable entree with noodles, diet frozen meal",
+      "nameVi": "Suất gà và rau củ với mì, loại ăn kiêng, đông lạnh"
+    },
+    "usda_2707112": {
+      "nameEn": "Chicken and vegetable entree with rice, diet frozen meal",
+      "nameVi": "Suất gà và rau củ với cơm, loại ăn kiêng, đông lạnh"
+    },
+    "usda_2707111": {
+      "nameEn": "Chicken and vegetables au gratin with rice, diet frozen entree",
+      "nameVi": "Suất gà và rau củ đút lò mặt vàng với cơm, loại ăn kiêng, đông lạnh"
+    },
+    "usda_2708745": {
+      "nameEn": "Chicken cornbread",
+      "nameVi": "Bánh bắp với thịt gà"
+    },
+    "usda_2706437": {
+      "nameEn": "Chicken curry",
+      "nameVi": "Cà ri gà"
+    },
+    "usda_2706438": {
+      "nameEn": "Chicken curry with rice",
+      "nameVi": "Cà ri gà ăn với cơm"
+    },
+    "usda_2707105": {
+      "nameEn": "Chicken dinner, NFS, frozen meal",
+      "nameVi": "Suất ăn đông lạnh với thịt gà, không rõ loại"
+    },
+    "usda_2706710": {
+      "nameEn": "Chicken fricassee, Puerto Rican style",
+      "nameVi": "Gà hầm kiểu fricassee của Puerto Rico"
+    },
+    "usda_2706445": {
+      "nameEn": "Chicken kiev",
+      "nameVi": "Gà tẩm bột chiên nhân bơ thảo mộc kiểu Kiev"
+    },
+    "usda_2706788": {
+      "nameEn": "Chicken or turkey a la king with vegetables excluding carrorts, broccoli, and dark-green leafy; no potatoes, cream, white, or soup-based sauce",
+      "nameVi": "Gà hoặc gà tây kiểu à la king với rau củ không gồm cà rốt, bông cải xanh và rau lá xanh đậm; không khoai tây, dùng xốt kem, xốt trắng hoặc xốt nền súp"
+    },
+    "usda_2706787": {
+      "nameEn": "Chicken or turkey a la king with vegetables including carrots, broccoli, and/or dark-green leafy; no potatoes, cream, white, or soup-based sauce",
+      "nameVi": "Gà hoặc gà tây kiểu à la king với rau củ có cà rốt, bông cải xanh hoặc rau lá xanh đậm; không khoai tây, dùng xốt kem, xốt trắng hoặc xốt nền súp"
+    },
+    "usda_2706421": {
+      "nameEn": "Chicken or turkey cacciatore",
+      "nameVi": "Gà hoặc gà tây hầm kiểu thợ săn Ý (cacciatore)"
+    },
+    "usda_2706818": {
+      "nameEn": "Chicken or turkey caesar garden salad, chicken and/or turkey, lettuce, tomato, cheese, no dressing",
+      "nameVi": "Xà lách kiểu Caesar với gà hoặc gà tây, cà chua và phô mai, không xốt"
+    },
+    "usda_2706545": {
+      "nameEn": "Chicken or turkey cake, patty, or croquette",
+      "nameVi": "Bánh, chả ép miếng hoặc viên tẩm bột từ gà hoặc gà tây"
+    },
+    "usda_2706441": {
+      "nameEn": "Chicken or turkey cordon bleu",
+      "nameVi": "Gà hoặc gà tây cuộn nhân giăm bông và phô mai kiểu cordon bleu"
+    },
+    "usda_2706784": {
+      "nameEn": "Chicken or turkey creole, without rice",
+      "nameVi": "Gà hoặc gà tây kiểu Creole, không cơm"
+    },
+    "usda_2706789": {
+      "nameEn": "Chicken or turkey divan",
+      "nameVi": "Gà hoặc gà tây đút lò với bông cải xanh kiểu divan"
+    },
+    "usda_2706822": {
+      "nameEn": "Chicken or turkey fricassee, with sauce, no potatoes, potatoes reported separately, Puerto Rican style",
+      "nameVi": "Gà hoặc gà tây hầm có xốt kiểu fricassee Puerto Rico, không gồm khoai tây vì khoai được tính riêng"
+    },
+    "usda_2706811": {
+      "nameEn": "Chicken or turkey garden salad, chicken and/or turkey, other vegetables excluding tomato and carrots, no dressing",
+      "nameVi": "Rau trộn thịt gà hoặc gà tây với các loại rau khác trừ cà chua và cà rốt, không xốt"
+    },
+    "usda_2706527": {
+      "nameEn": "Chicken or turkey hash",
+      "nameVi": "Gà hoặc gà tây băm xào"
+    },
+    "usda_2706442": {
+      "nameEn": "Chicken or turkey parmigiana",
+      "nameVi": "Gà hoặc gà tây tẩm bột với xốt cà chua và phô mai kiểu parmigiana"
+    },
+    "usda_2706783": {
+      "nameEn": "Chicken or turkey shish kabob with vegetables, excluding potatoes",
+      "nameVi": "Gà hoặc gà tây xiên nướng rau củ, không khoai tây"
+    },
+    "usda_2706546": {
+      "nameEn": "Chicken or turkey souffle",
+      "nameVi": "Bánh nướng phồng thịt gà hoặc gà tây"
+    },
+    "usda_2706534": {
+      "nameEn": "Chicken or turkey tetrazzini",
+      "nameVi": "Mì đút lò xốt kem với gà hoặc gà tây kiểu tetrazzini"
+    },
+    "usda_2706819": {
+      "nameEn": "Chicken or turkey, breaded, fried, caesar garden salad, chicken and/or turkey, lettuce, tomatoes, cheese, no dressing",
+      "nameVi": "Xà lách kiểu Caesar với gà hoặc gà tây tẩm bột chiên, cà chua và phô mai, không xốt"
+    },
+    "usda_2706813": {
+      "nameEn": "Chicken or turkey, breaded, fried, garden salad with bacon and cheese, chicken and/or turkey, bacon, cheese, lettuce and/or greens, tomato and/or carrots, other vegetables, no dressing",
+      "nameVi": "Rau trộn với gà hoặc gà tây tẩm bột chiên, thịt heo muối xông khói, phô mai, xà lách hoặc rau lá, cà chua hoặc cà rốt và rau củ khác, không xốt"
+    },
+    "usda_2706815": {
+      "nameEn": "Chicken or turkey, breaded, fried, garden salad with cheese, chicken and/or turkey, cheese, lettuce and/or greens, tomato and/or carrots, other vegetables, no dressing",
+      "nameVi": "Rau trộn với gà hoặc gà tây tẩm bột chiên, phô mai, xà lách hoặc rau lá, cà chua hoặc cà rốt và rau củ khác, không xốt"
+    },
+    "usda_2706709": {
+      "nameEn": "Chicken or turkey, dumplings, and vegetables excluding carrots, broccoli, and dark green leafy; gravy",
+      "nameVi": "Gà hoặc gà tây với bánh bột, rau củ không gồm cà rốt, bông cải xanh và rau lá xanh đậm, có xốt thịt"
+    },
+    "usda_2706708": {
+      "nameEn": "Chicken or turkey, dumplings, and vegetables including carrots, broccoli, and/or dark green leafy; gravy",
+      "nameVi": "Gà hoặc gà tây với bánh bột, rau củ gồm cà rốt, bông cải xanh hoặc rau lá xanh đậm, có xốt thịt"
+    },
+    "usda_2706705": {
+      "nameEn": "Chicken or turkey,stuffing, and vegetables excluding carrots, broccoli, and dark green leafy; no sauce",
+      "nameVi": "Gà hoặc gà tây có nhân nhồi, kèm rau củ không gồm cà rốt, bông cải xanh và rau lá xanh đậm, không xốt"
+    },
+    "usda_2706439": {
+      "nameEn": "Chicken with mole sauce",
+      "nameVi": "Gà với xốt mole kiểu México"
+    },
+    "usda_2707108": {
+      "nameEn": "Chicken, fried, with potatoes, vegetable, dessert, frozen meal, large meat portion",
+      "nameVi": "Suất gà chiên phần thịt lớn với khoai tây, rau củ và món tráng miệng, đông lạnh"
+    },
+    "usda_2706547": {
+      "nameEn": "Meat loaf made with chicken or turkey",
+      "nameVi": "Chả ổ thịt gà hoặc gà tây"
+    },
+    "usda_2706548": {
+      "nameEn": "Meat loaf made with chicken or turkey, with tomato-based sauce",
+      "nameVi": "Chả ổ thịt gà hoặc gà tây với xốt nền cà chua"
+    },
+    "usda_2706424": {
+      "nameEn": "Stewed chicken with tomato-based sauce, Mexican style",
+      "nameVi": "Gà hầm xốt nền cà chua kiểu México"
+    },
+    "usda_2706878": {
+      "nameEn": "Stewed gizzards, Puerto Rican style",
+      "nameVi": "Mề hầm kiểu Puerto Rico"
+    },
+    "usda_2706446": {
+      "nameEn": "Stuffed chicken, drumstick or breast, Puerto Rican style",
+      "nameVi": "Đùi dưới hoặc ức gà nhồi nhân kiểu Puerto Rico"
+    },
+    "usda_2707118": {
+      "nameEn": "Turkey with gravy, dressing, potatoes, vegetable, frozen meal",
+      "nameVi": "Suất gà tây với xốt thịt, nhân nhồi, khoai tây và rau củ, đông lạnh"
+    },
+    "usda_169831": {
+      "nameEn": "APPLEBEE'S, 9 oz house sirloin steak",
+      "nameVi": "Bít tết thăn lưng bò 9 ounce kiểu nhà hàng APPLEBEE'S"
+    },
+    "usda_169841": {
+      "nameEn": "APPLEBEE'S, chicken tenders platter",
+      "nameVi": "Suất thăn gà tẩm bột chiên APPLEBEE'S"
+    },
+    "usda_169840": {
+      "nameEn": "APPLEBEE'S, crunchy onion rings",
+      "nameVi": "Hành tây khoanh chiên giòn APPLEBEE'S"
+    },
+    "usda_169008": {
+      "nameEn": "APPLEBEE'S, Double Crunch Shrimp",
+      "nameVi": "Tôm tẩm bột chiên giòn Double Crunch Shrimp của APPLEBEE'S"
+    },
+    "usda_169017": {
+      "nameEn": "APPLEBEE'S, fish, hand battered",
+      "nameVi": "Cá nhúng bột bằng tay của APPLEBEE'S"
+    },
+    "usda_169011": {
+      "nameEn": "APPLEBEE'S, mozzarella sticks",
+      "nameVi": "Que phô mai mozzarella APPLEBEE'S"
+    },
+    "usda_169857": {
+      "nameEn": "CARRABBA'S ITALIAN GRILL, chicken parmesan without cavatappi pasta",
+      "nameVi": "Gà kiểu Parmesan không kèm mì ống xoắn cavatappi của CARRABBA'S ITALIAN GRILL"
+    },
+    "usda_169030": {
+      "nameEn": "CARRABBA'S ITALIAN GRILL, lasagne",
+      "nameVi": "Mì lá lasagne của CARRABBA'S ITALIAN GRILL"
+    },
+    "usda_169853": {
+      "nameEn": "CARRABBA'S ITALIAN GRILL, spaghetti with pomodoro sauce",
+      "nameVi": "Mì sợi spaghetti xốt cà chua của CARRABBA'S ITALIAN GRILL"
+    },
+    "usda_168074": {
+      "nameEn": "CRACKER BARREL, country fried shrimp platter",
+      "nameVi": "Suất tôm tẩm bột chiên kiểu miền quê của CRACKER BARREL"
+    },
+    "usda_168075": {
+      "nameEn": "CRACKER BARREL, farm raised catfish platter",
+      "nameVi": "Suất cá da trơn nuôi của CRACKER BARREL"
+    },
+    "usda_167670": {
+      "nameEn": "CRACKER BARREL, grilled sirloin steak",
+      "nameVi": "Bít tết thăn lưng bò nướng của CRACKER BARREL"
+    },
+    "usda_169849": {
+      "nameEn": "CRACKER BARREL, macaroni n' cheese",
+      "nameVi": "Mì ống phô mai CRACKER BARREL"
+    },
+    "usda_167671": {
+      "nameEn": "CRACKER BARREL, macaroni n' cheese plate, from kid's menu",
+      "nameVi": "Đĩa mì ống phô mai trẻ em của CRACKER BARREL"
+    },
+    "usda_169021": {
+      "nameEn": "CRACKER BARREL, onion rings, thick-cut",
+      "nameVi": "Hành tây khoanh cắt dày của CRACKER BARREL"
+    },
+    "usda_168079": {
+      "nameEn": "DENNY'S, chicken nuggets, star shaped, from kid's menu",
+      "nameVi": "Gà viên tẩm bột hình ngôi sao cho trẻ em của DENNY'S"
+    },
+    "usda_168077": {
+      "nameEn": "DENNY'S, golden fried shrimp",
+      "nameVi": "Tôm chiên vàng DENNY'S"
+    },
+    "usda_168076": {
+      "nameEn": "DENNY'S, mozzarella cheese sticks",
+      "nameVi": "Que phô mai mozzarella DENNY'S"
+    },
+    "usda_167673": {
+      "nameEn": "DENNY'S, top sirloin steak",
+      "nameVi": "Bít tết thăn lưng bò phần trên của DENNY'S"
+    },
+    "usda_169858": {
+      "nameEn": "OLIVE GARDEN, chicken parmigiana without pasta",
+      "nameVi": "Gà kiểu parmigiana không kèm mì của OLIVE GARDEN"
+    },
+    "usda_169851": {
+      "nameEn": "OLIVE GARDEN, lasagna classico",
+      "nameVi": "Mì lá Lasagna Classico của OLIVE GARDEN"
+    },
+    "usda_169852": {
+      "nameEn": "OLIVE GARDEN, spaghetti with pomodoro sauce",
+      "nameVi": "Mì sợi spaghetti xốt cà chua của OLIVE GARDEN"
+    },
+    "usda_169031": {
+      "nameEn": "ON THE BORDER, Mexican rice",
+      "nameVi": "Cơm kiểu México của ON THE BORDER"
+    },
+    "usda_167657": {
+      "nameEn": "ON THE BORDER, soft taco with ground beef, cheese and lettuce",
+      "nameVi": "Bánh taco mềm nhân bò xay với phô mai và xà lách của ON THE BORDER"
+    },
+    "usda_168083": {
+      "nameEn": "Restaurant, Chinese, chicken chow mein",
+      "nameVi": "Mì xào thịt gà kiểu Trung Quốc ở nhà hàng (chow mein)"
+    },
+    "usda_167667": {
+      "nameEn": "Restaurant, Chinese, egg rolls, assorted",
+      "nameVi": "Chả giò nhiều loại ở nhà hàng Trung Quốc"
+    },
+    "usda_167675": {
+      "nameEn": "Restaurant, Chinese, general tso's chicken",
+      "nameVi": "Gà chiên xốt chua ngọt cay kiểu Tả Tông Đường ở nhà hàng Trung Quốc"
+    },
+    "usda_167676": {
+      "nameEn": "Restaurant, Chinese, kung pao chicken",
+      "nameVi": "Gà xào Cung Bảo ở nhà hàng Trung Quốc"
+    },
+    "usda_167674": {
+      "nameEn": "Restaurant, Chinese, lemon chicken",
+      "nameVi": "Gà xốt chanh vàng ở nhà hàng Trung Quốc"
+    },
+    "usda_168081": {
+      "nameEn": "Restaurant, Chinese, sweet and sour chicken",
+      "nameVi": "Gà xốt chua ngọt ở nhà hàng Trung Quốc"
+    },
+    "usda_746774": {
+      "nameEn": "Restaurant, Chinese, sweet and sour pork",
+      "nameVi": "Thịt heo xốt chua ngọt ở nhà hàng Trung Quốc"
+    },
+    "usda_168084": {
+      "nameEn": "Restaurant, Chinese, vegetable chow mein, without meat or noodles",
+      "nameVi": "Rau củ xào kiểu chow mein ở nhà hàng Trung Quốc, không thịt hoặc mì"
+    },
+    "usda_167677": {
+      "nameEn": "Restaurant, Chinese, vegetable lo mein, without meat",
+      "nameVi": "Mì trộn lo mein rau củ ở nhà hàng Trung Quốc, không thịt"
+    },
+    "usda_169015": {
+      "nameEn": "Restaurant, family style, fried mozzarella sticks",
+      "nameVi": "Que phô mai mozzarella chiên ở nhà hàng kiểu gia đình"
+    },
+    "usda_169016": {
+      "nameEn": "Restaurant, family style, sirloin steak",
+      "nameVi": "Bít tết thăn lưng bò ở nhà hàng kiểu gia đình"
+    },
+    "usda_168062": {
+      "nameEn": "Restaurant, Italian, chicken parmesan without pasta",
+      "nameVi": "Gà kiểu Parmesan không kèm mì ở nhà hàng Ý"
+    },
+    "usda_169033": {
+      "nameEn": "Restaurant, Italian, spaghetti with pomodoro sauce (no meat)",
+      "nameVi": "Mì sợi spaghetti xốt cà chua không thịt ở nhà hàng Ý"
+    },
+    "usda_168070": {
+      "nameEn": "Restaurant, Latino, arepa (unleavened cornmeal bread)",
+      "nameVi": "Bánh bột bắp không men kiểu arepa ở nhà hàng Mỹ Latinh"
+    },
+    "usda_168064": {
+      "nameEn": "Restaurant, Latino, Arroz con frijoles negros (rice and black beans)",
+      "nameVi": "Cơm với đậu đen ở nhà hàng Mỹ Latinh"
+    },
+    "usda_168066": {
+      "nameEn": "Restaurant, Latino, Arroz con grandules (rice and pigeonpeas)",
+      "nameVi": "Cơm với đậu triều ở nhà hàng Mỹ Latinh"
+    },
+    "usda_168065": {
+      "nameEn": "Restaurant, Latino, Arroz con habichuelas colorados (Rice And Red Beans)",
+      "nameVi": "Cơm với đậu đỏ ở nhà hàng Mỹ Latinh"
+    },
+    "usda_168063": {
+      "nameEn": "Restaurant, Latino, arroz con leche (rice pudding)",
+      "nameVi": "Chè gạo sữa ở nhà hàng Mỹ Latinh"
+    },
+    "usda_168071": {
+      "nameEn": "Restaurant, Latino, bunuelos (fried yeast bread)",
+      "nameVi": "Bánh bột lên men chiên kiểu bunuelos ở nhà hàng Mỹ Latinh"
+    },
+    "usda_167659": {
+      "nameEn": "Restaurant, Latino, chicken and rice, entree, prepared",
+      "nameVi": "Suất cơm gà đã chế biến ở nhà hàng Mỹ Latinh"
+    },
+    "usda_334720": {
+      "nameEn": "Restaurant, Latino, pupusas con frijoles (pupusas, bean)",
+      "nameVi": "Bánh pupusas nhân đậu ở nhà hàng Mỹ Latinh"
+    },
+    "usda_167662": {
+      "nameEn": "Restaurant, Latino, pupusas con queso (pupusas, cheese)",
+      "nameVi": "Bánh pupusas nhân phô mai ở nhà hàng Mỹ Latinh"
+    },
+    "usda_167663": {
+      "nameEn": "Restaurant, Latino, pupusas del cerdo (pupusas, pork)",
+      "nameVi": "Bánh pupusas nhân thịt heo ở nhà hàng Mỹ Latinh"
+    },
+    "usda_169856": {
+      "nameEn": "Restaurant, Mexican, cheese tamales",
+      "nameVi": "Bánh tamales nhân phô mai ở nhà hàng México"
+    },
+    "usda_167658": {
+      "nameEn": "Restaurant, Mexican, soft taco with ground beef, cheese and lettuce",
+      "nameVi": "Bánh taco mềm nhân bò xay với phô mai và xà lách ở nhà hàng México"
+    },
+    "usda_169014": {
+      "nameEn": "T.G.I. FRIDAY'S, classic sirloin steak (10 oz)",
+      "nameVi": "Bít tết thăn lưng bò cổ điển 10 ounce của T.G.I. FRIDAY'S"
+    },
+    "usda_169832": {
+      "nameEn": "T.G.I. FRIDAY'S, FRIDAY'S Shrimp, breaded",
+      "nameVi": "Tôm tẩm vụn bánh mì của T.G.I. FRIDAY'S"
+    },
+    "usda_169834": {
+      "nameEn": "T.G.I. FRIDAY'S, fried mozzarella",
+      "nameVi": "Phô mai mozzarella chiên của T.G.I. FRIDAY'S"
+    },
     "usda_2705520": {
       "nameEn": "Infant formula, Similac Alimentum, ready-to-feed",
       "nameVi": "Sữa công thức sơ sinh Similac Alimentum pha sẵn"
