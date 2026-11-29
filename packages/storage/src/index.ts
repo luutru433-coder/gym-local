@@ -438,25 +438,17 @@ export async function listSessions(db: GymDatabase = gymDb): Promise<WorkoutSess
 
 export async function saveSession(session: WorkoutSession, base: WorkoutSession, db: GymDatabase = gymDb): Promise<WorkoutSession> {
   if (base.id !== session.id) throw new Error("Workout edit does not match its starting snapshot");
-  return writeSession(session, db, base);
-}
-
-export async function replaceSession(session: WorkoutSession, db: GymDatabase = gymDb): Promise<WorkoutSession> {
-  return writeSession(session, db);
-}
-
-async function writeSession(session: WorkoutSession, db: GymDatabase, base?: WorkoutSession): Promise<WorkoutSession> {
   assertFiniteRecord(session, "session");
   const commit = () => db.transaction("rw", db.sessions, db.settings, async () => {
     const settings = (await db.settings.get("app")) ?? defaultSettings;
     const previous = await db.sessions.get(session.id);
-    if (!session.finishedAt && !previous?.finishedAt) {
+    if (!previous) throw new Error("Workout is no longer active");
+    if (!session.finishedAt && !previous.finishedAt) {
       const active = await readUnfinishedSession(db, settings.activeSessionId);
-      if ((!previous && base) || (active && active.id !== session.id)) throw new Error("Workout is no longer active");
+      if (active && active.id !== session.id) throw new Error("Workout is no longer active");
     }
-    if (previous?.finishedAt && !session.finishedAt && !base) throw new Error("Workout is no longer active");
-    const saved = previous && base ? mergeWorkoutSession(base, session, previous) : session;
-    if (previous?.finishedAt && base) {
+    const saved = mergeWorkoutSession(base, session, previous);
+    if (previous.finishedAt) {
       saved.finishedAt = previous.finishedAt;
       saved.restTimerEndsAt = undefined;
     }

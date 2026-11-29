@@ -35,7 +35,6 @@ import {
   listWaterEntriesForDate,
   queueSessionWrite,
   replaceAllData,
-  replaceSession,
   getNutritionPackRecord,
   saveProfile,
   saveProgram,
@@ -724,7 +723,7 @@ describe("IndexedDB schema and recovery", () => {
     await initializeDatabase(db);
     await saveProfile(profile(), db);
     await replaceAllData(snapshot("First restore"), db);
-    await replaceSession({ id: "session_active_restore", startedAt: "2026-08-10T01:00:00.000Z", exercises: [] }, db);
+    await saveStartedSession({ id: "session_active_restore", startedAt: "2026-08-10T01:00:00.000Z", exercises: [] }, db);
     const before = await exportAllData(db);
     const recoveryBefore = await listRecoveryPoints(db);
 
@@ -800,10 +799,10 @@ describe("IndexedDB schema and recovery", () => {
       exercises: []
     };
 
-    await replaceSession(session, db);
+    await saveStartedSession(session, db);
     expect((await getActiveSession(db))?.id).toBe(session.id);
 
-    await replaceSession({ ...session, finishedAt: "2026-08-10T02:00:00.000Z" }, db);
+    await saveSession({ ...session, finishedAt: "2026-08-10T02:00:00.000Z" }, session, db);
     expect(await getActiveSession(db)).toBeUndefined();
     expect((await db.settings.get("app")) ?? defaultSettings).toMatchObject({ activeSessionId: undefined });
   });
@@ -831,7 +830,7 @@ describe("IndexedDB schema and recovery", () => {
       await saveCompletedSessionAndAdvanceProgram({ ...started, finishedAt: "2026-08-10T02:00:00.000Z" }, otherTab);
       const next = { ...second, startedAt: "2026-08-10T03:00:00.000Z" };
       expect(await saveStartedSession(next, db)).toEqual(next);
-      await expect(replaceSession(started, otherTab)).rejects.toThrow("Workout is no longer active");
+      await expect(saveSession(started, started, otherTab)).resolves.toMatchObject({ finishedAt: "2026-08-10T02:00:00.000Z" });
       await saveCompletedSessionAndAdvanceProgram({ ...started, finishedAt: "2026-08-10T04:00:00.000Z" }, otherTab);
       expect(await getActiveSession(otherTab)).toEqual(next);
       expect((await db.sessions.get(started.id))?.finishedAt).toBe("2026-08-10T02:00:00.000Z");
@@ -948,8 +947,8 @@ describe("IndexedDB schema and recovery", () => {
     await initializeDatabase(db);
     const past: WorkoutSession = { id: "session_past", startedAt: "2026-08-09T01:00:00.000Z", finishedAt: "2026-08-09T02:00:00.000Z", exercises: [] };
     const active: WorkoutSession = { id: "session_active", startedAt: "2026-08-10T01:00:00.000Z", exercises: [] };
-    await replaceSession(past, db);
-    await replaceSession(active, db);
+    await db.sessions.put(past);
+    await saveStartedSession(active, db);
 
     await updateFinishedSession({ ...past, startedAt: "2026-08-08T01:00:00.000Z", finishedAt: "2026-08-08T01:45:00.000Z", notes: "fixed" }, past, db);
     expect((await db.sessions.get(past.id))).toMatchObject({ startedAt: "2026-08-08T01:00:00.000Z", notes: "fixed" });
@@ -996,7 +995,7 @@ describe("IndexedDB schema and recovery", () => {
       ...initial, finishedAt: initial.startedAt,
       exercises: [{ ...exercise, sets: [{ ...exercise.sets[0], reps: 8, completedAt: initial.startedAt }] }]
     };
-    await replaceSession(finished, db);
+    await db.sessions.put(finished);
 
     await updateFinishedSession({ ...finished, exercises: [{ ...exercise, sets: [] }] }, finished, db);
 
@@ -1137,7 +1136,7 @@ describe("IndexedDB schema and recovery", () => {
       startedAt: "2026-08-10T01:00:00.000Z",
       exercises: []
     };
-    await replaceSession(active, db);
+    await saveStartedSession(active, db);
 
     await saveCompletedSessionAndAdvanceProgram({ ...active, finishedAt: "2026-08-10T02:00:00.000Z" }, db);
 
@@ -1162,7 +1161,7 @@ describe("IndexedDB schema and recovery", () => {
       activeProgramId: "program_starter"
     });
 
-    await replaceSession({ ...standalone, finishedAt: "2026-08-10T01:30:00.000Z" }, db);
+    await saveSession({ ...standalone, finishedAt: "2026-08-10T01:30:00.000Z" }, standalone, db);
     await expect(saveStartedSession({
       ...standalone,
       id: "session_wrong_day",
@@ -1181,7 +1180,7 @@ describe("IndexedDB schema and recovery", () => {
     };
     const finished = { ...session, finishedAt: "2026-08-10T02:00:00.000Z" };
 
-    await Promise.all([replaceSession(session, db), saveSession(finished, session, db)]);
+    await Promise.all([saveStartedSession(session, db), saveSession(finished, session, db)]);
 
     expect((await db.sessions.get(session.id))?.finishedAt).toBe(finished.finishedAt);
     expect(await getActiveSession(db)).toBeUndefined();

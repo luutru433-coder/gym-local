@@ -5,7 +5,8 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Chip, Modal, ProgressBar, ToggleGroup, ToggleGroupItem } from "@gym/ui";
 import type { NutritionPackRecord, Profile, Program, WorkoutSession } from "@gym/contracts";
-import { defaultSettings, exportAllData, getActiveSession, getProfile, getSettings, GymDatabase, gymDb, initializeDatabase, listRoutines, replaceSession, saveCompletedSessionAndAdvanceProgram, saveProfile, saveSession, saveStartedSession, selectProgram } from "@gym/storage";
+import { defaultSettings, exportAllData, getActiveSession, getProfile, getSettings, GymDatabase, gymDb, initializeDatabase, listRoutines, saveCompletedSessionAndAdvanceProgram, saveProfile, saveSession, saveStartedSession, selectProgram } from "@gym/storage";
+import { updateFinishedSession } from "@gym/storage/history";
 import { getTrackingProfile, getVariant, getVariantsForMovement, searchCatalog } from "@gym/catalog";
 import type { CustomExerciseInput } from "@gym/catalog/custom";
 import { removeUserCustomExercise, saveUserCustomExercise } from "./features/catalog/customExerciseActions";
@@ -333,7 +334,7 @@ describe("workout autosave state", () => {
       startedAt: "2026-08-12T10:00:00.000Z",
       exercises: []
     };
-    await replaceSession(persisted);
+    await saveStartedSession(persisted);
     await useGymStore.getState().hydrate();
 
     const failUpdate = () => {
@@ -484,8 +485,8 @@ describe("custom exercises", () => {
     const input: CustomExerciseInput = { name: "Kéo cáp một tay", primaryMuscle: "back", secondaryMuscles: [], equipment: "cable", loadEntryMode: "per_hand" };
     const created = await saveUserCustomExercise(input);
     const variant = getVariantsForMovement(created.id)[0];
-    const logged = addExerciseBlock(createFreestyleSession(), variant);
-    await replaceSession({ ...logged, finishedAt: "2026-08-12T11:00:00.000Z" });
+    const logged = { ...addExerciseBlock(createFreestyleSession(), variant), startedAt: "2026-08-12T10:00:00.000Z", finishedAt: "2026-08-12T11:00:00.000Z" };
+    const { session: finished } = await saveCompletedSessionAndAdvanceProgram(logged);
     await useGymStore.getState().hydrate();
     await expect(saveUserCustomExercise({ ...input, loadEntryMode: "total_weight" }, created.id)).resolves.toMatchObject({ id: created.id });
     await saveUserCustomExercise(input, created.id);
@@ -494,7 +495,7 @@ describe("custom exercises", () => {
     useGymStore.setState({ activeSession: undefined });
 
     const completedSet = { id: "set_done", type: "working" as const, weightKg: 20, reps: 8, completedAt: "2026-08-12T10:30:00.000Z" };
-    await replaceSession({ ...logged, finishedAt: "2026-08-12T11:00:00.000Z", exercises: logged.exercises.map((exercise) => ({ ...exercise, sets: [completedSet] })) });
+    await updateFinishedSession({ ...finished, exercises: finished.exercises.map((exercise) => ({ ...exercise, sets: [completedSet] })) }, finished);
     await useGymStore.getState().hydrate();
 
     await expect(saveUserCustomExercise({ ...input, loadEntryMode: "total_weight" }, created.id)).rejects.toThrow();
