@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "unaccentedVietnamese": ["anh", "axit", "ba", "ban", "bao", "bay", "bia", "ca", "cam", "canxi", "cao", "caramen", "cay", "chai", "chanh", "chao", "chay", "chia", "chim", "cho", "chua", "chung", "con", "cong", "cu", "cua", "cung", "da", "dai", "dinh", "do", "dong", "dung", "em", "enzym", "ga", "gai", "gan", "gia", "giai", "hai", "hay", "heo", "hoa", "hoang", "hon", "hun", "hy", "kali", "kem", "khai", "khi", "khoai", "khoanh", "khu", "khung", "kim", "kinh", "la", "lai", "lam", "lan", "lang", "lanh", "latinh", "lau", "leo", "linh", "liu", "lon", "ly", "mai", "me", "men", "minh", "mua", "na", "nai", "nam", "ngay", "ngon", "nha", "nhanh", "nheo", "nho", "ninh", "non", "nui", "ong", "pa", "pha", "phi", "phong", "qua", "quanh", "quay", "que", "quy", "ra", "rang", "rau", "ri", "ria", "riu", "rong", "sa", "sam", "sao", "sau", "sen", "sinh", "so", "su", "sunfat", "sung", "ta", "tam", "tay", "te", "tham", "thanh", "thao", "thay", "theo", "thi", "thu", "tia", "tim", "tin", "tinh", "to", "trang", "trong", "trung", "tu", "vai", "vang", "vani", "ve", "vi", "voi", "vua", "xanh", "xay", "xen", "xi", "xoong"],
-  "retainedNames": ["a", "abiyuch", "adobo", "agutuk", "alaska", "ancho", "andes", "anjou", "ara", "arizona", "armenia", "ascorbic", "aspartame", "ataulfo", "azuki", "b", "bagel", "bartlett", "beerwurst", "berliner", "bibb", "bibimbap", "bina", "biryani", "biscayne", "bizon", "bluefish", "bockwurst", "bologna", "borage", "bosc", "boston", "bouillabaisse", "bourgogne", "boysen", "bratwurst", "braunschweiger", "brazil", "brownie", "burrito", "butterfish", "butterscotch", "c", "cacao", "caesar", "caffein", "california", "calo", "calzone", "canada", "cannellini", "canola", "cappuccino", "carob", "carrageen", "casaba", "casino", "catalina", "ceviche", "chapati", "cheddar", "chili", "chinook", "chipotle", "choice", "chokecherry", "cholesterol", "chop suey", "chorizo", "chowchow", "chum", "clementine", "clorua", "cola", "colby", "cordon bleu", "cornish", "cos", "couscous", "creole", "crimini", "crisphead", "crowder", "cuba", "cupcake", "d", "daiquiri", "denver", "dha", "durum", "e", "einkorn", "el salvador", "emi-tsunomata", "empanada", "emu", "epazote", "eppaw", "fajita", "falafel", "farro", "flan", "florida", "fonio", "fordhook", "frankfurt", "fudge", "fuji", "fuki", "g", "gala", "gefilte", "glucose", "gluten", "golden delicious", "granny smith", "granola", "great northern", "guisada", "gumbo", "harvard", "hass", "hawaii", "hayacas", "honeycrisp", "horchata", "hubbard", "hummus", "hungary", "hydro", "iceberg", "idli", "inch", "jalapeño", "jambalaya", "k", "kanpyo", "kefir", "khorasan", "kibby", "kielbasa", "kiwano", "kiwi", "komatsuna", "kosher", "koyadofu", "lactoza", "lasagna", "latte", "lebanon", "lesueur", "lima", "lingcod", "linoleic", "liverwurst", "lo mein", "logan", "lomi", "louisiana", "lulo", "lupin", "maitake", "mamey", "mammea", "manhattan", "manicotti", "manzanilla", "marinara", "marsala", "marseille", "masa harina", "matzo", "mayonnaise", "medjool", "melba", "mesquite", "mg", "minestrone", "miso", "ml", "mm", "mocha", "monterey", "moth", "mother's loaf", "mozzarella", "muenster", "muffin", "muscadine", "naan", "nachos", "nance", "natal", "natri", "natto", "new england", "new york", "new zealand", "nigari", "nori", "o'brien", "ohelo", "olestra", "omega", "oogruk", "opossum", "osso buco", "ounce", "paella", "pak choi", "papad", "parmesan", "parmigiana", "pasilla", "pasteles", "pastrami", "pe tsai", "pepeao", "pepperoni", "pesto", "picnic", "pilaf", "pimento", "pioppini", "pita", "pizza", "piña colada", "poblano", "poi", "portabella", "pretzel", "propionat", "provolone", "puerto rico", "pumpernickel", "quinoa", "radicchio", "ramen", "ranch", "rapini", "ravioli", "red delicious", "rennin", "ricotta", "rockefeller", "rocket", "roma", "romaine", "roquefort", "roti", "rowal", "royal red", "ruby red", "russet", "sable", "salad", "salami", "salisbury", "salsa", "salsify", "savoy", "scallopini", "scrapple", "select", "semolina", "serenata", "serrano", "shellie", "shoshone bannock", "sloppy joe", "smelt", "soba", "somen", "spelt", "spirulina", "sriracha", "steller", "stroganoff", "strudel", "succotash", "surimi", "suriname", "sushi", "swisswurst", "syria", "t", "taco", "tahiti", "tamale", "tamari", "tartare", "teff", "tempeh", "tendergreen", "teriyaki", "thermidor", "thompson", "thousand island", "tofu plus", "tomatillo", "tommy atkins", "tortellini", "tortilla", "trans", "triticale", "truffle", "tteokbokki", "urad", "usda", "valencia", "virginia", "vitamin", "wakame", "wapiti", "wasabi", "wellington", "whiskey sour", "whitefish", "whiting", "yachtwurst", "yautia", "yokan"],
-  "brands": ["abbott", "abbott nutrition", "alimentum advance", "amp", "ancient harvest", "applebee's", "archway home style cookies", "bolthouse farms", "bolthouse farms berry boost", "bolthouse farms daily greens", "bolthouse farms green goodness", "breyers", "burger king", "campbell's", "campbell's chunky", "carrabba's italian grill", "chick-fil-a", "chobani", "concord", "cracker barrel", "cream of wheat", "dannon oikos", "de boles", "denny's", "digiorno", "domino's", "enfagrow", "enfamil", "enfamil gentlease", "enfamil infant", "enfamil prosobee", "farley", "farley candy", "fritolay", "fruit splashers", "fuze", "general mills", "gentlease", "gerber", "gerber good start gentle", "gerber good start soy", "glutino", "goldfish", "good start soy", "good start supreme", "graduates", "honey bunches of oats", "hormel", "hormel always tender", "hormel cure", "hormel pillow pak", "house foods", "isomil", "kellogg", "kfc", "klondike", "kraft", "lil crunchies", "lipil", "m&m mars", "malt-o-meal", "mars snackfood us", "mcdonald's", "mead johnson", "mori-nu", "nabisco", "naked juice", "naked juice blue machine", "naked juice green machine", "naked juice mighty mango", "nestle", "nutramigen", "o's", "ocean spray", "odwalla", "odwalla original superfood", "olive garden", "on the border", "oscar mayer", "pbm products", "pediasure", "pepperidge farm", "pillsbury", "pizza hut", "popeyes", "post", "prosobee", "protect plus", "quaker", "quaker/mother's", "real lemon", "real medleys", "silk", "similac", "similac advance", "similac isomil soy", "similac sensitive", "slimfast", "smart soup", "spam", "spam lite", "starburst", "subway", "sun country", "sunchips", "sunkist", "t.g.i. friday's", "taco bell", "the coca-cola company", "tinkyada", "udi's", "uncle ben's", "uncle bens", "unilever", "v8 splash juice drinks", "v8 splash smoothies", "v8 v-fusion juices", "van's", "vitasoy", "vitasoy usa", "vitasoy usa azumaya", "vitasoy usa nasoya", "vitasoy usa organic nasoya", "vitasoy usa, nasoya", "vitasoy usa, organic nasoya", "wagyu", "wendy's", "wheatena", "yogurt melts", "zespri sungold"],
+  "unaccentedVietnamese": ["ai", "anh", "axit", "ba", "ban", "bao", "bay", "bia", "ca", "cam", "canxi", "cao", "caramen", "cay", "chai", "chanh", "chao", "chay", "chia", "chim", "cho", "chua", "chung", "con", "cong", "cu", "cua", "cung", "da", "dai", "dinh", "do", "dong", "dung", "em", "enzym", "florua", "ga", "gai", "gan", "gia", "giai", "hai", "hay", "heo", "hoa", "hoang", "hon", "hun", "hy", "kali", "kem", "khai", "khi", "khoai", "khoanh", "khu", "khung", "kim", "kinh", "la", "lai", "lam", "lan", "lang", "lanh", "latinh", "lau", "leo", "linh", "liu", "lon", "ly", "mai", "me", "men", "minh", "mua", "na", "nai", "nam", "ngay", "ngon", "nha", "nhanh", "nheo", "nho", "ninh", "non", "nui", "ong", "oxy", "pa", "pha", "phi", "pho", "phong", "qua", "quanh", "quay", "que", "quy", "ra", "rang", "rau", "ri", "ria", "riu", "rong", "sa", "sam", "sao", "sau", "sen", "sinh", "so", "su", "sunfat", "sung", "ta", "tam", "tan", "tay", "te", "tham", "thanh", "thao", "thay", "theo", "thi", "thu", "tia", "tim", "tin", "tinh", "to", "trang", "trong", "trung", "tu", "vai", "vang", "vani", "ve", "vi", "voi", "vua", "xanh", "xay", "xen", "xi", "xoong"],
+  "retainedNames": ["a", "abiyuch", "adobo", "agutuk", "alaska", "ancho", "andes", "anise", "anjou", "ara", "arizona", "armenia", "ascorbic", "aspartame", "ataulfo", "azuki", "b", "bagel", "balsamic", "barbera", "bartlett", "beerwurst", "berliner", "bibb", "bibimbap", "bina", "biryani", "biscayne", "bizon", "black russian", "bloody mary", "bluefish", "bockwurst", "bologna", "borage", "bosc", "boston", "bouillabaisse", "bourgogne", "boysen", "brandy", "brandy alexander", "bratwurst", "braunschweiger", "brazil", "brownie", "burgundy", "burrito", "butterfish", "butterscotch", "c", "cabernet franc", "cabernet sauvignon", "cacao", "caesar", "caffein", "california", "calo", "calzone", "canada", "cannellini", "canola", "cape cod", "cappuccino", "caraway", "carignane", "carob", "carrageen", "casaba", "casino", "catalina", "cayenne", "ceviche", "chapati", "chardonnay", "cheddar", "chenin blanc", "chervil", "chili", "chinook", "chipotle", "choice", "chokecherry", "cholesterol", "chop suey", "chorizo", "chowchow", "chum", "claret", "clementine", "clorua", "cola", "colby", "cordon bleu", "cornish", "cos", "couscous", "creole", "crimini", "crisphead", "crowder", "crème de menthe", "cuba", "cumin", "cupcake", "d", "daiquiri", "denver", "dha", "durum", "e", "einkorn", "el salvador", "emi-tsunomata", "empanada", "emu", "epazote", "eppaw", "fajita", "falafel", "farro", "flan", "florida", "fonio", "fordhook", "frankfurt", "fructose", "fudge", "fuji", "fuki", "fume blanc", "fuzzy navel", "g", "gala", "gamay", "gefilte", "gewurztraminer", "gimlet", "gin", "gin fizz", "glucose", "glug", "gluten", "golden delicious", "granny smith", "granola", "great northern", "greyhound", "grigio", "guisada", "gumbo", "harvard", "hass", "hawaii", "hayacas", "honeycrisp", "horchata", "hubbard", "hummus", "hungary", "hydro", "iceberg", "idli", "inch", "jagerbomb", "jalapeño", "jamaica", "jambalaya", "k", "kamikaze", "kanpyo", "kefir", "khorasan", "kibby", "kielbasa", "kiwano", "kiwi", "komatsuna", "kosher", "koyadofu", "lactoza", "lasagna", "latte", "lebanon", "lemberger", "lesueur", "lima", "lingcod", "linoleic", "liverwurst", "lo mein", "logan", "lomi", "long island iced tea", "louisiana", "lulo", "lupin", "mai tai", "maitake", "mamey", "mammea", "manhattan", "manicotti", "manzanilla", "margarita", "marinara", "marsala", "marseille", "martini", "masa harina", "matzo", "mayonnaise", "medjool", "melba", "merlot", "mesquite", "mg", "minestrone", "mint julep", "miso", "ml", "mm", "mocha", "mojito", "monterey", "moscow mule", "moth", "mother's loaf", "mouvedre", "mozzarella", "muenster", "muffin", "muller thurgau", "muscadine", "muscat", "naan", "nachos", "nance", "natal", "natri", "natto", "new england", "new york", "new zealand", "nigari", "nori", "o'brien", "ohelo", "old fashioned", "olestra", "omega", "oogruk", "opossum", "orange blossom", "oregano", "osso buco", "ounce", "paella", "pak choi", "papad", "paprika", "parmesan", "parmigiana", "pasilla", "pasteles", "pastrami", "pe tsai", "pepeao", "pepperoni", "pesto", "petite sirah", "picnic", "pilaf", "pimento", "pinot blanc", "pinot gris", "pinot noir", "pioppini", "pita", "pizza", "piña colada", "poblano", "poi", "portabella", "pretzel", "propionat", "provolone", "puerto rico", "pumpernickel", "quinoa", "radicchio", "ramen", "ranch", "rapini", "ravioli", "red delicious", "rennin", "ricotta", "riesling", "rob roy", "rockefeller", "rocket", "roma", "romaine", "roquefort", "roti", "rowal", "royal red", "ruby red", "rum", "russet", "rusty nail", "sable", "saccharin", "sake", "salad", "salami", "salisbury", "salsa", "salsify", "sangiovese", "sauvignon blanc", "savory", "savoy", "scallopini", "scotland", "scrapple", "screwdriver", "seabreeze", "select", "semillon", "semolina", "serenata", "serrano", "seven and seven", "shellie", "shoshone bannock", "singapore sling", "sloppy joe", "smelt", "soba", "somen", "spelt", "spirulina", "sriracha", "steller", "stroganoff", "strudel", "succotash", "surimi", "suriname", "sushi", "swisswurst", "syrah", "syria", "t", "taco", "tahiti", "tamale", "tamari", "tartare", "teff", "tempeh", "tendergreen", "tequila", "tequila sunrise", "teriyaki", "thermidor", "thompson", "thousand island", "tofu plus", "tom collins", "tomatillo", "tommy atkins", "tonic", "tortellini", "tortilla", "trans", "triticale", "truffle", "tteokbokki", "urad", "usda", "valencia", "virginia", "vitamin", "vodka", "wakame", "wapiti", "wasabi", "wellington", "whey", "whiskey", "whiskey sour", "whisky", "white russian", "whitefish", "whiting", "yachtwurst", "yautia", "yokan", "zinfandel", "ô long"],
+  "brands": ["abbott", "abbott nutrition", "alimentum advance", "amber", "amp", "ancient harvest", "applebee's", "aquafina", "archway home style cookies", "arizona", "bolthouse farms", "bolthouse farms berry boost", "bolthouse farms daily greens", "bolthouse farms green goodness", "breyers", "bud light", "budweiser", "budweiser select", "burger king", "calistoga", "campbell's", "campbell's chunky", "carrabba's italian grill", "chick-fil-a", "chobani", "coca-cola", "concord", "cracker barrel", "cream of wheat", "crystal geyser", "cytosport", "dannon", "dannon oikos", "dasani", "de boles", "denny's", "digiorno", "domino's", "dr pepper", "eas", "enfagrow", "enfamil", "enfamil gentlease", "enfamil infant", "enfamil prosobee", "ensure plus", "evian", "farley", "farley candy", "french vanilla cafe", "fritolay", "fruit splashers", "fuze", "gatorade", "gatorade g performance o 2", "gatorade g2", "general mills", "gentlease", "gerber", "gerber good start gentle", "gerber good start soy", "gerolsteiner", "gerolsteiner brunnen gmbh & co. kg", "glaceau vitamin water revive fruit punch", "glutino", "goldfish", "good start soy", "good start supreme", "graduates", "hi-c flashin' fruit punch", "honey bunches of oats", "hormel", "hormel always tender", "hormel cure", "hormel pillow pak", "house foods", "isomil", "kellogg", "kfc", "klondike", "kraft", "lil crunchies", "lipil", "lipton brisk", "m&m mars", "malt-o-meal", "mars snackfood us", "mcdonald's", "mead johnson", "minute maid", "minute maid lemonada", "monster", "mori-nu", "motts", "muscle milk", "nabisco", "naked juice", "naked juice blue machine", "naked juice green machine", "naked juice mighty mango", "naya", "nestea", "nestle", "nestle boost plus", "nutramigen", "o's", "ocean spray", "ocean spray cran cherry", "ocean spray cran grape", "ocean spray cran lemonade", "ocean spray cran pomegranate", "ocean spray cran raspberry", "ocean spray diet cran cherry", "odwalla", "odwalla original superfood", "olive garden", "on the border", "oscar mayer", "ovaltine", "ovaltine classic malt", "pbm products", "pediasure", "pepperidge farm", "pepsi", "pepsico quaker", "perrier", "pillsbury", "pizza hut", "poland spring", "popeyes", "post", "powerade", "powerade zero", "powerade zero ion4", "propel zero", "prosobee", "protect plus", "quaker", "quaker oats", "quaker/mother's", "real lemon", "real medleys", "silk", "similac", "similac advance", "similac isomil soy", "similac sensitive", "slimfast", "smart soup", "snapple", "spam", "spam lite", "sprite", "starburst", "subway", "sun country", "sunchips", "sunkist", "t.g.i. friday's", "taco bell", "the coca-cola company", "tinkyada", "udi's", "uncle ben's", "uncle bens", "unilever", "v8 splash", "v8 splash juice drinks", "v8 splash smoothies", "v8 v- fusion", "v8 v-fusion", "v8 v-fusion juices", "van's", "vitasoy", "vitasoy usa", "vitasoy usa azumaya", "vitasoy usa nasoya", "vitasoy usa organic nasoya", "vitasoy usa, nasoya", "vitasoy usa, organic nasoya", "wagyu", "wendy's", "wheatena", "yogurt melts", "zespri sungold", "zevia"],
   "terms": {
     "bread, pita": "bánh mì dẹt pita",
     "beverages, fruit punch drink": "đồ uống pha vị trái cây hỗn hợp",
@@ -1853,6 +1853,1282 @@
     "young pods with seeds": "quả non còn hạt"
   },
   "overrides": {
+    "usda_2710718": {
+      "nameEn": "Nutritional drink or shake, ready-to-drink (Ensure Plus)",
+      "nameVi": "Đồ uống dinh dưỡng hoặc sữa lắc Ensure Plus, pha sẵn"
+    },
+    "usda_2710720": {
+      "nameEn": "Nutritional drink or shake, ready-to-drink (Muscle Milk)",
+      "nameVi": "Đồ uống dinh dưỡng hoặc sữa lắc Muscle Milk, pha sẵn"
+    },
+    "usda_2710721": {
+      "nameEn": "Nutritional drink or shake, ready-to-drink, light (Muscle Milk)",
+      "nameVi": "Đồ uống dinh dưỡng hoặc sữa lắc Muscle Milk loại nhẹ, pha sẵn"
+    },
+    "usda_2710735": {
+      "nameEn": "Nutritional powder mix (Muscle Milk)",
+      "nameVi": "Bột pha đồ uống dinh dưỡng Muscle Milk"
+    },
+    "usda_2710736": {
+      "nameEn": "Nutritional powder mix, light (Muscle Milk)",
+      "nameVi": "Bột pha đồ uống dinh dưỡng Muscle Milk loại nhẹ"
+    },
+    "usda_2710747": {
+      "nameEn": "Energy drink (Monster)",
+      "nameVi": "Nước tăng lực Monster"
+    },
+    "usda_2710757": {
+      "nameEn": "Energy drink, low calorie (Monster)",
+      "nameVi": "Nước tăng lực Monster ít calo"
+    },
+    "usda_2710758": {
+      "nameEn": "Energy drink, sugar free (Monster)",
+      "nameVi": "Nước tăng lực Monster không đường"
+    },
+    "usda_2710770": {
+      "nameEn": "Sports drink (Powerade)",
+      "nameVi": "Nước uống thể thao Powerade"
+    },
+    "usda_2710773": {
+      "nameEn": "Sports drink, low calorie (Powerade Zero)",
+      "nameVi": "Nước uống thể thao Powerade Zero ít calo"
+    },
+    "usda_169572": {
+      "nameEn": "Alcoholic beverage, beer, light, BUD LIGHT",
+      "nameVi": "Bia nhẹ BUD LIGHT"
+    },
+    "usda_168748": {
+      "nameEn": "Alcoholic beverage, beer, light, BUDWEISER SELECT",
+      "nameVi": "Bia nhẹ BUDWEISER SELECT"
+    },
+    "usda_174145": {
+      "nameEn": "Alcoholic beverage, beer, light, higher alcohol",
+      "nameVi": "Bia nhẹ, loại có nồng độ cồn cao hơn"
+    },
+    "usda_169575": {
+      "nameEn": "Alcoholic beverage, beer, light, low carb",
+      "nameVi": "Bia nhẹ, ít chất bột đường"
+    },
+    "usda_168747": {
+      "nameEn": "Alcoholic beverage, beer, regular, BUDWEISER",
+      "nameVi": "Bia BUDWEISER loại thường"
+    },
+    "usda_173168": {
+      "nameEn": "Alcoholic beverage, creme de menthe, 72 proof",
+      "nameVi": "Rượu mùi bạc hà crème de menthe, 36% cồn"
+    },
+    "usda_173664": {
+      "nameEn": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 100 proof",
+      "nameVi": "Rượu chưng cất (gin, rum, vodka hoặc whiskey), 50% cồn"
+    },
+    "usda_174815": {
+      "nameEn": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof",
+      "nameVi": "Rượu chưng cất (gin, rum, vodka hoặc whiskey), 40% cồn"
+    },
+    "usda_171919": {
+      "nameEn": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 86 proof",
+      "nameVi": "Rượu chưng cất (gin, rum, vodka hoặc whiskey), 43% cồn"
+    },
+    "usda_171920": {
+      "nameEn": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 90 proof",
+      "nameVi": "Rượu chưng cất (gin, rum, vodka hoặc whiskey), 45% cồn"
+    },
+    "usda_173663": {
+      "nameEn": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 94 proof",
+      "nameVi": "Rượu chưng cất (gin, rum, vodka hoặc whiskey), 47% cồn"
+    },
+    "usda_174817": {
+      "nameEn": "Alcoholic beverage, distilled, rum, 80 proof",
+      "nameVi": "Rượu rum chưng cất, 40% cồn"
+    },
+    "usda_174818": {
+      "nameEn": "Alcoholic beverage, distilled, vodka, 80 proof",
+      "nameVi": "Rượu vodka chưng cất, 40% cồn"
+    },
+    "usda_174819": {
+      "nameEn": "Alcoholic beverage, distilled, whiskey, 86 proof",
+      "nameVi": "Rượu whiskey chưng cất, 43% cồn"
+    },
+    "usda_175098": {
+      "nameEn": "Alcoholic beverage, liqueur, coffee with cream, 34 proof",
+      "nameVi": "Rượu mùi cà phê pha kem, 17% cồn"
+    },
+    "usda_175097": {
+      "nameEn": "Alcoholic beverage, liqueur, coffee, 53 proof",
+      "nameVi": "Rượu mùi cà phê, 26,5% cồn"
+    },
+    "usda_173665": {
+      "nameEn": "Alcoholic beverage, liqueur, coffee, 63 proof",
+      "nameVi": "Rượu mùi cà phê, 31,5% cồn"
+    },
+    "usda_174141": {
+      "nameEn": "Alcoholic beverage, malt beer, hard lemonade",
+      "nameVi": "Đồ uống mạch nha có cồn vị chanh vàng"
+    },
+    "usda_167723": {
+      "nameEn": "Alcoholic beverage, rice (sake)",
+      "nameVi": "Rượu gạo sake"
+    },
+    "usda_168753": {
+      "nameEn": "Alcoholic beverage, tequila sunrise, canned",
+      "nameVi": "Rượu pha tequila sunrise đóng lon"
+    },
+    "usda_174812": {
+      "nameEn": "Alcoholic beverage, whiskey sour, prepared from item 14028",
+      "nameVi": "Rượu pha whiskey sour từ hỗn hợp mã USDA 14028"
+    },
+    "usda_173164": {
+      "nameEn": "Alcoholic beverage, whiskey sour, prepared with water, whiskey and powder mix",
+      "nameVi": "Rượu pha whiskey sour từ nước, whiskey và bột pha"
+    },
+    "usda_169070": {
+      "nameEn": "Alcoholic beverage, wine, cooking",
+      "nameVi": "Rượu vang dùng để nấu ăn"
+    },
+    "usda_173185": {
+      "nameEn": "Alcoholic beverage, wine, table, all",
+      "nameVi": "Rượu vang dùng trong bữa ăn, mọi loại"
+    },
+    "usda_173191": {
+      "nameEn": "Alcoholic Beverage, wine, table, red, Barbera",
+      "nameVi": "Rượu vang đỏ Barbera dùng trong bữa ăn"
+    },
+    "usda_173208": {
+      "nameEn": "Alcoholic Beverage, wine, table, red, Burgundy",
+      "nameVi": "Rượu vang đỏ Burgundy dùng trong bữa ăn"
+    },
+    "usda_174834": {
+      "nameEn": "Alcoholic Beverage, wine, table, red, Cabernet Franc",
+      "nameVi": "Rượu vang đỏ Cabernet Franc dùng trong bữa ăn"
+    },
+    "usda_174833": {
+      "nameEn": "Alcoholic Beverage, wine, table, red, Cabernet Sauvignon",
+      "nameVi": "Rượu vang đỏ Cabernet Sauvignon dùng trong bữa ăn"
+    },
+    "usda_174840": {
+      "nameEn": "Alcoholic Beverage, wine, table, red, Carignane",
+      "nameVi": "Rượu vang đỏ Carignane dùng trong bữa ăn"
+    },
+    "usda_173194": {
+      "nameEn": "Alcoholic Beverage, wine, table, red, Claret",
+      "nameVi": "Rượu vang đỏ Claret dùng trong bữa ăn"
+    },
+    "usda_171872": {
+      "nameEn": "Alcoholic Beverage, wine, table, red, Gamay",
+      "nameVi": "Rượu vang đỏ Gamay dùng trong bữa ăn"
+    },
+    "usda_174838": {
+      "nameEn": "Alcoholic Beverage, wine, table, red, Lemberger",
+      "nameVi": "Rượu vang đỏ Lemberger dùng trong bữa ăn"
+    },
+    "usda_171925": {
+      "nameEn": "Alcoholic Beverage, wine, table, red, Merlot",
+      "nameVi": "Rượu vang đỏ Merlot dùng trong bữa ăn"
+    },
+    "usda_174109": {
+      "nameEn": "Alcoholic Beverage, wine, table, red, Mouvedre",
+      "nameVi": "Rượu vang đỏ Mouvedre dùng trong bữa ăn"
+    },
+    "usda_173193": {
+      "nameEn": "Alcoholic Beverage, wine, table, red, Petite Sirah",
+      "nameVi": "Rượu vang đỏ Petite Sirah dùng trong bữa ăn"
+    },
+    "usda_174835": {
+      "nameEn": "Alcoholic Beverage, wine, table, red, Pinot Noir",
+      "nameVi": "Rượu vang đỏ Pinot Noir dùng trong bữa ăn"
+    },
+    "usda_174839": {
+      "nameEn": "Alcoholic Beverage, wine, table, red, Sangiovese",
+      "nameVi": "Rượu vang đỏ Sangiovese dùng trong bữa ăn"
+    },
+    "usda_174836": {
+      "nameEn": "Alcoholic Beverage, wine, table, red, Syrah",
+      "nameVi": "Rượu vang đỏ Syrah dùng trong bữa ăn"
+    },
+    "usda_173192": {
+      "nameEn": "Alcoholic Beverage, wine, table, red, Zinfandel",
+      "nameVi": "Rượu vang đỏ Zinfandel dùng trong bữa ăn"
+    },
+    "usda_174110": {
+      "nameEn": "Alcoholic beverage, wine, table, white, Chardonnay",
+      "nameVi": "Rượu vang trắng Chardonnay dùng trong bữa ăn"
+    },
+    "usda_173195": {
+      "nameEn": "Alcoholic beverage, wine, table, white, Chenin Blanc",
+      "nameVi": "Rượu vang trắng Chenin Blanc dùng trong bữa ăn"
+    },
+    "usda_173196": {
+      "nameEn": "Alcoholic beverage, wine, table, white, Fume Blanc",
+      "nameVi": "Rượu vang trắng Fume Blanc dùng trong bữa ăn"
+    },
+    "usda_174843": {
+      "nameEn": "Alcoholic beverage, wine, table, white, Gewurztraminer",
+      "nameVi": "Rượu vang trắng Gewurztraminer dùng trong bữa ăn"
+    },
+    "usda_173202": {
+      "nameEn": "Alcoholic beverage, wine, table, white, late harvest",
+      "nameVi": "Rượu vang trắng từ nho thu hoạch muộn, dùng trong bữa ăn"
+    },
+    "usda_174844": {
+      "nameEn": "Alcoholic beverage, wine, table, white, late harvest, Gewurztraminer",
+      "nameVi": "Rượu vang trắng Gewurztraminer từ nho thu hoạch muộn, dùng trong bữa ăn"
+    },
+    "usda_173198": {
+      "nameEn": "Alcoholic beverage, wine, table, white, Muller Thurgau",
+      "nameVi": "Rượu vang trắng Muller Thurgau dùng trong bữa ăn"
+    },
+    "usda_174849": {
+      "nameEn": "Alcoholic beverage, wine, table, white, Muscat",
+      "nameVi": "Rượu vang trắng Muscat dùng trong bữa ăn"
+    },
+    "usda_174848": {
+      "nameEn": "Alcoholic beverage, wine, table, white, Pinot Blanc",
+      "nameVi": "Rượu vang trắng Pinot Blanc dùng trong bữa ăn"
+    },
+    "usda_174841": {
+      "nameEn": "Alcoholic beverage, wine, table, white, Pinot Gris (Grigio)",
+      "nameVi": "Rượu vang trắng Pinot Gris (Grigio) dùng trong bữa ăn"
+    },
+    "usda_173200": {
+      "nameEn": "Alcoholic beverage, wine, table, white, Riesling",
+      "nameVi": "Rượu vang trắng Riesling dùng trong bữa ăn"
+    },
+    "usda_173201": {
+      "nameEn": "Alcoholic beverage, wine, table, white, Sauvignon Blanc",
+      "nameVi": "Rượu vang trắng Sauvignon Blanc dùng trong bữa ăn"
+    },
+    "usda_174845": {
+      "nameEn": "Alcoholic beverage, wine, table, white, Semillon",
+      "nameVi": "Rượu vang trắng Semillon dùng trong bữa ăn"
+    },
+    "usda_174813": {
+      "nameEn": "Beverages, ABBOTT, EAS soy protein powder",
+      "nameVi": "Bột đạm đậu nành pha uống ABBOTT EAS"
+    },
+    "usda_173167": {
+      "nameEn": "Beverages, ABBOTT, EAS whey protein powder",
+      "nameVi": "Bột đạm whey từ sữa pha uống ABBOTT EAS"
+    },
+    "usda_167727": {
+      "nameEn": "Beverages, ABBOTT, ENSURE PLUS, ready-to-drink",
+      "nameVi": "Đồ uống dinh dưỡng ABBOTT ENSURE PLUS, pha sẵn"
+    },
+    "usda_173175": {
+      "nameEn": "Beverages, Acai berry drink, fortified",
+      "nameVi": "Đồ uống quả açaí có bổ sung vi chất"
+    },
+    "usda_174146": {
+      "nameEn": "Beverages, AMBER, hard cider",
+      "nameVi": "Rượu táo lên men AMBER"
+    },
+    "usda_175110": {
+      "nameEn": "Beverages, ARIZONA, tea, ready-to-drink, lemon",
+      "nameVi": "Trà ARIZONA vị chanh vàng, pha sẵn"
+    },
+    "usda_174842": {
+      "nameEn": "Beverages, carbonated, club soda",
+      "nameVi": "Nước có ga pha muối khoáng"
+    },
+    "usda_175093": {
+      "nameEn": "Beverages, carbonated, cola, fast-food cola",
+      "nameVi": "Nước ngọt cola có ga từ quán thức ăn nhanh"
+    },
+    "usda_173203": {
+      "nameEn": "Beverages, carbonated, grape soda",
+      "nameVi": "Nước ngọt vị nho có ga"
+    },
+    "usda_173205": {
+      "nameEn": "Beverages, carbonated, lemon-lime soda, no caffeine",
+      "nameVi": "Nước ngọt có ga vị chanh vàng và chanh xanh, không caffein"
+    },
+    "usda_171875": {
+      "nameEn": "Beverages, carbonated, limeade, high caffeine",
+      "nameVi": "Nước ngọt chanh xanh có ga, nhiều caffein"
+    },
+    "usda_175099": {
+      "nameEn": "Beverages, carbonated, low calorie, cola or pepper-type, with aspartame, contains caffeine",
+      "nameVi": "Nước ngọt có ga ít calo, vị cola hoặc kiểu Dr Pepper, dùng aspartame, có caffein"
+    },
+    "usda_174850": {
+      "nameEn": "Beverages, carbonated, low calorie, cola or pepper-type, with aspartame, without caffeine",
+      "nameVi": "Nước ngọt có ga ít calo, vị cola hoặc kiểu Dr Pepper, dùng aspartame, không caffein"
+    },
+    "usda_171876": {
+      "nameEn": "Beverages, carbonated, low calorie, cola or pepper-types, with sodium saccharin, contains caffeine",
+      "nameVi": "Nước ngọt có ga ít calo, vị cola hoặc kiểu Dr Pepper, dùng saccharin natri, có caffein"
+    },
+    "usda_173209": {
+      "nameEn": "Beverages, carbonated, pepper-type, contains caffeine",
+      "nameVi": "Nước ngọt có ga kiểu Dr Pepper, có caffein"
+    },
+    "usda_173206": {
+      "nameEn": "Beverages, carbonated, SPRITE, lemon-lime, without caffeine",
+      "nameVi": "Nước ngọt có ga SPRITE vị chanh vàng và chanh xanh, không caffein"
+    },
+    "usda_173187": {
+      "nameEn": "Beverages, chocolate almond milk, unsweetened, shelf-stable, fortified with vitamin D2 and E",
+      "nameVi": "Sữa hạnh nhân vị sô cô la, không thêm chất tạo ngọt, bảo quản được ở nhiệt độ phòng, bổ sung vitamin D2 và E"
+    },
+    "usda_171873": {
+      "nameEn": "Beverages, chocolate drink, milk and soy based, ready to drink, fortified",
+      "nameVi": "Đồ uống sô cô la từ sữa và đậu nành, pha sẵn, bổ sung vi chất"
+    },
+    "usda_171874": {
+      "nameEn": "Beverages, chocolate malt powder, prepared with 1% milk, fortified",
+      "nameVi": "Bột mạch nha vị sô cô la có bổ sung vi chất, pha với sữa 1% chất béo"
+    },
+    "usda_173184": {
+      "nameEn": "Beverages, chocolate malt, powder, prepared with fat free milk",
+      "nameVi": "Bột mạch nha vị sô cô la pha với sữa tách béo"
+    },
+    "usda_171879": {
+      "nameEn": "Beverages, chocolate-flavor beverage mix, powder, prepared with whole milk",
+      "nameVi": "Bột pha đồ uống vị sô cô la, pha với sữa nguyên kem"
+    },
+    "usda_171912": {
+      "nameEn": "Beverages, citrus fruit juice drink, frozen concentrate",
+      "nameVi": "Đồ uống pha nước ép quả có múi, dạng cô đặc đông lạnh"
+    },
+    "usda_171913": {
+      "nameEn": "Beverages, citrus fruit juice drink, frozen concentrate, prepared with water",
+      "nameVi": "Đồ uống pha nước ép quả có múi, pha nước từ dạng cô đặc đông lạnh"
+    },
+    "usda_175108": {
+      "nameEn": "Beverages, COCA-COLA, POWERADE, lemon-lime flavored, ready-to-drink",
+      "nameVi": "Đồ uống thể thao COCA-COLA POWERADE vị chanh vàng và chanh xanh, pha sẵn"
+    },
+    "usda_167739": {
+      "nameEn": "Beverages, Cocktail mix, non-alcoholic, concentrated, frozen",
+      "nameVi": "Hỗn hợp pha đồ uống kiểu rượu pha, không cồn, cô đặc đông lạnh"
+    },
+    "usda_175114": {
+      "nameEn": "Beverages, Cocoa mix, low calorie, powder, with added calcium, phosphorus, aspartame, without added sodium or vitamin A",
+      "nameVi": "Bột ca cao pha uống ít calo, có aspartame, bổ sung canxi và phốt pho, không bổ sung natri hay vitamin A"
+    },
+    "usda_174124": {
+      "nameEn": "Beverages, Cocoa mix, NESTLE, Hot Cocoa Mix Rich Chocolate With Marshmallows",
+      "nameVi": "Bột ca cao nóng NESTLE vị sô cô la đậm, có kẹo xốp"
+    },
+    "usda_174127": {
+      "nameEn": "Beverages, coffee and cocoa, instant, decaffeinated, with whitener and low calorie sweetener",
+      "nameVi": "Bột cà phê và ca cao hòa tan đã khử caffein, có bột kem và chất tạo ngọt ít calo"
+    },
+    "usda_171881": {
+      "nameEn": "Beverages, coffee, brewed, breakfast blend",
+      "nameVi": "Cà phê pha, hỗn hợp hạt kiểu dùng bữa sáng"
+    },
+    "usda_174126": {
+      "nameEn": "Beverages, coffee, instant, regular, half the caffeine",
+      "nameVi": "Cà phê hòa tan loại thường, giảm một nửa caffein"
+    },
+    "usda_174154": {
+      "nameEn": "Beverages, coffee, instant, vanilla, sweetened, decaffeinated, with non dairy creamer",
+      "nameVi": "Cà phê hòa tan vị vani, có chất tạo ngọt, đã khử caffein, có kem pha không từ sữa"
+    },
+    "usda_168122": {
+      "nameEn": "Beverages, coffee, instant, with whitener, reduced calorie",
+      "nameVi": "Cà phê hòa tan có bột kem pha, loại giảm năng lượng"
+    },
+    "usda_174142": {
+      "nameEn": "Beverages, cranberry-apricot juice drink, bottled",
+      "nameVi": "Đồ uống từ nước ép nam việt quất và mơ đóng chai"
+    },
+    "usda_171902": {
+      "nameEn": "Beverages, cranberry-grape juice drink, bottled",
+      "nameVi": "Đồ uống từ nước ép nam việt quất và nho đóng chai"
+    },
+    "usda_174814": {
+      "nameEn": "Beverages, CYTOSPORT, Muscle Milk, ready-to-drink",
+      "nameVi": "Đồ uống dinh dưỡng CYTOSPORT Muscle Milk, pha sẵn"
+    },
+    "usda_173650": {
+      "nameEn": "Beverages, dairy drink mix, chocolate, reduced calorie, with aspartame, powder, prepared with water and ice",
+      "nameVi": "Bột sữa pha uống vị sô cô la, giảm năng lượng, dùng aspartame, pha với nước và đá"
+    },
+    "usda_173649": {
+      "nameEn": "Beverages, Dairy drink mix, chocolate, reduced calorie, with low-calorie sweeteners, powder",
+      "nameVi": "Bột sữa pha uống vị sô cô la, giảm năng lượng, dùng chất tạo ngọt ít calo"
+    },
+    "usda_173658": {
+      "nameEn": "Beverages, DANNON, water, bottled, non-carbonated, with Fluoride",
+      "nameVi": "Nước đóng chai DANNON, không ga, có florua"
+    },
+    "usda_173659": {
+      "nameEn": "Beverages, drink mix, QUAKER OATS, GATORADE, orange flavor, powder",
+      "nameVi": "Bột pha đồ uống QUAKER OATS GATORADE vị cam"
+    },
+    "usda_171905": {
+      "nameEn": "Beverages, Eggnog-flavor mix, powder, prepared with whole milk",
+      "nameVi": "Bột vị sữa trứng pha với sữa nguyên kem"
+    },
+    "usda_174821": {
+      "nameEn": "Beverages, Energy Drink with carbonated water and high fructose corn syrup",
+      "nameVi": "Nước tăng lực pha bằng nước có ga và xi rô bắp giàu fructose"
+    },
+    "usda_171944": {
+      "nameEn": "Beverages, Fruit flavored drink, reduced sugar, greater than 3% fruit juice, high vitamin C, added calcium",
+      "nameVi": "Đồ uống vị trái cây giảm đường, hơn 3% nước ép, giàu vitamin C và bổ sung canxi"
+    },
+    "usda_171945": {
+      "nameEn": "Beverages, fruit juice drink, greater than 3% fruit juice, high vitamin C and added thiamin",
+      "nameVi": "Đồ uống từ nước ép trái cây, hơn 3% nước ép, giàu vitamin C và bổ sung vitamin B1"
+    },
+    "usda_171947": {
+      "nameEn": "Beverages, fruit juice drink, greater than 3% juice, high vitamin C",
+      "nameVi": "Đồ uống từ nước ép trái cây, hơn 3% nước ép, giàu vitamin C"
+    },
+    "usda_171914": {
+      "nameEn": "Beverages, fruit punch drink, without added nutrients, canned",
+      "nameVi": "Đồ uống pha vị trái cây hỗn hợp đóng lon, không bổ sung chất dinh dưỡng"
+    },
+    "usda_175115": {
+      "nameEn": "Beverages, fruit punch-flavor drink, powder, without added sodium, prepared with water",
+      "nameVi": "Bột pha đồ uống vị trái cây hỗn hợp, không thêm natri, đã pha với nước"
+    },
+    "usda_167681": {
+      "nameEn": "Beverages, fruit-flavored drink, dry powdered mix, low calorie, with aspartame",
+      "nameVi": "Bột pha đồ uống vị trái cây ít calo, dùng aspartame"
+    },
+    "usda_167707": {
+      "nameEn": "Beverages, fruit-flavored drink, powder, with high vitamin C with other added vitamins, low calorie",
+      "nameVi": "Bột pha đồ uống vị trái cây ít calo, giàu vitamin C và bổ sung các vitamin khác"
+    },
+    "usda_174827": {
+      "nameEn": "Beverages, GEROLSTEINER BRUNNEN GmbH & Co. KG,Gerolsteiner naturally sparkling mineral water",
+      "nameVi": "Nước khoáng có ga tự nhiên Gerolsteiner của GEROLSTEINER BRUNNEN GmbH & Co. KG"
+    },
+    "usda_171916": {
+      "nameEn": "Beverages, grape drink, canned",
+      "nameVi": "Đồ uống vị nho đóng lon"
+    },
+    "usda_171941": {
+      "nameEn": "Beverages, Horchata, as served in restaurant",
+      "nameVi": "Đồ uống từ hạt kiểu horchata dùng tại nhà hàng"
+    },
+    "usda_174111": {
+      "nameEn": "Beverages, Kiwi Strawberry Juice Drink",
+      "nameVi": "Đồ uống pha nước ép kiwi và dâu tây"
+    },
+    "usda_171898": {
+      "nameEn": "Beverages, KRAFT, coffee, instant, French Vanilla Cafe",
+      "nameVi": "Cà phê hòa tan KRAFT French Vanilla Cafe, vị vani kiểu Pháp"
+    },
+    "usda_171878": {
+      "nameEn": "Beverages, Lemonade fruit juice drink light, fortified with vitamin E and C",
+      "nameVi": "Đồ uống nước ép vị chanh vàng loại nhẹ, bổ sung vitamin E và C"
+    },
+    "usda_174860": {
+      "nameEn": "Beverages, lemonade-flavor drink, powder",
+      "nameVi": "Bột pha đồ uống vị chanh vàng"
+    },
+    "usda_174861": {
+      "nameEn": "Beverages, lemonade-flavor drink, powder, prepared with water",
+      "nameVi": "Đồ uống vị chanh vàng pha từ bột với nước"
+    },
+    "usda_175111": {
+      "nameEn": "Beverages, LIPTON BRISK, tea, black, ready-to-drink, lemon",
+      "nameVi": "Trà đen LIPTON BRISK vị chanh vàng, pha sẵn"
+    },
+    "usda_171907": {
+      "nameEn": "Beverages, Malt liquor beverage",
+      "nameVi": "Đồ uống có cồn từ mạch nha (bia nặng)"
+    },
+    "usda_173220": {
+      "nameEn": "Beverages, Malted drink mix, natural, powder, dairy based",
+      "nameVi": "Bột pha đồ uống mạch nha từ sữa, loại nguyên vị"
+    },
+    "usda_171939": {
+      "nameEn": "Beverages, Meal supplement drink, canned, peanut flavor",
+      "nameVi": "Đồ uống bổ sung bữa ăn vị đậu phộng, đóng lon"
+    },
+    "usda_174174": {
+      "nameEn": "Beverages, milk beverage, reduced fat, flavored and sweetened, Ready-to-drink, added calcium, vitamin A and vitamin D",
+      "nameVi": "Đồ uống từ sữa giảm béo, có hương vị và chất tạo ngọt, pha sẵn, bổ sung canxi và vitamin A, D"
+    },
+    "usda_173189": {
+      "nameEn": "Beverages, MINUTE MAID, Lemonada, Limeade",
+      "nameVi": "Nước chanh xanh MINUTE MAID Lemonada pha đường"
+    },
+    "usda_173197": {
+      "nameEn": "Beverages, Mixed vegetable and fruit juice drink, with added nutrients",
+      "nameVi": "Đồ uống pha nước ép rau củ và trái cây, bổ sung chất dinh dưỡng"
+    },
+    "usda_173162": {
+      "nameEn": "Beverages, MONSTER energy drink, low carb",
+      "nameVi": "Nước tăng lực MONSTER ít chất bột đường"
+    },
+    "usda_174857": {
+      "nameEn": "Beverages, MOTTS, Apple juice light, fortified with vitamin C",
+      "nameVi": "Nước ép táo MOTTS loại nhẹ, bổ sung vitamin C"
+    },
+    "usda_174847": {
+      "nameEn": "Beverages, NESTEA, tea, black, ready-to-drink, lemon",
+      "nameVi": "Trà đen NESTEA vị chanh vàng, pha sẵn"
+    },
+    "usda_173169": {
+      "nameEn": "Beverages, NESTLE, Boost plus, nutritional drink, ready-to-drink",
+      "nameVi": "Đồ uống dinh dưỡng NESTLE Boost plus, pha sẵn"
+    },
+    "usda_174181": {
+      "nameEn": "Beverages, nutritional shake mix, high protein, powder",
+      "nameVi": "Bột pha đồ uống lắc giàu đạm"
+    },
+    "usda_174147": {
+      "nameEn": "Beverages, OCEAN SPRAY, Cran Cherry",
+      "nameVi": "Đồ uống nam việt quất và anh đào OCEAN SPRAY Cran Cherry"
+    },
+    "usda_174132": {
+      "nameEn": "Beverages, OCEAN SPRAY, Cran Grape",
+      "nameVi": "Đồ uống nam việt quất và nho OCEAN SPRAY Cran Grape"
+    },
+    "usda_171900": {
+      "nameEn": "Beverages, OCEAN SPRAY, Cran Lemonade",
+      "nameVi": "Đồ uống nam việt quất và chanh vàng OCEAN SPRAY Cran Lemonade"
+    },
+    "usda_171909": {
+      "nameEn": "Beverages, OCEAN SPRAY, Cran Pomegranate",
+      "nameVi": "Đồ uống nam việt quất và lựu OCEAN SPRAY Cran Pomegranate"
+    },
+    "usda_171899": {
+      "nameEn": "Beverages, OCEAN SPRAY, Cran Raspberry Juice Drink",
+      "nameVi": "Đồ uống nam việt quất và mâm xôi OCEAN SPRAY Cran Raspberry"
+    },
+    "usda_171901": {
+      "nameEn": "Beverages, OCEAN SPRAY, Diet Cran Cherry",
+      "nameVi": "Đồ uống nam việt quất và anh đào OCEAN SPRAY Diet Cran Cherry, loại ít năng lượng"
+    },
+    "usda_171896": {
+      "nameEn": "Beverages, OCEAN SPRAY, Diet Cranberry Juice",
+      "nameVi": "Nước ép nam việt quất OCEAN SPRAY, loại ít năng lượng"
+    },
+    "usda_174148": {
+      "nameEn": "Beverages, OCEAN SPRAY, Light Cranberry",
+      "nameVi": "Đồ uống nam việt quất OCEAN SPRAY, loại nhẹ"
+    },
+    "usda_174136": {
+      "nameEn": "Beverages, OCEAN SPRAY, Light Cranberry and Raspberry Flavored Juice",
+      "nameVi": "Nước ép vị nam việt quất và mâm xôi OCEAN SPRAY, loại nhẹ"
+    },
+    "usda_174150": {
+      "nameEn": "Beverages, OCEAN SPRAY, Light Cranberry, Concord Grape",
+      "nameVi": "Đồ uống nam việt quất và nho Concord OCEAN SPRAY, loại nhẹ"
+    },
+    "usda_174856": {
+      "nameEn": "Beverages, OCEAN SPRAY, Ruby Red cranberry",
+      "nameVi": "Đồ uống nam việt quất Ruby Red OCEAN SPRAY"
+    },
+    "usda_174149": {
+      "nameEn": "Beverages, OCEAN SPRAY, White Cranberry Peach",
+      "nameVi": "Đồ uống nam việt quất trắng và đào OCEAN SPRAY"
+    },
+    "usda_174137": {
+      "nameEn": "Beverages, OCEAN SPRAY, White Cranberry Strawberry Flavored Juice Drink",
+      "nameVi": "Đồ uống pha nước ép vị nam việt quất trắng và dâu tây OCEAN SPRAY"
+    },
+    "usda_175105": {
+      "nameEn": "Beverages, orange breakfast drink, ready-to-drink, with added nutrients",
+      "nameVi": "Đồ uống vị cam dùng bữa sáng, pha sẵn, bổ sung chất dinh dưỡng"
+    },
+    "usda_175100": {
+      "nameEn": "Beverages, Orange drink, breakfast type, with juice and pulp, frozen concentrate",
+      "nameVi": "Đồ uống dùng bữa sáng có nước ép và tép cam, dạng cô đặc đông lạnh"
+    },
+    "usda_175101": {
+      "nameEn": "Beverages, Orange drink, breakfast type, with juice and pulp, frozen concentrate, prepared with water",
+      "nameVi": "Đồ uống dùng bữa sáng có nước ép và tép cam, pha nước từ dạng cô đặc đông lạnh"
+    },
+    "usda_173651": {
+      "nameEn": "Beverages, Orange-flavor drink, breakfast type, with pulp, frozen concentrate",
+      "nameVi": "Đồ uống vị cam dùng bữa sáng có tép quả, dạng cô đặc đông lạnh"
+    },
+    "usda_173652": {
+      "nameEn": "Beverages, Orange-flavor drink, breakfast type, with pulp, frozen concentrate, prepared with water",
+      "nameVi": "Đồ uống vị cam dùng bữa sáng có tép quả, pha nước từ dạng cô đặc đông lạnh"
+    },
+    "usda_173222": {
+      "nameEn": "Beverages, OVALTINE, chocolate malt powder",
+      "nameVi": "Bột mạch nha OVALTINE vị sô cô la"
+    },
+    "usda_174864": {
+      "nameEn": "Beverages, OVALTINE, Classic Malt powder",
+      "nameVi": "Bột mạch nha OVALTINE Classic Malt"
+    },
+    "usda_174178": {
+      "nameEn": "Beverages, PEPSICO QUAKER, Gatorade G2, low calorie",
+      "nameVi": "Đồ uống thể thao PEPSICO QUAKER Gatorade G2 ít calo"
+    },
+    "usda_173660": {
+      "nameEn": "Beverages, PEPSICO QUAKER, Gatorade, G performance O 2, ready-to-drink",
+      "nameVi": "Đồ uống thể thao PEPSICO QUAKER Gatorade G performance O 2, pha sẵn"
+    },
+    "usda_171923": {
+      "nameEn": "Beverages, Powerade Zero Ion4, calorie-free, assorted flavors",
+      "nameVi": "Đồ uống thể thao Powerade Zero Ion4 không calo, nhiều vị"
+    },
+    "usda_174113": {
+      "nameEn": "Beverages, POWERADE, Zero, Mixed Berry",
+      "nameVi": "Đồ uống thể thao POWERADE Zero vị quả mọng hỗn hợp"
+    },
+    "usda_175109": {
+      "nameEn": "Beverages, Propel Zero, fruit-flavored, non-carbonated",
+      "nameVi": "Nước hương trái cây Propel Zero, không ga"
+    },
+    "usda_173181": {
+      "nameEn": "Beverages, Protein powder soy based",
+      "nameVi": "Bột đạm đậu nành pha uống"
+    },
+    "usda_173180": {
+      "nameEn": "Beverages, Protein powder whey based",
+      "nameVi": "Bột đạm whey từ sữa pha uống"
+    },
+    "usda_173182": {
+      "nameEn": "Beverages, rich chocolate, powder",
+      "nameVi": "Bột pha đồ uống vị sô cô la đậm"
+    },
+    "usda_175102": {
+      "nameEn": "Beverages, shake, fast food, strawberry",
+      "nameVi": "Sữa lắc vị dâu tây từ quán thức ăn nhanh"
+    },
+    "usda_173218": {
+      "nameEn": "Beverages, SNAPPLE, tea, black and green, ready to drink, lemon, diet",
+      "nameVi": "Trà đen và trà xanh SNAPPLE vị chanh vàng, pha sẵn, loại ít năng lượng"
+    },
+    "usda_173215": {
+      "nameEn": "Beverages, SNAPPLE, tea, black and green, ready to drink, peach, diet",
+      "nameVi": "Trà đen và trà xanh SNAPPLE vị đào, pha sẵn, loại ít năng lượng"
+    },
+    "usda_174870": {
+      "nameEn": "Beverages, Strawberry-flavor beverage mix, powder, prepared with whole milk",
+      "nameVi": "Bột pha đồ uống vị dâu tây, đã pha với sữa nguyên kem"
+    },
+    "usda_174155": {
+      "nameEn": "Beverages, tea, black, brewed, prepared with distilled water",
+      "nameVi": "Trà đen pha bằng nước cất"
+    },
+    "usda_171883": {
+      "nameEn": "Beverages, tea, green, ready to drink, ginseng and honey, sweetened",
+      "nameVi": "Trà xanh pha sẵn với nhân sâm và mật ong, có thêm chất tạo ngọt"
+    },
+    "usda_174156": {
+      "nameEn": "Beverages, tea, herb, brewed, chamomile",
+      "nameVi": "Trà hoa cúc đã pha"
+    },
+    "usda_173232": {
+      "nameEn": "Beverages, tea, herb, other than chamomile, brewed",
+      "nameVi": "Trà thảo mộc đã pha, không phải trà hoa cúc"
+    },
+    "usda_171946": {
+      "nameEn": "Beverages, tea, hibiscus, brewed",
+      "nameVi": "Trà bụp giấm đã pha"
+    },
+    "usda_175091": {
+      "nameEn": "Beverages, tea, instant, sweetened with sodium saccharin, lemon-flavored, powder",
+      "nameVi": "Bột trà hòa tan vị chanh vàng, tạo ngọt bằng saccharin natri"
+    },
+    "usda_174120": {
+      "nameEn": "Beverages, tea, Oolong, brewed",
+      "nameVi": "Trà ô long pha nước"
+    },
+    "usda_175104": {
+      "nameEn": "Beverages, The COCA-COLA company, DASANI, water, bottled, non-carbonated",
+      "nameVi": "Nước đóng chai DASANI của The COCA-COLA company, không ga"
+    },
+    "usda_173188": {
+      "nameEn": "Beverages, The COCA-COLA company, Glaceau Vitamin Water, Revive Fruit Punch, fortified",
+      "nameVi": "Nước tăng cường vi chất Glaceau Vitamin Water Revive Fruit Punch của The COCA-COLA company, vị trái cây hỗn hợp"
+    },
+    "usda_173179": {
+      "nameEn": "Beverages, The COCA-COLA company, Hi-C Flashin' Fruit Punch",
+      "nameVi": "Đồ uống vị trái cây hỗn hợp Hi-C Flashin' Fruit Punch của The COCA-COLA company"
+    },
+    "usda_171884": {
+      "nameEn": "Beverages, The COCA-COLA company, Minute Maid, Lemonade",
+      "nameVi": "Nước chanh vàng pha đường Minute Maid của The COCA-COLA company"
+    },
+    "usda_171915": {
+      "nameEn": "Beverages, Tropical Punch, ready-to-drink",
+      "nameVi": "Đồ uống vị trái cây nhiệt đới hỗn hợp, pha sẵn"
+    },
+    "usda_171928": {
+      "nameEn": "Beverages, V8 SPLASH Juice Drinks, Berry Blend",
+      "nameVi": "Đồ uống pha nước ép V8 SPLASH vị quả mọng hỗn hợp"
+    },
+    "usda_174162": {
+      "nameEn": "Beverages, V8 SPLASH Juice Drinks, Diet Berry Blend",
+      "nameVi": "Đồ uống pha nước ép V8 SPLASH vị quả mọng hỗn hợp, loại ít năng lượng"
+    },
+    "usda_174163": {
+      "nameEn": "Beverages, V8 SPLASH Juice Drinks, Diet Fruit Medley",
+      "nameVi": "Đồ uống pha nước ép V8 SPLASH vị trái cây hỗn hợp, loại ít năng lượng"
+    },
+    "usda_174164": {
+      "nameEn": "Beverages, V8 SPLASH Juice Drinks, Diet Strawberry Kiwi",
+      "nameVi": "Đồ uống pha nước ép V8 SPLASH vị dâu tây và kiwi, loại ít năng lượng"
+    },
+    "usda_171927": {
+      "nameEn": "Beverages, V8 SPLASH Juice Drinks, Diet Tropical Blend",
+      "nameVi": "Đồ uống pha nước ép V8 SPLASH vị trái cây nhiệt đới hỗn hợp, loại ít năng lượng"
+    },
+    "usda_171929": {
+      "nameEn": "Beverages, V8 SPLASH Juice Drinks, Fruit Medley",
+      "nameVi": "Đồ uống pha nước ép V8 SPLASH vị trái cây hỗn hợp"
+    },
+    "usda_171930": {
+      "nameEn": "Beverages, V8 SPLASH Juice Drinks, Guava Passion Fruit",
+      "nameVi": "Đồ uống pha nước ép V8 SPLASH vị ổi và chanh dây"
+    },
+    "usda_174165": {
+      "nameEn": "Beverages, V8 SPLASH Juice Drinks, Mango Peach",
+      "nameVi": "Đồ uống pha nước ép V8 SPLASH vị xoài và đào"
+    },
+    "usda_174166": {
+      "nameEn": "Beverages, V8 SPLASH Juice Drinks, Orange Pineapple",
+      "nameVi": "Đồ uống pha nước ép V8 SPLASH vị cam và thơm"
+    },
+    "usda_174167": {
+      "nameEn": "Beverages, V8 SPLASH Juice Drinks, Orchard Blend",
+      "nameVi": "Đồ uống pha nước ép V8 SPLASH vị trái cây vườn hỗn hợp"
+    },
+    "usda_171931": {
+      "nameEn": "Beverages, V8 SPLASH Juice Drinks, Strawberry Kiwi",
+      "nameVi": "Đồ uống pha nước ép V8 SPLASH vị dâu tây và kiwi"
+    },
+    "usda_171932": {
+      "nameEn": "Beverages, V8 SPLASH Juice Drinks, Tropical Blend",
+      "nameVi": "Đồ uống pha nước ép V8 SPLASH vị trái cây nhiệt đới hỗn hợp"
+    },
+    "usda_173186": {
+      "nameEn": "Beverages, V8 SPLASH Smoothies, Peach Mango",
+      "nameVi": "Sinh tố V8 SPLASH vị đào và xoài"
+    },
+    "usda_174830": {
+      "nameEn": "Beverages, V8 SPLASH Smoothies, Tropical Colada",
+      "nameVi": "Sinh tố V8 SPLASH vị dứa dừa kiểu nhiệt đới"
+    },
+    "usda_174170": {
+      "nameEn": "Beverages, V8 V- FUSION Juices, Acai Berry",
+      "nameVi": "Nước ép V8 V- FUSION vị quả açaí"
+    },
+    "usda_171933": {
+      "nameEn": "Beverages, V8 V-FUSION Juices, Peach Mango",
+      "nameVi": "Nước ép V8 V-FUSION vị đào và xoài"
+    },
+    "usda_174173": {
+      "nameEn": "Beverages, Vegetable and fruit juice drink, reduced calorie, with low-calorie sweetener, added vitamin C",
+      "nameVi": "Đồ uống pha nước ép rau củ và trái cây giảm năng lượng, dùng chất tạo ngọt ít calo và bổ sung vitamin C"
+    },
+    "usda_174161": {
+      "nameEn": "Beverages, Water with added vitamins and minerals, bottles, sweetened, assorted fruit flavors",
+      "nameVi": "Nước đóng chai vị trái cây, có chất tạo ngọt, bổ sung vitamin và khoáng chất"
+    },
+    "usda_175106": {
+      "nameEn": "Beverages, water, bottled, non-carbonated, CALISTOGA",
+      "nameVi": "Nước đóng chai CALISTOGA không ga"
+    },
+    "usda_175107": {
+      "nameEn": "Beverages, water, bottled, non-carbonated, CRYSTAL GEYSER",
+      "nameVi": "Nước đóng chai CRYSTAL GEYSER không ga"
+    },
+    "usda_173655": {
+      "nameEn": "Beverages, water, bottled, non-carbonated, DANNON",
+      "nameVi": "Nước đóng chai DANNON không ga"
+    },
+    "usda_171922": {
+      "nameEn": "Beverages, water, bottled, non-carbonated, EVIAN",
+      "nameVi": "Nước đóng chai EVIAN không ga"
+    },
+    "usda_173656": {
+      "nameEn": "Beverages, water, bottled, non-carbonated, PEPSI, AQUAFINA",
+      "nameVi": "Nước đóng chai AQUAFINA của PEPSI, không ga"
+    },
+    "usda_173233": {
+      "nameEn": "Beverages, water, bottled, PERRIER",
+      "nameVi": "Nước đóng chai PERRIER"
+    },
+    "usda_173234": {
+      "nameEn": "Beverages, water, bottled, POLAND SPRING",
+      "nameVi": "Nước đóng chai POLAND SPRING"
+    },
+    "usda_173166": {
+      "nameEn": "Beverages, water, bottled, yumberry, pomegranate with anti-oxidants, zero calories",
+      "nameVi": "Nước đóng chai vị thanh mai và lựu, có chất chống oxy hóa, không calo"
+    },
+    "usda_175103": {
+      "nameEn": "Beverages, water, tap, municipal",
+      "nameVi": "Nước máy từ hệ thống cấp nước đô thị"
+    },
+    "usda_175096": {
+      "nameEn": "Beverages, water, tap, well",
+      "nameVi": "Nước từ vòi lấy nguồn nước giếng"
+    },
+    "usda_173177": {
+      "nameEn": "Beverages, Whey protein powder isolate",
+      "nameVi": "Bột đạm whey phân lập pha uống"
+    },
+    "usda_174157": {
+      "nameEn": "Beverages, Wine, non-alcoholic",
+      "nameVi": "Rượu vang không cồn"
+    },
+    "usda_174828": {
+      "nameEn": "Beverages, yellow green colored citrus soft drink with caffeine",
+      "nameVi": "Nước ngọt vị quả có múi, màu vàng xanh, có caffein"
+    },
+    "usda_174825": {
+      "nameEn": "Beverages, ZEVIA, cola",
+      "nameVi": "Nước cola ZEVIA"
+    },
+    "usda_171921": {
+      "nameEn": "Carbonated beverage, chocolate-flavored soda",
+      "nameVi": "Nước ngọt có ga vị sô cô la"
+    },
+    "usda_175113": {
+      "nameEn": "Carbonated beverage, low calorie, other than cola or pepper, with sodium saccharin, without caffeine",
+      "nameVi": "Nước ngọt có ga ít calo, không phải vị cola hay kiểu Dr Pepper, dùng saccharin natri, không caffein"
+    },
+    "usda_171887": {
+      "nameEn": "Cocoa mix, NESTLE, Rich Chocolate Hot Cocoa Mix",
+      "nameVi": "Bột ca cao pha nóng NESTLE, vị sô cô la đậm"
+    },
+    "usda_171904": {
+      "nameEn": "Cranberry juice cocktail, bottled, low calorie, with calcium, saccharin and corn sweetener",
+      "nameVi": "Đồ uống pha nước ép nam việt quất đóng chai, ít calo, có canxi, saccharin và chất tạo ngọt từ bắp"
+    },
+    "usda_174863": {
+      "nameEn": "Malt beverage, includes non-alcoholic beer",
+      "nameVi": "Đồ uống mạch nha, gồm cả bia không cồn"
+    },
+    "usda_2257046": {
+      "nameEn": "Oat milk, unsweetened, plain, refrigerated",
+      "nameVi": "Sữa yến mạch nguyên vị, không thêm chất tạo ngọt, bảo quản lạnh"
+    },
+    "usda_173226": {
+      "nameEn": "Shake, fast food, vanilla",
+      "nameVi": "Sữa lắc vị vani từ quán thức ăn nhanh"
+    },
+    "usda_174869": {
+      "nameEn": "Strawberry-flavor beverage mix, powder",
+      "nameVi": "Bột pha đồ uống vị dâu tây"
+    },
+    "usda_174158": {
+      "nameEn": "Water, bottled, generic",
+      "nameVi": "Nước uống đóng chai loại thông thường"
+    },
+    "usda_173657": {
+      "nameEn": "Water, bottled, non-carbonated, NAYA",
+      "nameVi": "Nước đóng chai NAYA không ga"
+    },
+    "usda_171926": {
+      "nameEn": "Water, non-carbonated, bottles, natural fruit flavors, sweetened with low calorie sweetener",
+      "nameVi": "Nước đóng chai không ga, hương trái cây tự nhiên, có chất tạo ngọt ít calo"
+    },
+    "usda_173661": {
+      "nameEn": "Whiskey sour mix, bottled, with added potassium and sodium",
+      "nameVi": "Hỗn hợp pha whiskey sour đóng chai, bổ sung kali và natri"
+    },
+    "usda_2710681": {
+      "nameEn": "Alcoholic coffee drink",
+      "nameVi": "Đồ uống cà phê pha rượu"
+    },
+    "usda_2710672": {
+      "nameEn": "Black Russian",
+      "nameVi": "Rượu pha Black Russian"
+    },
+    "usda_2710628": {
+      "nameEn": "Bloody Mary",
+      "nameVi": "Rượu pha Bloody Mary"
+    },
+    "usda_2710699": {
+      "nameEn": "Brandy",
+      "nameVi": "Rượu brandy"
+    },
+    "usda_2710627": {
+      "nameEn": "Brandy Alexander",
+      "nameVi": "Rượu pha Brandy Alexander"
+    },
+    "usda_2710663": {
+      "nameEn": "Brandy and cola",
+      "nameVi": "Rượu brandy pha cola"
+    },
+    "usda_2710629": {
+      "nameEn": "Cape Cod",
+      "nameVi": "Rượu pha Cape Cod"
+    },
+    "usda_2710626": {
+      "nameEn": "Cocktail, NFS",
+      "nameVi": "Rượu pha, không rõ loại"
+    },
+    "usda_2710684": {
+      "nameEn": "Eggnog, alcoholic",
+      "nameVi": "Sữa trứng pha rượu"
+    },
+    "usda_2710682": {
+      "nameEn": "Frozen daiquiri",
+      "nameVi": "Rượu pha daiquiri xay đá"
+    },
+    "usda_2710680": {
+      "nameEn": "Fuzzy Navel",
+      "nameVi": "Rượu pha Fuzzy Navel"
+    },
+    "usda_2710631": {
+      "nameEn": "Gelatin shot, alcoholic",
+      "nameVi": "Thạch pha rượu dùng theo ly nhỏ"
+    },
+    "usda_2710632": {
+      "nameEn": "Gimlet",
+      "nameVi": "Rượu pha Gimlet"
+    },
+    "usda_2710633": {
+      "nameEn": "Gin and tonic",
+      "nameVi": "Rượu gin pha nước tonic"
+    },
+    "usda_2710685": {
+      "nameEn": "Gin fizz",
+      "nameVi": "Rượu pha Gin fizz"
+    },
+    "usda_2710698": {
+      "nameEn": "Glug",
+      "nameVi": "Rượu vang nóng nấu gia vị kiểu Glug"
+    },
+    "usda_2710634": {
+      "nameEn": "Greyhound",
+      "nameVi": "Rượu pha Greyhound"
+    },
+    "usda_2710635": {
+      "nameEn": "Jagerbomb",
+      "nameVi": "Rượu pha Jagerbomb"
+    },
+    "usda_2710636": {
+      "nameEn": "Kamikaze",
+      "nameVi": "Rượu pha Kamikaze"
+    },
+    "usda_2710625": {
+      "nameEn": "Liqueur, coffee flavored",
+      "nameVi": "Rượu mùi vị cà phê"
+    },
+    "usda_2710679": {
+      "nameEn": "Long Island iced tea",
+      "nameVi": "Rượu pha Long Island iced tea"
+    },
+    "usda_2710677": {
+      "nameEn": "Mai Tai",
+      "nameVi": "Rượu pha Mai Tai"
+    },
+    "usda_2710638": {
+      "nameEn": "Margarita",
+      "nameVi": "Rượu pha Margarita"
+    },
+    "usda_2710639": {
+      "nameEn": "Martini",
+      "nameVi": "Rượu pha Martini"
+    },
+    "usda_2710640": {
+      "nameEn": "Martini, flavored",
+      "nameVi": "Rượu pha Martini có thêm hương vị"
+    },
+    "usda_2710643": {
+      "nameEn": "Mint julep",
+      "nameVi": "Rượu pha Mint julep"
+    },
+    "usda_2710644": {
+      "nameEn": "Mojito",
+      "nameVi": "Rượu pha Mojito"
+    },
+    "usda_2710645": {
+      "nameEn": "Moscow mule",
+      "nameVi": "Rượu pha Moscow mule"
+    },
+    "usda_2710646": {
+      "nameEn": "Old fashioned",
+      "nameVi": "Rượu pha Old fashioned"
+    },
+    "usda_2710647": {
+      "nameEn": "Orange Blossom",
+      "nameVi": "Rượu pha Orange Blossom"
+    },
+    "usda_2710648": {
+      "nameEn": "Rob Roy",
+      "nameVi": "Rượu pha Rob Roy"
+    },
+    "usda_2710660": {
+      "nameEn": "Rum and cola",
+      "nameVi": "Rượu rum pha cola"
+    },
+    "usda_2710661": {
+      "nameEn": "Rum and diet cola",
+      "nameVi": "Rượu rum pha cola ít calo"
+    },
+    "usda_2710686": {
+      "nameEn": "Rum, hot buttered",
+      "nameVi": "Rượu rum nóng pha bơ"
+    },
+    "usda_2710649": {
+      "nameEn": "Rusty Nail",
+      "nameVi": "Rượu pha Rusty Nail"
+    },
+    "usda_2710701": {
+      "nameEn": "Scotch",
+      "nameVi": "Rượu whisky Scotland"
+    },
+    "usda_2710650": {
+      "nameEn": "Screwdriver",
+      "nameVi": "Rượu pha Screwdriver"
+    },
+    "usda_2710651": {
+      "nameEn": "Seabreeze",
+      "nameVi": "Rượu pha Seabreeze"
+    },
+    "usda_2710652": {
+      "nameEn": "Seven and Seven",
+      "nameVi": "Rượu pha Seven and Seven"
+    },
+    "usda_2710676": {
+      "nameEn": "Singapore Sling",
+      "nameVi": "Rượu pha Singapore Sling"
+    },
+    "usda_2710705": {
+      "nameEn": "Tequila",
+      "nameVi": "Rượu tequila"
+    },
+    "usda_2710678": {
+      "nameEn": "Tequila Sunrise",
+      "nameVi": "Rượu pha Tequila Sunrise"
+    },
+    "usda_2710653": {
+      "nameEn": "Tom Collins",
+      "nameVi": "Rượu pha Tom Collins"
+    },
+    "usda_2710666": {
+      "nameEn": "Vodka and cola",
+      "nameVi": "Rượu vodka pha cola"
+    },
+    "usda_2710667": {
+      "nameEn": "Vodka and diet cola",
+      "nameVi": "Rượu vodka pha cola ít calo"
+    },
+    "usda_2710668": {
+      "nameEn": "Vodka and energy drink",
+      "nameVi": "Rượu vodka pha nước tăng lực"
+    },
+    "usda_2710665": {
+      "nameEn": "Vodka and lemonade",
+      "nameVi": "Rượu vodka pha nước chanh vàng pha đường"
+    },
+    "usda_2710664": {
+      "nameEn": "Vodka and soda",
+      "nameVi": "Rượu vodka pha nước có ga"
+    },
+    "usda_2710670": {
+      "nameEn": "Vodka and tonic",
+      "nameVi": "Rượu vodka pha nước tonic"
+    },
+    "usda_2710669": {
+      "nameEn": "Vodka and water",
+      "nameVi": "Rượu vodka pha nước"
+    },
+    "usda_2710657": {
+      "nameEn": "Whiskey and cola",
+      "nameVi": "Rượu whiskey pha cola"
+    },
+    "usda_2710658": {
+      "nameEn": "Whiskey and diet cola",
+      "nameVi": "Rượu whiskey pha cola ít calo"
+    },
+    "usda_2710659": {
+      "nameEn": "Whiskey and ginger ale",
+      "nameVi": "Rượu whiskey pha nước gừng có ga"
+    },
+    "usda_2710655": {
+      "nameEn": "Whiskey and soda",
+      "nameVi": "Rượu whiskey pha nước có ga"
+    },
+    "usda_2710656": {
+      "nameEn": "Whiskey and water",
+      "nameVi": "Rượu whiskey pha nước"
+    },
+    "usda_2710673": {
+      "nameEn": "White Russian",
+      "nameVi": "Rượu pha White Russian"
+    },
+    "usda_172238": {
+      "nameEn": "Capers, canned",
+      "nameVi": "Nụ bạch hoa đóng hộp"
+    },
+    "usda_172233": {
+      "nameEn": "Dill weed, fresh",
+      "nameVi": "Lá thì là tươi"
+    },
+    "usda_173474": {
+      "nameEn": "Peppermint, fresh",
+      "nameVi": "Bạc hà cay tươi"
+    },
+    "usda_173473": {
+      "nameEn": "Rosemary, fresh",
+      "nameVi": "Hương thảo tươi"
+    },
+    "usda_172242": {
+      "nameEn": "Seasoning mix, dry, sazon, coriander & annatto",
+      "nameVi": "Hỗn hợp gia vị khô kiểu sazón với hạt mùi và hạt điều màu"
+    },
+    "usda_172239": {
+      "nameEn": "Spearmint, dried",
+      "nameVi": "Bạc hà lục khô"
+    },
+    "usda_173475": {
+      "nameEn": "Spearmint, fresh",
+      "nameVi": "Bạc hà lục tươi"
+    },
+    "usda_171315": {
+      "nameEn": "Spices, allspice, ground",
+      "nameVi": "Bột tiêu Jamaica"
+    },
+    "usda_171316": {
+      "nameEn": "Spices, anise seed",
+      "nameVi": "Hạt tiểu hồi (anise)"
+    },
+    "usda_170917": {
+      "nameEn": "Spices, bay leaf",
+      "nameVi": "Lá nguyệt quế"
+    },
+    "usda_170918": {
+      "nameEn": "Spices, caraway seed",
+      "nameVi": "Hạt thì là Ba Tư (caraway)"
+    },
+    "usda_170919": {
+      "nameEn": "Spices, cardamom",
+      "nameVi": "Bạch đậu khấu"
+    },
+    "usda_170920": {
+      "nameEn": "Spices, celery seed",
+      "nameVi": "Hạt cần tây"
+    },
+    "usda_171318": {
+      "nameEn": "Spices, chervil, dried",
+      "nameVi": "Rau mùi tây Pháp sấy khô (chervil)"
+    },
+    "usda_171321": {
+      "nameEn": "Spices, cloves, ground",
+      "nameVi": "Bột đinh hương"
+    },
+    "usda_170921": {
+      "nameEn": "Spices, coriander leaf, dried",
+      "nameVi": "Lá rau mùi sấy khô"
+    },
+    "usda_170922": {
+      "nameEn": "Spices, coriander seed",
+      "nameVi": "Hạt rau mùi"
+    },
+    "usda_170923": {
+      "nameEn": "Spices, cumin seed",
+      "nameVi": "Hạt thì là Ai Cập (cumin)"
+    },
+    "usda_170924": {
+      "nameEn": "Spices, curry powder",
+      "nameVi": "Bột cà ri"
+    },
+    "usda_170925": {
+      "nameEn": "Spices, dill seed",
+      "nameVi": "Hạt thì là"
+    },
+    "usda_171322": {
+      "nameEn": "Spices, dill weed, dried",
+      "nameVi": "Lá thì là sấy khô"
+    },
+    "usda_171323": {
+      "nameEn": "Spices, fennel seed",
+      "nameVi": "Hạt thì là tây"
+    },
+    "usda_171324": {
+      "nameEn": "Spices, fenugreek seed",
+      "nameVi": "Hạt cỏ cà ri"
+    },
+    "usda_170927": {
+      "nameEn": "Spices, mace, ground",
+      "nameVi": "Bột màng bao hạt nhục đậu khấu"
+    },
+    "usda_170928": {
+      "nameEn": "Spices, marjoram, dried",
+      "nameVi": "Lá kinh giới ngọt sấy khô"
+    },
+    "usda_170929": {
+      "nameEn": "Spices, mustard seed, ground",
+      "nameVi": "Bột hạt mù tạt"
+    },
+    "usda_171326": {
+      "nameEn": "Spices, nutmeg, ground",
+      "nameVi": "Bột nhục đậu khấu"
+    },
+    "usda_171328": {
+      "nameEn": "Spices, oregano, dried",
+      "nameVi": "Lá oregano sấy khô"
+    },
+    "usda_171329": {
+      "nameEn": "Spices, paprika",
+      "nameVi": "Bột ớt paprika"
+    },
+    "usda_170932": {
+      "nameEn": "Spices, pepper, red or cayenne",
+      "nameVi": "Bột ớt đỏ hoặc ớt cayenne"
+    },
+    "usda_171330": {
+      "nameEn": "Spices, poppy seed",
+      "nameVi": "Hạt anh túc"
+    },
+    "usda_171331": {
+      "nameEn": "Spices, poultry seasoning",
+      "nameVi": "Hỗn hợp gia vị ướp thịt gia cầm"
+    },
+    "usda_171332": {
+      "nameEn": "Spices, pumpkin pie spice",
+      "nameVi": "Hỗn hợp gia vị cho bánh bí đỏ nướng"
+    },
+    "usda_171333": {
+      "nameEn": "Spices, rosemary, dried",
+      "nameVi": "Lá hương thảo sấy khô"
+    },
+    "usda_170934": {
+      "nameEn": "Spices, saffron",
+      "nameVi": "Nhụy hoa nghệ tây"
+    },
+    "usda_170935": {
+      "nameEn": "Spices, sage, ground",
+      "nameVi": "Bột lá xô thơm"
+    },
+    "usda_170936": {
+      "nameEn": "Spices, savory, ground",
+      "nameVi": "Bột rau thơm savory"
+    },
+    "usda_170937": {
+      "nameEn": "Spices, tarragon, dried",
+      "nameVi": "Lá ngải giấm sấy khô"
+    },
+    "usda_170938": {
+      "nameEn": "Spices, thyme, dried",
+      "nameVi": "Lá cỏ xạ hương sấy khô"
+    },
+    "usda_172231": {
+      "nameEn": "Spices, turmeric, ground",
+      "nameVi": "Bột nghệ"
+    },
+    "usda_173470": {
+      "nameEn": "Thyme, fresh",
+      "nameVi": "Cỏ xạ hương tươi"
+    },
+    "usda_172235": {
+      "nameEn": "Vanilla extract, imitation, alcohol",
+      "nameVi": "Hương vani tổng hợp dạng lỏng, có cồn"
+    },
+    "usda_172236": {
+      "nameEn": "Vanilla extract, imitation, no alcohol",
+      "nameVi": "Hương vani tổng hợp dạng lỏng, không cồn"
+    },
+    "usda_172241": {
+      "nameEn": "Vinegar, balsamic",
+      "nameVi": "Giấm nho ủ kiểu balsamic"
+    },
+    "usda_172240": {
+      "nameEn": "Vinegar, red wine",
+      "nameVi": "Giấm rượu vang đỏ"
+    },
   "usda_174013": {
     "nameEn": "Beef composite, separable lean only, trimmed to 1/8\" fat, choice, cooked",
     "nameVi": "Thịt bò mẫu gộp hạng Choice, chỉ phần nạc tách được, chừa khoảng 3 mm mỡ ngoài, đã nấu chín"
