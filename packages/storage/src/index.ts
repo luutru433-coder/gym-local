@@ -410,6 +410,7 @@ export async function saveInitialSetup(profile: Profile, routines: Routine[], db
   assertFiniteRecord(profile, "profile");
   assertFiniteRecord(routines, "routines");
   await db.transaction("rw", db.profiles, db.routines, async () => {
+    if ((await db.profiles.get(profile.id))?.onboardingComplete) throw new Error("A profile already exists on this device");
     await db.profiles.put({ ...profile, updatedAt: new Date().toISOString() });
     if (routines.length) {
       await db.routines.bulkPut(routines.map((routine) => ({

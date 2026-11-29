@@ -353,6 +353,17 @@ describe("IndexedDB schema and recovery", () => {
     expect(await db.routines.count()).toBe(0);
   });
 
+  it("refuses to replace a profile that already finished onboarding", async () => {
+    const db = makeDatabase();
+    await initializeDatabase(db);
+    await saveProfile(profile(), db);
+
+    await expect(saveInitialSetup({ ...profile(), displayName: "New device" }, [routine()], db)).rejects.toThrow("A profile already exists");
+
+    expect((await getProfile(db))?.displayName).toBe("Local lifter");
+    expect(await db.routines.count()).toBe(0);
+  });
+
   it("initializes schema v6 and round-trips every personal-data collection", async () => {
     const source = makeDatabase();
     await initializeDatabase(source);
