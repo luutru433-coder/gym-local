@@ -21,8 +21,10 @@ import {
   type WaterEntry,
   type WorkoutSession
 } from "@gym/contracts";
+import { mergeWorkoutSession } from "./workout-merge";
 
 export * from "./nutrition-pack-client";
+export { mergeWorkoutSession } from "./workout-merge";
 
 export function assertFiniteRecord(value: unknown, path = "record"): void {
   if (typeof value === "number") {
@@ -434,22 +436,31 @@ export async function listSessions(db: GymDatabase = gymDb): Promise<WorkoutSess
   return db.sessions.orderBy("startedAt").reverse().toArray();
 }
 
-export async function saveSession(session: WorkoutSession, db: GymDatabase = gymDb): Promise<void> {
+export async function saveSession(
+  session: WorkoutSession, db: GymDatabase = gymDb, base?: WorkoutSession
+): Promise<WorkoutSession> {
   assertFiniteRecord(session, "session");
   const commit = () => db.transaction("rw", db.sessions, db.settings, async () => {
     const settings = (await db.settings.get("app")) ?? defaultSettings;
-    if (!session.finishedAt) {
-      const previous = await db.sessions.get(session.id);
+    const previous = await db.sessions.get(session.id);
+    if (!session.finishedAt && !previous?.finishedAt) {
       const active = await readUnfinishedSession(db, settings.activeSessionId);
-      if (previous?.finishedAt || (active && active.id !== session.id)) throw new Error("Workout is no longer active");
+      if ((!previous && base) || (active && active.id !== session.id)) throw new Error("Workout is no longer active");
     }
-    await db.sessions.put(session);
-    const activeSessionId = session.finishedAt
+    if (previous?.finishedAt && !session.finishedAt && !base) throw new Error("Workout is no longer active");
+    const saved = previous ? mergeWorkoutSession(base, session, previous) : session;
+    if (previous?.finishedAt) {
+      saved.finishedAt = previous.finishedAt;
+      saved.restTimerEndsAt = undefined;
+    }
+    await db.sessions.put(saved);
+    const activeSessionId = saved.finishedAt
       ? (settings.activeSessionId === session.id ? undefined : settings.activeSessionId)
       : session.id;
-    await db.settings.put({ ...settings, activeSessionId });
+    if (settings.activeSessionId !== activeSessionId) await db.settings.put({ ...settings, activeSessionId });
+    return saved;
   });
-  await queueSessionWrite(commit);
+  return queueSessionWrite(commit);
 }
 
 export async function saveStartedSession(
@@ -489,39 +500,45 @@ export async function saveStartedSession(
  */
 export async function saveCompletedSessionAndAdvanceProgram(
   session: WorkoutSession,
-  db: GymDatabase = gymDb
-): Promise<Program[]> {
+  db: GymDatabase = gymDb,
+  base?: WorkoutSession
+): Promise<{ session: WorkoutSession; programs: Program[] }> {
   assertFiniteRecord(session, "session");
   if (!session.finishedAt) throw new Error("Completed session requires finishedAt");
 
-  let programs: Program[] = [];
   const commit = () => db.transaction("rw", db.sessions, db.settings, db.programs, async () => {
     const existing = await db.programs.toArray();
-    if ((await db.sessions.get(session.id))?.finishedAt) {
-      programs = existing.sort((left, right) => right.updatedAt.localeCompare(left.updatedAt) || left.id.localeCompare(right.id));
-      return;
+    const sortPrograms = (left: Program, right: Program) => right.updatedAt.localeCompare(left.updatedAt) || left.id.localeCompare(right.id);
+    const previous = await db.sessions.get(session.id);
+    if (!previous && base) throw new Error("Workout is no longer active");
+    const saved = previous ? mergeWorkoutSession(base, session, previous) : { ...session };
+    saved.finishedAt = previous?.finishedAt ?? session.finishedAt;
+    saved.restTimerEndsAt = undefined;
+    if (previous?.finishedAt) {
+      if (base) await db.sessions.put(saved);
+      return { session: base ? saved : previous, programs: existing.sort(sortPrograms) };
     }
-    await db.sessions.put(session);
+    await db.sessions.put(saved);
     const settings = (await db.settings.get("app")) ?? defaultSettings;
     if (settings.activeSessionId === session.id) await db.settings.put({ ...settings, activeSessionId: undefined });
     const timestamp = new Date().toISOString();
-    const selected = session.programId ? existing.find((program) => program.id === session.programId) : undefined;
+    const selected = saved.programId ? existing.find((program) => program.id === saved.programId) : undefined;
     const activeIndex = selected?.days.length
       ? Math.min(Math.max(0, selected.activeDayIndex), selected.days.length - 1)
       : 0;
     const currentDay = selected ? [...selected.days].sort((left, right) => left.order - right.order)[activeIndex] : undefined;
-    const advanced = selected && session.routineId && currentDay?.routineId === session.routineId ? {
+    const advanced = selected && saved.routineId && currentDay?.routineId === saved.routineId ? {
       ...selected,
       activeDayIndex: (activeIndex + 1) % selected.days.length,
       updatedAt: timestamp
     } : undefined;
     if (advanced) await db.programs.put(advanced);
-    programs = existing
+    const programs = existing
       .map((program) => program.id === advanced?.id ? advanced : program)
-      .sort((left, right) => right.updatedAt.localeCompare(left.updatedAt) || left.id.localeCompare(right.id));
+      .sort(sortPrograms);
+    return { session: saved, programs };
   });
-  await queueSessionWrite(commit);
-  return programs;
+  return queueSessionWrite(commit);
 }
 
 async function readUnfinishedSession(db: GymDatabase, id: string | undefined): Promise<WorkoutSession | undefined> {
@@ -537,6 +554,13 @@ export async function getActiveSession(db: GymDatabase = gymDb): Promise<Workout
 
 export function observeActiveSession(onChange: (session: WorkoutSession | undefined) => void, onError: () => void): () => void {
   const subscription = liveQuery(() => getActiveSession()).subscribe({ next: onChange, error: onError });
+  return () => subscription.unsubscribe();
+}
+
+export function observeWorkoutSession(
+  id: string, onChange: (session: WorkoutSession | undefined) => void, onError: (error: unknown) => void
+): () => void {
+  const subscription = liveQuery(() => gymDb.sessions.get(id)).subscribe({ next: onChange, error: onError });
   return () => subscription.unsubscribe();
 }
 

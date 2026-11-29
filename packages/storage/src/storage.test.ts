@@ -1,7 +1,9 @@
 import "fake-indexeddb/auto";
 import Dexie from "dexie";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { BodyMetric, PersonalDataSnapshot, Profile, Program, Routine, SavedMealPlan, WorkoutSession } from "@gym/contracts";
+import type { BodyMetric, PersonalDataSnapshot, Profile, Program, Routine, SavedMealPlan, SetLog, WorkoutSession } from "@gym/contracts";
+import { getVariant } from "@gym/catalog";
+import { addExerciseBlock, createFreestyleSession, switchExerciseVariant } from "@gym/workouts";
 import { buildCustomExercise } from "@gym/catalog/custom";
 import { deleteCustomExercise, saveCustomExercise } from "./custom-exercises";
 import {
@@ -862,6 +864,84 @@ describe("IndexedDB schema and recovery", () => {
     }
   });
 
+  it("merges distinct sets and revisions from independent tabs, including when one finishes", async () => {
+    vi.resetModules();
+    const otherStorage = await import("./index");
+    const db = makeDatabase();
+    const otherTab = new otherStorage.GymDatabase(db.name);
+    const initial = addExerciseBlock(createFreestyleSession(), getVariant("chest_press__dumbbell")!, { setCount: 3 });
+    const [first, second, third] = initial.exercises[0].sets;
+    const log = (session: WorkoutSession, id: string, changes: Partial<SetLog>): WorkoutSession => ({
+      ...session,
+      exercises: session.exercises.map((exercise) => ({
+        ...exercise,
+        sets: exercise.sets.map((set) => set.id === id ? { ...set, ...changes } : set)
+      }))
+    });
+    const t1 = "2026-11-29T13:00:00.000Z";
+    const t2 = "2026-11-29T13:01:00.000Z";
+    const finishedAt = "2026-11-29T13:02:00.000Z";
+    await saveStartedSession(initial, db);
+    await otherTab.open();
+
+    try {
+      await Promise.all([
+        saveSession(log(initial, first.id, { reps: 8, completedAt: t1 }), db, initial),
+        otherStorage.saveSession(log(initial, second.id, { reps: 9, completedAt: t1 }), otherTab, initial)
+      ]);
+      const both = (await getActiveSession(db))!;
+      expect(both.exercises[0].sets).toMatchObject([{ reps: 8, completedAt: t1 }, { reps: 9, completedAt: t1 }, { id: third.id }]);
+
+      await saveSession(log(both, first.id, { reps: 10 }), db, both);
+      const correction = await otherStorage.saveSession(log(both, first.id, { reps: 11, weightKg: 20 }), otherTab, both);
+      expect(correction.exercises[0].sets[0]).toMatchObject({ reps: 11, weightKg: 20, completedAt: t1 });
+
+      const tabB = await otherStorage.saveSession(log(correction, third.id, { reps: 12, completedAt: t2 }), otherTab, correction);
+      const { session: finished } = await saveCompletedSessionAndAdvanceProgram({ ...both, finishedAt }, db, both);
+      expect(finished.exercises).toEqual(tabB.exercises);
+      expect(finished.finishedAt).toBe(finishedAt);
+
+      const late = await otherStorage.saveSession(log(correction, second.id, { weightKg: 25 }), otherTab, correction);
+      expect(late.exercises[0].sets).toMatchObject([{ reps: 11 }, { weightKg: 25, completedAt: t1 }, { reps: 12, completedAt: t2 }]);
+      expect(late.finishedAt).toBe(finishedAt);
+      expect(await getActiveSession(db)).toBeUndefined();
+    } finally {
+      otherTab.close();
+    }
+  });
+
+  it("applies explicit deletions without resurrecting stale sets or deleting concurrent logs", async () => {
+    const db = makeDatabase();
+    const initial = addExerciseBlock(createFreestyleSession(), getVariant("chest_press__dumbbell")!, { setCount: 3 });
+    const [first, second, third] = initial.exercises[0].sets;
+    const withSets = (sets: SetLog[]) => ({ ...initial, exercises: [{ ...initial.exercises[0], sets }] });
+    const logged = { ...second, reps: 8, completedAt: "2026-11-29T13:00:00.000Z" };
+    await saveStartedSession(initial, db);
+
+    await saveSession(withSets([first, logged, third]), db, initial);
+    const result = await saveSession(withSets([third]), db, initial);
+    expect(result.exercises[0].sets).toEqual([logged, third]);
+    const stale = await saveSession({ ...initial, notes: "late note" }, db, initial);
+    expect(stale.exercises[0].sets).toEqual([logged, third]);
+  });
+
+  it("keeps concurrent logs on the exact equipment variant when another tab switches it", async () => {
+    const db = makeDatabase();
+    const initial = addExerciseBlock(createFreestyleSession(), getVariant("chest_press__dumbbell")!);
+    const [exercise] = initial.exercises;
+    const switched = switchExerciseVariant(initial, exercise.id, getVariant("chest_press__cable")!);
+    const logged = { ...exercise.sets[0], reps: 8, weightKg: 20, completedAt: "2026-11-29T13:00:00.000Z" };
+    await saveStartedSession(initial, db);
+
+    await saveSession(switched, db, initial);
+    const result = await saveSession({
+      ...initial, exercises: [{ ...exercise, sets: [logged, ...exercise.sets.slice(1)] }]
+    }, db, initial);
+
+    expect(result.exercises.find((item) => item.variantId === "chest_press__dumbbell")?.sets[0]).toEqual(logged);
+    expect(result.exercises.find((item) => item.variantId === "chest_press__cable")?.sets.every((set) => !set.completedAt)).toBe(true);
+  });
+
   it("edits and deletes finished workouts without touching the active workout", async () => {
     const db = makeDatabase();
     await initializeDatabase(db);
@@ -959,7 +1039,7 @@ describe("IndexedDB schema and recovery", () => {
     };
     await saveStartedSession(active, db);
 
-    const programs = await saveCompletedSessionAndAdvanceProgram({
+    const { programs } = await saveCompletedSessionAndAdvanceProgram({
       ...active,
       finishedAt: "2026-08-10T02:00:00.000Z"
     }, db);
