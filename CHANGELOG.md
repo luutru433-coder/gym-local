@@ -3,7 +3,7 @@
 ## Unreleased — Workouts and updates across tabs
 
 - Starting a workout in another tab resumes the workout already in progress instead of creating a duplicate. Sets logged in either tab are saved together, and finishing the workout closes it in the other tab. App updates wait until the workout is finished, even when requested from a different tab.
-- If a finished workout changes in another tab while you are editing it, the editor keeps your draft open and asks you to reopen the workout before saving.
+- If a finished workout changes in another tab while you are editing it, the editor keeps your draft open and asks you to reopen the workout before saving. If it was deleted, the editor explains why you can no longer save it.
 
 ## Unreleased — Food barcode camera startup
 

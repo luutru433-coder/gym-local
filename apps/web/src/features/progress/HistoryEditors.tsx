@@ -32,7 +32,9 @@ export function SessionEditModal({ session, locale, onClose }: { session: Workou
   const [draft, setDraft] = useState<SessionDraft>(() => sessionDraft(session));
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string>();
+  const [deleted, setDeleted] = useState(false);
   const problem = draftProblem(session, draft);
+  const title = locale === "vi" ? "Sửa buổi tập" : "Edit workout";
 
   const patchSet = (exerciseId: string, setId: string, values: Partial<SetDraft>) => setDraft((current) => ({
     ...current,
@@ -64,15 +66,27 @@ export function SessionEditModal({ session, locale, onClose }: { session: Workou
       await updatePastSession(applySessionDraft(session, draft), session);
       onClose();
     } catch (caught) {
-      setError(caught instanceof WorkoutHistoryConflictError && locale === "vi"
+      if (caught instanceof WorkoutHistoryConflictError && !caught.current) setDeleted(true);
+      else setError(caught instanceof WorkoutHistoryConflictError && locale === "vi"
         ? "Buổi tập này đã thay đổi ở tab khác. Hãy đóng và mở lại để chỉnh sửa."
         : messageFrom(caught, locale));
       setSaving(false);
     }
   };
 
+  if (deleted) {
+    return (
+      <Modal open title={title} onClose={onClose} className="history-edit-modal">
+        <div className="history-edit">
+          <div role="alert"><Notice tone="warning">{locale === "vi" ? "Buổi tập này đã bị xóa ở tab khác." : "This workout was deleted in another tab."}</Notice></div>
+          <div className="modal-actions"><Button variant="ghost" onClick={onClose}>{locale === "vi" ? "Đóng" : "Close"}</Button></div>
+        </div>
+      </Modal>
+    );
+  }
+
   return (
-    <Modal open title={locale === "vi" ? "Sửa buổi tập" : "Edit workout"} onClose={onClose} className="history-edit-modal">
+    <Modal open title={title} onClose={onClose} className="history-edit-modal">
       <div className="history-edit">
         <div className="form-grid form-grid--3">
           <Field label={locale === "vi" ? "Ngày" : "Date"}><input type="date" value={draft.date} onChange={(event) => setDraft((current) => ({ ...current, date: event.target.value }))} /></Field>

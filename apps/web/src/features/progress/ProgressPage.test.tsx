@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { BodyMetric, Profile, WorkoutSession } from "@gym/contracts";
 import { defaultSettings, gymDb, saveCompletedSessionAndAdvanceProgram } from "@gym/storage";
-import { updateFinishedSession } from "@gym/storage/history";
+import { deleteFinishedSession, updateFinishedSession } from "@gym/storage/history";
 import { useGymStore } from "../../store/useGymStore";
 import { removeBodyMetric, removePastSession, updatePastSession } from "./history-actions";
 import { ProgressPage } from "./ProgressPage";
@@ -112,6 +112,29 @@ describe("editing history", () => {
     await user.click(within(dialog).getByRole("button", { name: "Hủy" }));
     await user.click(screen.getByRole("button", { name: "Sửa buổi tập" }));
     expect(within(screen.getByRole("dialog", { name: "Sửa buổi tập" })).getByRole("textbox", { name: "Ghi chú" })).toHaveValue("Ghi chú từ tab khác");
+  });
+
+  it.each([
+    { locale: "vi", workout: "Buổi tập", edit: "Sửa buổi tập", save: "Lưu thay đổi", close: "Đóng", error: "Buổi tập này đã bị xóa ở tab khác." },
+    { locale: "en", workout: "Workout", edit: "Edit workout", save: "Save changes", close: "Close", error: "This workout was deleted in another tab." }
+  ] as const)("shows a close-only dialog for a remotely deleted workout ($locale)", async ({ locale, workout, edit, save, close, error }) => {
+    await gymDb.open();
+    const { session } = await saveCompletedSessionAndAdvanceProgram({ ...pastSession(), id: `deleted-${locale}` });
+    const user = setup({ profile: { ...profile(), locale }, sessions: [session] });
+    const actions = await vi.importActual<typeof import("./history-actions")>("./history-actions");
+    vi.mocked(updatePastSession).mockImplementationOnce(actions.updatePastSession);
+
+    await user.click(screen.getByRole("button", { name: new RegExp(` ${workout} `) }));
+    await user.click(screen.getByRole("button", { name: edit }));
+    const dialog = screen.getByRole("dialog", { name: edit });
+    await deleteFinishedSession(session.id);
+    await user.click(within(dialog).getByRole("button", { name: save }));
+
+    expect(await within(dialog).findByRole("alert")).toHaveTextContent(error);
+    expect(within(dialog).queryByRole("button", { name: save })).not.toBeInTheDocument();
+    await user.click(within(dialog).getByText(close, { selector: "button" }));
+    expect(screen.queryByRole("dialog", { name: edit })).not.toBeInTheDocument();
+    expect(useGymStore.getState().sessions).toEqual([]);
   });
 
   it("edits a body measurement in place and deletes one after confirmation", async () => {
