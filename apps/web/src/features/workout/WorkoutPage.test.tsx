@@ -132,6 +132,11 @@ describe("lock-screen workout controls", () => {
     await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Bắt đầu set 1" })); });
     expect(media.metadata?.title).toMatch(/^Set 1 · /);
     expect(media.metadata?.artist).toMatch(/20 kg.* × 10 lần/);
+    const weight = screen.getByRole("textbox", { name: "Khối lượng (kg/tay)" });
+    fireEvent.change(weight, { target: { value: "22,5 kg" } });
+    press("nexttrack");
+    expect(useGymStore.getState().activeSession?.exercises[0].sets[0]?.completedAt).toBeUndefined();
+    fireEvent.keyDown(weight, { key: "Escape" });
     press("nexttrack");
     expect(useGymStore.getState().activeSession?.exercises[0].sets[0]).toMatchObject({ reps: 10 });
     expect(media.metadata?.title).toBe("Nghỉ 1:30");
@@ -491,7 +496,7 @@ describe("live workout editing", () => {
     expect(currentSet()).toMatchObject({ weightKg: 0, completedAt: expect.any(String) });
   });
 
-  it("restores the previous focus weight for empty, malformed, negative, and excessive entries", async () => {
+  it("keeps invalid focus weights with feedback until the edit is discarded", async () => {
     const user = userEvent.setup();
     const live = session();
     live.restTimerEndsAt = undefined;
@@ -499,13 +504,50 @@ describe("live workout editing", () => {
     const { setActiveSession } = arrange(live);
 
     const weight = screen.getByRole("textbox", { name: "Khối lượng (kg/tay)" });
-    for (const invalid of ["", "abc", "-1", "1001"]) {
+    for (const [index, invalid] of ["", "abc", "-1", "1001", "22,5 kg"].entries()) {
       await user.clear(weight);
       if (invalid) await user.type(weight, invalid);
-      await user.tab();
+      if (index % 2 === 0) await user.tab();
+      else await user.keyboard("{Enter}");
+      expect(weight).toHaveValue(invalid);
+      expect(weight).toHaveAttribute("aria-invalid", "true");
+      expect(weight).toHaveAccessibleDescription(/Nhập số từ 0 đến 1.000, không kèm đơn vị/);
+      expect(screen.getByRole("button", { name: "Tăng 1 kg" })).toBeDisabled();
+      await user.click(screen.getByRole("button", { name: "Hủy sửa mức tạ" }));
       expect(weight).toHaveValue("12");
+      expect(weight).not.toHaveAttribute("aria-invalid");
     }
     expect(setActiveSession).not.toHaveBeenCalled();
+  });
+
+  it("does not record a running set at its old weight while an invalid edit remains", async () => {
+    const user = userEvent.setup();
+    const live = session("chest_press__barbell");
+    live.restTimerEndsAt = undefined;
+    live.exercises[0].sets[0] = { id: "set-one", type: "working", weightKg: 20, reps: 10 };
+    arrange(live);
+
+    await user.click(screen.getByRole("button", { name: "Bắt đầu set 1" }));
+    const endSet = screen.getByRole("button", { name: "Kết thúc set" });
+    const tableComplete = screen.getByRole("button", { name: "Hoàn tất set 1" });
+    const weight = screen.getByRole("textbox", { name: "Khối lượng (kg)" });
+    const currentSet = () => useGymStore.getState().activeSession!.exercises[0].sets[0];
+    await user.clear(weight);
+    await user.type(weight, "22,5 kg");
+    await user.click(endSet);
+    expect(endSet).toBeDisabled();
+    expect(tableComplete).toBeDisabled();
+    expect(currentSet().completedAt).toBeUndefined();
+    expect(currentSet().weightKg).toBe(20);
+
+    await user.clear(weight);
+    await user.type(weight, "22,5");
+    await user.keyboard("{Enter}");
+    expect(currentSet().weightKg).toBe(22.5);
+    await user.clear(weight);
+    await user.type(weight, "22.5");
+    await user.click(endSet);
+    expect(currentSet()).toMatchObject({ weightKg: 22.5, completedAt: expect.any(String) });
   });
 
   it("starts and ends a set from the focus panel, then rests and lets the reps be corrected", async () => {

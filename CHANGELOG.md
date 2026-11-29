@@ -11,6 +11,7 @@
 ## Unreleased — Type a workout set's weight
 
 - Tap the weight in the workout focus panel to type an exact number, including decimals. The plus and minus buttons still work.
+- If a weight entry is invalid, the workout keeps the text and explains what to enter. Fix it or discard the edit before recording the set.
 
 ## Unreleased — Experimental iPhone lock-screen workout timer
 

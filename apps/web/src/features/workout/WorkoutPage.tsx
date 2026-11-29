@@ -53,7 +53,7 @@ import { recordKindsLabel } from "./recordLabels";
 import { WorkoutSummary } from "./WorkoutSummary";
 import { ReadinessCheckInCard, WarmupFeelPicker } from "./ReadinessCheckIn";
 import { clock } from "./clock";
-import { SetFocus, type FocusNumber, type FocusSet, type FocusState } from "./SetFocus";
+import { SetFocus, type FocusNumber, type FocusSet, type FocusState, type WeightDraftStatus } from "./SetFocus";
 import { WorkoutMedia } from "./WorkoutMedia";
 import "./WorkoutPage.css";
 
@@ -127,6 +127,8 @@ export function WorkoutPage() {
   const [actionError, setActionError] = useState<string>();
   const [barWeights, setBarWeights] = useState<Record<string, number>>({});
   const [summary, setSummary] = useState<{ session: WorkoutSession; records: SessionRecordSet[] }>();
+  const [weightDraftStatus, setWeightDraftStatus] = useState<WeightDraftStatus>();
+  const invalidWeightDraft = weightDraftStatus === "invalid" || weightDraftStatus === "pending";
   const [restAlertMuted, setRestAlertMutedState] = useState(isRestAlertMuted);
   const availableEquipment = profile.locations.find((location) => location.id === profile.activeLocationId)?.equipment ?? [];
   const customMovements = useGymStore((state) => state.customMovements);
@@ -226,7 +228,7 @@ export function WorkoutPage() {
   };
 
   const completeSet = (exerciseId: string, setId: string, suggestion?: SetSuggestion, extra: SetSuggestion = {}) => {
-    if (!activeSession) return;
+    if (!activeSession || invalidWeightDraft) return;
     const set = activeSession.exercises.find((item) => item.id === exerciseId)?.sets.find((item) => item.id === setId);
     if (!set) return;
     const completed = updateSet(activeSession, exerciseId, setId, { ...applySetSuggestion(set, suggestion), ...extra }, true);
@@ -251,6 +253,7 @@ export function WorkoutPage() {
   const modifyRest = (seconds?: number) => {
     if (!activeSession) return;
     if (seconds === undefined) {
+      if (invalidWeightDraft) return;
       save({ ...activeSession, restTimerEndsAt: undefined });
       return;
     }
@@ -363,7 +366,7 @@ export function WorkoutPage() {
   };
 
   const finish = async () => {
-    if (!activeSession) return;
+    if (!activeSession || invalidWeightDraft) return;
     const incomplete = progress.total - progress.completed;
     const message = incomplete > 0
       ? (locale === "vi" ? `Còn ${incomplete} set chưa hoàn tất. Kết thúc và lưu buổi tập?` : `${incomplete} sets are incomplete. Finish and save anyway?`)
@@ -418,7 +421,9 @@ export function WorkoutPage() {
       unit: "kg",
       label: loadMode === "per_hand" ? (locale === "vi" ? "kg/tay" : "kg/hand") : loadMode === "per_side" ? (locale === "vi" ? "kg/bên" : "kg/side") : loadMode === "assisted" ? (locale === "vi" ? "kg trợ lực" : "assist kg") : loadMode === "bodyweight_plus" ? (locale === "vi" ? "kg thêm" : "added kg") : "kg",
       step: loadMode === "total_weight" ? 2.5 : 1,
-      onStep: (delta) => patch({ weightKg: Math.max(0, (filled.weightKg ?? 0) + delta) }),
+      onStep: (delta) => {
+        if (!invalidWeightDraft) patch({ weightKg: Math.max(0, (filled.weightKg ?? 0) + delta) });
+      },
       onValueChange: (weightKg) => patch({ weightKg })
     };
     const effort: FocusNumber = mode === "reps"
@@ -475,7 +480,7 @@ export function WorkoutPage() {
   }
 
   const startFocusSet = () => {
-    if (!upcoming) return;
+    if (!upcoming || invalidWeightDraft) return;
     save(startSet(activeSession, upcoming.exercise.id, upcoming.set.id));
     setExpandedId(upcoming.exercise.id);
     syncClock();
@@ -495,6 +500,8 @@ export function WorkoutPage() {
     completeSet(running.exercise.id, running.set.id, suggestion, extra);
   };
 
+  const allowMediaAction = () => !weightDraftStatus && useGymStore.getState().activeSession === activeSession;
+
   const pickerExercise = exercisePicker?.mode === "replace"
     ? activeSession.exercises.find((exercise) => exercise.id === exercisePicker.exerciseId)
     : undefined;
@@ -512,7 +519,7 @@ export function WorkoutPage() {
         <button className="icon-button icon-button--dark" type="button" onClick={() => navigate("/")} aria-label={locale === "vi" ? "Quay lại trang chủ" : "Back to home"}><ArrowLeft size={21} /></button>
         <div className="workout-header__title"><span className={sessionSaveStatus === "error" ? "live-dot live-dot--error" : "live-dot"} /> <div><small role="status" aria-live="polite">{saveStatusLabel}</small><strong>{activeSession.routineNameSnapshot ? localize(activeSession.routineNameSnapshot, locale) : (locale === "vi" ? "Buổi tập tự do" : "Freestyle workout")}</strong></div></div>
         <div className="workout-header__timer" role="timer" aria-label={`${locale === "vi" ? "Thời gian buổi tập" : "Workout duration"}: ${durationLabel(activeSession.startedAt, now)}`}><Clock3 size={17} aria-hidden="true" /><span>{durationLabel(activeSession.startedAt, now)}</span></div>
-        <Button variant="secondary" size="sm" onClick={() => void finish()}>{locale === "vi" ? "Kết thúc" : "Finish"}<Check size={16} /></Button>
+        <Button variant="secondary" size="sm" disabled={weightDraftStatus === "invalid"} onClick={() => void finish()}>{locale === "vi" ? "Kết thúc" : "Finish"}<Check size={16} /></Button>
       </header>
 
       <div className="workout-progress">
@@ -546,9 +553,10 @@ export function WorkoutPage() {
         alertMuted={restAlertMuted}
         wakeLockSupported={"wakeLock" in navigator}
         lockScreenTimerEnabled={isLockScreenTimerEnabled() && Boolean(navigator.mediaSession) && typeof MediaMetadata !== "undefined"}
+        weightDraft={{ status: weightDraftStatus, onStatusChange: setWeightDraftStatus }}
         onStart={startFocusSet}
         onEnd={endFocusSet}
-        onCancelSet={() => save(cancelRunningSet(activeSession))}
+        onCancelSet={() => { if (!invalidWeightDraft) save(cancelRunningSet(activeSession)); }}
         onFinish={() => void finish()}
         onRest={modifyRest}
         onRestartRest={restartRest}
@@ -561,9 +569,9 @@ export function WorkoutPage() {
         now={now}
         restEndsAt={restEndsAt}
         plannedRest={plannedRest}
-        onStart={() => { if (useGymStore.getState().activeSession === activeSession) startFocusSet(); }}
-        onEnd={() => { if (useGymStore.getState().activeSession === activeSession) endFocusSet(); }}
-        onSkip={() => { if (useGymStore.getState().activeSession === activeSession) modifyRest(); }}
+        onStart={() => { if (allowMediaAction()) startFocusSet(); }}
+        onEnd={() => { if (allowMediaAction()) endFocusSet(); }}
+        onSkip={() => { if (allowMediaAction()) modifyRest(); }}
       />
 
       <nav className="exercise-jump" aria-label={locale === "vi" ? "Các bài trong buổi tập" : "Workout exercises"}>
@@ -769,7 +777,7 @@ export function WorkoutPage() {
                             : <input disabled={Boolean(set.completedAt)} aria-label={`Set ${setNumber}, RIR`} inputMode="numeric" min="0" max="10" step="1" value={set.rir ?? ""} placeholder={String(set.targetRir ?? 2)} onChange={(event) => patchSet(exercise.id, set.id, { rir: nonNegativeInteger(event.target.value, 10) })} />}
                           </label>
                           <div className="set-row__actions">
-                            <button type="button" className="set-complete" disabled={!set.completedAt && !canComplete} onClick={() => toggleComplete(exercise.id, set.id, suggestion)} aria-label={completeLabel} aria-pressed={Boolean(set.completedAt)} title={!set.completedAt && !canComplete ? (locale === "vi" ? "Nhập số lần, quãng đường hoặc thời gian trước" : "Enter reps, distance, or duration first") : undefined}><Check size={19} aria-hidden="true" /></button>
+                            <button type="button" className="set-complete" disabled={!set.completedAt && (!canComplete || weightDraftStatus === "invalid")} onClick={() => toggleComplete(exercise.id, set.id, suggestion)} aria-label={completeLabel} aria-pressed={Boolean(set.completedAt)} title={!set.completedAt && !canComplete ? (locale === "vi" ? "Nhập số lần, quãng đường hoặc thời gian trước" : "Enter reps, distance, or duration first") : undefined}><Check size={19} aria-hidden="true" /></button>
                             <button type="button" className="set-remove" disabled={Boolean(set.completedAt)} onClick={() => deleteSet(exercise.id, set.id)} aria-label={locale === "vi" ? `Xóa set ${setNumber}` : `Remove set ${setNumber}`} title={set.completedAt ? (locale === "vi" ? "Bỏ hoàn tất trước khi xóa set" : "Undo completion before removing this set") : undefined}><Trash2 size={17} /></button>
                           </div>
                         </div>
