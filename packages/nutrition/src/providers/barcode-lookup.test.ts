@@ -28,6 +28,15 @@ beforeEach(() => vi.resetModules());
 afterEach(() => vi.restoreAllMocks());
 
 describe("barcode provider fallback", () => {
+  it("still accepts the original AbortSignal argument", async () => {
+    const fetchMock = vi.spyOn(globalThis, "fetch");
+    const { lookupFoodByBarcode } = await import("../index");
+    const controller = new AbortController();
+    controller.abort();
+    await expect(lookupFoodByBarcode(local, controller.signal)).rejects.toMatchObject({ name: "AbortError" });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
   it("uses the bundled snapshot for Vietnam-market products even with both remote providers offline", async () => {
     const fetchMock = vi.spyOn(globalThis, "fetch").mockImplementation(async (url) => {
       if (String(url).endsWith("/barcodes-vietnam.json")) return Response.json(catalog);

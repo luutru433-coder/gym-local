@@ -20,8 +20,9 @@ export { normalizeBarcode };
 
 export async function lookupFoodByBarcode(
   barcode: string,
-  options?: { signal?: AbortSignal; usdaApiKey?: string }
+  signalOrOptions?: AbortSignal | { signal?: AbortSignal; usdaApiKey?: string }
 ): Promise<FoodLookupCandidate | undefined> {
+  const options = signalOrOptions && "aborted" in signalOrOptions ? { signal: signalOrOptions } : signalOrOptions;
   const { lookupFoodByBarcode } = await import("./providers/barcode-lookup");
   return lookupFoodByBarcode(barcode, options);
 }
