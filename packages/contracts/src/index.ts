@@ -781,7 +781,7 @@ export const APP_VERSIONS = {
   database: 6,
   catalog: 3,
   routines: 2,
-  nutritionFormula: 1,
+  nutritionFormula: 2,
   backup: 6,
   minimumNutritionPackSchema: 1,
   nutritionPackSchema: 3

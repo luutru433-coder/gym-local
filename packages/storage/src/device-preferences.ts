@@ -37,20 +37,20 @@ export function setLockScreenTimerEnabled(enabled: boolean): void {
   }
 }
 
-const CALORIE_CHECK_SNOOZE_KEY = "gym-local.calorie-check.snoozed-until";
+const CALORIE_CHECK_DISMISSED_KEY = "gym-local.calorie-check.dismissed-weigh-in";
 
-/** Local day (YYYY-MM-DD) until which the calorie target suggestion stays hidden. */
-export function calorieCheckSnoozedUntil(): string | undefined {
+/** Weigh-in day (YYYY-MM-DD) whose calorie target suggestion the user ignored; the next weigh-in brings a new one. */
+export function calorieCheckDismissedWeighIn(): string | undefined {
   try {
-    return globalThis.localStorage?.getItem(CALORIE_CHECK_SNOOZE_KEY) ?? undefined;
+    return globalThis.localStorage?.getItem(CALORIE_CHECK_DISMISSED_KEY) ?? undefined;
   } catch {
     return undefined;
   }
 }
 
-export function snoozeCalorieCheck(until: string): void {
+export function dismissCalorieCheck(weighInDate: string): void {
   try {
-    globalThis.localStorage?.setItem(CALORIE_CHECK_SNOOZE_KEY, until);
+    globalThis.localStorage?.setItem(CALORIE_CHECK_DISMISSED_KEY, weighInDate);
   } catch {
     // The suggestion simply shows again on the next visit when storage is unavailable.
   }
