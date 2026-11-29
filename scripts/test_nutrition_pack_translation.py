@@ -63,6 +63,16 @@ class VietnameseFoodTranslationsTest(unittest.TestCase):
             self.assertEqual((report / "unresolved-tokens.tsv").read_text(), "2\tunknown\n1\tcut\n1\tqualifier\n")
             self.assertIn("usda_169869\tPeanut butter, reduced sodium\t", (report / "accepted-labels.tsv").read_text())
 
+    def test_translates_units_semicolons_and_compound_dish_names(self) -> None:
+        self.assertEqual(self.translations.translate_phrase('14" pizza'), "pizza cỡ 14 inch")
+        self.assertEqual(self.translations.translate_phrase("85% lean meat / 15% fat"), "85% thịt nạc / 15% mỡ")
+        self.assertEqual(
+            self.translations.translate_phrase("and dark-green leafy; no potatoes"),
+            "và rau lá xanh đậm; không có khoai tây",
+        )
+        self.assertEqual(self.translations.translate_phrase("tuna sandwich"), "bánh mì kẹp cá ngừ")
+        self.assertIsNone(self.translations.translate_phrase("tuna sandwich; unknown qualifier"))
+
     def test_rejects_untranslated_rows_and_label_collisions_before_build(self) -> None:
         original_ids = [
             food(food_id, row["nameEn"]) for food_id, row in self.translations.overrides.items()

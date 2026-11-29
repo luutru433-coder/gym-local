@@ -26,6 +26,6 @@ python scripts/build-nutrition-pack.py \
   --translation-report-dir /path/to/audit-reports
 ```
 
-The audit lists unresolved IDs and phrases, then exits nonzero if anything is unresolved. The report directory gets accepted ID/source/label rows and separate frequency tables for unresolved tokens and phrases. When all labels are ready, use them in the versioned build and check that the same IDs, nutrient data, and English search aliases are preserved. Bump the manifest and Pages asset together and verify the rebuilt artifact before publishing.
+The audit lists unresolved IDs and phrases, then exits nonzero if anything is unresolved. The report directory gets accepted ID/source/label rows and separate frequency tables for unresolved tokens and phrases. The second expansion passed 6,736 of 12,532 rows (2,326 newly accepted); 5,796 still need work. See the [30-row spot check](vietnamese-pack-translation-batch2.tsv) for this expansion. When all labels are ready, use them in the versioned build and check that the same IDs, nutrient data, and English search aliases are preserved. Bump the manifest and Pages asset together and verify the rebuilt artifact before publishing.
 
 Run the resolver tests with `python -m unittest discover -s scripts -p test_nutrition_pack_translation.py`.

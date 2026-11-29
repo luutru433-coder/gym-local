@@ -16,11 +16,21 @@ SOURCE_TOKENS = re.compile(r"[^\W_]+(?:[-'’][^\W_]+)*", re.UNICODE)
 CONNECTIVES = {"and/or": "và/hoặc", "and": "và", "or": "hoặc"}
 PREFIXES = {
     "made with": "làm với", "prepared with": "chế biến với",
+    "made from": "làm từ", "cooked with": "nấu với",
     "prepared from": "chế biến từ", "with added": "có bổ sung",
     "with no added": "không thêm", "without added": "không thêm",
     "no added": "không thêm", "without": "không có", "with": "có",
     "no": "không có", "from": "từ", "in": "trong", "on": "trên",
-    "ns as to": "không rõ về", "except": "trừ",
+    "ns as to": "không rõ về", "except": "trừ", "including": "gồm cả", "excluding": "không gồm",
+    "for use with": "dùng kèm với", "fortified with": "bổ sung", "flavored with": "tạo vị bằng",
+    "pre-sweetened with": "đã tạo ngọt bằng",
+}
+NOUN_SUFFIXES = {
+    "flavored drink": "đồ uống vị", "juice drink": "đồ uống từ nước ép",
+    "sandwich": "bánh mì kẹp", "topping": "phần phủ", "style": "kiểu",
+    "soup": "súp", "broth": "nước dùng", "salad": "món trộn",
+    "juice": "nước ép", "syrup": "xi rô", "powder": "bột",
+    "sauce": "xốt", "spread": "dạng phết", "flavor": "vị", "based": "có nền từ",
 }
 
 
@@ -28,7 +38,7 @@ def source_key(value: str) -> str:
     return " ".join(unicodedata.normalize("NFC", value).casefold().split())
 
 
-def split_description(description: str) -> list[str]:
+def split_description(description: str, delimiter: str = ",") -> list[str]:
     segments = []
     depth = start = 0
     for index, char in enumerate(description):
@@ -36,7 +46,7 @@ def split_description(description: str) -> list[str]:
             depth += 1
         elif char == ")":
             depth = max(0, depth - 1)
-        elif char == "," and depth == 0:
+        elif char == delimiter and depth == 0:
             segments.append(description[start:index].strip())
             start = index + 1
     segments.append(description[start:].strip())
@@ -100,6 +110,22 @@ class VietnameseFoodTranslations:
                 return self.terms.get(singular) or self.base_terms[singular]
         if match := re.fullmatch(r"(\d+(?:\.\d+)?)\s*%", key):
             return f"{match[1]}%"
+        if match := re.fullmatch(r"(\d+(?:\.\d+)?)% (fat|milkfat)", key):
+            shared = "chất béo sữa" if match[2] == "milkfat" else "chất béo"
+            return f"{match[1]}% {shared}"
+        if match := re.fullmatch(r"(\d+)% lean meat\s*/\s*(\d+)% fat", key):
+            return f"{match[1]}% thịt nạc / {match[2]}% mỡ"
+        if match := re.fullmatch(r"(\d+(?:\.\d+)?)\s*(?:\"|inch) (.+)", key):
+            if item := self.translate_phrase(phrase[match.start(2):]):
+                return f"{item} cỡ {match[1]} inch"
+        if match := re.fullmatch(r"(\d+) (small|medium|large) (?:patty|patties)", key):
+            size = {"small": "nhỏ", "medium": "vừa", "large": "lớn"}[match[2]]
+            return f"{match[1]} miếng thịt xay cỡ {size}"
+        clauses = split_description(phrase, ";")
+        if len(clauses) > 1:
+            labels = [self.translate_phrase(clause) for clause in clauses]
+            if all(label is not None for label in labels):
+                return "; ".join(label for label in labels if label)
         if match := re.fullmatch(r"ribs (\d+(?:-\d+)?)", key):
             return f"xương sườn số {match[1]}"
         if match := re.fullmatch(r"(.*?)\s*\(([^()]+)\)", phrase):
@@ -124,6 +150,10 @@ class VietnameseFoodTranslations:
             right = self.translate_phrase(phrase[start + len(separator):])
             if left and right:
                 return f"{left} {localized} {right}"
+        for suffix, head in NOUN_SUFFIXES.items():
+            suffix = " " + suffix
+            if key.endswith(suffix) and (ingredient := self.translate_phrase(phrase[:-len(suffix)])):
+                return f"{head} {ingredient}"
         return None
 
     def translate(self, record: dict[str, Any]) -> tuple[str, list[str]]:
