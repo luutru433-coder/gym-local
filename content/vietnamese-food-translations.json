@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "unaccentedVietnamese": ["anh", "axit", "ba", "ban", "bao", "bay", "bia", "ca", "cam", "canxi", "cao", "caramen", "cay", "chai", "chanh", "chay", "chia", "chim", "cho", "chua", "chung", "con", "cong", "cu", "cua", "da", "dai", "dinh", "do", "dong", "dung", "em", "enzym", "ga", "gai", "gan", "gia", "giai", "hai", "heo", "hoa", "hoang", "hon", "hun", "hy", "kali", "kem", "khi", "khoai", "khoanh", "khu", "kim", "kinh", "la", "lai", "lam", "lan", "lang", "lanh", "latinh", "lau", "leo", "linh", "liu", "lon", "ly", "mai", "me", "men", "minh", "mua", "na", "nai", "nam", "ngay", "ngon", "nha", "nhanh", "nheo", "nho", "ninh", "non", "nui", "ong", "pa", "pha", "phi", "phong", "qua", "quanh", "quay", "que", "quy", "ra", "rang", "rau", "ri", "ria", "riu", "rong", "sa", "sam", "sau", "sen", "sinh", "so", "su", "sunfat", "sung", "ta", "tam", "tay", "te", "tham", "thanh", "thao", "thay", "theo", "thi", "thu", "tia", "tim", "tin", "tinh", "to", "trang", "trong", "trung", "vai", "vang", "vani", "ve", "vi", "voi", "vua", "xanh", "xay", "xen", "xi", "xoong"],
-  "retainedNames": ["a", "abiyuch", "adobo", "agutuk", "alaska", "ancho", "andes", "anjou", "ara", "arizona", "armenia", "ascorbic", "aspartame", "ataulfo", "azuki", "b", "bagel", "bartlett", "beerwurst", "bibb", "bina", "bizon", "bluefish", "bologna", "borage", "bosc", "boston", "boysen", "bratwurst", "brazil", "brownie", "burrito", "butterfish", "butterscotch", "c", "cacao", "caesar", "caffein", "california", "calo", "calzone", "canada", "cannellini", "canola", "cappuccino", "carob", "carrageen", "casaba", "catalina", "chapati", "cheddar", "chili", "chinook", "chipotle", "choice", "chokecherry", "cholesterol", "chop suey", "chorizo", "chowchow", "chum", "clementine", "cola", "colby", "cornish", "cos", "couscous", "crimini", "crisphead", "crowder", "cuba", "cupcake", "d", "daiquiri", "denver", "dha", "e", "el salvador", "emi-tsunomata", "empanada", "epazote", "eppaw", "fajita", "flan", "florida", "fordhook", "frankfurt", "fudge", "fuji", "fuki", "g", "gala", "glucose", "gluten", "golden delicious", "granny smith", "granola", "great northern", "gumbo", "harvard", "hass", "hawaii", "honeycrisp", "horchata", "hubbard", "hummus", "hungary", "hydro", "iceberg", "inch", "jalapeño", "k", "kanpyo", "kefir", "khorasan", "kielbasa", "kiwano", "kiwi", "komatsuna", "kosher", "lactoza", "lasagna", "latte", "lesueur", "lima", "lingcod", "linoleic", "lo mein", "logan", "lulo", "lupin", "maitake", "mamey", "mammea", "manhattan", "manicotti", "manzanilla", "marinara", "matzo", "mayonnaise", "medjool", "melba", "mg", "minestrone", "miso", "ml", "mm", "mocha", "monterey", "moth", "mozzarella", "muenster", "muffin", "muscadine", "naan", "nachos", "nance", "natal", "natri", "new england", "new zealand", "nori", "o'brien", "ohelo", "olestra", "oogruk", "ounce", "pak choi", "parmesan", "pasilla", "pastrami", "pe tsai", "pepeao", "pepperoni", "pesto", "pimento", "pioppini", "pita", "pizza", "piña colada", "poblano", "poi", "portabella", "pretzel", "propionat", "provolone", "puerto rico", "pumpernickel", "radicchio", "ramen", "ranch", "rapini", "ravioli", "red delicious", "rennin", "ricotta", "rocket", "roma", "romaine", "roquefort", "roti", "rowal", "royal red", "ruby red", "russet", "sable", "salad", "salami", "salisbury", "salsa", "salsify", "savoy", "select", "serrano", "shellie", "shoshone bannock", "smelt", "spelt", "spirulina", "sriracha", "steller", "stroganoff", "strudel", "succotash", "surimi", "suriname", "sushi", "t", "taco", "tahiti", "tamale", "tamari", "tempeh", "tendergreen", "thompson", "thousand island", "tomatillo", "tommy atkins", "tortellini", "tortilla", "trans", "urad", "usda", "valencia", "virginia", "vitamin", "wakame", "wapiti", "wasabi", "whiskey sour", "whitefish", "whiting", "yautia"],
-  "brands": ["abbott", "abbott nutrition", "alimentum advance", "amp", "applebee's", "archway home style cookies", "bolthouse farms", "bolthouse farms berry boost", "bolthouse farms daily greens", "bolthouse farms green goodness", "breyers", "burger king", "campbell's", "campbell's chunky", "carrabba's italian grill", "chick-fil-a", "chobani", "concord", "cracker barrel", "cream of wheat", "dannon oikos", "denny's", "digiorno", "domino's", "enfagrow", "enfamil", "enfamil gentlease", "enfamil infant", "enfamil prosobee", "farley", "farley candy", "fritolay", "fruit splashers", "fuze", "general mills", "gentlease", "gerber", "gerber good start gentle", "gerber good start soy", "glutino", "goldfish", "good start soy", "good start supreme", "graduates", "honey bunches of oats", "hormel always tender", "isomil", "kellogg", "kfc", "klondike", "kraft", "lil crunchies", "lipil", "m&m mars", "malt-o-meal", "mars snackfood us", "mcdonald's", "mead johnson", "mori-nu", "nabisco", "naked juice", "naked juice blue machine", "naked juice green machine", "naked juice mighty mango", "nestle", "nutramigen", "o's", "ocean spray", "odwalla", "odwalla original superfood", "olive garden", "on the border", "oscar mayer", "pbm products", "pediasure", "pepperidge farm", "pillsbury", "pizza hut", "popeyes", "post", "prosobee", "protect plus", "quaker", "quaker/mother's", "real lemon", "real medleys", "similac", "similac advance", "similac isomil soy", "similac sensitive", "slimfast", "smart soup", "starburst", "subway", "sun country", "sunchips", "sunkist", "t.g.i. friday's", "taco bell", "the coca-cola company", "udi's", "unilever", "v8 splash juice drinks", "v8 splash smoothies", "v8 v-fusion juices", "van's", "vitasoy usa", "vitasoy usa azumaya", "vitasoy usa organic nasoya", "wagyu", "wendy's", "wheatena", "yogurt melts", "zespri sungold"],
+  "unaccentedVietnamese": ["anh", "axit", "ba", "ban", "bao", "bay", "bia", "ca", "cam", "canxi", "cao", "caramen", "cay", "chai", "chanh", "chao", "chay", "chia", "chim", "cho", "chua", "chung", "con", "cong", "cu", "cua", "cung", "da", "dai", "dinh", "do", "dong", "dung", "em", "enzym", "ga", "gai", "gan", "gia", "giai", "hai", "hay", "heo", "hoa", "hoang", "hon", "hun", "hy", "kali", "kem", "khi", "khoai", "khoanh", "khu", "kim", "kinh", "la", "lai", "lam", "lan", "lang", "lanh", "latinh", "lau", "leo", "linh", "liu", "lon", "ly", "mai", "me", "men", "minh", "mua", "na", "nai", "nam", "ngay", "ngon", "nha", "nhanh", "nheo", "nho", "ninh", "non", "nui", "ong", "pa", "pha", "phi", "phong", "qua", "quanh", "quay", "que", "quy", "ra", "rang", "rau", "ri", "ria", "riu", "rong", "sa", "sam", "sau", "sen", "sinh", "so", "su", "sunfat", "sung", "ta", "tam", "tay", "te", "tham", "thanh", "thao", "thay", "theo", "thi", "thu", "tia", "tim", "tin", "tinh", "to", "trang", "trong", "trung", "tu", "vai", "vang", "vani", "ve", "vi", "voi", "vua", "xanh", "xay", "xen", "xi", "xoong"],
+  "retainedNames": ["a", "abiyuch", "adobo", "agutuk", "alaska", "ancho", "andes", "anjou", "ara", "arizona", "armenia", "ascorbic", "aspartame", "ataulfo", "azuki", "b", "bagel", "bartlett", "beerwurst", "bibb", "bibimbap", "bina", "biryani", "biscayne", "bizon", "bluefish", "bologna", "borage", "bosc", "boston", "bouillabaisse", "boysen", "bratwurst", "brazil", "brownie", "burrito", "butterfish", "butterscotch", "c", "cacao", "caesar", "caffein", "california", "calo", "calzone", "canada", "cannellini", "canola", "cappuccino", "carob", "carrageen", "casaba", "casino", "catalina", "ceviche", "chapati", "cheddar", "chili", "chinook", "chipotle", "choice", "chokecherry", "cholesterol", "chop suey", "chorizo", "chowchow", "chum", "clementine", "clorua", "cola", "colby", "cornish", "cos", "couscous", "creole", "crimini", "crisphead", "crowder", "cuba", "cupcake", "d", "daiquiri", "denver", "dha", "durum", "e", "einkorn", "el salvador", "emi-tsunomata", "empanada", "epazote", "eppaw", "fajita", "falafel", "farro", "flan", "florida", "fonio", "fordhook", "frankfurt", "fudge", "fuji", "fuki", "g", "gala", "gefilte", "glucose", "gluten", "golden delicious", "granny smith", "granola", "great northern", "gumbo", "harvard", "hass", "hawaii", "honeycrisp", "horchata", "hubbard", "hummus", "hungary", "hydro", "iceberg", "idli", "inch", "jalapeño", "jambalaya", "k", "kanpyo", "kefir", "khorasan", "kielbasa", "kiwano", "kiwi", "komatsuna", "kosher", "koyadofu", "lactoza", "lasagna", "latte", "lesueur", "lima", "lingcod", "linoleic", "lo mein", "logan", "lomi", "louisiana", "lulo", "lupin", "maitake", "mamey", "mammea", "manhattan", "manicotti", "manzanilla", "marinara", "marseille", "masa harina", "matzo", "mayonnaise", "medjool", "melba", "mg", "minestrone", "miso", "ml", "mm", "mocha", "monterey", "moth", "mozzarella", "muenster", "muffin", "muscadine", "naan", "nachos", "nance", "natal", "natri", "natto", "new england", "new zealand", "nigari", "nori", "o'brien", "ohelo", "olestra", "omega", "oogruk", "ounce", "paella", "pak choi", "papad", "parmesan", "pasilla", "pastrami", "pe tsai", "pepeao", "pepperoni", "pesto", "pilaf", "pimento", "pioppini", "pita", "pizza", "piña colada", "poblano", "poi", "portabella", "pretzel", "propionat", "provolone", "puerto rico", "pumpernickel", "quinoa", "radicchio", "ramen", "ranch", "rapini", "ravioli", "red delicious", "rennin", "ricotta", "rockefeller", "rocket", "roma", "romaine", "roquefort", "roti", "rowal", "royal red", "ruby red", "russet", "sable", "salad", "salami", "salisbury", "salsa", "salsify", "savoy", "select", "semolina", "serenata", "serrano", "shellie", "shoshone bannock", "smelt", "soba", "somen", "spelt", "spirulina", "sriracha", "steller", "stroganoff", "strudel", "succotash", "surimi", "suriname", "sushi", "t", "taco", "tahiti", "tamale", "tamari", "teff", "tempeh", "tendergreen", "teriyaki", "thermidor", "thompson", "thousand island", "tofu plus", "tomatillo", "tommy atkins", "tortellini", "tortilla", "trans", "triticale", "tteokbokki", "urad", "usda", "valencia", "virginia", "vitamin", "wakame", "wapiti", "wasabi", "whiskey sour", "whitefish", "whiting", "yautia", "yokan"],
+  "brands": ["abbott", "abbott nutrition", "alimentum advance", "amp", "ancient harvest", "applebee's", "archway home style cookies", "bolthouse farms", "bolthouse farms berry boost", "bolthouse farms daily greens", "bolthouse farms green goodness", "breyers", "burger king", "campbell's", "campbell's chunky", "carrabba's italian grill", "chick-fil-a", "chobani", "concord", "cracker barrel", "cream of wheat", "dannon oikos", "de boles", "denny's", "digiorno", "domino's", "enfagrow", "enfamil", "enfamil gentlease", "enfamil infant", "enfamil prosobee", "farley", "farley candy", "fritolay", "fruit splashers", "fuze", "general mills", "gentlease", "gerber", "gerber good start gentle", "gerber good start soy", "glutino", "goldfish", "good start soy", "good start supreme", "graduates", "honey bunches of oats", "hormel always tender", "house foods", "isomil", "kellogg", "kfc", "klondike", "kraft", "lil crunchies", "lipil", "m&m mars", "malt-o-meal", "mars snackfood us", "mcdonald's", "mead johnson", "mori-nu", "nabisco", "naked juice", "naked juice blue machine", "naked juice green machine", "naked juice mighty mango", "nestle", "nutramigen", "o's", "ocean spray", "odwalla", "odwalla original superfood", "olive garden", "on the border", "oscar mayer", "pbm products", "pediasure", "pepperidge farm", "pillsbury", "pizza hut", "popeyes", "post", "prosobee", "protect plus", "quaker", "quaker/mother's", "real lemon", "real medleys", "silk", "similac", "similac advance", "similac isomil soy", "similac sensitive", "slimfast", "smart soup", "starburst", "subway", "sun country", "sunchips", "sunkist", "t.g.i. friday's", "taco bell", "the coca-cola company", "tinkyada", "udi's", "uncle ben's", "uncle bens", "unilever", "v8 splash juice drinks", "v8 splash smoothies", "v8 v-fusion juices", "van's", "vitasoy", "vitasoy usa", "vitasoy usa azumaya", "vitasoy usa nasoya", "vitasoy usa organic nasoya", "vitasoy usa, nasoya", "vitasoy usa, organic nasoya", "wagyu", "wendy's", "wheatena", "yogurt melts", "zespri sungold"],
   "terms": {
     "bread, pita": "bánh mì dẹt pita",
     "beverages, fruit punch drink": "đồ uống pha vị trái cây hỗn hợp",
@@ -1853,6 +1853,1122 @@
     "young pods with seeds": "quả non còn hạt"
   },
   "overrides": {
+  "usda_170684": {
+    "nameEn": "Arrowroot flour",
+    "nameVi": "Bột củ dong"
+  },
+  "usda_169739": {
+    "nameEn": "Barley flour or meal",
+    "nameVi": "Bột đại mạch, loại mịn hoặc xay thô"
+  },
+  "usda_169740": {
+    "nameEn": "Barley malt flour",
+    "nameVi": "Bột mạch nha đại mạch"
+  },
+  "usda_170283": {
+    "nameEn": "Barley, hulled",
+    "nameVi": "Hạt đại mạch đã bóc vỏ trấu"
+  },
+  "usda_170687": {
+    "nameEn": "Buckwheat flour, whole-groat",
+      "nameVi": "Bột xay từ hạt kiều mạch nguyên cám đã bỏ vỏ trấu"
+  },
+  "usda_170289": {
+    "nameEn": "Corn bran, crude",
+    "nameVi": "Cám bắp chưa tinh chế"
+  },
+  "usda_2710835": {
+    "nameEn": "Corn flour, masa harina, white or yellow, dry, raw",
+    "nameVi": "Bột bắp trắng hoặc vàng xử lý kiềm (masa harina), khô, chưa nấu"
+  },
+  "usda_168921": {
+    "nameEn": "Corn flour, whole-grain, blue (harina de maiz morado)",
+    "nameVi": "Bột bắp xanh tím nguyên hạt"
+  },
+  "usda_168920": {
+    "nameEn": "Corn grain, white",
+    "nameVi": "Hạt bắp trắng"
+  },
+  "usda_170288": {
+    "nameEn": "Corn grain, yellow",
+    "nameVi": "Hạt bắp vàng"
+  },
+  "usda_169698": {
+    "nameEn": "Cornstarch",
+    "nameVi": "Tinh bột bắp"
+  },
+  "usda_2710827": {
+    "nameEn": "Einkorn, grain, dry, raw",
+    "nameVi": "Hạt lúa mì einkorn khô, chưa nấu"
+  },
+  "usda_2710828": {
+    "nameEn": "Farro, pearled, dry, raw",
+    "nameVi": "Hạt lúa mì farro đã xát vỏ ngoài, khô, chưa nấu"
+  },
+  "usda_2003586": {
+    "nameEn": "Flour, 00",
+    "nameVi": "Bột mì loại 00"
+  },
+  "usda_2512371": {
+    "nameEn": "Flour, amaranth",
+    "nameVi": "Bột hạt dền"
+  },
+  "usda_790276": {
+    "nameEn": "Flour, corn, yellow, fine meal, enriched",
+    "nameVi": "Bột bắp vàng xay mịn, có bổ sung vi chất"
+  },
+  "usda_2261421": {
+    "nameEn": "Flour, oat, whole grain",
+    "nameVi": "Bột yến mạch nguyên hạt"
+  },
+  "usda_2003588": {
+    "nameEn": "Flour, semolina, coarse and semi-coarse",
+    "nameVi": "Bột lúa mì cứng semolina, xay thô hoặc vừa"
+  },
+  "usda_2003589": {
+    "nameEn": "Flour, semolina, fine",
+    "nameVi": "Bột lúa mì cứng semolina, xay mịn"
+  },
+  "usda_2710829": {
+    "nameEn": "Fonio, grain, dry, raw",
+    "nameVi": "Hạt kê fonio khô, chưa nấu"
+  },
+  "usda_172023": {
+    "nameEn": "Millet flour",
+    "nameVi": "Bột hạt kê"
+  },
+  "usda_168907": {
+    "nameEn": "Noodles, japanese, soba, cooked",
+    "nameVi": "Mì soba Nhật Bản đã nấu chín"
+  },
+  "usda_168906": {
+    "nameEn": "Noodles, japanese, soba, dry",
+    "nameVi": "Mì soba Nhật Bản dạng khô"
+  },
+  "usda_168909": {
+    "nameEn": "Noodles, japanese, somen, cooked",
+    "nameVi": "Mì sợi nhỏ somen Nhật Bản đã nấu chín"
+  },
+  "usda_168908": {
+    "nameEn": "Noodles, japanese, somen, dry",
+    "nameVi": "Mì sợi nhỏ somen Nhật Bản dạng khô"
+  },
+  "usda_169741": {
+    "nameEn": "Oat flour, partially debranned",
+    "nameVi": "Bột yến mạch đã tách một phần cám"
+  },
+  "usda_2346396": {
+    "nameEn": "Oats, whole grain, rolled, old fashioned",
+    "nameVi": "Yến mạch nguyên hạt cán dẹt kiểu truyền thống"
+  },
+  "usda_2346397": {
+    "nameEn": "Oats, whole grain, steel cut",
+    "nameVi": "Yến mạch nguyên hạt cắt nhỏ"
+  },
+  "usda_172026": {
+    "nameEn": "Pasta, gluten-free, brown rice flour, cooked, TINKYADA",
+    "nameVi": "Mì Ý TINKYADA từ bột gạo lứt, không gluten, đã nấu chín"
+  },
+  "usda_172027": {
+    "nameEn": "Pasta, gluten-free, corn flour and quinoa flour, cooked, ANCIENT HARVEST",
+    "nameVi": "Mì Ý ANCIENT HARVEST từ bột bắp và quinoa, không gluten, đã nấu chín"
+  },
+  "usda_173264": {
+    "nameEn": "Pasta, gluten-free, rice flour and rice bran extract, cooked, DE BOLES",
+    "nameVi": "Mì Ý DE BOLES từ bột gạo và chiết xuất cám gạo, không gluten, đã nấu chín"
+  },
+  "usda_168902": {
+    "nameEn": "Pasta, homemade, made without egg, cooked",
+    "nameVi": "Mì Ý tự làm không dùng trứng, đã nấu chín"
+  },
+  "usda_172024": {
+    "nameEn": "Pasta, whole grain, 51% whole wheat, remaining enriched semolina, cooked (Includes foods for USDA's Food Distribution Program)",
+    "nameVi": "Mì Ý nguyên hạt đã nấu, 51% lúa mì nguyên cám, phần còn lại là semolina bổ sung vi chất (gồm hàng thuộc chương trình phân phối của USDA)"
+  },
+  "usda_172025": {
+    "nameEn": "Pasta, whole grain, 51% whole wheat, remaining enriched semolina, dry (Includes foods for USDA's Food Distribution Program)",
+    "nameVi": "Mì Ý nguyên hạt dạng khô, 51% lúa mì nguyên cám, phần còn lại là semolina bổ sung vi chất (gồm hàng thuộc chương trình phân phối của USDA)"
+  },
+  "usda_168916": {
+    "nameEn": "Pasta, whole grain, 51% whole wheat, remaining unenriched semolina, cooked",
+    "nameVi": "Mì Ý nguyên hạt đã nấu, 51% lúa mì nguyên cám, phần còn lại là semolina không bổ sung vi chất"
+  },
+  "usda_168915": {
+    "nameEn": "Pasta, whole grain, 51% whole wheat, remaining unenriched semolina, dry",
+    "nameVi": "Mì Ý nguyên hạt dạng khô, 51% lúa mì nguyên cám, phần còn lại là semolina không bổ sung vi chất"
+  },
+  "usda_2512380": {
+    "nameEn": "Rice, brown, long grain, unenriched, raw",
+    "nameVi": "Gạo lứt hạt dài, không bổ sung vi chất, chưa nấu"
+  },
+  "usda_173263": {
+    "nameEn": "Rice, brown, parboiled, cooked, UNCLE BENS",
+    "nameVi": "Gạo lứt UNCLE BENS xử lý bằng luộc sơ trước khi xay xát, đã nấu thành cơm"
+  },
+  "usda_168876": {
+    "nameEn": "Rice, brown, parboiled, dry, UNCLE BEN'S",
+    "nameVi": "Gạo lứt UNCLE BEN'S xử lý bằng luộc sơ trước khi xay xát, dạng khô"
+  },
+  "usda_2512381": {
+    "nameEn": "Rice, white, long grain, unenriched, raw",
+    "nameVi": "Gạo trắng hạt dài, không bổ sung vi chất, chưa nấu"
+  },
+  "usda_169709": {
+    "nameEn": "Rice, white, long-grain, precooked or instant, enriched, dry",
+    "nameVi": "Gạo trắng hạt dài đã sơ chế hoặc loại nấu nhanh, bổ sung vi chất, dạng khô"
+  },
+  "usda_169710": {
+    "nameEn": "Rice, white, long-grain, precooked or instant, enriched, prepared",
+    "nameVi": "Cơm từ gạo trắng hạt dài đã sơ chế hoặc loại nấu nhanh, bổ sung vi chất"
+  },
+  "usda_168884": {
+    "nameEn": "Rye grain",
+    "nameVi": "Hạt lúa mạch đen"
+  },
+  "usda_2710839": {
+    "nameEn": "Sorghum bran, white, unenriched, dry, raw",
+    "nameVi": "Cám cao lương trắng khô, không bổ sung vi chất, chưa nấu"
+  },
+  "usda_169716": {
+    "nameEn": "Sorghum grain",
+    "nameVi": "Hạt cao lương"
+  },
+  "usda_2710841": {
+    "nameEn": "Sorghum grain, white, pearled, unenriched, dry, raw",
+    "nameVi": "Hạt cao lương trắng đã xát vỏ ngoài, không bổ sung vi chất, khô, chưa nấu"
+  },
+  "usda_168934": {
+    "nameEn": "Spaghetti, protein-fortified, cooked, enriched (n x 6.25)",
+    "nameVi": "Mì Ý sợi dài đã nấu, bổ sung đạm và vi chất (tính đạm theo nitơ × 6,25)"
+  },
+  "usda_168937": {
+    "nameEn": "Spaghetti, protein-fortified, dry, enriched (n x 6.25)",
+    "nameVi": "Mì Ý sợi dài dạng khô, bổ sung đạm và vi chất (tính đạm theo nitơ × 6,25)"
+  },
+  "usda_169717": {
+    "nameEn": "Tapioca, pearl, dry",
+    "nameVi": "Bột báng khô từ tinh bột sắn"
+  },
+  "usda_168918": {
+    "nameEn": "Teff, cooked",
+    "nameVi": "Hạt kê teff đã nấu chín"
+  },
+  "usda_169747": {
+    "nameEn": "Teff, uncooked",
+    "nameVi": "Hạt kê teff chưa nấu"
+  },
+  "usda_169718": {
+    "nameEn": "Triticale",
+    "nameVi": "Hạt lai lúa mì và lúa mạch đen (triticale)"
+  },
+  "usda_168888": {
+    "nameEn": "Triticale flour, whole-grain",
+    "nameVi": "Bột triticale nguyên hạt"
+  },
+  "usda_168147": {
+    "nameEn": "Vital wheat gluten",
+    "nameVi": "Gluten lúa mì cô đặc dùng làm bánh"
+  },
+  "usda_169754": {
+    "nameEn": "Wheat flour, white, all-purpose, enriched, calcium-fortified",
+    "nameVi": "Bột mì trắng đa dụng, bổ sung vi chất và canxi"
+  },
+  "usda_169724": {
+    "nameEn": "Wheat flour, white, tortilla mix, enriched",
+    "nameVi": "Hỗn hợp bột mì trắng để làm bánh tortilla, bổ sung vi chất"
+  },
+  "usda_168944": {
+    "nameEn": "Wheat flour, whole-grain, soft wheat",
+    "nameVi": "Bột nguyên cám từ lúa mì mềm"
+  },
+  "usda_168913": {
+    "nameEn": "Wheat flours, bread, unenriched",
+    "nameVi": "Bột mì làm bánh mì, không bổ sung vi chất"
+  },
+  "usda_168892": {
+    "nameEn": "Wheat germ, crude",
+    "nameVi": "Mầm lúa mì chưa tinh chế"
+  },
+  "usda_169721": {
+    "nameEn": "Wheat, durum",
+    "nameVi": "Hạt lúa mì cứng durum"
+  },
+  "usda_168889": {
+    "nameEn": "Wheat, hard red spring",
+    "nameVi": "Lúa mì cứng đỏ vụ xuân"
+  },
+  "usda_168890": {
+    "nameEn": "Wheat, hard red winter",
+    "nameVi": "Lúa mì cứng đỏ vụ đông"
+  },
+  "usda_169719": {
+    "nameEn": "Wheat, hard white",
+    "nameVi": "Lúa mì cứng trắng"
+  },
+  "usda_168891": {
+    "nameEn": "Wheat, soft red winter",
+    "nameVi": "Lúa mì mềm đỏ vụ đông"
+  },
+  "usda_169720": {
+    "nameEn": "Wheat, soft white",
+    "nameVi": "Lúa mì mềm trắng"
+  },
+  "usda_173789": {
+    "nameEn": "Beans, adzuki, mature seed, cooked, boiled, with salt",
+    "nameVi": "Hạt đậu đỏ azuki già luộc với muối"
+  },
+  "usda_175184": {
+    "nameEn": "Beans, baked, canned, with franks",
+    "nameVi": "Đậu nướng xốt đóng hộp với xúc xích kiểu Frankfurt"
+  },
+  "usda_169065": {
+    "nameEn": "Beans, chili, barbecue, ranch style, cooked",
+    "nameVi": "Đậu hầm kiểu chili, nêm xốt thịt nướng và gia vị kiểu ranch"
+  },
+  "usda_2644289": {
+    "nameEn": "Beans, kidney, dark red, canned, sodium added, sugar added, drained and rinsed",
+    "nameVi": "Đậu thận đỏ sẫm đóng hộp, có thêm natri và đường, đã rửa rồi để ráo"
+  },
+  "usda_2644290": {
+    "nameEn": "Beans, kidney, light red, canned, sodium added, sugar added, drained and rinsed",
+    "nameVi": "Đậu thận đỏ nhạt đóng hộp, có thêm natri và đường, đã rửa rồi để ráo"
+  },
+  "usda_169885": {
+    "nameEn": "Beans, liquid from stewed kidney beans",
+    "nameVi": "Nước hầm đậu thận"
+  },
+  "usda_173755": {
+    "nameEn": "Carob flour",
+    "nameVi": "Bột quả carob"
+  },
+  "usda_174288": {
+    "nameEn": "Chickpea flour (besan)",
+    "nameVi": "Bột đậu gà"
+  },
+  "usda_2644282": {
+    "nameEn": "Chickpeas, (garbanzo beans, bengal gram), dry",
+    "nameVi": "Đậu gà hạt khô"
+  },
+  "usda_172455": {
+    "nameEn": "Falafel, home-prepared",
+    "nameVi": "Viên đậu nghiền chiên kiểu falafel làm tại nhà"
+  },
+  "usda_172466": {
+    "nameEn": "Frijoles rojos volteados (Refried beans, red, canned)",
+    "nameVi": "Đậu đỏ nghiền xào kiểu Mỹ Latinh, đóng hộp"
+  },
+  "usda_173788": {
+    "nameEn": "HOUSE FOODS Premium Firm Tofu",
+    "nameVi": "Đậu phụ chắc loại cao cấp HOUSE FOODS"
+  },
+  "usda_173787": {
+    "nameEn": "HOUSE FOODS Premium Soft Tofu",
+    "nameVi": "Đậu phụ mềm loại cao cấp HOUSE FOODS"
+  },
+  "usda_169066": {
+    "nameEn": "Luncheon slices, meatless",
+    "nameVi": "Thịt chay cắt lát kiểu thịt nguội"
+  },
+  "usda_174268": {
+    "nameEn": "Meat extender",
+    "nameVi": "Hỗn hợp thực vật dùng trộn với thịt để tăng khối lượng"
+  },
+  "usda_172462": {
+    "nameEn": "MORI-NU, Tofu, silken, extra firm",
+    "nameVi": "Đậu phụ mịn rất chắc MORI-NU"
+  },
+  "usda_172461": {
+    "nameEn": "MORI-NU, Tofu, silken, firm",
+    "nameVi": "Đậu phụ mịn loại chắc MORI-NU"
+  },
+  "usda_172464": {
+    "nameEn": "MORI-NU, Tofu, silken, lite extra firm",
+    "nameVi": "Đậu phụ mịn rất chắc MORI-NU, loại nhẹ"
+  },
+  "usda_172463": {
+    "nameEn": "MORI-NU, Tofu, silken, lite firm",
+    "nameVi": "Đậu phụ mịn loại chắc MORI-NU, loại nhẹ"
+  },
+  "usda_172443": {
+    "nameEn": "Natto",
+    "nameVi": "Đậu nành lên men natto"
+  },
+  "usda_174258": {
+    "nameEn": "Noodles, chinese, cellophane or long rice (mung beans), dehydrated",
+    "nameVi": "Miến đậu xanh sợi trong, dạng khô"
+  },
+  "usda_172452": {
+    "nameEn": "Okara",
+    "nameVi": "Bã đậu nành"
+  },
+  "usda_168106": {
+    "nameEn": "Papad",
+    "nameVi": "Bánh tráng đậu kiểu Ấn Độ (papad)"
+  },
+  "usda_172471": {
+    "nameEn": "Peanut butter with omega-3, creamy",
+    "nameVi": "Bơ đậu phộng mịn bổ sung omega-3"
+  },
+  "usda_172460": {
+    "nameEn": "Peanut butter, chunky, vitamin and mineral fortified",
+    "nameVi": "Bơ đậu phộng còn miếng, bổ sung vitamin và khoáng chất"
+  },
+  "usda_174294": {
+    "nameEn": "Peanut Butter, smooth (Includes foods for USDA's Food Distribution Program)",
+    "nameVi": "Bơ đậu phộng mịn (gồm hàng thuộc chương trình phân phối của USDA)"
+  },
+  "usda_174267": {
+    "nameEn": "Peanut flour, defatted",
+    "nameVi": "Bột đậu phộng đã tách béo"
+  },
+  "usda_172435": {
+    "nameEn": "Peanut flour, low fat",
+    "nameVi": "Bột đậu phộng ít chất béo"
+  },
+  "usda_173806": {
+    "nameEn": "Peanuts, all types, dry-roasted, without salt",
+    "nameVi": "Đậu phộng mọi giống, rang khô, không muối"
+  },
+  "usda_172438": {
+    "nameEn": "Refried beans, canned, traditional style",
+    "nameVi": "Đậu nghiền xào kiểu truyền thống, đóng hộp"
+  },
+  "usda_174298": {
+    "nameEn": "Refried beans, canned, traditional, reduced sodium",
+    "nameVi": "Đậu nghiền xào kiểu truyền thống, đóng hộp, giảm natri"
+  },
+  "usda_175230": {
+    "nameEn": "SILK Banana-Strawberry soy yogurt",
+    "nameVi": "Sữa chua đậu nành SILK vị chuối và dâu tây"
+  },
+  "usda_173780": {
+    "nameEn": "SILK Black Cherry soy yogurt",
+    "nameVi": "Sữa chua đậu nành SILK vị anh đào đen"
+  },
+  "usda_173781": {
+    "nameEn": "SILK Blueberry soy yogurt",
+    "nameVi": "Sữa chua đậu nành SILK vị việt quất"
+  },
+  "usda_173776": {
+    "nameEn": "SILK Chai, soymilk",
+    "nameVi": "Sữa đậu nành SILK vị trà gia vị chai"
+  },
+  "usda_173770": {
+    "nameEn": "SILK Chocolate, soymilk",
+    "nameVi": "Sữa đậu nành SILK vị sô cô la"
+  },
+  "usda_175224": {
+    "nameEn": "SILK Coffee, soymilk",
+    "nameVi": "Sữa đậu nành SILK vị cà phê"
+  },
+  "usda_175232": {
+    "nameEn": "SILK French Vanilla Creamer",
+    "nameVi": "Kem pha cà phê SILK vị vani kiểu Pháp"
+  },
+  "usda_173782": {
+    "nameEn": "SILK Hazelnut Creamer",
+    "nameVi": "Kem pha cà phê SILK vị hạt phỉ"
+  },
+  "usda_175229": {
+    "nameEn": "SILK Key Lime soy yogurt",
+      "nameVi": "Sữa chua đậu nành SILK vị chanh ta"
+  },
+  "usda_173773": {
+    "nameEn": "SILK Light Chocolate, soymilk",
+    "nameVi": "Sữa đậu nành SILK vị sô cô la, loại nhẹ"
+  },
+  "usda_173771": {
+    "nameEn": "SILK Light Plain, soymilk",
+    "nameVi": "Sữa đậu nành SILK vị nguyên bản, loại nhẹ"
+  },
+  "usda_173772": {
+    "nameEn": "SILK Light Vanilla, soymilk",
+    "nameVi": "Sữa đậu nành SILK vị vani, loại nhẹ"
+  },
+  "usda_173777": {
+    "nameEn": "SILK Mocha, soymilk",
+    "nameVi": "Sữa đậu nành SILK vị cà phê và sô cô la"
+  },
+  "usda_173775": {
+    "nameEn": "SILK Nog, soymilk",
+    "nameVi": "Sữa đậu nành SILK vị sữa trứng"
+  },
+  "usda_175231": {
+    "nameEn": "SILK Original Creamer",
+    "nameVi": "Kem pha cà phê SILK vị nguyên bản"
+  },
+  "usda_173779": {
+    "nameEn": "SILK Peach soy yogurt",
+    "nameVi": "Sữa chua đậu nành SILK vị đào"
+  },
+  "usda_175227": {
+    "nameEn": "SILK Plain soy yogurt",
+    "nameVi": "Sữa chua đậu nành SILK vị nguyên bản"
+  },
+  "usda_175218": {
+    "nameEn": "SILK Plain, soymilk",
+    "nameVi": "Sữa đậu nành SILK vị nguyên bản"
+  },
+  "usda_175222": {
+    "nameEn": "SILK Plus Fiber, soymilk",
+    "nameVi": "Sữa đậu nành SILK bổ sung chất xơ"
+  },
+  "usda_175221": {
+    "nameEn": "SILK Plus for Bone Health, soymilk",
+    "nameVi": "Sữa đậu nành SILK dòng hỗ trợ xương"
+  },
+  "usda_175220": {
+    "nameEn": "SILK Plus Omega-3 DHA, soymilk",
+    "nameVi": "Sữa đậu nành SILK bổ sung omega-3 DHA"
+  },
+  "usda_173778": {
+    "nameEn": "SILK Raspberry soy yogurt",
+    "nameVi": "Sữa chua đậu nành SILK vị mâm xôi"
+  },
+  "usda_175228": {
+    "nameEn": "SILK Strawberry soy yogurt",
+    "nameVi": "Sữa chua đậu nành SILK vị dâu tây"
+  },
+  "usda_175223": {
+    "nameEn": "SILK Unsweetened, soymilk",
+    "nameVi": "Sữa đậu nành SILK không thêm chất tạo ngọt"
+  },
+  "usda_175225": {
+    "nameEn": "SILK Vanilla soy yogurt (family size)",
+    "nameVi": "Sữa chua đậu nành SILK vị vani, cỡ gia đình"
+  },
+  "usda_175226": {
+    "nameEn": "SILK Vanilla soy yogurt (single serving size)",
+    "nameVi": "Sữa chua đậu nành SILK vị vani, cỡ một phần"
+  },
+  "usda_175219": {
+    "nameEn": "SILK Vanilla, soymilk",
+    "nameVi": "Sữa đậu nành SILK vị vani"
+  },
+  "usda_173774": {
+    "nameEn": "SILK Very Vanilla, soymilk",
+    "nameVi": "Sữa đậu nành SILK vị vani đậm"
+  },
+  "usda_172445": {
+    "nameEn": "Soy meal, defatted, raw",
+    "nameVi": "Đậu nành xay đã tách béo, chưa nấu"
+  },
+  "usda_174301": {
+    "nameEn": "Soy protein concentrate, produced by acid wash",
+    "nameVi": "Đạm đậu nành cô đặc bằng phương pháp rửa axit"
+  },
+  "usda_172447": {
+    "nameEn": "Soy protein concentrate, produced by alcohol extraction",
+    "nameVi": "Đạm đậu nành cô đặc bằng phương pháp chiết xuất với cồn"
+  },
+  "usda_174276": {
+    "nameEn": "Soy protein isolate",
+    "nameVi": "Đạm đậu nành phân lập"
+  },
+  "usda_174302": {
+    "nameEn": "Soy protein isolate, potassium type",
+    "nameVi": "Đạm đậu nành phân lập, loại kali"
+  },
+  "usda_174279": {
+    "nameEn": "Soy sauce made from hydrolyzed vegetable protein",
+    "nameVi": "Nước tương làm từ đạm thực vật thủy phân"
+  },
+  "usda_172473": {
+    "nameEn": "Soy sauce made from soy and wheat (shoyu), low sodium",
+    "nameVi": "Nước tương kiểu Nhật từ đậu nành và lúa mì, ít natri"
+  },
+  "usda_172474": {
+    "nameEn": "Soy sauce, reduced sodium, made from hydrolyzed vegetable protein",
+    "nameVi": "Nước tương từ đạm thực vật thủy phân, giảm natri"
+  },
+  "usda_169083": {
+    "nameEn": "Soybean, curd cheese",
+    "nameVi": "Phô mai từ đậu nành đông kết"
+  },
+  "usda_174271": {
+    "nameEn": "Soybeans, mature cooked, boiled, without salt",
+    "nameVi": "Hạt đậu nành già luộc không muối"
+  },
+  "usda_173767": {
+    "nameEn": "Soymilk, chocolate and other flavors, light, with added calcium, vitamins A and D",
+    "nameVi": "Sữa đậu nành vị sô cô la và các vị khác, loại nhẹ, bổ sung canxi, vitamin A và D"
+  },
+  "usda_174293": {
+    "nameEn": "Soymilk, chocolate, unfortified",
+    "nameVi": "Sữa đậu nành vị sô cô la, không bổ sung vi chất"
+  },
+  "usda_172446": {
+    "nameEn": "Soymilk, original and vanilla, unfortified",
+    "nameVi": "Sữa đậu nành vị nguyên bản và vani, không bổ sung vi chất"
+  },
+  "usda_167722": {
+    "nameEn": "Tofu yogurt",
+    "nameVi": "Sữa chua từ đậu phụ"
+  },
+  "usda_172450": {
+    "nameEn": "Tofu, dried-frozen (koyadofu)",
+    "nameVi": "Đậu phụ làm đông rồi sấy khô kiểu Nhật (koyadofu)"
+  },
+  "usda_174303": {
+    "nameEn": "Tofu, dried-frozen (koyadofu), prepared with calcium sulfate",
+    "nameVi": "Đậu phụ làm đông rồi sấy khô kiểu Nhật (koyadofu), dùng canxi sunfat"
+  },
+  "usda_174290": {
+    "nameEn": "Tofu, extra firm, prepared with nigari",
+    "nameVi": "Đậu phụ rất chắc, làm bằng chất đông tụ nigari"
+  },
+  "usda_174291": {
+    "nameEn": "Tofu, hard, prepared with nigari",
+    "nameVi": "Đậu phụ cứng, làm bằng chất đông tụ nigari"
+  },
+  "usda_172475": {
+    "nameEn": "Tofu, raw, firm, prepared with calcium sulfate",
+    "nameVi": "Đậu phụ chắc chưa nấu, làm bằng canxi sunfat"
+  },
+  "usda_174280": {
+    "nameEn": "Tofu, salted and fermented (fuyu)",
+    "nameVi": "Chao (đậu phụ muối lên men)"
+  },
+  "usda_174305": {
+    "nameEn": "Tofu, salted and fermented (fuyu), prepared with calcium sulfate",
+    "nameVi": "Chao từ đậu phụ làm bằng canxi sunfat"
+  },
+  "usda_172449": {
+    "nameEn": "Tofu, soft, prepared with calcium sulfate and magnesium chloride (nigari)",
+    "nameVi": "Đậu phụ mềm, làm bằng canxi sunfat và magiê clorua (nigari)"
+  },
+  "usda_169068": {
+    "nameEn": "Vegetarian fillets",
+    "nameVi": "Miếng phi lê chay"
+  },
+  "usda_169888": {
+    "nameEn": "Vegetarian meatloaf or patties",
+    "nameVi": "Thịt chay xay dạng ổ hoặc miếng"
+  },
+  "usda_174287": {
+    "nameEn": "Veggie burgers or soyburgers, unprepared",
+    "nameVi": "Miếng nhân bánh mì kẹp làm từ rau củ hoặc đậu nành, chưa chế biến"
+  },
+  "usda_169884": {
+    "nameEn": "Vermicelli, made from soy",
+    "nameVi": "Miến làm từ đậu nành"
+  },
+  "usda_175235": {
+    "nameEn": "Vitasoy USA Azumaya, Extra Firm Tofu",
+    "nameVi": "Đậu phụ rất chắc Vitasoy USA Azumaya"
+  },
+  "usda_175236": {
+    "nameEn": "Vitasoy USA Azumaya, Firm Tofu",
+    "nameVi": "Đậu phụ chắc Vitasoy USA Azumaya"
+  },
+  "usda_173786": {
+    "nameEn": "Vitasoy USA Azumaya, Silken Tofu",
+    "nameVi": "Đậu phụ mịn Vitasoy USA Azumaya"
+  },
+  "usda_173784": {
+    "nameEn": "Vitasoy USA Nasoya, Lite Silken Tofu",
+    "nameVi": "Đậu phụ mịn Vitasoy USA Nasoya, loại nhẹ"
+  },
+  "usda_175234": {
+    "nameEn": "Vitasoy USA Organic Nasoya Sprouted, Tofu Plus Super Firm",
+    "nameVi": "Đậu phụ siêu chắc Vitasoy USA Organic Nasoya từ đậu nành nảy mầm, dòng Tofu Plus"
+  },
+  "usda_173783": {
+    "nameEn": "Vitasoy USA Organic Nasoya, Soft Tofu",
+    "nameVi": "Đậu phụ mềm Vitasoy USA Organic Nasoya"
+  },
+  "usda_173785": {
+    "nameEn": "Vitasoy USA Organic Nasoya, Tofu Plus Extra Firm",
+    "nameVi": "Đậu phụ rất chắc Vitasoy USA Organic Nasoya, dòng Tofu Plus"
+  },
+  "usda_175233": {
+    "nameEn": "Vitasoy USA Organic Nasoya, Tofu Plus Firm",
+    "nameVi": "Đậu phụ chắc Vitasoy USA Organic Nasoya, dòng Tofu Plus"
+  },
+  "usda_172468": {
+    "nameEn": "Vitasoy USA, Nasoya Lite Firm Tofu",
+    "nameVi": "Đậu phụ chắc Vitasoy USA, Nasoya loại nhẹ"
+  },
+  "usda_173762": {
+    "nameEn": "Vitasoy USA, Organic Nasoya Extra Firm Tofu",
+    "nameVi": "Đậu phụ rất chắc Vitasoy USA, Organic Nasoya"
+  },
+  "usda_173763": {
+    "nameEn": "Vitasoy USA, Organic Nasoya Firm Tofu",
+    "nameVi": "Đậu phụ chắc Vitasoy USA, Organic Nasoya"
+  },
+  "usda_173764": {
+    "nameEn": "Vitasoy USA, Organic Nasoya Silken Tofu",
+    "nameVi": "Đậu phụ mịn Vitasoy USA, Organic Nasoya"
+  },
+  "usda_174297": {
+    "nameEn": "Vitasoy USA, Organic Nasoya Super Firm Cubed Tofu",
+    "nameVi": "Đậu phụ siêu chắc Vitasoy USA, Organic Nasoya, cắt khối"
+  },
+  "usda_175214": {
+    "nameEn": "Vitasoy USA, Vitasoy Light Vanilla Soymilk",
+    "nameVi": "Sữa đậu nành Vitasoy USA, Vitasoy vị vani loại nhẹ"
+  },
+  "usda_175213": {
+    "nameEn": "Vitasoy USA, Vitasoy Organic Classic Original Soymilk",
+    "nameVi": "Sữa đậu nành Vitasoy USA, Vitasoy hữu cơ nguyên vị kiểu cổ điển"
+  },
+  "usda_175212": {
+    "nameEn": "Vitasoy USA, Vitasoy Organic Creamy Original Soymilk",
+    "nameVi": "Sữa đậu nành Vitasoy USA, Vitasoy hữu cơ nguyên vị dạng béo mịn"
+  },
+  "usda_173730": {
+    "nameEn": "Yokan, prepared from adzuki beans and sugar",
+    "nameVi": "Thạch đậu đỏ azuki và đường kiểu Nhật (yokan)"
+  },
+  "usda_2708950": {
+    "nameEn": "Bibimbap, Korean",
+    "nameVi": "Cơm trộn Hàn Quốc (bibimbap)"
+  },
+  "usda_2706538": {
+    "nameEn": "Biryani with chicken",
+    "nameVi": "Cơm gia vị biryani với thịt gà"
+  },
+  "usda_2706490": {
+    "nameEn": "Biryani with meat",
+    "nameVi": "Cơm gia vị biryani với thịt"
+  },
+  "usda_2708985": {
+    "nameEn": "Biryani with vegetables",
+    "nameVi": "Cơm gia vị biryani với rau củ"
+  },
+  "usda_2708345": {
+    "nameEn": "Cake made with glutinous rice",
+    "nameVi": "Bánh làm từ gạo nếp"
+  },
+  "usda_2708348": {
+    "nameEn": "Cake made with glutinous rice and dried beans",
+    "nameVi": "Bánh làm từ gạo nếp và đậu khô"
+  },
+  "usda_2709078": {
+    "nameEn": "Dirty rice",
+    "nameVi": "Cơm trộn thịt vụn và gia vị kiểu Louisiana"
+  },
+  "usda_2708957": {
+    "nameEn": "Dukboki or Tteokbokki, Korean",
+    "nameVi": "Bánh gạo Hàn Quốc xốt cay (tteokbokki)"
+  },
+  "usda_2709082": {
+    "nameEn": "Flavored rice and pasta mixture",
+    "nameVi": "Hỗn hợp gạo và mì Ý có nêm vị"
+  },
+  "usda_2709083": {
+    "nameEn": "Flavored rice and pasta mixture, reduced sodium",
+    "nameVi": "Hỗn hợp gạo và mì Ý có nêm vị, giảm natri"
+  },
+  "usda_2709079": {
+    "nameEn": "Flavored rice mixture",
+    "nameVi": "Hỗn hợp gạo có nêm vị"
+  },
+  "usda_2709080": {
+    "nameEn": "Flavored rice mixture with cheese",
+    "nameVi": "Hỗn hợp gạo có nêm vị, thêm phô mai"
+  },
+  "usda_2709081": {
+    "nameEn": "Flavored rice, brown and wild",
+    "nameVi": "Gạo lứt và gạo hoang có nêm vị"
+  },
+  "usda_2709064": {
+    "nameEn": "Grape leaves stuffed with rice",
+    "nameVi": "Lá nho cuộn nhân cơm"
+  },
+  "usda_2708346": {
+    "nameEn": "Idli",
+    "nameVi": "Bánh hấp idli"
+  },
+  "usda_2706727": {
+    "nameEn": "Jambalaya with meat and rice",
+    "nameVi": "Cơm jambalaya nấu với thịt"
+  },
+  "usda_2706711": {
+    "nameEn": "Paella with seafood",
+    "nameVi": "Cơm paella hải sản"
+  },
+  "usda_2706723": {
+    "nameEn": "Paella, NFS",
+    "nameVi": "Cơm paella, không rõ loại"
+  },
+  "usda_2709071": {
+    "nameEn": "Rice croquette",
+    "nameVi": "Viên cơm chiên"
+  },
+  "usda_2709091": {
+    "nameEn": "Rice dessert or salad with fruit",
+    "nameVi": "Món cơm tráng miệng hoặc cơm trộn với trái cây"
+  },
+  "usda_2709089": {
+    "nameEn": "Rice dressing",
+    "nameVi": "Cơm trộn gia vị kiểu miền Nam nước Mỹ (món ăn kèm)"
+  },
+  "usda_2709077": {
+    "nameEn": "Rice pilaf",
+    "nameVi": "Cơm nấu nước dùng kiểu pilaf"
+  },
+  "usda_2708979": {
+    "nameEn": "Rice with Spanish sausage, Puerto Rican style",
+    "nameVi": "Cơm với xúc xích Tây Ban Nha kiểu Puerto Rico"
+  },
+  "usda_2708980": {
+    "nameEn": "Rice with stewed beans, Puerto Rican style",
+    "nameVi": "Cơm với đậu hầm kiểu Puerto Rico"
+  },
+  "usda_2708978": {
+    "nameEn": "Rice with vienna sausage, Puerto Rican style",
+    "nameVi": "Cơm với xúc xích Viên kiểu Puerto Rico"
+  },
+  "usda_2708973": {
+    "nameEn": "Seafood paella, Puerto Rican style",
+    "nameVi": "Cơm paella hải sản kiểu Puerto Rico"
+  },
+  "usda_2708976": {
+    "nameEn": "Stewed rice, Puerto Rican style",
+    "nameVi": "Cơm hầm kiểu Puerto Rico"
+  },
+  "usda_2708717": {
+    "nameEn": "Bacalaitos fritos",
+    "nameVi": "Bánh bột chiên cá tuyết muối kiểu Puerto Rico"
+  },
+  "usda_2706720": {
+    "nameEn": "Biscayne codfish, Puerto Rican style",
+    "nameVi": "Cá tuyết xốt kiểu Biscayne của Puerto Rico"
+  },
+  "usda_2706463": {
+    "nameEn": "Ceviche",
+    "nameVi": "Cá hoặc hải sản ướp chua kiểu ceviche"
+  },
+  "usda_2706561": {
+    "nameEn": "Clam cake or patty",
+    "nameVi": "Bánh hoặc chả nghêu"
+  },
+  "usda_2706564": {
+    "nameEn": "Clams Casino",
+    "nameVi": "Nghêu nướng nửa vỏ kiểu Casino"
+  },
+  "usda_2706871": {
+    "nameEn": "Codfish salad, Puerto Rican style, Serenata",
+    "nameVi": "Cá tuyết trộn kiểu Puerto Rico (serenata)"
+  },
+  "usda_2706719": {
+    "nameEn": "Codfish with starchy vegetables, Puerto Rican style",
+    "nameVi": "Cá tuyết với rau củ giàu tinh bột kiểu Puerto Rico"
+  },
+  "usda_2706843": {
+    "nameEn": "Crab salad made with imitation crab",
+    "nameVi": "Món trộn thanh cua"
+  },
+  "usda_2706864": {
+    "nameEn": "Fish and vegetables excluding carrots, broccoli, and dark- green leafy; no potatoes, tomato-based sauce",
+    "nameVi": "Cá với rau củ, loại trừ cà rốt, bông cải xanh và rau lá xanh đậm; không khoai tây, dùng xốt cà chua"
+  },
+  "usda_2706863": {
+    "nameEn": "Fish and vegetables including carrots, broccoli, and/or dark-green leafy; no potatoes, tomato-based sauce",
+    "nameVi": "Cá với rau củ gồm cà rốt, bông cải xanh và/hoặc rau lá xanh đậm; không khoai tây, dùng xốt cà chua"
+  },
+  "usda_2706460": {
+    "nameEn": "Fish curry",
+    "nameVi": "Cà ri cá"
+  },
+  "usda_2706461": {
+    "nameEn": "Fish curry with rice",
+    "nameVi": "Cà ri cá ăn với cơm"
+  },
+  "usda_2707119": {
+    "nameEn": "Fish in lemon-butter sauce with starch item, vegetable, frozen meal",
+    "nameVi": "Suất đông lạnh cá xốt bơ chanh, kèm món tinh bột và rau củ"
+  },
+  "usda_2706867": {
+    "nameEn": "Fish shish kabob with vegetables, excluding potatoes",
+    "nameVi": "Cá xiên nướng với rau củ, không khoai tây"
+  },
+  "usda_2706448": {
+    "nameEn": "Fish timbale or mousse",
+    "nameVi": "Cá xay mềm hấp khuôn hoặc đánh bông"
+  },
+  "usda_2706447": {
+    "nameEn": "Fish with cream or white sauce, not tuna or lobster",
+    "nameVi": "Cá xốt kem hoặc xốt trắng, không dùng cá ngừ hay tôm hùm"
+  },
+  "usda_2706715": {
+    "nameEn": "Fish, noodles, and vegetables including carrots, broccoli, and/or dark green leafy; cheese sauce",
+    "nameVi": "Cá, mì và rau củ gồm cà rốt, bông cải xanh và/hoặc rau lá xanh đậm, dùng xốt phô mai"
+  },
+  "usda_2706552": {
+    "nameEn": "Fish, salmon cake or patty",
+    "nameVi": "Bánh hoặc chả cá hồi"
+  },
+  "usda_2706844": {
+    "nameEn": "Fish, tofu, and vegetables, tempura",
+    "nameVi": "Cá, đậu phụ và rau củ tẩm bột chiên kiểu Nhật"
+  },
+  "usda_2706562": {
+    "nameEn": "Flounder with crab stuffing",
+    "nameVi": "Cá bơn nhồi thịt cua"
+  },
+  "usda_2706868": {
+    "nameEn": "Fried fish with sauce, Puerto Rican style",
+    "nameVi": "Cá chiên có xốt kiểu Puerto Rico"
+  },
+  "usda_2706551": {
+    "nameEn": "Gefilte fish",
+    "nameVi": "Chả cá luộc kiểu Do Thái (gefilte)"
+  },
+  "usda_2706726": {
+    "nameEn": "Gumbo with rice",
+    "nameVi": "Súp đặc gumbo ăn với cơm"
+  },
+  "usda_2706879": {
+    "nameEn": "Gumbo, no rice",
+    "nameVi": "Súp đặc gumbo không có cơm"
+  },
+  "usda_2706873": {
+    "nameEn": "Lau lau",
+    "nameVi": "Món hấp cuốn lá khoai môn kiểu Hawaii (lau lau)"
+  },
+  "usda_2707141": {
+    "nameEn": "Lobster gumbo",
+    "nameVi": "Súp đặc gumbo tôm hùm"
+  },
+  "usda_2706563": {
+    "nameEn": "Lobster with bread stuffing, baked",
+    "nameVi": "Tôm hùm nhồi bánh mì, nướng"
+  },
+  "usda_2706850": {
+    "nameEn": "Lomi salmon",
+    "nameVi": "Cá hồi muối trộn kiểu Hawaii (lomi)"
+  },
+  "usda_2706849": {
+    "nameEn": "Oysters Rockefeller",
+    "nameVi": "Hàu nướng phủ rau thơm kiểu Rockefeller"
+  },
+  "usda_2706569": {
+    "nameEn": "Seafood souffle",
+    "nameVi": "Bánh trứng bông đút lò với hải sản"
+  },
+  "usda_2706451": {
+    "nameEn": "Seafood thermidor",
+    "nameVi": "Hải sản đút lò xốt kem kiểu thermidor"
+  },
+  "usda_2706577": {
+    "nameEn": "Shellfish and noodles with tomato-based sauce",
+    "nameVi": "Hải sản có vỏ với mì và xốt cà chua"
+  },
+  "usda_2706862": {
+    "nameEn": "Shellfish mixture and vegetables excluding carrots, broccoli, and dark-green leafy; no potatoes, mushroom sauce",
+    "nameVi": "Hải sản có vỏ hỗn hợp với rau củ, loại trừ cà rốt, bông cải xanh và rau lá xanh đậm; không khoai tây, dùng xốt nấm"
+  },
+  "usda_2706861": {
+    "nameEn": "Shellfish mixture and vegetables including carrots, broccoli, and/or dark-green leafy; no potatoes, mushroom sauce",
+    "nameVi": "Hải sản có vỏ hỗn hợp với rau củ gồm cà rốt, bông cải xanh và/hoặc rau lá xanh đậm; không khoai tây, dùng xốt nấm"
+  },
+  "usda_2706852": {
+    "nameEn": "Shrimp and vegetables excluding carrots, broccoli, and dark-green leafy; no potatoes, no sauce",
+    "nameVi": "Tôm với rau củ, loại trừ cà rốt, bông cải xanh và rau lá xanh đậm; không khoai tây, không xốt"
+  },
+  "usda_2706851": {
+    "nameEn": "Shrimp and vegetables including carrots, broccoli, and/or dark-green leafy; no potatoes, no sauce",
+    "nameVi": "Tôm với rau củ gồm cà rốt, bông cải xanh và/hoặc rau lá xanh đậm; không khoai tây, không xốt"
+  },
+  "usda_2706856": {
+    "nameEn": "Shrimp creole, no rice",
+    "nameVi": "Tôm xốt kiểu Creole, không có cơm"
+  },
+  "usda_2706713": {
+    "nameEn": "Shrimp creole, with rice",
+    "nameVi": "Tôm xốt kiểu Creole ăn với cơm"
+  },
+  "usda_2706841": {
+    "nameEn": "Shrimp garden salad, shrimp, lettuce, eggs, tomato and/or carrots, other vegetables, no dressing",
+    "nameVi": "Rau trộn tôm, xà lách, trứng, cà chua và/hoặc cà rốt cùng rau củ khác, không xốt trộn"
+  },
+  "usda_2706842": {
+    "nameEn": "Shrimp garden salad, shrimp, lettuce, eggs, vegetables excluding tomato and carrots, no dressing",
+    "nameVi": "Rau trộn tôm, xà lách, trứng và rau củ khác, không cà chua, cà rốt hay xốt trộn"
+  },
+  "usda_2707142": {
+    "nameEn": "Shrimp gumbo",
+    "nameVi": "Súp đặc gumbo tôm"
+  },
+  "usda_2706855": {
+    "nameEn": "Shrimp shish kabob with vegetables, excluding potatoes",
+    "nameVi": "Tôm xiên nướng với rau củ, không khoai tây"
+  },
+  "usda_2706567": {
+    "nameEn": "Shrimp toast",
+    "nameVi": "Bánh mì phết tôm"
+  },
+  "usda_2706566": {
+    "nameEn": "Shrimp with crab stuffing",
+    "nameVi": "Tôm nhồi thịt cua"
+  },
+  "usda_2706717": {
+    "nameEn": "Soup, bouillabaisse",
+    "nameVi": "Súp hải sản kiểu Marseille (bouillabaisse)"
+  },
+  "usda_2706578": {
+    "nameEn": "Stewed salmon, Puerto Rican style",
+    "nameVi": "Cá hồi hầm kiểu Puerto Rico"
+  },
+  "usda_2706560": {
+    "nameEn": "Tuna cake or patty",
+    "nameVi": "Bánh hoặc chả cá ngừ"
+  },
+  "usda_2706858": {
+    "nameEn": "Tuna casserole with vegetables and mushroom sauce, no noodles",
+    "nameVi": "Cá ngừ đút lò với rau củ và xốt nấm, không có mì"
+  },
+  "usda_2706570": {
+    "nameEn": "Tuna noodle casserole with cream or white sauce",
+    "nameVi": "Cá ngừ và mì đút lò với xốt kem hoặc xốt trắng"
+  },
+  "usda_2706571": {
+    "nameEn": "Tuna noodle casserole with mushroom sauce",
+    "nameVi": "Cá ngừ và mì đút lò với xốt nấm"
+  },
+  "usda_2706718": {
+    "nameEn": "Tuna noodle casserole with vegetables and mushroom sauce",
+    "nameVi": "Cá ngừ và mì đút lò với rau củ và xốt nấm"
+  },
+  "usda_2706714": {
+    "nameEn": "Tuna noodle casserole with vegetables, cream or white sauce",
+    "nameVi": "Cá ngừ và mì đút lò với rau củ và xốt kem hoặc xốt trắng"
+  },
+  "usda_2706797": {
+    "nameEn": "Almond chicken",
+    "nameVi": "Gà xào hạnh nhân"
+  },
+  "usda_2707197": {
+    "nameEn": "Beef egg foo yung",
+    "nameVi": "Trứng chiên kiểu Hoa với thịt bò"
+  },
+  "usda_2707194": {
+    "nameEn": "Chicken egg foo yung",
+    "nameVi": "Trứng chiên kiểu Hoa với thịt gà"
+  },
+  "usda_2706433": {
+    "nameEn": "Chicken or turkey with teriyaki",
+    "nameVi": "Gà hoặc gà tây xốt teriyaki"
+  },
+  "usda_2707193": {
+    "nameEn": "Egg foo yung, NFS",
+    "nameVi": "Trứng chiên kiểu Hoa, không rõ loại"
+  },
+  "usda_2706866": {
+    "nameEn": "Fish and vegetables excluding carrots, broccoli, and dark-green leafy; no potatoes, soy-based sauce",
+    "nameVi": "Cá với rau củ, loại trừ cà rốt, bông cải xanh và rau lá xanh đậm; không khoai tây, dùng xốt nước tương"
+  },
+  "usda_2706865": {
+    "nameEn": "Fish and vegetables including carrots, broccoli, and/or dark-green leafy; no potatoes, soy-based sauce",
+    "nameVi": "Cá với rau củ gồm cà rốt, bông cải xanh và/hoặc rau lá xanh đậm; không khoai tây, dùng xốt nước tương"
+  },
+  "usda_2710041": {
+    "nameEn": "Green beans, cooked, Szechuan-style",
+    "nameVi": "Đậu cô ve nấu kiểu Tứ Xuyên"
+  },
+  "usda_2706741": {
+    "nameEn": "Hunan beef",
+    "nameVi": "Bò xào kiểu Hồ Nam"
+  },
+  "usda_2706743": {
+    "nameEn": "Kung Pao beef",
+    "nameVi": "Bò xào kiểu cung bảo"
+  },
+  "usda_2706763": {
+    "nameEn": "Kung Pao pork",
+    "nameVi": "Heo xào kiểu cung bảo"
+  },
+  "usda_2706857": {
+    "nameEn": "Kung Pao shrimp",
+    "nameVi": "Tôm xào kiểu cung bảo"
+  },
+  "usda_2706795": {
+    "nameEn": "Moo Goo Gai Pan",
+    "nameVi": "Gà xào nấm kiểu Quảng Đông"
+  },
+  "usda_2706764": {
+    "nameEn": "Moo Shu pork, without Chinese pancake",
+    "nameVi": "Thịt heo xào kiểu mộc tu, không kèm bánh tráng bột mì"
+  },
+  "usda_2706443": {
+    "nameEn": "Orange chicken",
+    "nameVi": "Gà xốt cam"
+  },
+  "usda_2707195": {
+    "nameEn": "Pork egg foo yung",
+    "nameVi": "Trứng chiên kiểu Hoa với thịt heo"
+  },
+  "usda_2706760": {
+    "nameEn": "Pork, tofu, and vegetables including carrots, broccoli, and/or dark-green leafy; no potatoes, soy-base sauce",
+    "nameVi": "Thịt heo, đậu phụ và rau củ gồm cà rốt, bông cải xanh và/hoặc rau lá xanh đậm; không khoai tây, dùng xốt nước tương"
+  },
+  "usda_2706444": {
+    "nameEn": "Sesame chicken",
+    "nameVi": "Gà xốt mè"
+  },
+  "usda_2706860": {
+    "nameEn": "Shellfish mixture and vegetables excluding carrots, broccoli, and dark-green leafy; no potatoes, soy-based sauce",
+    "nameVi": "Hải sản có vỏ hỗn hợp với rau củ, loại trừ cà rốt, bông cải xanh và rau lá xanh đậm; không khoai tây, dùng xốt nước tương"
+  },
+  "usda_2706859": {
+    "nameEn": "Shellfish mixture and vegetables including carrots, broccoli, and/or dark-green leafy; no potatoes, soy-based sauce",
+    "nameVi": "Hải sản có vỏ hỗn hợp với rau củ gồm cà rốt, bông cải xanh và/hoặc rau lá xanh đậm; không khoai tây, dùng xốt nước tương"
+  },
+  "usda_2706854": {
+    "nameEn": "Shrimp and vegetables excluding carrots, broccoli, and dark-green leafy; no potatoes, soy-based sauce",
+    "nameVi": "Tôm với rau củ, loại trừ cà rốt, bông cải xanh và rau lá xanh đậm; không khoai tây, dùng xốt nước tương"
+  },
+  "usda_2706853": {
+    "nameEn": "Shrimp and vegetables including carrots, broccoli, and/or dark-green leafy; no potatoes, soy-based sauce",
+    "nameVi": "Tôm với rau củ gồm cà rốt, bông cải xanh và/hoặc rau lá xanh đậm; không khoai tây, dùng xốt nước tương"
+  },
+  "usda_2706462": {
+    "nameEn": "Shrimp teriyaki",
+    "nameVi": "Tôm xốt teriyaki"
+  },
+  "usda_2706387": {
+    "nameEn": "Steak teriyaki",
+    "nameVi": "Bít tết xốt teriyaki"
+  },
+  "usda_2706751": {
+    "nameEn": "Stir fried beef and vegetables in soy sauce",
+    "nameVi": "Bò xào rau củ với nước tương"
+  },
+  "usda_2706435": {
+    "nameEn": "Sweet and sour chicken or turkey",
+    "nameVi": "Gà hoặc gà tây xốt chua ngọt"
+  },
+  "usda_2706401": {
+    "nameEn": "Sweet and sour pork",
+    "nameVi": "Thịt heo xốt chua ngọt"
+  },
+  "usda_2706655": {
+    "nameEn": "Sweet and sour pork with rice",
+    "nameVi": "Thịt heo xốt chua ngọt ăn với cơm"
+  },
+  "usda_2706456": {
+    "nameEn": "Sweet and sour shrimp",
+    "nameVi": "Tôm xốt chua ngọt"
+  },
+  "usda_2706740": {
+    "nameEn": "Szechuan beef",
+    "nameVi": "Bò xào kiểu Tứ Xuyên"
+  },
+  "usda_2707109": {
+    "nameEn": "Teriyaki chicken with rice and vegetable, diet frozen meal",
+    "nameVi": "Suất ăn kiêng đông lạnh gồm gà xốt teriyaki, cơm và rau củ"
+  },
+  "usda_2707477": {
+    "nameEn": "Tofu and vegetables excluding carrots, broccoli, and dark-green leafy; no potatoes, with soy-based sauce",
+    "nameVi": "Đậu phụ với rau củ, loại trừ cà rốt, bông cải xanh và rau lá xanh đậm; không khoai tây, dùng xốt nước tương"
+  },
+  "usda_2707476": {
+    "nameEn": "Tofu and vegetables including carrots, broccoli, and/or dark-green leafy; no potatoes, with soy-based sauce",
+    "nameVi": "Đậu phụ với rau củ gồm cà rốt, bông cải xanh và/hoặc rau lá xanh đậm; không khoai tây, dùng xốt nước tương"
+  },
   "usda_167782": {
     "nameEn": "Abiyuch, raw",
     "nameVi": "Quả abiyuch sống"

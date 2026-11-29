@@ -32,4 +32,9 @@ Run the resolver tests with `python -m unittest discover -s scripts -p test_nutr
 
 ## Row-by-row translation batches
 
-The remaining rows are translated directly as source-keyed overrides, grouped using USDA's source food categories. Batch 1 covers Fruits and Fruit Juices (121 rows) and Vegetables and Vegetable Products (170 rows). The strict audit now accepts 8,945 of 12,532 rows; 3,587 still need work. See the [20-label spot check](vietnamese-pack-translation-overrides-batch1.tsv).
+The remaining rows are translated directly as source-keyed overrides, grouped using USDA's source food categories. The strict audit now accepts 9,224 of 12,532 rows; 3,308 still need work.
+
+| Batch | USDA food groups | Overrides | Spot check |
+| --- | --- | ---: | --- |
+| 1 | Fruits and Fruit Juices; Vegetables and Vegetable Products | 291 | [20 labels](vietnamese-pack-translation-overrides-batch1.tsv) |
+| 2 | Cereal Grains and Pasta; Legumes and Legume Products; Rice mixed dishes; Seafood mixed dishes; Stir-fry and soy-based sauce mixtures | 279 | [20 labels](vietnamese-pack-translation-overrides-batch2.tsv) |
