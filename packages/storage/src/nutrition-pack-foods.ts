@@ -66,7 +66,7 @@ export function searchNutritionPackFoods(
       $limit: maxResults
     }
   );
-  const uniqueRows = new Map([...dishRows, ...ingredientRows, ...indexedRows]
+  const uniqueRows = new Map<string, Record<string, unknown>>([...dishRows, ...ingredientRows, ...indexedRows]
     .map((row) => [String(row.id), row]));
   const results = [...uniqueRows.values()].map((row) => {
     const names = row.source === "usda_fdc" && vietnameseFoodName(String(row.id));
