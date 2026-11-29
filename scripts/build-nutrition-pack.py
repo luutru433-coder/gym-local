@@ -16,9 +16,11 @@ from typing import Any, Iterator
 from nutrition_pack_translation import VietnameseFoodTranslations
 
 
-PACK_VERSION = "2026.11.1"
+PACK_VERSION = "2026.11.2"
 PACK_SCHEMA_VERSION = 3
-PACK_CREATED_AT = "2026-11-21T00:00:00Z"
+PACK_CREATED_AT = "2026-11-29T00:00:00Z"
+PACK_FILENAME = f"gym-local-nutrition-{PACK_VERSION}.sqlite3"
+VIETNAMESE_TRANSLATIONS_PATH = Path("content/vietnamese-food-translations.json")
 NUTRIENT_COLUMNS = (
     "calories", "protein", "carbs", "fat", "fiber", "sugar", "sodium_mg",
     "calcium_mg", "iron_mg", "potassium_mg", "magnesium_mg", "zinc_mg",
@@ -65,11 +67,11 @@ def arguments() -> argparse.Namespace:
     parser.add_argument("--source-allowlist", type=Path, default=Path("content/recipe-source-allowlist.json"))
     parser.add_argument("--food-groups", type=Path, default=Path("content/food-groups.json"))
     parser.add_argument("--schema", type=Path, default=Path("content/nutrition-pack-schema-v3.sql"))
-    parser.add_argument("--output", type=Path, default=Path("outputs/gym-local-nutrition-2026.11.1.sqlite3"))
+    parser.add_argument("--output", type=Path, default=Path("outputs") / PACK_FILENAME)
     parser.add_argument("--manifest", type=Path, default=Path("public/nutrition-pack-manifest.json"))
     parser.add_argument(
         "--download-url",
-        default="./gym-local-nutrition-2026.11.1.sqlite3",
+        default=f"./{PACK_FILENAME}",
     )
     parser.add_argument("--repository-url", required=True, help="Canonical HTTPS repository URL used in source attribution")
     parser.add_argument("--limit-per-dataset", type=int)
@@ -469,26 +471,10 @@ def deduplicate_usda_foods(records: list[dict[str, Any]]) -> tuple[list[dict[str
     return kept, removed
 
 
-def disambiguate_display_names(records: list[dict[str, Any]]) -> None:
-    """Different foods whose Vietnamese names coincide also show their USDA description."""
-    by_name: dict[str, list[dict[str, Any]]] = {}
-    for record in records:
-        if record["naming"] != "unreviewed":
-            by_name.setdefault(record["name_vi"].casefold(), []).append(record)
-    for group in by_name.values():
-        if len(group) < 2:
-            continue
-        for record in group:
-            if record["naming"] == "dictionary_complete":
-                record["name_vi"] = f"{record['name_vi']} ({record['description']})"
-                record["naming"] = "bilingual_head"
-
-
-def insert_usda_food(connection: sqlite3.Connection, record: dict[str, Any]) -> None:
-    visible = record["naming"] != "unreviewed"
+def insert_usda_food(connection: sqlite3.Connection, record: dict[str, Any], name_vi: str) -> None:
     values = [
         record["id"],
-        record["name_vi"],
+        name_vi,
         record["name_en"],
         "usda_fdc",
         record["fdc_id"],
@@ -496,8 +482,8 @@ def insert_usda_food(connection: sqlite3.Connection, record: dict[str, Any]) -> 
         record["dataset_id"],
         record["dataset_version"],
         "CC0-1.0",
-        "reviewed" if visible else "unreviewed",
-        PACK_CREATED_AT[:10] if visible else None,
+        "reviewed",
+        PACK_CREATED_AT[:10],
         record["serving_label"],
         record["serving_grams"],
         *[record["nutrients"][column] for column in NUTRIENT_COLUMNS],
@@ -506,7 +492,7 @@ def insert_usda_food(connection: sqlite3.Connection, record: dict[str, Any]) -> 
     connection.execute(f"INSERT INTO foods VALUES ({','.join('?' for _ in values)})", values)
     connection.executemany(
         "INSERT OR IGNORE INTO aliases(id, food_id, alias, language) VALUES (?, ?, ?, ?)",
-        alias_rows(record["id"], aliases_for(record["description"], record["name_vi"], record["name_en"])),
+        alias_rows(record["id"], aliases_for(record["description"], name_vi, record["name_en"])),
     )
 
 
@@ -941,10 +927,10 @@ def main() -> None:
                 break
         print(f"{path.name}: {dataset_count} foods")
     records, removed_duplicates = deduplicate_usda_foods(records)
+    translations = VietnameseFoodTranslations(args.audit_vietnamese or VIETNAMESE_TRANSLATIONS_PATH, dictionary_values)
+    vietnamese_labels = translations.audit(records, args.translation_report_dir)
     if args.audit_vietnamese:
-        VietnameseFoodTranslations(args.audit_vietnamese, dictionary_values).audit(records, args.translation_report_dir)
         return
-    disambiguate_display_names(records)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.manifest.parent.mkdir(parents=True, exist_ok=True)
     if args.output.exists():
@@ -953,7 +939,7 @@ def main() -> None:
     create_schema(connection, args.schema)
     group_ids = add_food_groups(connection, groups)
     for record in records:
-        insert_usda_food(connection, record)
+        insert_usda_food(connection, record, vietnamese_labels[record["id"]])
     connection.commit()
     duplicate_display_names = connection.execute(
         """SELECT name_vi FROM foods WHERE translation_status='reviewed'
@@ -976,9 +962,9 @@ def main() -> None:
     ).fetchone()[0]
     if alias_count < 2000:
         raise ValueError(f"Vietnamese alias coverage too small: {alias_count} (minimum 2000)")
-    if vietnamese_display_food_count < 5_000:
+    if vietnamese_display_food_count != food_count:
         raise ValueError(
-            f"Searchable Vietnamese display-name coverage too small: {vietnamese_display_food_count} (minimum 5000)"
+            f"Searchable Vietnamese display-name coverage incomplete: {vietnamese_display_food_count}/{food_count}"
         )
     created_at = PACK_CREATED_AT
     metadata = {

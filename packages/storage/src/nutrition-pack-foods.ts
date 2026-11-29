@@ -9,7 +9,9 @@ export function searchNutritionPackFoods(
 ): Record<string, unknown>[] {
   const queries = nutritionPackSearchQueries(String(query));
   if (!queries) return [];
-  const hasAccents = foodSearchWords(query).some((word) => word.toLowerCase() !== foldFoodSearchWord(word));
+  const queryWords = foodSearchWords(query);
+  const hasAccents = queryWords.some((word) => word.toLowerCase() !== foldFoodSearchWord(word));
+  const preferShortLabels = hasAccents && queryWords.length === 1;
   const schema3Columns = schemaVersion >= 3
     ? `, f.source_dataset_id, f.source_dataset_version, f.source_license_id,
       f.translation_status, f.translation_reviewed_at`
@@ -34,7 +36,7 @@ export function searchNutritionPackFoods(
     const estimated = estimateVietnameseDish(dish, overlayById);
     return estimated ? [estimated] : [];
   });
-  const exactDish = dishRows.length > 0 && foodSearchWords(query).length > 1
+  const exactDish = dishRows.length > 0 && queryWords.length > 1
     && overlay.dishes.some((dish) => dishRows.some((row) => row.id === dish.id)
       && dish.names.some((name) => wholeFoodNameRank(name, query) === 0));
   const ingredientRows = overlay.ingredients.flatMap((id) => {
@@ -53,6 +55,7 @@ export function searchNutritionPackFoods(
           ELSE 2
         END,
         f.source <> 'usda_fdc',
+        ${preferShortLabels ? "length(f.name_vi)," : ""}
         bm25(food_fts)
       LIMIT $limit`,
     {

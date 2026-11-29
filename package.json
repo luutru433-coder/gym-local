@@ -25,7 +25,7 @@
     "performance:report": "node scripts/performance-report.mjs",
     "autoregulation:sample": "node scripts/autoregulation-sample.mjs",
     "nutrition:recipes": "node scripts/generate-vietnamese-recipes.mjs",
-    "nutrition:verify-pack": "python scripts/verify-nutrition-pack.py --db outputs/gym-local-nutrition-2026.11.1.sqlite3 --manifest public/nutrition-pack-manifest.json",
+    "nutrition:verify-pack": "python scripts/verify-nutrition-pack.py --db outputs/gym-local-nutrition-2026.11.2.sqlite3 --manifest public/nutrition-pack-manifest.json",
     "db:test-migrations": "vitest run packages/storage",
     "backup:test": "vitest run packages/backup",
     "release:check": "pnpm run verify && pnpm run media:health"

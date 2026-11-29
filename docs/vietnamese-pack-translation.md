@@ -26,7 +26,9 @@ python scripts/build-nutrition-pack.py \
   --translation-report-dir /path/to/audit-reports
 ```
 
-The audit lists unresolved IDs and phrases, then exits nonzero if anything is unresolved. The report directory gets accepted ID/source/label rows and separate frequency tables for unresolved tokens and phrases. The third expansion passed 8,653 of 12,532 rows (1,917 newly accepted); 3,879 still need work. See the [30-row spot check](vietnamese-pack-translation-batch3.tsv). When food labels collide, the resolver appends a distinguishing Vietnamese qualifier from the description or, if there is no food qualifier, the translated USDA dataset description. An unresolved collision still fails the audit. When all labels are ready, use them in the versioned build and check that the same IDs, nutrient data, and English search aliases are preserved. Bump the manifest and Pages asset together and verify the rebuilt artifact before publishing.
+The audit lists unresolved IDs and phrases, then exits nonzero if anything is unresolved. The report directory gets accepted ID/source/label rows and separate frequency tables for unresolved tokens and phrases. The third expansion passed 8,653 of 12,532 rows (1,917 newly accepted), leaving 3,879 for direct review. See the [30-row spot check](vietnamese-pack-translation-batch3.tsv). When food labels collide, the resolver appends a distinguishing Vietnamese qualifier from the description or, if there is no food qualifier, the translated USDA dataset description. Unresolved collisions still fail the audit.
+
+Omit both audit flags to build `outputs/gym-local-nutrition-2026.11.2.sqlite3` and regenerate `public/nutrition-pack-manifest.json`. The build runs the same strict audit before writing either file. Run `pnpm nutrition:verify-pack` before publishing. CI and Pages require the matching release asset; publish it before merging a manifest that references it.
 
 Run the resolver tests with `python -m unittest discover -s scripts -p test_nutrition_pack_translation.py`.
 

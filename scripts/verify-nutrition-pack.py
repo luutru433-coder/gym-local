@@ -6,10 +6,10 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import re
 import sqlite3
-import unicodedata
 from pathlib import Path
+
+from nutrition_pack_translation import VietnameseFoodTranslations
 
 
 EXPECTED_CUISINES = {
@@ -46,13 +46,6 @@ def digest(path: Path) -> str:
     return value.hexdigest()
 
 
-def normalized_tokens(value: str) -> set[str]:
-    normalized = unicodedata.normalize("NFD", value.casefold())
-    ascii_value = "".join(character for character in normalized if unicodedata.category(character) != "Mn")
-    ascii_value = ascii_value.replace("đ", "d")
-    return {token for token in re.findall(r"[a-z]+", ascii_value) if len(token) >= 4}
-
-
 parser = argparse.ArgumentParser()
 parser.add_argument("--db", type=Path, required=True)
 parser.add_argument("--manifest", type=Path, required=True)
@@ -64,9 +57,9 @@ catalog = json.loads(args.ingredient_catalog.read_text(encoding="utf-8"))
 assert args.db.stat().st_size == manifest["sizeBytes"], "manifest byte size mismatch"
 assert digest(args.db) == manifest["sha256"], "manifest checksum mismatch"
 assert manifest["schemaVersion"] == 3, "nutrition pack schema must be 3"
-assert manifest["version"] == "2026.11.1", "unexpected nutrition pack version"
+assert manifest["version"] == "2026.11.2", "unexpected nutrition pack version"
 assert manifest["aliasCount"] >= 2000, "too few Vietnamese aliases"
-assert manifest["vietnameseDisplayFoodCount"] >= 5_000, "fewer than 5,000 searchable Vietnamese display names"
+assert manifest["vietnameseDisplayFoodCount"] == manifest["foodCount"], "incomplete Vietnamese display-name coverage"
 assert manifest["vietnameseRecipeCount"] == 480, "Vietnamese recipe count must be 480"
 assert manifest["activeRecipeCount"] == 800, "active recipe count must be 800"
 assert manifest["deprecatedRecipeCount"] == 300, "deprecated recipe count must be 300"
@@ -196,14 +189,20 @@ invalid_ingredient_names = connection.execute(
 ).fetchone()
 assert invalid_ingredient_names is None, "recipe ingredients must use reviewed bilingual display names"
 
-for row in connection.execute(
-    "SELECT id, name_vi, name_en, translation_status FROM foods WHERE source='usda_fdc'"
-):
-    if row["translation_status"] == "generated":
-        residue = normalized_tokens(row["name_vi"]) & normalized_tokens(row["name_en"])
-        assert not residue, f"hybrid VI/EN display name remains for {row['id']}: {sorted(residue)}"
-    elif row["translation_status"] == "unreviewed":
-        assert row["name_vi"] == row["name_en"], f"unreviewed food must display the original English name: {row['id']}"
+translations = VietnameseFoodTranslations(Path("content/vietnamese-food-translations.json"))
+for row in connection.execute("SELECT id, name_vi FROM foods WHERE source='usda_fdc'"):
+    invalid_words = translations.invalid_words(row["name_vi"])
+    assert not invalid_words, f"unapproved vocabulary in Vietnamese name for {row['id']}: {invalid_words}"
+
+missing_english_alias = connection.execute(
+    """
+    SELECT f.id FROM foods f WHERE f.source='usda_fdc' AND NOT EXISTS (
+        SELECT 1 FROM aliases a WHERE a.food_id=f.id AND a.language='en'
+        AND a.alias=substr(f.name_en, 1, 300)
+    ) LIMIT 1
+    """
+).fetchone()
+assert missing_english_alias is None, "a USDA food is missing its English search alias"
 
 placeholder_names = connection.execute(
     "SELECT count(*) FROM foods WHERE name_vi LIKE '%(mã USDA%'"
@@ -223,13 +222,6 @@ duplicate_description = connection.execute(
     """
 ).fetchone()
 assert duplicate_description is None, f"the same USDA food is listed twice: {duplicate_description[0] if duplicate_description else ''}"
-for row in connection.execute(
-    "SELECT id, name_vi, name_en FROM foods WHERE source='usda_fdc' AND translation_status='reviewed' AND name_vi LIKE '%(%'"
-):
-    if row["id"] in catalog_by_id:
-        continue
-    assert row["name_vi"].endswith(f"({row['name_en']})"), f"bilingual display name must quote the USDA description: {row['id']}"
-
 optional_nutrients = (
     "fiber", "sugar", "sodium_mg", "calcium_mg", "iron_mg", "potassium_mg",
     "magnesium_mg", "zinc_mg", "vitamin_a_mcg", "vitamin_c_mg", "vitamin_d_mcg",
@@ -262,6 +254,7 @@ for query in ('"cơm"* "gà"*', '"com"* "ga"*', '"chicken"* "breast"*'):
     assert row["calories"] >= 0 and row["protein"] >= 0
 
 metadata = dict(connection.execute("SELECT id, value FROM pack_meta"))
+assert metadata["version"] == manifest["version"], "SQLite pack version differs from manifest"
 assert int(metadata["food_count"]) == food_count
 assert int(metadata["alias_count"]) == alias_count
 assert int(metadata["active_recipe_count"]) == active_recipe_count

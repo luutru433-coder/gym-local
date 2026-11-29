@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Vietnamese nutrition pack 2026.11.2
+
+- All 12,532 USDA foods now have Vietnamese display names and are searchable offline. Original English names remain searchable, and barcode product names are unchanged.
+
 ## Unreleased — Vietnamese food search
 
 - Search the offline food catalog and saved foods with or without Vietnamese accents, including đ/Đ, or use the original English names. Search hides matching duplicate entries without merging distinct barcode products or editing saved foods.

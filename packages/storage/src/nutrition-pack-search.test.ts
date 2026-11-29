@@ -9,7 +9,7 @@ import { exactFoodNameRank, nutritionPackSearchQueries, wholeFoodNameRank } from
 import { estimateVietnameseDish, vietnameseDishEstimates, vietnameseFoodName, vietnameseFoodsMatching } from "./vietnamese-food-names";
 
 const releasedPackPath = process.env.GYM_NUTRITION_PACK_DB
-  ?? fileURLToPath(new URL("../../../public/gym-local-nutrition-2026.11.1.sqlite3", import.meta.url));
+  ?? fileURLToPath(new URL("../../../outputs/gym-local-nutrition-2026.11.2.sqlite3", import.meta.url));
 
 describe("nutritionPackSearchQueries", () => {
   it("returns nothing to search for an empty or punctuation-only query", () => {
@@ -122,6 +122,11 @@ describe("Vietnamese names on the released pack", () => {
       const oliveOilIndex = oilResults.findIndex((food) => food.name_en === "Olive oil");
       expect(oliveOilIndex).toBeGreaterThanOrEqual(0);
       expect(oilResults.slice(0, oliveOilIndex).every((food) => exactFoodNameRank(String(food.name_vi), "dầu") === 0)).toBe(true);
+      for (const query of ["tóp mỡ heo", "top mo heo", "pork cracklings"]) {
+        expect(search(query), query).toContainEqual(expect.objectContaining({
+          id: "usda_2705895", name_vi: "Tóp mỡ heo", name_en: "Pork, cracklings", translation_status: "reviewed"
+        }));
+      }
     } finally {
       db.close();
     }
