@@ -592,13 +592,14 @@ export const useGymStore = create<GymState>((set, get) => ({
     const current = get().activeSession;
     if (current?.id !== session.id) {
       if (base?.id === session.id && get().sessions.some((item) => item.id === session.id && item.finishedAt)) {
-        const saved = await saveSession(session, undefined, base);
+        const saved = await saveSession(session, base);
         set((state) => ({ sessions: upsertSession(state.sessions, saved) }));
       }
       return;
     }
     const revision = get().sessionSaveRevision + 1;
-    const optimistic = mergeWorkoutSession(base, session, current);
+    const startingSnapshot = base ?? current;
+    const optimistic = mergeWorkoutSession(startingSnapshot, session, current);
     set((state) => ({
       activeSession: optimistic,
       sessions: upsertSession(state.sessions, optimistic),
@@ -606,7 +607,7 @@ export const useGymStore = create<GymState>((set, get) => ({
       sessionSaveRevision: revision
     }));
     try {
-      const saved = await saveSession(session, undefined, base);
+      const saved = await saveSession(session, startingSnapshot);
       lastPersistedActiveSession = saved.finishedAt ? undefined : saved;
       if (get().sessionSaveRevision === revision) {
         set((state) => ({

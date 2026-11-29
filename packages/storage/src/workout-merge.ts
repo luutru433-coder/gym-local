@@ -69,7 +69,7 @@ export function mergeWorkoutSession(base: WorkoutSession | undefined, edited: Wo
     const { sets: latestSets, ...latestFields } = latestExercise;
     const fields = mergeFields(baseExercise ? beforeFields as Omit<typeof latestExercise, "sets"> : undefined, editedFields, latestFields);
     const sets = mergeRows(beforeSets, editedSets, latestSets, mergeSet);
-    return { ...fields, sets: sets.length ? sets : latestSets.slice(0, 1) };
+    return { ...fields, sets: sets.length || base?.finishedAt ? sets : latestSets.slice(0, 1) };
   });
   return { ...session, exercises };
 }

@@ -35,6 +35,7 @@ import {
   listWaterEntriesForDate,
   queueSessionWrite,
   replaceAllData,
+  replaceSession,
   getNutritionPackRecord,
   saveProfile,
   saveProgram,
@@ -723,7 +724,7 @@ describe("IndexedDB schema and recovery", () => {
     await initializeDatabase(db);
     await saveProfile(profile(), db);
     await replaceAllData(snapshot("First restore"), db);
-    await saveSession({ id: "session_active_restore", startedAt: "2026-08-10T01:00:00.000Z", exercises: [] }, db);
+    await replaceSession({ id: "session_active_restore", startedAt: "2026-08-10T01:00:00.000Z", exercises: [] }, db);
     const before = await exportAllData(db);
     const recoveryBefore = await listRecoveryPoints(db);
 
@@ -799,10 +800,10 @@ describe("IndexedDB schema and recovery", () => {
       exercises: []
     };
 
-    await saveSession(session, db);
+    await replaceSession(session, db);
     expect((await getActiveSession(db))?.id).toBe(session.id);
 
-    await saveSession({ ...session, finishedAt: "2026-08-10T02:00:00.000Z" }, db);
+    await replaceSession({ ...session, finishedAt: "2026-08-10T02:00:00.000Z" }, db);
     expect(await getActiveSession(db)).toBeUndefined();
     expect((await db.settings.get("app")) ?? defaultSettings).toMatchObject({ activeSessionId: undefined });
   });
@@ -830,7 +831,7 @@ describe("IndexedDB schema and recovery", () => {
       await saveCompletedSessionAndAdvanceProgram({ ...started, finishedAt: "2026-08-10T02:00:00.000Z" }, otherTab);
       const next = { ...second, startedAt: "2026-08-10T03:00:00.000Z" };
       expect(await saveStartedSession(next, db)).toEqual(next);
-      await expect(saveSession(started, otherTab)).rejects.toThrow("Workout is no longer active");
+      await expect(replaceSession(started, otherTab)).rejects.toThrow("Workout is no longer active");
       await saveCompletedSessionAndAdvanceProgram({ ...started, finishedAt: "2026-08-10T04:00:00.000Z" }, otherTab);
       expect(await getActiveSession(otherTab)).toEqual(next);
       expect((await db.sessions.get(started.id))?.finishedAt).toBe("2026-08-10T02:00:00.000Z");
@@ -886,22 +887,22 @@ describe("IndexedDB schema and recovery", () => {
 
     try {
       await Promise.all([
-        saveSession(log(initial, first.id, { reps: 8, completedAt: t1 }), db, initial),
-        otherStorage.saveSession(log(initial, second.id, { reps: 9, completedAt: t1 }), otherTab, initial)
+        saveSession(log(initial, first.id, { reps: 8, completedAt: t1 }), initial, db),
+        otherStorage.saveSession(log(initial, second.id, { reps: 9, completedAt: t1 }), initial, otherTab)
       ]);
       const both = (await getActiveSession(db))!;
       expect(both.exercises[0].sets).toMatchObject([{ reps: 8, completedAt: t1 }, { reps: 9, completedAt: t1 }, { id: third.id }]);
 
-      await saveSession(log(both, first.id, { reps: 10 }), db, both);
-      const correction = await otherStorage.saveSession(log(both, first.id, { reps: 11, weightKg: 20 }), otherTab, both);
+      await saveSession(log(both, first.id, { reps: 10 }), both, db);
+      const correction = await otherStorage.saveSession(log(both, first.id, { reps: 11, weightKg: 20 }), both, otherTab);
       expect(correction.exercises[0].sets[0]).toMatchObject({ reps: 11, weightKg: 20, completedAt: t1 });
 
-      const tabB = await otherStorage.saveSession(log(correction, third.id, { reps: 12, completedAt: t2 }), otherTab, correction);
+      const tabB = await otherStorage.saveSession(log(correction, third.id, { reps: 12, completedAt: t2 }), correction, otherTab);
       const { session: finished } = await saveCompletedSessionAndAdvanceProgram({ ...both, finishedAt }, db, both);
       expect(finished.exercises).toEqual(tabB.exercises);
       expect(finished.finishedAt).toBe(finishedAt);
 
-      const late = await otherStorage.saveSession(log(correction, second.id, { weightKg: 25 }), otherTab, correction);
+      const late = await otherStorage.saveSession(log(correction, second.id, { weightKg: 25 }), correction, otherTab);
       expect(late.exercises[0].sets).toMatchObject([{ reps: 11 }, { weightKg: 25, completedAt: t1 }, { reps: 12, completedAt: t2 }]);
       expect(late.finishedAt).toBe(finishedAt);
       expect(await getActiveSession(db)).toBeUndefined();
@@ -918,10 +919,10 @@ describe("IndexedDB schema and recovery", () => {
     const logged = { ...second, reps: 8, completedAt: "2026-11-29T13:00:00.000Z" };
     await saveStartedSession(initial, db);
 
-    await saveSession(withSets([first, logged, third]), db, initial);
-    const result = await saveSession(withSets([third]), db, initial);
+    await saveSession(withSets([first, logged, third]), initial, db);
+    const result = await saveSession(withSets([third]), initial, db);
     expect(result.exercises[0].sets).toEqual([logged, third]);
-    const stale = await saveSession({ ...initial, notes: "late note" }, db, initial);
+    const stale = await saveSession({ ...initial, notes: "late note" }, initial, db);
     expect(stale.exercises[0].sets).toEqual([logged, third]);
   });
 
@@ -933,10 +934,10 @@ describe("IndexedDB schema and recovery", () => {
     const logged = { ...exercise.sets[0], reps: 8, weightKg: 20, completedAt: "2026-11-29T13:00:00.000Z" };
     await saveStartedSession(initial, db);
 
-    await saveSession(switched, db, initial);
+    await saveSession(switched, initial, db);
     const result = await saveSession({
       ...initial, exercises: [{ ...exercise, sets: [logged, ...exercise.sets.slice(1)] }]
-    }, db, initial);
+    }, initial, db);
 
     expect(result.exercises.find((item) => item.variantId === "chest_press__dumbbell")?.sets[0]).toEqual(logged);
     expect(result.exercises.find((item) => item.variantId === "chest_press__cable")?.sets.every((set) => !set.completedAt)).toBe(true);
@@ -947,8 +948,8 @@ describe("IndexedDB schema and recovery", () => {
     await initializeDatabase(db);
     const past: WorkoutSession = { id: "session_past", startedAt: "2026-08-09T01:00:00.000Z", finishedAt: "2026-08-09T02:00:00.000Z", exercises: [] };
     const active: WorkoutSession = { id: "session_active", startedAt: "2026-08-10T01:00:00.000Z", exercises: [] };
-    await saveSession(past, db);
-    await saveSession(active, db);
+    await replaceSession(past, db);
+    await replaceSession(active, db);
 
     await updateFinishedSession({ ...past, startedAt: "2026-08-08T01:00:00.000Z", finishedAt: "2026-08-08T01:45:00.000Z", notes: "fixed" }, past, db);
     expect((await db.sessions.get(past.id))).toMatchObject({ startedAt: "2026-08-08T01:00:00.000Z", notes: "fixed" });
@@ -974,13 +975,28 @@ describe("IndexedDB schema and recovery", () => {
     const { session: finished } = await saveCompletedSessionAndAdvanceProgram({ ...initial, finishedAt: initial.startedAt }, db, initial);
     const [exercise] = initial.exercises;
     const logged = { ...exercise.sets[0], reps: 10, completedAt: initial.startedAt };
-    await saveSession({ ...initial, exercises: [{ ...exercise, sets: [logged] }] }, db, initial);
+    await saveSession({ ...initial, exercises: [{ ...exercise, sets: [logged] }] }, initial, db);
 
     await updateFinishedSession({ ...finished, notes: "history correction" }, finished, db);
 
     expect(await listSessions(db)).toMatchObject([
       { finishedAt: finished.finishedAt, notes: "history correction", exercises: [{ sets: [logged] }] }
     ]);
+  });
+
+  it("allows a history correction to explicitly delete the last set in an exercise", async () => {
+    const db = makeDatabase();
+    const initial = addExerciseBlock(createFreestyleSession(), getVariant("chest_press__dumbbell")!, { setCount: 1 });
+    const [exercise] = initial.exercises;
+    const finished = {
+      ...initial, finishedAt: initial.startedAt,
+      exercises: [{ ...exercise, sets: [{ ...exercise.sets[0], reps: 8, completedAt: initial.startedAt }] }]
+    };
+    await replaceSession(finished, db);
+
+    await updateFinishedSession({ ...finished, exercises: [{ ...exercise, sets: [] }] }, finished, db);
+
+    expect(await listSessions(db)).toMatchObject([{ exercises: [{ id: exercise.id, sets: [] }] }]);
   });
 
   it("updates a body measurement in place and deletes it", async () => {
@@ -1117,7 +1133,7 @@ describe("IndexedDB schema and recovery", () => {
       startedAt: "2026-08-10T01:00:00.000Z",
       exercises: []
     };
-    await saveSession(active, db);
+    await replaceSession(active, db);
 
     await saveCompletedSessionAndAdvanceProgram({ ...active, finishedAt: "2026-08-10T02:00:00.000Z" }, db);
 
@@ -1142,7 +1158,7 @@ describe("IndexedDB schema and recovery", () => {
       activeProgramId: "program_starter"
     });
 
-    await saveSession({ ...standalone, finishedAt: "2026-08-10T01:30:00.000Z" }, db);
+    await replaceSession({ ...standalone, finishedAt: "2026-08-10T01:30:00.000Z" }, db);
     await expect(saveStartedSession({
       ...standalone,
       id: "session_wrong_day",
@@ -1161,7 +1177,7 @@ describe("IndexedDB schema and recovery", () => {
     };
     const finished = { ...session, finishedAt: "2026-08-10T02:00:00.000Z" };
 
-    await Promise.all([saveSession(session, db), saveSession(finished, db)]);
+    await Promise.all([replaceSession(session, db), saveSession(finished, session, db)]);
 
     expect((await db.sessions.get(session.id))?.finishedAt).toBe(finished.finishedAt);
     expect(await getActiveSession(db)).toBeUndefined();
