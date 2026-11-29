@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Pencil, Plus, Trash2 } from "lucide-react";
 import { Button, Field, Modal, Notice } from "@gym/ui";
 import type { BodyMetric, SetType, WorkoutSession } from "@gym/contracts";
+import { WorkoutHistoryConflictError } from "@gym/storage/history";
 import { formatDate, formatNumber, localize } from "../../lib/i18n";
 import { removeBodyMetric, updatePastSession } from "./history-actions";
 import { applySessionDraft, draftProblem, type DraftProblem, exerciseProfile, newSetDraft, sessionDraft, type SessionDraft, type SetDraft } from "./history-edit";
@@ -63,7 +64,9 @@ export function SessionEditModal({ session, locale, onClose }: { session: Workou
       await updatePastSession(applySessionDraft(session, draft), session);
       onClose();
     } catch (caught) {
-      setError(messageFrom(caught, locale));
+      setError(caught instanceof WorkoutHistoryConflictError && locale === "vi"
+        ? "Buổi tập này đã thay đổi ở tab khác. Hãy đóng và mở lại để chỉnh sửa."
+        : messageFrom(caught, locale));
       setSaving(false);
     }
   };

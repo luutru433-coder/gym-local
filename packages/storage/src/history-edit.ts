@@ -1,6 +1,13 @@
 import type { WorkoutSession } from "@gym/contracts";
 import { assertFiniteRecord, gymDb, queueSessionWrite, type GymDatabase } from "./index";
-import { mergeWorkoutSession } from "./workout-merge";
+import { sameWorkoutSnapshot } from "./workout-merge";
+
+export class WorkoutHistoryConflictError extends Error {
+  constructor(readonly current?: WorkoutSession) {
+    super("This workout changed in another tab. Close and reopen it to edit.");
+    this.name = "WorkoutHistoryConflictError";
+  }
+}
 
 /**
  * Applies a correction to a workout that is already finished. The active-session pointer and
@@ -10,11 +17,10 @@ export async function updateFinishedSession(session: WorkoutSession, base: Worko
   assertFiniteRecord(session, "session");
   await queueSessionWrite(() => db.transaction("rw", db.sessions, async () => {
     const existing = await db.sessions.get(session.id);
-    if (!existing?.finishedAt || !session.finishedAt || base.id !== session.id || !base.finishedAt) throw new Error("Only finished workouts can be edited");
+    if (!session.finishedAt || base.id !== session.id || !base.finishedAt) throw new Error("Only finished workouts can be edited");
+    if (!sameWorkoutSnapshot(existing, base)) throw new WorkoutHistoryConflictError(existing);
     if (session.finishedAt < session.startedAt) throw new Error("Workout cannot finish before it starts");
-    const merged = mergeWorkoutSession(base, session, existing);
-    if (!merged.finishedAt || merged.finishedAt < merged.startedAt) throw new Error("Workout cannot finish before it starts");
-    await db.sessions.put(merged);
+    await db.sessions.put(session);
   }));
 }
 

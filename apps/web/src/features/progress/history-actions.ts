@@ -1,6 +1,6 @@
 import type { WorkoutSession } from "@gym/contracts";
 import { listBodyMetrics, listSessions } from "@gym/storage";
-import { deleteBodyMetric, deleteFinishedSession, updateFinishedSession } from "@gym/storage/history";
+import { deleteBodyMetric, deleteFinishedSession, updateFinishedSession, WorkoutHistoryConflictError } from "@gym/storage/history";
 import { useGymStore } from "../../store/useGymStore";
 
 /** History corrections live with the Progress page so they stay out of the entry chunk. */
@@ -10,7 +10,19 @@ export async function removeBodyMetric(id: string): Promise<void> {
 }
 
 export async function updatePastSession(session: WorkoutSession, base: WorkoutSession): Promise<void> {
-  await updateFinishedSession(session, base);
+  try {
+    await updateFinishedSession(session, base);
+  } catch (error) {
+    if (error instanceof WorkoutHistoryConflictError) {
+      const current = error.current;
+      useGymStore.setState((state) => ({
+        sessions: current
+          ? state.sessions.map((item) => item.id === current.id ? current : item)
+          : state.sessions.filter((item) => item.id !== session.id)
+      }));
+    }
+    throw error;
+  }
   useGymStore.setState({ sessions: await listSessions() });
 }
 

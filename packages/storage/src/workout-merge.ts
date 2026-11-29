@@ -8,6 +8,10 @@ function sameValue(left: unknown, right: unknown): boolean {
   return [...Object.keys(a), ...Object.keys(b)].every((key) => sameValue(a[key], b[key]));
 }
 
+export function sameWorkoutSnapshot(left: WorkoutSession | undefined, right: WorkoutSession): boolean {
+  return sameValue(left, right);
+}
+
 function mergeFields<T extends object>(base: T | undefined, edited: T, latest: T): T {
   const result = { ...latest };
   for (const key of new Set([...Object.keys(base ?? {}), ...Object.keys(edited)] as (keyof T)[])) {
@@ -69,7 +73,7 @@ export function mergeWorkoutSession(base: WorkoutSession | undefined, edited: Wo
     const { sets: latestSets, ...latestFields } = latestExercise;
     const fields = mergeFields(baseExercise ? beforeFields as Omit<typeof latestExercise, "sets"> : undefined, editedFields, latestFields);
     const sets = mergeRows(beforeSets, editedSets, latestSets, mergeSet);
-    return { ...fields, sets: sets.length || base?.finishedAt ? sets : latestSets.slice(0, 1) };
+    return { ...fields, sets: sets.length ? sets : latestSets.slice(0, 1) };
   });
   return { ...session, exercises };
 }

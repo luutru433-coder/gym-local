@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { BodyMetric, Profile, WorkoutSession } from "@gym/contracts";
 import { defaultSettings } from "@gym/storage";
+import { WorkoutHistoryConflictError } from "@gym/storage/history";
 import { useGymStore } from "../../store/useGymStore";
 import { removeBodyMetric, removePastSession, updatePastSession } from "./history-actions";
 import { ProgressPage } from "./ProgressPage";
@@ -80,6 +81,22 @@ describe("editing history", () => {
     expect(removePastSession).not.toHaveBeenCalled();
     await user.click(within(screen.getByRole("dialog", { name: "Xóa buổi tập?" })).getByRole("button", { name: "Xóa" }));
     await waitFor(() => expect(removePastSession).toHaveBeenCalledWith("session_past"));
+  });
+
+  it("leaves the history editor open and tells the user to reopen after a conflict", async () => {
+    const user = setup();
+    vi.mocked(updatePastSession).mockRejectedValueOnce(new WorkoutHistoryConflictError(pastSession()));
+
+    await user.click(screen.getByRole("button", { name: /Đẩy ngực tạ đòn|Buổi tập/ }));
+    await user.click(screen.getByRole("button", { name: "Sửa buổi tập" }));
+    const dialog = screen.getByRole("dialog", { name: "Sửa buổi tập" });
+    const notes = within(dialog).getByRole("textbox", { name: "Ghi chú" });
+    await user.type(notes, "Chỉnh sửa");
+    await user.click(within(dialog).getByRole("button", { name: "Lưu thay đổi" }));
+
+    expect(await within(dialog).findByText("Buổi tập này đã thay đổi ở tab khác. Hãy đóng và mở lại để chỉnh sửa.")).toBeInTheDocument();
+    expect(dialog).toBeInTheDocument();
+    expect(notes).toHaveValue("Chỉnh sửa");
   });
 
   it("edits a body measurement in place and deletes one after confirmation", async () => {

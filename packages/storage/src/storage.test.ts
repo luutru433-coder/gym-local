@@ -57,7 +57,7 @@ import {
   logMealPlanDays,
   undoLatestRestore
 } from "./index";
-import { deleteBodyMetric, deleteFinishedSession, updateFinishedSession } from "./history-edit";
+import { deleteBodyMetric, deleteFinishedSession, updateFinishedSession, WorkoutHistoryConflictError } from "./history-edit";
 
 const databases: GymDatabase[] = [];
 
@@ -957,8 +957,9 @@ describe("IndexedDB schema and recovery", () => {
 
     await expect(updateFinishedSession({ ...active, finishedAt: "2026-08-10T02:00:00.000Z" }, active, db)).rejects.toThrow("Only finished workouts");
     await expect(updateFinishedSession(active, active, db)).rejects.toThrow("Only finished workouts");
-    await expect(updateFinishedSession({ ...past, finishedAt: "2026-08-09T00:00:00.000Z" }, past, db)).rejects.toThrow("cannot finish before");
-    await expect(updateFinishedSession({ ...past, id: "session_missing" }, { ...past, id: "session_missing" }, db)).rejects.toThrow("Only finished workouts");
+    const edited = (await db.sessions.get(past.id))!;
+    await expect(updateFinishedSession({ ...edited, finishedAt: "2026-08-08T00:00:00.000Z" }, edited, db)).rejects.toThrow("cannot finish before");
+    await expect(updateFinishedSession({ ...past, id: "session_missing" }, { ...past, id: "session_missing" }, db)).rejects.toThrow(WorkoutHistoryConflictError);
     await expect(deleteFinishedSession(active.id, db)).rejects.toThrow("unfinished workout");
     expect((await db.sessions.get(active.id))?.finishedAt).toBeUndefined();
 
@@ -968,23 +969,26 @@ describe("IndexedDB schema and recovery", () => {
     expect((await getActiveSession(db))?.id).toBe(active.id);
   });
 
-  it("preserves a late set when history is edited from a stale finished workout", async () => {
+  it("rejects a stale history edit without overwriting a late set", async () => {
     const db = makeDatabase();
     const initial = addExerciseBlock(createFreestyleSession(), getVariant("chest_press__dumbbell")!, { setCount: 1 });
     await saveStartedSession(initial, db);
     const { session: finished } = await saveCompletedSessionAndAdvanceProgram({ ...initial, finishedAt: initial.startedAt }, db, initial);
     const [exercise] = initial.exercises;
     const logged = { ...exercise.sets[0], reps: 10, completedAt: initial.startedAt };
-    await saveSession({ ...initial, exercises: [{ ...exercise, sets: [logged] }] }, initial, db);
+    const current = await saveSession({ ...initial, exercises: [{ ...exercise, sets: [logged] }] }, initial, db);
 
-    await updateFinishedSession({ ...finished, notes: "history correction" }, finished, db);
+    const stale = { ...finished, exercises: [{ ...exercise, sets: [] }], notes: "history correction" };
+    await expect(updateFinishedSession(stale, finished, db)).rejects.toMatchObject({ name: "WorkoutHistoryConflictError", current });
+    expect(await listSessions(db)).toEqual([current]);
 
+    await updateFinishedSession({ ...current, notes: "history correction" }, current, db);
     expect(await listSessions(db)).toMatchObject([
       { finishedAt: finished.finishedAt, notes: "history correction", exercises: [{ sets: [logged] }] }
     ]);
   });
 
-  it("allows a history correction to explicitly delete the last set in an exercise", async () => {
+  it("allows a history correction with a fresh baseline to delete the last set in an exercise", async () => {
     const db = makeDatabase();
     const initial = addExerciseBlock(createFreestyleSession(), getVariant("chest_press__dumbbell")!, { setCount: 1 });
     const [exercise] = initial.exercises;
