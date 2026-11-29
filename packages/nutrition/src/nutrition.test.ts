@@ -123,6 +123,19 @@ describe("nutrition", () => {
     });
   });
 
+  it("keeps nutrition for an unnamed exact match but ignores an empty record", async () => {
+    const code = "12345678";
+    vi.spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(Response.json({ status: "success", product: { code, nutriments: { "energy-kcal_100g": 132 } } }))
+      .mockResolvedValueOnce(Response.json({ status: "success", product: { code } }));
+    await expect(lookupOpenFoodFactsBarcode(code)).resolves.toMatchObject({
+      name: { vi: `Mã vạch ${code}`, en: `Barcode ${code}` },
+      per100g: { calories: 132 },
+      missingCoreNutrients: ["protein", "carbs", "fat"]
+    });
+    await expect(lookupOpenFoodFactsBarcode(code)).resolves.toBeUndefined();
+  });
+
   it("requires target confirmation again when estimate inputs change", () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2026-08-13T08:00:00.000Z"));

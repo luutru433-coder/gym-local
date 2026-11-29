@@ -67,7 +67,6 @@ function toOpenFoodFactsCandidate(product: OpenFoodFactsProduct, barcode: string
   const code = product.code || barcode;
   if (barcodeMatchKey(code) !== barcodeMatchKey(barcode)) return undefined;
   const name = product.product_name?.trim() || product.product_name_vi?.trim() || product.product_name_en?.trim();
-  if (!name) return undefined;
   // Open Food Facts uses _100g keys for values per 100g or 100mL.
   const volumeBased = [product.serving_quantity_unit, product.product_quantity_unit].some((unit) => /^(ml|cl|dl|l)$/i.test(unit?.trim() ?? ""))
     || [product.quantity, product.serving_size, name].some((label) => /\d\s*(?:ml|cl|dl|l)\b/i.test(label ?? ""));
@@ -77,10 +76,11 @@ function toOpenFoodFactsCandidate(product: OpenFoodFactsProduct, barcode: string
   const carbs = nutrientValue(nutriments, "carbohydrates");
   const fat = nutrientValue(nutriments, "fat");
   const missingCoreNutrients = coreNutrients.filter((field) => ({ calories, protein, carbs, fat })[field] === null);
+  if (!name && missingCoreNutrients.length === coreNutrients.length) return undefined;
   return {
     id: `off_${code}`,
     barcode: code,
-    name: { vi: name, en: name },
+    name: name ? { vi: name, en: name } : { vi: `Mã vạch ${code}`, en: `Barcode ${code}` },
     brand: product.brands,
     servingLabel: product.serving_size,
     servingGrams: product.serving_quantity_unit === "g" && (product.serving_quantity ?? 0) > 0 ? product.serving_quantity : undefined,
