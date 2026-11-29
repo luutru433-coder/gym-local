@@ -104,6 +104,33 @@ describe("barcode provider fallback", () => {
     expect(fetchMock).toHaveBeenCalledTimes(3);
   });
 
+  it.each(["cancelled by the caller", "timed out"] as const)("aborts a provider fetch when %s", async (mode) => {
+    const timedOut = mode === "timed out";
+    const { lookupFoodByBarcode } = await import("./barcode-lookup");
+    let providerStarted!: () => void;
+    const started = new Promise<void>((resolve) => { providerStarted = resolve; });
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(Response.json(catalog));
+    if (!timedOut) fetchMock.mockResolvedValueOnce(new Response(null, { status: 404 }));
+    fetchMock.mockImplementationOnce((_url, options) => new Promise((_resolve, reject) => {
+      const signal = options?.signal;
+      signal?.addEventListener("abort", () => reject(signal.reason), { once: true });
+      providerStarted();
+    }));
+    const controller = new AbortController();
+    vi.useFakeTimers();
+    try {
+      const result = lookupFoodByBarcode(upc, { signal: controller.signal, usdaApiKey: timedOut ? undefined : "test-only" });
+      const outcome = expect(result).rejects.toMatchObject({ name: timedOut ? "TimeoutError" : "AbortError" });
+      await started;
+      if (timedOut) await vi.advanceTimersByTimeAsync(8_000);
+      else controller.abort();
+      await outcome;
+      expect(fetchMock).toHaveBeenCalledTimes(timedOut ? 2 : 3);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("matches USDA only by exact GTIN across UPC padding and does not put the key in the URL", async () => {
     const fetchMock = vi.spyOn(globalThis, "fetch")
       .mockResolvedValueOnce(Response.json(catalog))
