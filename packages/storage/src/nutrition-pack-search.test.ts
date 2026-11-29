@@ -2,7 +2,8 @@ import { existsSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { exactFoodNameRank, nutritionPackSearchQueries } from "./nutrition-pack-search";
+import { searchNutritionPackFoods } from "./nutrition-pack-foods";
+import { exactFoodNameRank, nutritionPackSearchQueries, wholeFoodNameRank } from "./nutrition-pack-search";
 import { estimateVietnameseDish, vietnameseDishEstimates, vietnameseFoodName, vietnameseFoodsMatching } from "./vietnamese-food-names";
 
 const releasedPackPath = process.env.GYM_NUTRITION_PACK_DB
@@ -67,6 +68,12 @@ describe("nutritionPackSearchQueries", () => {
     expect(exactFoodNameRank("Đậu đỏ", "dầu")).toBe(3);
     expect(exactFoodNameRank("Đậu hũ mềm", "ĐẬU hu")).toBe(0);
   });
+
+  it("prefers whole-word phrases to folded prefixes", () => {
+    expect(wholeFoodNameRank("Phở bò", "pho bo")).toBe(0);
+    expect(wholeFoodNameRank("Phở bò tái", "pho bo")).toBe(1);
+    expect(wholeFoodNameRank("Bơ đậu phộng", "pho bo")).toBe(3);
+  });
 });
 
 describe("Vietnamese names on the released pack", () => {
@@ -95,22 +102,21 @@ describe("Vietnamese names on the released pack", () => {
   it.skipIf(!process.env.GYM_NUTRITION_PACK_DB && !existsSync(releasedPackPath))("resolves both dish estimates from the released SQLite pack", () => {
     const db = new DatabaseSync(releasedPackPath, { readOnly: true });
     try {
-      const foodById = db.prepare("SELECT * FROM foods WHERE source = 'usda_fdc' AND id = ?");
-      for (const [query, id, weight, calories] of [
-        ["pho bo", "vi_search_pho_bo", 475, 72.431579],
-        ["com tam", "vi_search_com_tam_suon_trung", 340, 144.544118]
-      ] as const) {
-        const dish = vietnameseFoodsMatching(query).dishes.find((candidate) => candidate.id === id)!;
-        const ingredients = new Map<string, Record<string, unknown>>();
-        for (const ingredientId of Object.keys(dish.ingredients)) {
-          const food = foodById.get(ingredientId);
-          expect(food, ingredientId).toBeDefined();
-          if (food) ingredients.set(ingredientId, food);
-        }
-        const result = estimateVietnameseDish(dish, ingredients);
-        expect(result).toMatchObject({ id, serving_grams: weight, data_quality: "estimated_recipe" });
-        expect(result?.calories).toBeCloseTo(calories, 5);
+      db.function("gym_food_name_rank", (name, query) => exactFoodNameRank(String(name), String(query)));
+      db.function("gym_food_whole_name_rank", (name, query) => wholeFoodNameRank(String(name), String(query)));
+      const search = (query: string, limit = 30) => searchNutritionPackFoods(
+        (sql, bind) => db.prepare(sql).all(bind), 3, query, limit
+      );
+      for (const query of ["pho bo", "phở bò", "beef pho"]) {
+        const results = search(query);
+        expect(results.map((food) => food.name_vi), query).toEqual(["Phở bò"]);
+        expect(results[0]).toMatchObject({ id: "vi_search_pho_bo", serving_grams: 475, data_quality: "estimated_recipe" });
+        expect(results[0]?.calories).toBeCloseTo(72.431579, 5);
       }
+      const [comTam] = search("com tam");
+      expect(comTam).toMatchObject({ id: "vi_search_com_tam_suon_trung", serving_grams: 340, data_quality: "estimated_recipe" });
+      expect(comTam?.calories).toBeCloseTo(144.544118, 5);
+      expect(search("dầu", 20).some((food) => food.name_en === "Olive oil")).toBe(true);
     } finally {
       db.close();
     }

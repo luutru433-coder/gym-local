@@ -26,6 +26,15 @@ export function exactFoodNameRank(name: string, query: string): number {
   return tokens.every((token) => words.some((word) => matches(word, token))) ? 2 : 3;
 }
 
+export function wholeFoodNameRank(name: string, query: string): number {
+  const words = foodSearchWords(name).map(foldFoodSearchWord);
+  const tokens = foodSearchWords(query).slice(0, 8).map(foldFoodSearchWord);
+  const start = words.findIndex((_word, index) => tokens.every((token, offset) => words[index + offset] === token));
+  if (start < 0) return 3;
+  if (start !== 0) return 2;
+  return words.length === tokens.length ? 0 : 1;
+}
+
 /**
  * Builds the FTS5 expressions for one food search. Results are ranked by how
  * closely a display name follows what was typed, so "thit ga" lists foods

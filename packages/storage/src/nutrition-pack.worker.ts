@@ -4,8 +4,9 @@ import sqlite3InitModule, { type Database, type SAHPoolUtil } from "@sqlite.org/
 import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
 import { APP_VERSIONS, type NutritionPackManifest } from "@gym/contracts";
-import { exactFoodNameRank, foldFoodSearchWord, foodSearchWords, nutritionPackSearchQueries } from "./nutrition-pack-search";
-import { estimateVietnameseDish, vietnameseFoodName, vietnameseFoodsMatching } from "./vietnamese-food-names";
+import { searchNutritionPackFoods } from "./nutrition-pack-foods";
+import { exactFoodNameRank, nutritionPackSearchQueries, wholeFoodNameRank } from "./nutrition-pack-search";
+import { vietnameseFoodName } from "./vietnamese-food-names";
 import { commitStagedNutritionPack, downloadNutritionPack, nutritionPackTransferSizeMatches, obsoletePackFileAfterActivation } from "./providers/nutrition-pack";
 
 const LEGACY_PACK_FILENAME = "/gym-local-nutrition.sqlite3";
@@ -411,86 +412,24 @@ async function install(id: string, manifest: NutritionPackManifest) {
   }
 }
 
-const accentRankingDatabases = new WeakSet<Database>();
+const searchRankingDatabases = new WeakSet<Database>();
 
 async function search(query: string, limit: number) {
   const db = await openDatabase();
   if (!db) throw new Error("Offline nutrition pack is not installed");
   const schemaVersion = Number(readMetadata(db).schema_version);
-  const queries = nutritionPackSearchQueries(String(query));
-  if (!queries) return [];
-  const hasAccents = foodSearchWords(query).some((word) => word.toLowerCase() !== foldFoodSearchWord(word));
-  if (hasAccents && !accentRankingDatabases.has(db)) {
+  if (!searchRankingDatabases.has(db)) {
     db.createFunction("gym_food_name_rank", { deterministic: true, xFunc: (_ctx, name, input) =>
       exactFoodNameRank(String(name), String(input))
     });
-    accentRankingDatabases.add(db);
+    db.createFunction("gym_food_whole_name_rank", { deterministic: true, xFunc: (_ctx, name, input) =>
+      wholeFoodNameRank(String(name), String(input))
+    });
+    searchRankingDatabases.add(db);
   }
-  const schema3Columns = schemaVersion >= 3
-    ? `, f.source_dataset_id, f.source_dataset_version, f.source_license_id,
-      f.translation_status, f.translation_reviewed_at`
-    : `, NULL AS source_dataset_id, NULL AS source_dataset_version, NULL AS source_license_id,
-      NULL AS translation_status, NULL AS translation_reviewed_at`;
-  const visibilityFilter = schemaVersion >= 3 ? "AND f.translation_status='reviewed'" : "";
-  const maxResults = Math.min(50, Math.max(1, Number(limit) || 30));
-  const columns = `f.id, f.name_vi, f.name_en, f.source, f.source_food_id, f.source_url,
-      f.serving_label, f.serving_grams, f.calories, f.protein, f.carbs, f.fat,
-      f.fiber, f.sugar, f.sodium_mg, f.calcium_mg, f.iron_mg, f.potassium_mg,
-      f.magnesium_mg, f.zinc_mg, f.vitamin_a_mcg, f.vitamin_c_mg, f.vitamin_d_mcg,
-      f.vitamin_e_mg, f.vitamin_k_mcg, f.vitamin_b6_mg, f.vitamin_b12_mcg,
-      f.folate_mcg, f.data_quality ${schema3Columns}`;
-  const overlay = vietnameseFoodsMatching(query);
-  const overlayIds = [...new Set([...overlay.ingredients, ...overlay.dishes.flatMap(({ ingredients }) => Object.keys(ingredients))])];
-  const overlayRows = overlayIds.length ? db.exec({
-    sql: `SELECT ${columns} FROM foods f WHERE f.source = 'usda_fdc' AND f.id IN (SELECT value FROM json_each($ids))`,
-    bind: { $ids: JSON.stringify(overlayIds) },
-    rowMode: "object",
-    returnValue: "resultRows"
-  }) : [];
-  const overlayById = new Map(overlayRows.map((row) => [String(row.id), row]));
-  const dishRows = overlay.dishes.flatMap((dish) => estimateVietnameseDish(dish, overlayById) ?? []);
-  const ingredientRows = overlay.ingredients.flatMap((id) => {
-    const row = overlayById.get(id);
-    return row ? [row] : [];
-  });
-  const indexedRows = db.exec({
-    sql: `SELECT ${columns}
-      FROM food_fts JOIN foods f ON f.rowid = food_fts.rowid
-      WHERE food_fts MATCH $match ${visibilityFilter}
-      ORDER BY ${hasAccents ? "gym_food_name_rank(f.name_vi, $query)," : ""} CASE
-          WHEN f.rowid IN (SELECT rowid FROM food_fts WHERE food_fts MATCH $nameStart) THEN 0
-          WHEN f.rowid IN (SELECT rowid FROM food_fts WHERE food_fts MATCH $namePhrase) THEN 1
-          ELSE 2
-        END,
-        f.source <> 'usda_fdc',
-        bm25(food_fts)
-      LIMIT $limit`,
-    bind: {
-      $match: queries.match,
-      $nameStart: queries.nameStart,
-      $namePhrase: queries.namePhrase,
-      ...(hasAccents ? { $query: query } : {}),
-      $limit: maxResults
-    },
-    rowMode: "object",
-    returnValue: "resultRows"
-  });
-  const uniqueRows = new Map([...dishRows, ...ingredientRows, ...indexedRows]
-    .map((row) => [String(row.id), row]));
-  const results = [...uniqueRows.values()].map((row) => {
-    const names = row.source === "usda_fdc" && vietnameseFoodName(String(row.id));
-    return names ? {
-      ...row,
-      name_vi: names[0],
-      search_aliases: names.slice(1),
-      translation_status: "reviewed",
-      translation_reviewed_at: "2026-11-29"
-    } : row;
-  });
-  if (hasAccents) results.sort((a, b) =>
-    exactFoodNameRank(String(a.name_vi), query) - exactFoodNameRank(String(b.name_vi), query)
-  );
-  return results.slice(0, maxResults);
+  return searchNutritionPackFoods((sql, bind) => db.exec({
+    sql, bind, rowMode: "object", returnValue: "resultRows"
+  }), schemaVersion, query, limit);
 }
 
 async function recipes() {
