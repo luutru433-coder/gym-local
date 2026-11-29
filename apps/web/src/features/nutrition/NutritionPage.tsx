@@ -139,7 +139,9 @@ export function NutritionPage() {
     void refreshNutritionPack().catch(() => undefined);
   }, [refreshNutritionPack]);
 
-  useEffect(() => () => barcodeRequest.current?.abort(), []);
+  useEffect(() => {
+    if (addOpen) return () => barcodeRequest.current?.abort();
+  }, [addOpen]);
 
   const openAdd = (meal: MealEntry["meal"]) => {
     barcodeRequest.current?.abort();
@@ -231,8 +233,10 @@ export function NutritionPage() {
       } else {
         await addMeal(created);
       }
-      closeAdd();
+      setAddOpen(false);
+      setLookupBusy(false);
       setSelectedFood(undefined);
+      setEditingMealId(undefined);
     } catch (error) {
       setLookupError(error instanceof Error ? error.message : (locale === "vi" ? "Không thể lưu món ăn." : "Could not save the meal."));
     }
@@ -287,7 +291,8 @@ export function NutritionPage() {
       const entry = createMealEntry(food, servingGrams, date, mealType);
       if (!foods.some((saved) => saved.id === food.id)) await addFood(food);
       await addMeal(entry);
-      closeAdd();
+      setAddOpen(false);
+      setLookupBusy(false);
       setSelectedFood(undefined);
     } catch (error) {
       setLookupError(error instanceof Error ? error.message : "Không thể lưu món ăn.");
