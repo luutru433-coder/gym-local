@@ -24,6 +24,13 @@ const openFoodFactsSchema = z.object({
 type OpenFoodFactsProduct = z.infer<typeof openFoodFactsProductSchema>;
 
 const coreNutrients = ["calories", "protein", "carbs", "fat"] as const;
+const volumeUnitInMl = new Map([["ml", 1], ["cl", 10], ["dl", 100], ["l", 1000]]);
+
+function labelVolumes(label = ""): number[] {
+  return Array.from(label.toLowerCase().matchAll(/(\d+(?:[.,]\d+)?)\s*(ml|cl|dl|l)\b/g), ([, value, unit]) =>
+    Number(value.replace(",", ".")) * (volumeUnitInMl.get(unit) ?? 1)
+  );
+}
 
 function nutrientValue(nutriments: Record<string, unknown>, key: string, multiplier = 1): number | null {
   const value = nutriments[`${key}_100g`];
@@ -70,12 +77,18 @@ function toOpenFoodFactsCandidate(product: OpenFoodFactsProduct, barcode: string
   // Open Food Facts uses _100g keys for values per 100g or 100mL.
   const servingUnit = product.serving_quantity_unit?.trim().toLowerCase() ?? "";
   const packageUnit = product.product_quantity_unit?.trim().toLowerCase() ?? "";
-  const hasVolume = (label?: string) => /\d\s*(?:ml|cl|dl|l)\b/i.test(label ?? "");
+  const servingVolumes = labelVolumes(product.serving_size);
+  const packageVolumes = labelVolumes(product.quantity);
+  const nameVolumes = labelVolumes(name);
   const packageHasWeight = /^(?:mg|g|kg)$/.test(packageUnit) && /\d\s*(?:mg|g|kg)\b/i.test(product.quantity ?? "");
-  const volumeBased = [servingUnit, packageUnit].some((unit) => /^(?:ml|cl|dl|l)$/.test(unit))
-    || hasVolume(product.serving_size)
-    || (!packageHasWeight && hasVolume(product.quantity))
-    || hasVolume(name);
+  const volumeBased = volumeUnitInMl.has(servingUnit) || volumeUnitInMl.has(packageUnit)
+    || servingVolumes.length > 0 || (!packageHasWeight && packageVolumes.length > 0) || nameVolumes.length > 0;
+  const servingGrams = servingUnit === "g" && (product.serving_quantity ?? 0) > 0 ? product.serving_quantity : undefined;
+  // Keep a distinct gram serving from the label, not a package volume copied as grams.
+  const explicitGramServing = servingGrams !== undefined && Array.from(
+    (product.serving_size ?? "").matchAll(/(\d+(?:[.,]\d+)?)\s*g\b/gi)
+  ).some(([, value]) => Number(value.replace(",", ".")) === servingGrams)
+    && servingVolumes.length === 0 && ![...packageVolumes, ...nameVolumes].includes(servingGrams);
   const nutriments = volumeBased ? {} : product.nutriments ?? {};
   const calories = nutrientValue(nutriments, "energy-kcal") ?? nutrientValue(nutriments, "energy-kj", 1 / 4.184);
   const protein = nutrientValue(nutriments, "proteins");
@@ -89,7 +102,7 @@ function toOpenFoodFactsCandidate(product: OpenFoodFactsProduct, barcode: string
     name: name ? { vi: name, en: name } : { vi: `Mã vạch ${code}`, en: `Barcode ${code}` },
     brand: product.brands,
     servingLabel: product.serving_size,
-    servingGrams: !volumeBased && servingUnit === "g" && (product.serving_quantity ?? 0) > 0 ? product.serving_quantity : undefined,
+    servingGrams: !volumeBased || explicitGramServing ? servingGrams : undefined,
     per100g: {
       calories: calories ?? undefined,
       protein: protein ?? undefined,

@@ -175,7 +175,7 @@ describe("barcode provider fallback", () => {
       name: { vi: "Coca-Cola 600ml" }, missingCoreNutrients: ["calories", "protein", "carbs", "fat"]
     });
     await expect(lookupFoodByBarcode("4099100033595")).resolves.toMatchObject({
-      name: { vi: "Coconut oil" }, missingCoreNutrients: ["calories", "protein", "carbs", "fat"]
+      name: { vi: "Coconut oil" }, servingGrams: 14, missingCoreNutrients: ["calories", "protein", "carbs", "fat"]
     });
     await expect(lookupFoodByBarcode("8935217400195")).resolves.toMatchObject({
       name: { vi: "Sữa TH true milk có đường bịch 220ml" },
