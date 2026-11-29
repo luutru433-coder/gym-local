@@ -4,6 +4,7 @@ import io
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from nutrition_pack_translation import VietnameseFoodTranslations
 
@@ -38,6 +39,29 @@ class VietnameseFoodTranslationsTest(unittest.TestCase):
         self.assertEqual(self.translations.invalid_words("Rau sam (raw)"), ["raw"])
         self.assertEqual(self.translations.invalid_words("Thịt cừu non, xuất xứ New Zealand"), [])
         self.assertEqual(self.translations.invalid_words("Bánh mì new"), ["new"])
+
+    def test_keeps_brand_spelling_and_composes_ingredients(self) -> None:
+        entry = food("usda_1", "McDONALD'S, bread with cheese and bacon (lowfat)")
+        self.assertEqual(
+            self.translations.translate(entry),
+            ("McDONALD'S, bánh mì với phô mai và thịt muối kiểu xông khói (ít chất béo)", []),
+        )
+        self.assertEqual(self.translations.translate_phrase("made with whole milk"), "làm với sữa nguyên kem")
+        self.assertIsNone(self.translations.translate_phrase("cheese with an unknown ingredient"))
+
+    def test_writes_frequency_and_accepted_ids_when_audit_fails(self) -> None:
+        original_ids = [food(food_id, row["nameEn"]) for food_id, row in self.translations.overrides.items()]
+        with TemporaryDirectory() as directory:
+            report = Path(directory)
+            with redirect_stdout(io.StringIO()), self.assertRaises(SystemExit):
+                self.translations.audit([
+                    *original_ids,
+                    food("usda_1", "Purslane, unknown qualifier"),
+                    food("usda_2", "unknown cut"),
+                ], report)
+            self.assertEqual((report / "unresolved-phrases.tsv").read_text(), "1\tunknown cut\n1\tunknown qualifier\n")
+            self.assertEqual((report / "unresolved-tokens.tsv").read_text(), "2\tunknown\n1\tcut\n1\tqualifier\n")
+            self.assertIn("usda_169869\tPeanut butter, reduced sodium\t", (report / "accepted-labels.tsv").read_text())
 
     def test_rejects_untranslated_rows_and_label_collisions_before_build(self) -> None:
         original_ids = [

@@ -57,6 +57,8 @@ def arguments() -> argparse.Namespace:
     parser.add_argument("--dictionary", type=Path, default=Path("content/vietnamese-food-dictionary.json"))
     parser.add_argument("--audit-vietnamese", type=Path, metavar="TRANSLATIONS",
                         help="Audit complete Vietnamese USDA labels without writing a pack")
+    parser.add_argument("--translation-report-dir", type=Path, metavar="DIRECTORY",
+                        help="Write audited labels and unresolved phrase and token frequencies")
     parser.add_argument("--recipes", type=Path, default=Path("content/nutrition-recipes"))
     parser.add_argument("--ingredient-catalog", type=Path, default=Path("content/recipe-ingredient-catalog.json"))
     parser.add_argument("--legacy-redirects", type=Path, default=Path("content/legacy-recipe-redirects.json"))
@@ -71,7 +73,10 @@ def arguments() -> argparse.Namespace:
     )
     parser.add_argument("--repository-url", required=True, help="Canonical HTTPS repository URL used in source attribution")
     parser.add_argument("--limit-per-dataset", type=int)
-    return parser.parse_args()
+    args = parser.parse_args()
+    if args.translation_report_dir and not args.audit_vietnamese:
+        parser.error("--translation-report-dir requires --audit-vietnamese")
+    return args
 
 
 def stream_top_level_array(path: Path) -> Iterator[dict[str, Any]]:
@@ -937,7 +942,7 @@ def main() -> None:
         print(f"{path.name}: {dataset_count} foods")
     records, removed_duplicates = deduplicate_usda_foods(records)
     if args.audit_vietnamese:
-        VietnameseFoodTranslations(args.audit_vietnamese).audit(records)
+        VietnameseFoodTranslations(args.audit_vietnamese, dictionary_values).audit(records, args.translation_report_dir)
         return
     disambiguate_display_names(records)
     args.output.parent.mkdir(parents=True, exist_ok=True)
