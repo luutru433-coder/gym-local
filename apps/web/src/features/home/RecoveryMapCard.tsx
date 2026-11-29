@@ -35,7 +35,7 @@ export function RecoveryMapCard({ locale, sessions }: { locale: "vi" | "en"; ses
   const recovery = recoveryOverview(finished, now);
   const weeklySets = new Map(muscleRecoveryMap(sessions, now).map((item) => [item.muscle, item.weeklySets]));
   const prompt = sorenessPrompt(finished, now);
-  const [saveError, setSaveError] = useState(false);
+  const [unsavedMuscles, setUnsavedMuscles] = useState<MuscleRecoveryView["muscle"][]>([]);
   const pending = useRef<{ sessionId: string; save: Promise<WorkoutSession> } | undefined>(undefined);
   const rate = async (muscle: MuscleRecoveryView["muscle"], score: SorenessScore) => {
     const session = sessions.find((item) => item.id === prompt?.sessionId);
@@ -52,9 +52,9 @@ export function RecoveryMapCard({ locale, sessions }: { locale: "vi" | "en"; ses
     pending.current = { sessionId: session.id, save };
     try {
       await save;
-      setSaveError(false);
+      setUnsavedMuscles((current) => current.filter((item) => item !== muscle));
     } catch {
-      setSaveError(true);
+      setUnsavedMuscles((current) => current.includes(muscle) ? current : [...current, muscle]);
     } finally {
       if (pending.current?.save === save) pending.current = undefined;
     }
@@ -64,6 +64,7 @@ export function RecoveryMapCard({ locale, sessions }: { locale: "vi" | "en"; ses
   const summary = statusOrder
     .map((status) => `${statusLabels[status][locale]}: ${muscles(status).map((muscle) => muscleLabels[muscle][locale]).join(", ") || (locale === "vi" ? "không có" : "none")}`)
     .join("; ");
+  const unsavedLabels = unsavedMuscles.map((muscle) => muscleLabels[muscle][locale]).join(", ");
 
   return (
     <section className="recovery-map">
@@ -102,8 +103,12 @@ export function RecoveryMapCard({ locale, sessions }: { locale: "vi" | "en"; ses
                 </div>
               </div>
             ))}
-            {saveError ? <p role="alert" className="fine-print">{locale === "vi" ? "Chưa lưu được câu trả lời. Hãy thử lại." : "Could not save your answer. Try again."}</p> : null}
           </div>
+        ) : null}
+        {unsavedLabels ? (
+          <p role="alert" className="fine-print">{locale === "vi"
+            ? `Chưa lưu được câu trả lời đau cơ cho: ${unsavedLabels}. Hãy thử lại.`
+            : `Could not save soreness answers for: ${unsavedLabels}. Try again.`}</p>
         ) : null}
       </Card>
     </section>

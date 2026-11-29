@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { WorkoutSession } from "@gym/contracts";
 import { getMovement, getTrackingProfile, getVariant } from "@gym/catalog";
+import { WorkoutHistoryConflictError } from "@gym/storage/history";
 import { RecoveryMapCard } from "./RecoveryMapCard";
 
 const updatePastSession = vi.hoisted(() => vi.fn());
@@ -73,5 +74,22 @@ describe("RecoveryMapCard soreness", () => {
     expect(updatePastSession).toHaveBeenCalledExactlyOnceWith(firstAnswer, session);
     finishFirstSave();
     await waitFor(() => expect(updatePastSession).toHaveBeenLastCalledWith({ ...session, soreness: { chest: 4, quadriceps: 1 } }, firstAnswer));
+  });
+
+  it("identifies each unsaved soreness answer when the first save conflicts", async () => {
+    const session = finishedSession();
+    session.exercises.push({ ...session.exercises[0], id: "exercise-two", movementId: "squat" });
+    let rejectFirstSave!: (error: Error) => void;
+    const firstSave = new Promise<void>((_, reject) => { rejectFirstSave = reject; });
+    updatePastSession.mockReturnValueOnce(firstSave);
+    const view = render(<RecoveryMapCard locale="en" sessions={[session]} />);
+
+    await userEvent.click(within(screen.getByRole("group", { name: "Chest" })).getByRole("button", { name: "Still sore" }));
+    await userEvent.click(within(screen.getByRole("group", { name: "Quads" })).getByRole("button", { name: "Not sore" }));
+    view.rerender(<RecoveryMapCard locale="en" sessions={[]} />);
+    rejectFirstSave(new WorkoutHistoryConflictError());
+
+    await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("Could not save soreness answers for: Chest, Quads. Try again."));
+    expect(updatePastSession).toHaveBeenCalledTimes(1);
   });
 });
