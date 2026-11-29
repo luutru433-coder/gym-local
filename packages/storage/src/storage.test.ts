@@ -1,6 +1,6 @@
 import "fake-indexeddb/auto";
 import Dexie from "dexie";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { BodyMetric, PersonalDataSnapshot, Profile, Program, Routine, SavedMealPlan, WorkoutSession } from "@gym/contracts";
 import { buildCustomExercise } from "@gym/catalog/custom";
 import { deleteCustomExercise, saveCustomExercise } from "./custom-exercises";
@@ -31,6 +31,7 @@ import {
   listRecoveryPoints,
   listWaterEntries,
   listWaterEntriesForDate,
+  queueSessionWrite,
   replaceAllData,
   getNutritionPackRecord,
   saveProfile,
@@ -831,6 +832,31 @@ describe("IndexedDB schema and recovery", () => {
       await saveCompletedSessionAndAdvanceProgram({ ...started, finishedAt: "2026-08-10T04:00:00.000Z" }, otherTab);
       expect(await getActiveSession(otherTab)).toEqual(next);
       expect((await db.sessions.get(started.id))?.finishedAt).toBe("2026-08-10T02:00:00.000Z");
+    } finally {
+      otherTab.close();
+    }
+  });
+
+  it("deduplicates simultaneous starts from independently loaded tabs", async () => {
+    vi.resetModules();
+    const otherStorage = await import("./index");
+    expect(otherStorage.queueSessionWrite).not.toBe(queueSessionWrite);
+
+    const db = makeDatabase();
+    const otherTab = new otherStorage.GymDatabase(db.name);
+    const first: WorkoutSession = { id: "session_first_tab", startedAt: "2026-08-10T01:00:00.000Z", exercises: [] };
+    const second = { ...first, id: "session_second_tab" };
+    await initializeDatabase(db);
+    await otherTab.open();
+
+    try {
+      const [fromFirstTab, fromSecondTab] = await Promise.all([
+        saveStartedSession(first, db),
+        otherStorage.saveStartedSession(second, otherTab)
+      ]);
+      expect(fromFirstTab.id).toBe(fromSecondTab.id);
+      expect((await listSessions(db)).filter((session) => !session.finishedAt)).toEqual([fromFirstTab]);
+      expect(await otherStorage.getActiveSession(otherTab)).toEqual(fromFirstTab);
     } finally {
       otherTab.close();
     }
