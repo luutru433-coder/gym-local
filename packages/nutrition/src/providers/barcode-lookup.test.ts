@@ -131,6 +131,9 @@ describe("barcode provider fallback", () => {
       name: { vi: "Sprite" }, servingLabel: "1 bottle (390 ml)", servingGrams: undefined,
       missingCoreNutrients: ["calories", "protein", "carbs", "fat"]
     });
+    await expect(lookupFoodByBarcode("8935049510055")).resolves.toMatchObject({
+      name: { vi: "Coca-Cola 600ml" }, missingCoreNutrients: ["calories", "protein", "carbs", "fat"]
+    });
     await expect(lookupFoodByBarcode(upc, { usdaApiKey: "test-only" })).resolves.toMatchObject({
       servingGrams: undefined, missingCoreNutrients: ["calories", "protein", "carbs", "fat"]
     });

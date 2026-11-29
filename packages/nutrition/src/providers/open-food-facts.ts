@@ -8,6 +8,7 @@ const openFoodFactsProductSchema = z.object({
   product_name_vi: z.string().optional(),
   product_name_en: z.string().optional(),
   brands: z.string().optional(),
+  quantity: z.string().optional(),
   serving_size: z.string().optional(),
   serving_quantity: z.number().optional(),
   serving_quantity_unit: z.string().optional(),
@@ -30,7 +31,7 @@ function nutrientValue(nutriments: Record<string, unknown>, key: string, multipl
 }
 
 export async function lookupOpenFoodFactsBarcode(barcode: string, signal?: AbortSignal): Promise<FoodLookupCandidate | undefined> {
-  const fields = "code,product_name,product_name_vi,product_name_en,brands,serving_size,serving_quantity,serving_quantity_unit,product_quantity_unit,last_modified_t,nutriments";
+  const fields = "code,product_name,product_name_vi,product_name_en,brands,quantity,serving_size,serving_quantity,serving_quantity_unit,product_quantity_unit,last_modified_t,nutriments";
   const response = await fetch(`https://world.openfoodfacts.org/api/v3/product/${barcode}?fields=${fields}`, { signal });
   if (response.status === 404) return undefined;
   if (response.status === 429) throw new Error("Open Food Facts rate limit reached");
@@ -68,7 +69,8 @@ function toOpenFoodFactsCandidate(product: OpenFoodFactsProduct, barcode: string
   const name = product.product_name?.trim() || product.product_name_vi?.trim() || product.product_name_en?.trim();
   if (!name) return undefined;
   // Open Food Facts uses _100g keys for values per 100g or 100mL.
-  const volumeBased = [product.serving_quantity_unit, product.product_quantity_unit].some((unit) => /^(ml|cl|dl|l)$/i.test(unit ?? ""));
+  const volumeBased = [product.serving_quantity_unit, product.product_quantity_unit].some((unit) => /^(ml|cl|dl|l)$/i.test(unit?.trim() ?? ""))
+    || [product.quantity, product.serving_size, name].some((label) => /\d\s*(?:ml|cl|dl|l)\b/i.test(label ?? ""));
   const nutriments = volumeBased ? {} : product.nutriments ?? {};
   const calories = nutrientValue(nutriments, "energy-kcal") ?? nutrientValue(nutriments, "energy-kj", 1 / 4.184);
   const protein = nutrientValue(nutriments, "proteins");

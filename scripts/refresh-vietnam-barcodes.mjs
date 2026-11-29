@@ -4,7 +4,7 @@ const source = new URL("https://search.openfoodfacts.org/search");
 source.searchParams.set("q", 'countries:"en:vietnam"');
 source.searchParams.set("sort_by", "code");
 source.searchParams.set("page_size", "1000");
-for (const field of ["code", "countries", "obsolete", "product_name", "product_name_vi", "product_name_en", "brands", "serving_size", "serving_quantity", "serving_quantity_unit", "product_quantity_unit", "last_modified_t", "nutriments"]) {
+for (const field of ["code", "countries", "obsolete", "product_name", "product_name_vi", "product_name_en", "brands", "quantity", "serving_size", "serving_quantity", "serving_quantity_unit", "product_quantity_unit", "last_modified_t", "nutriments"]) {
   source.searchParams.append("fields", field);
 }
 
@@ -46,6 +46,7 @@ for (let page = 1; page <= pages; page++) {
       code: hit.code,
       product_name: name,
       brands: brand,
+      quantity: clean(hit.quantity),
       serving_size: clean(hit.serving_size),
       serving_quantity: hit.serving_quantity > 0 && hit.serving_quantity_unit === "g" ? hit.serving_quantity : undefined,
       serving_quantity_unit: clean(hit.serving_quantity_unit),
