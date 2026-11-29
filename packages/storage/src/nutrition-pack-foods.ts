@@ -81,11 +81,15 @@ export function searchNutritionPackFoods(
       translation_reviewed_at: "2026-11-29"
     };
   });
+  const aliasesFor = (row: Record<string, unknown>) => Array.isArray(row.search_aliases) ? row.search_aliases.map(String) : [];
+  const exactRankFor = (row: Record<string, unknown>) => Math.min(
+    exactFoodNameRank(String(row.name_vi), query), ...aliasesFor(row).map((alias) => exactFoodNameRank(alias, query))
+  );
   const wholeRankFor = (row: Record<string, unknown>) => Math.min(
     wholeFoodNameRank(String(row.name_vi), query), wholeFoodNameRank(String(row.name_en), query),
-    ...(Array.isArray(row.search_aliases) ? row.search_aliases.map((alias) => wholeFoodNameRank(String(alias), query)) : [])
+    ...aliasesFor(row).map((alias) => wholeFoodNameRank(alias, query))
   );
-  results.sort((a, b) => (hasAccents ? exactFoodNameRank(String(a.name_vi), query) - exactFoodNameRank(String(b.name_vi), query) : 0)
+  results.sort((a, b) => (hasAccents ? exactRankFor(a) - exactRankFor(b) : 0)
     || wholeRankFor(a) - wholeRankFor(b));
   return results.slice(0, maxResults);
 }

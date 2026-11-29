@@ -129,6 +129,9 @@ describe("Vietnamese names on the released pack", () => {
         name_vi: "Cơm trắng (không rõ có thêm chất béo hay không)",
         search_aliases: ["Cơm trắng", "cơm tẻ"]
       }));
+      expect(search("cơm trắng").map(({ id }) => id)).toEqual(expect.arrayContaining([
+        "usda_2708404", "usda_2708405", "usda_2708406"
+      ]));
       const oilResults = search("dầu");
       const oliveOilIndex = oilResults.findIndex((food) => food.name_en === "Olive oil");
       expect(oliveOilIndex).toBeGreaterThanOrEqual(0);
