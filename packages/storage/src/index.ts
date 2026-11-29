@@ -303,6 +303,8 @@ export const defaultSettings: AppSettings = {
 };
 
 export async function initializeDatabase(db: GymDatabase = gymDb): Promise<void> {
+  // Dexie keeps a failed open and rejects every later query until the database is opened explicitly.
+  if (!db.isOpen()) await db.open();
   const settings = await db.settings.get("app");
   if (!settings) {
     await db.settings.put(defaultSettings);

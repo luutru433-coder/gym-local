@@ -419,4 +419,37 @@ describe("startup read failure", () => {
       gymDb.sessions.hook("reading").unsubscribe(failOnce);
     }
   });
+
+  it("reopens the database when retrying after it failed to open", async () => {
+    const user = userEvent.setup();
+    await initializeDatabase();
+    await saveProfile({
+      id: "profile",
+      displayName: "Lưu",
+      locale: "vi",
+      units: "metric",
+      goal: "strength",
+      experience: "intermediate",
+      daysPerWeek: 4,
+      locations: [],
+      onboardingComplete: true,
+      createdAt: "2026-08-12T10:00:00.000Z",
+      updatedAt: "2026-08-12T10:00:00.000Z"
+    });
+    gymDb.close();
+    const open = vi.spyOn(indexedDB, "open").mockImplementationOnce(() => {
+      throw new Error("simulated open failure");
+    });
+
+    try {
+      render(<App />);
+
+      expect(await screen.findByRole("alert")).toHaveTextContent("simulated open failure");
+      await user.click(screen.getByRole("button", { name: /Thử lại/ }));
+
+      expect(await screen.findByRole("heading", { name: /Chào Lưu/ })).toBeInTheDocument();
+    } finally {
+      open.mockRestore();
+    }
+  });
 });
