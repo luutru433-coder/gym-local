@@ -77,7 +77,7 @@ export function NutritionPage() {
   const [barcode, setBarcode] = useState("");
   const [usdaApiKey, setUsdaApiKey] = useState("");
   const [lookupBusy, setLookupBusy] = useState(false);
-  const barcodeRequest = useRef(0);
+  const barcodeRequest = useRef<AbortController>(undefined);
   const [lookupError, setLookupError] = useState<string>();
   const [lookupCandidate, setLookupCandidate] = useState<FoodLookupCandidate>();
   const [lookupValues, setLookupValues] = useState({ calories: "", protein: "", carbs: "", fat: "" });
@@ -139,8 +139,10 @@ export function NutritionPage() {
     void refreshNutritionPack().catch(() => undefined);
   }, [refreshNutritionPack]);
 
+  useEffect(() => () => barcodeRequest.current?.abort(), []);
+
   const openAdd = (meal: MealEntry["meal"]) => {
-    barcodeRequest.current++;
+    barcodeRequest.current?.abort();
     setLookupBusy(false);
     setMealType(meal);
     setEditingMealId(undefined);
@@ -155,16 +157,17 @@ export function NutritionPage() {
   };
 
   const lookup = async (value = barcode) => {
-    const request = ++barcodeRequest.current;
+    barcodeRequest.current?.abort();
+    const request = new AbortController();
+    barcodeRequest.current = request;
     setLookupBusy(true);
     setLookupError(undefined);
     setLookupCandidate(undefined);
     setSelectedFood(undefined);
     setFormErrors([]);
     try {
-      const key = usdaApiKey.trim();
-      const food = await (key ? lookupBarcodeFood(value, key) : lookupBarcodeFood(value));
-      if (request !== barcodeRequest.current) return;
+      const food = await lookupBarcodeFood(value, { signal: request.signal, usdaApiKey: usdaApiKey.trim() || undefined });
+      if (request.signal.aborted) return;
       if (!food) {
         setLookupError(locale === "vi" ? "Không tìm thấy sản phẩm. Bạn có thể tạo thực phẩm thủ công." : "Product not found. You can create it manually.");
       } else if (!("missingCoreNutrients" in food)) {
@@ -189,20 +192,23 @@ export function NutritionPage() {
             return;
           }
           await addFood(completed.value);
-          if (request !== barcodeRequest.current) return;
+          if (request.signal.aborted) return;
           setSelectedFood(completed.value);
           setGrams(String(completed.value.servingGrams ?? 100));
         }
       }
     } catch {
-      if (request === barcodeRequest.current) setLookupError(locale === "vi" ? "Không thể tra cứu mã vạch. Hãy thử lại hoặc nhập thực phẩm thủ công." : "Barcode lookup failed. Try again or enter the food manually.");
+      if (!request.signal.aborted) setLookupError(locale === "vi" ? "Không thể tra cứu mã vạch. Hãy thử lại hoặc nhập thực phẩm thủ công." : "Barcode lookup failed. Try again or enter the food manually.");
     } finally {
-      if (request === barcodeRequest.current) setLookupBusy(false);
+      if (barcodeRequest.current === request) {
+        barcodeRequest.current = undefined;
+        if (!request.signal.aborted) setLookupBusy(false);
+      }
     }
   };
 
   const closeAdd = () => {
-    barcodeRequest.current++;
+    barcodeRequest.current?.abort();
     setLookupBusy(false);
     setAddOpen(false);
     setEditingMealId(undefined);
@@ -225,9 +231,8 @@ export function NutritionPage() {
       } else {
         await addMeal(created);
       }
-      setAddOpen(false);
+      closeAdd();
       setSelectedFood(undefined);
-      setEditingMealId(undefined);
     } catch (error) {
       setLookupError(error instanceof Error ? error.message : (locale === "vi" ? "Không thể lưu món ăn." : "Could not save the meal."));
     }
@@ -282,7 +287,7 @@ export function NutritionPage() {
       const entry = createMealEntry(food, servingGrams, date, mealType);
       if (!foods.some((saved) => saved.id === food.id)) await addFood(food);
       await addMeal(entry);
-      setAddOpen(false);
+      closeAdd();
       setSelectedFood(undefined);
     } catch (error) {
       setLookupError(error instanceof Error ? error.message : "Không thể lưu món ăn.");

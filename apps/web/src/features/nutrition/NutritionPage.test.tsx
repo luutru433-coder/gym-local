@@ -214,7 +214,33 @@ describe("food barcode lookup", () => {
     await user.click(submit);
     expect(await screen.findByText("Không tìm thấy sản phẩm. Bạn có thể tạo thực phẩm thủ công.")).toBeVisible();
     expect(screen.queryByText(failure)).not.toBeInTheDocument();
-    expect(lookup).toHaveBeenLastCalledWith("3017620422003");
+    expect(lookup).toHaveBeenLastCalledWith("3017620422003", { signal: expect.any(AbortSignal), usdaApiKey: undefined });
+  });
+
+  it("cancels a pending barcode lookup when the food picker closes", async () => {
+    const user = userEvent.setup();
+    const aborted = vi.fn();
+    const lookup = vi.mocked(useGymStore.getState().lookupBarcodeFood).mockImplementationOnce((_barcode, options) =>
+      new Promise((_resolve, reject) => {
+        const signal = options?.signal;
+        signal?.addEventListener("abort", () => {
+          aborted();
+          reject(signal.reason);
+        }, { once: true });
+      })
+    );
+    render(<NutritionPage />);
+
+    await user.click(screen.getByRole("button", { name: "Add lunch" }));
+    await user.type(screen.getByLabelText("Hoặc nhập mã vạch"), "3017620422003");
+    await user.click(screen.getByRole("button", { name: "Tra cứu" }));
+    expect(lookup).toHaveBeenCalledOnce();
+
+    await user.click(screen.getByRole("button", { name: "Close" }));
+    expect(aborted).toHaveBeenCalledOnce();
+    await user.click(screen.getByRole("button", { name: "Add lunch" }));
+    expect(screen.getByRole("button", { name: "Tra cứu" })).toBeEnabled();
+    expect(screen.queryByText(/Không thể tra cứu mã vạch/)).not.toBeInTheDocument();
   });
 });
 

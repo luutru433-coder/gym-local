@@ -162,7 +162,7 @@ interface GymState {
   installOfflineNutritionPack: () => Promise<void>;
   removeOfflineNutritionPack: () => Promise<void>;
   searchOfflineNutritionFoods: (query: string) => Promise<FoodItem[]>;
-  lookupBarcodeFood: (barcode: string, usdaApiKey?: string) => Promise<FoodItem | FoodLookupCandidate | undefined>;
+  lookupBarcodeFood: (barcode: string, options?: { usdaApiKey?: string; signal?: AbortSignal }) => Promise<FoodItem | FoodLookupCandidate | undefined>;
   addBodyMetric: (metric: BodyMetric) => Promise<void>;
   restore: (data: BackupPayload["data"]) => Promise<void>;
   undoRestore: () => Promise<boolean>;
@@ -480,8 +480,9 @@ export const useGymStore = create<GymState>((set, get) => ({
     return searchOfflineFoods(query);
   },
 
-  async lookupBarcodeFood(barcode, usdaApiKey) {
-    return findFoodByBarcode(get().foods, barcode) ?? lookupFoodByBarcode(barcode, { usdaApiKey });
+  async lookupBarcodeFood(barcode, options) {
+    options?.signal?.throwIfAborted();
+    return findFoodByBarcode(get().foods, barcode) ?? lookupFoodByBarcode(barcode, options);
   },
 
   clearNotice: () => set({ notice: undefined }),

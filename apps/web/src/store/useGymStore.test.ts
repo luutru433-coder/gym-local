@@ -38,6 +38,6 @@ it("reuses an exact saved product before fetching any barcode data", async () =>
   await storage.gymDb.open();
   await useGymStore.getState().addFood(food);
   const fetchMock = vi.spyOn(globalThis, "fetch");
-  await expect(useGymStore.getState().lookupBarcodeFood("016000275287", "test-only")).resolves.toEqual(food);
+  await expect(useGymStore.getState().lookupBarcodeFood("016000275287", { usdaApiKey: "test-only" })).resolves.toEqual(food);
   expect(fetchMock).not.toHaveBeenCalled();
 });
