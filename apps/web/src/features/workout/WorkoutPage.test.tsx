@@ -158,6 +158,34 @@ describe("lock-screen workout controls", () => {
     expect(media.playbackState).toBe("none");
   });
 
+  it("waits for an uncommitted weight before recording through lock-screen Next", async () => {
+    vi.useFakeTimers();
+    const { handlers, press } = mockWorkoutMedia();
+    const live = session();
+    live.restTimerEndsAt = undefined;
+    live.exercises[0].sets[0] = { id: "set-one", type: "working", weightKg: 20, reps: 10 };
+    setLockScreenTimerEnabled(true);
+    arrange(live);
+
+    await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Bắt đầu set 1" })); });
+    expect(handlers.has("nexttrack")).toBe(true);
+    const weight = screen.getByRole("textbox", { name: "Khối lượng (kg/tay)" });
+    const set = () => useGymStore.getState().activeSession!.exercises[0].sets[0];
+    act(() => weight.focus());
+    fireEvent.change(weight, { target: { value: "22,5" } });
+
+    press("nexttrack");
+    expect(weight).toHaveFocus();
+    expect(weight).toHaveValue("22,5");
+    expect(set().weightKg).toBe(20);
+    expect(set().completedAt).toBeUndefined();
+
+    act(() => weight.blur());
+    expect(set().weightKg).toBe(22.5);
+    press("nexttrack");
+    expect(set()).toMatchObject({ weightKg: 22.5, completedAt: expect.any(String) });
+  });
+
   it("plays the rest bell on the same element, then returns to the audio loop", async () => {
     vi.useFakeTimers();
     const { media, play } = mockWorkoutMedia();
