@@ -17,6 +17,20 @@ function lookupLocal(barcode: string, signal?: AbortSignal): Promise<FoodLookupC
   });
 }
 
+async function withProviderTimeout<T>(signal: AbortSignal | undefined, lookup: (signal: AbortSignal) => Promise<T>): Promise<T> {
+  signal?.throwIfAborted();
+  const controller = new AbortController();
+  const onAbort = () => controller.abort(signal?.reason);
+  signal?.addEventListener("abort", onAbort, { once: true });
+  const timeout = setTimeout(() => controller.abort(new DOMException("Barcode lookup timed out", "TimeoutError")), 8_000);
+  try {
+    return await lookup(controller.signal);
+  } finally {
+    clearTimeout(timeout);
+    signal?.removeEventListener("abort", onAbort);
+  }
+}
+
 export async function lookupFoodByBarcode(
   value: string,
   { signal, usdaApiKey }: { signal?: AbortSignal; usdaApiKey?: string } = {}
@@ -27,19 +41,15 @@ export async function lookupFoodByBarcode(
   signal?.throwIfAborted();
   if (local) return local;
 
-  const timedSignal = () => {
-    const timeout = AbortSignal.timeout(8_000);
-    return signal ? AbortSignal.any([signal, timeout]) : timeout;
-  };
   let openFoodFactsError: unknown;
-  const community = await lookupOpenFoodFactsBarcode(barcode, timedSignal()).catch((error: unknown) => {
+  const community = await withProviderTimeout(signal, (providerSignal) => lookupOpenFoodFactsBarcode(barcode, providerSignal)).catch((error: unknown) => {
     openFoodFactsError = error;
     return undefined;
   });
   signal?.throwIfAborted();
   const apiKey = usdaApiKey?.trim();
   if (apiKey && (!community || community.missingCoreNutrients.length)) {
-    const usda = await lookupUsdaBarcode(barcode, apiKey, timedSignal()).catch((error: unknown) => {
+    const usda = await withProviderTimeout(signal, (providerSignal) => lookupUsdaBarcode(barcode, apiKey, providerSignal)).catch((error: unknown) => {
       if (!community) throw error;
       return undefined;
     });

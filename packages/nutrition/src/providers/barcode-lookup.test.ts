@@ -89,6 +89,21 @@ describe("barcode provider fallback", () => {
     expect(String(fetchMock.mock.calls[1][0])).toContain("/api/v3/product/3017620422003?");
   });
 
+  it("can reach both online providers with cancellation on browsers without AbortSignal.any", async () => {
+    const unsupported = () => { throw new TypeError("AbortSignal static method is unavailable"); };
+    vi.spyOn(AbortSignal, "any").mockImplementation(unsupported);
+    vi.spyOn(AbortSignal, "timeout").mockImplementation(unsupported);
+    const fetchMock = vi.spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(Response.json(catalog))
+      .mockResolvedValueOnce(new Response(null, { status: 404 }))
+      .mockResolvedValueOnce(Response.json({ foods: [brandedFood] }));
+    const { lookupFoodByBarcode } = await import("../index");
+    const controller = new AbortController();
+    await expect(lookupFoodByBarcode(upc, { signal: controller.signal, usdaApiKey: "test-only" }))
+      .resolves.toMatchObject({ source: "usda_fdc" });
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+  });
+
   it("matches USDA only by exact GTIN across UPC padding and does not put the key in the URL", async () => {
     const fetchMock = vi.spyOn(globalThis, "fetch")
       .mockResolvedValueOnce(Response.json(catalog))
