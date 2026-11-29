@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Faster startup with restore points
+
+- Startup checks whether a backup restore can be undone without loading the saved data from previous restore points.
+
 ## Unreleased — Retry when local data can't be read
 
 - If the app can't read your data on startup, it now shows a **Try again** button instead of the first-run setup, so a temporary read error can no longer lead to your profile being replaced. Setup also refuses to overwrite a profile that already exists.
