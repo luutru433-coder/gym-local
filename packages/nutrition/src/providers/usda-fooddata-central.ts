@@ -45,15 +45,19 @@ export async function lookupUsdaBarcode(barcode: string, apiKey: string, signal?
 
   const unit = food.servingSizeUnit?.trim().toUpperCase();
   const massBased = unit === "GRM" || unit === "G";
-  const nutrients = new Map<string, number>();
+  const nutrients = new Map<string, number | null>();
   // The diary is gram-based. Do not assume that a mL or unspecified unit is a gram.
   if (massBased) {
     for (const entry of food.foodNutrients ?? []) {
       const nutrient = nutrientSchema.safeParse(entry);
-      if (nutrient.success) nutrients.set(`${nutrient.data.nutrientId}/${nutrient.data.unitName.toUpperCase()}`, nutrient.data.value);
+      if (!nutrient.success) continue;
+      const { nutrientId, unitName, value } = nutrient.data;
+      const key = `${nutrientId}/${unitName.trim().toUpperCase()}`;
+      const previous = nutrients.get(key);
+      nutrients.set(key, previous === undefined || previous === value ? value : null);
     }
   }
-  const amount = (id: number, unit: string) => nutrients.get(`${id}/${unit}`);
+  const amount = (id: number, unit: string) => nutrients.get(`${id}/${unit}`) ?? undefined;
   const per100g = {
     calories: amount(1008, "KCAL"),
     protein: amount(1003, "G"),

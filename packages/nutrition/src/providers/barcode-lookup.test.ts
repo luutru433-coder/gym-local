@@ -105,6 +105,21 @@ describe("barcode provider fallback", () => {
     expect(fetchMock).toHaveBeenCalledTimes(5);
   });
 
+  it("leaves conflicting duplicate USDA nutrients missing instead of picking a value", async () => {
+    const { lookupUsdaBarcode } = await import("./usda-fooddata-central");
+    vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(Response.json({ foods: [{
+      ...brandedFood, foodNutrients: [
+        ...brandedFood.foodNutrients,
+        { nutrientId: 1008, value: 500, unitName: "KCAL" },
+        { nutrientId: 1003, value: 12.8, unitName: "g" }
+      ]
+    }] }));
+    await expect(lookupUsdaBarcode(upc, "test-only")).resolves.toMatchObject({
+      per100g: { calories: undefined, protein: 12.8 },
+      missingCoreNutrients: ["calories"]
+    });
+  });
+
   it("does not treat a fluid serving or nutrition per 100mL as gram data", async () => {
     const { lookupFoodByBarcode } = await import("../index");
     vi.spyOn(globalThis, "fetch")
