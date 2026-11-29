@@ -28,7 +28,6 @@ import {
   addSet,
   applySetSuggestion,
   calculatePlateLoading,
-  createFreestyleSession,
   removeExerciseBlock,
   removeSet,
   reorderExerciseBlock,
@@ -118,11 +117,39 @@ function invalidDraft(draft?: WeightDraft) {
   return Boolean(draft && draft.status !== "valid");
 }
 
+function WorkoutNote({ label, value = "", rows, placeholder, onSave }: {
+  label: string;
+  value?: string;
+  rows: number;
+  placeholder: string;
+  onSave: (value: string) => void;
+}) {
+  const [edit, setEdit] = useState<{ initial: string; draft: string }>();
+  return (
+    <label className="workout-note">
+      <span>{label}</span>
+      <textarea rows={rows} placeholder={placeholder} value={edit?.draft ?? value}
+        onFocus={() => setEdit({ initial: value, draft: value })}
+        onChange={(event) => {
+          const draft = event.target.value;
+          setEdit((current) => ({ initial: current?.initial ?? value, draft }));
+        }}
+        onBlur={() => {
+          setEdit(undefined);
+          const next = edit?.draft.trim();
+          if (next !== undefined && next !== edit?.initial.trim() && next !== value) onSave(next);
+        }}
+      />
+    </label>
+  );
+}
+
 export function WorkoutPage() {
   const navigate = useNavigate();
   const profile = useGymStore((state) => state.profile)!;
   const activeSession = useGymStore((state) => state.activeSession);
   const sessions = useGymStore((state) => state.sessions);
+  const startFreestyleWorkout = useGymStore((state) => state.startFreestyleWorkout);
   const setActiveSession = useGymStore((state) => state.setActiveSession);
   const completeWorkout = useGymStore((state) => state.completeWorkout);
   const sessionSaveStatus = useGymStore((state) => state.sessionSaveStatus);
@@ -134,8 +161,9 @@ export function WorkoutPage() {
   const [exercisePicker, setExercisePicker] = useState<ExercisePickerState>();
   const [exerciseQuery, setExerciseQuery] = useState("");
   const [guideVariant, setGuideVariant] = useState<ExerciseVariant>();
-  const [failedSession, setFailedSession] = useState<WorkoutSession>();
+  const [failedSession, setFailedSession] = useState<{ session: WorkoutSession; base: WorkoutSession | undefined }>();
   const [actionError, setActionError] = useState<string>();
+  const reportActionError = (error: unknown) => setActionError(error instanceof Error ? error.message : String(error));
   const [barWeights, setBarWeights] = useState<Record<string, number>>({});
   const [summary, setSummary] = useState<{ session: WorkoutSession; records: SessionRecordSet[] }>();
   const [weightDrafts, setWeightDrafts] = useState(() => new Map<string, WeightDraft>());
@@ -228,15 +256,15 @@ export function WorkoutPage() {
     setRestAlertMutedState(muted);
   };
 
-  const persist = async (session: WorkoutSession) => {
+  const persist = async (session: WorkoutSession, base = activeSession) => {
     setFailedSession(undefined);
     setActionError(undefined);
     try {
-      await setActiveSession(session);
+      await setActiveSession(session, base);
     } catch (error) {
       if (useGymStore.getState().sessionSaveStatus === "error") {
-        setFailedSession(session);
-        setActionError(error instanceof Error ? error.message : String(error));
+        setFailedSession({ session, base });
+        reportActionError(error);
       }
     }
   };
@@ -246,8 +274,7 @@ export function WorkoutPage() {
   };
 
   const retrySave = () => {
-    const retry = failedSession ?? activeSession;
-    if (retry) void persist(retry);
+    if (failedSession) void persist(failedSession.session, failedSession.base);
   };
 
   const patchSet = (exerciseId: string, setId: string, values: Partial<Pick<SetLog, "weightKg" | "reps" | "rir" | "rpe" | "durationSeconds" | "distanceMeters" | "type">>) => {
@@ -320,7 +347,7 @@ export function WorkoutPage() {
     try {
       save(reorderExerciseBlock(activeSession, exerciseId, toIndex));
     } catch (error) {
-      setActionError(error instanceof Error ? error.message : String(error));
+      reportActionError(error);
     }
   };
 
@@ -337,7 +364,7 @@ export function WorkoutPage() {
       save(updated);
       setExpandedId(updated.activeExerciseId);
     } catch (error) {
-      setActionError(error instanceof Error ? error.message : String(error));
+      reportActionError(error);
     }
   };
 
@@ -346,7 +373,7 @@ export function WorkoutPage() {
     try {
       save(grouped ? unlinkSuperset(activeSession, exerciseId) : linkSupersetWithNext(activeSession, exerciseId));
     } catch (error) {
-      setActionError(error instanceof Error ? error.message : String(error));
+      reportActionError(error);
     }
   };
 
@@ -355,7 +382,7 @@ export function WorkoutPage() {
     try {
       save(removeSet(activeSession, exerciseId, setId));
     } catch (error) {
-      setActionError(error instanceof Error ? error.message : String(error));
+      reportActionError(error);
     }
   };
 
@@ -390,15 +417,21 @@ export function WorkoutPage() {
       setExpandedId(updated.activeExerciseId);
       closeExercisePicker();
     } catch (error) {
-      setActionError(error instanceof Error ? error.message : String(error));
+      reportActionError(error);
     }
   };
 
-  const startFreestyle = () => {
-    const session = createFreestyleSession({ locationId: profile.activeLocationId });
-    setExercisePicker({ mode: "add" });
-    setExerciseQuery("");
-    void persist(session);
+  const startFreestyle = async () => {
+    setActionError(undefined);
+    try {
+      const { resumed } = await startFreestyleWorkout();
+      if (!resumed) {
+        setExercisePicker({ mode: "add" });
+        setExerciseQuery("");
+      }
+    } catch (error) {
+      reportActionError(error);
+    }
   };
 
   const finish = async () => {
@@ -408,10 +441,12 @@ export function WorkoutPage() {
       ? (locale === "vi" ? `Còn ${incomplete} set chưa hoàn tất. Kết thúc và lưu buổi tập?` : `${incomplete} sets are incomplete. Finish and save anyway?`)
       : (locale === "vi" ? "Hoàn tất và lưu buổi tập?" : "Finish and save this workout?");
     if (!window.confirm(message)) return;
-    const records = liveRecords;
-    const finished = await completeWorkout();
-    if (finished) setSummary({ session: finished, records });
-    else navigate("/progress");
+    try {
+      const finished = await completeWorkout();
+      if (finished) setSummary({ session: finished, records: sessionRecordSets(useGymStore.getState().sessions, finished) });
+    } catch (error) {
+      reportActionError(error);
+    }
   };
 
   if (!activeSession) {
@@ -427,10 +462,11 @@ export function WorkoutPage() {
           action={(
             <div className="workout-empty__actions">
               <Button onClick={() => navigate("/routines")}>{locale === "vi" ? "Chọn lịch tập" : "Choose routine"}</Button>
-              <Button variant="secondary" onClick={startFreestyle}><Plus size={17} />{locale === "vi" ? "Tập tự do" : "Freestyle"}</Button>
+              <Button variant="secondary" onClick={() => void startFreestyle()}><Plus size={17} />{locale === "vi" ? "Tập tự do" : "Freestyle"}</Button>
             </div>
           )}
         />
+        {actionError ? <p role="alert">{actionError}</p> : null}
       </div>
     );
   }
@@ -544,6 +580,7 @@ export function WorkoutPage() {
   const pickerExercise = exercisePicker?.mode === "replace"
     ? activeSession.exercises.find((exercise) => exercise.id === exercisePicker.exerciseId)
     : undefined;
+  const saveFailed = sessionSaveStatus === "error";
   const saveStatusLabel = sessionSaveStatus === "saving"
     ? (locale === "vi" ? "Đang lưu…" : "Saving…")
     : sessionSaveStatus === "saved"
@@ -558,7 +595,7 @@ export function WorkoutPage() {
         <button className="icon-button icon-button--dark" type="button" onClick={() => navigate("/")} aria-label={locale === "vi" ? "Quay lại trang chủ" : "Back to home"}><ArrowLeft size={21} /></button>
         <div className="workout-header__title"><span className={sessionSaveStatus === "error" ? "live-dot live-dot--error" : "live-dot"} /> <div><small role="status" aria-live="polite">{saveStatusLabel}</small><strong>{activeSession.routineNameSnapshot ? localize(activeSession.routineNameSnapshot, locale) : (locale === "vi" ? "Buổi tập tự do" : "Freestyle workout")}</strong></div></div>
         <div className="workout-header__timer" role="timer" aria-label={`${locale === "vi" ? "Thời gian buổi tập" : "Workout duration"}: ${durationLabel(activeSession.startedAt, now)}`}><Clock3 size={17} aria-hidden="true" /><span>{durationLabel(activeSession.startedAt, now)}</span></div>
-        <Button variant="secondary" size="sm" disabled={focusedDraft?.status === "invalid"} onClick={() => void finish()}>{locale === "vi" ? "Kết thúc" : "Finish"}<Check size={16} /></Button>
+        <Button variant="secondary" size="sm" disabled={sessionSaveStatus === "saving" || focusedDraft?.status === "invalid"} onClick={() => void finish()}>{locale === "vi" ? "Kết thúc" : "Finish"}<Check size={16} /></Button>
       </header>
 
       <div className="workout-progress">
@@ -566,17 +603,20 @@ export function WorkoutPage() {
         <ProgressBar value={progress.percent} label={locale === "vi" ? "Tiến độ buổi tập" : "Workout progress"} valueText={`${progress.completed}/${progress.total} ${locale === "vi" ? "set hoàn tất" : "sets complete"}`} />
       </div>
 
-      {sessionSaveStatus === "error" ? (
+      {saveFailed || actionError ? (
         <div className="workout-save-error" role="alert">
           <AlertTriangle size={18} aria-hidden="true" />
-          <span>{locale === "vi" ? "Thay đổi gần nhất chưa được lưu." : "Your latest change was not saved."}{actionError || storeError ? ` ${actionError ?? storeError}` : ""}</span>
-          <button type="button" onClick={retrySave}>{locale === "vi" ? "Thử lại" : "Retry"}</button>
-        </div>
-      ) : actionError ? (
-        <div className="workout-save-error" role="alert">
-          <AlertTriangle size={18} aria-hidden="true" />
-          <span>{actionError}</span>
-          <button type="button" aria-label={locale === "vi" ? "Đóng thông báo lỗi" : "Dismiss error"} onClick={() => setActionError(undefined)}><X size={17} /></button>
+          {saveFailed ? (
+            <>
+              <span>{locale === "vi" ? "Thay đổi gần nhất chưa được lưu." : "Your latest change was not saved."}{actionError || storeError ? ` ${actionError ?? storeError}` : ""}</span>
+              <button type="button" onClick={retrySave}>{locale === "vi" ? "Thử lại" : "Retry"}</button>
+            </>
+          ) : (
+            <>
+              <span>{actionError}</span>
+              <button type="button" aria-label={locale === "vi" ? "Đóng thông báo lỗi" : "Dismiss error"} onClick={() => setActionError(undefined)}><X size={17} /></button>
+            </>
+          )}
         </div>
       ) : null}
 
@@ -634,6 +674,7 @@ export function WorkoutPage() {
         {activeSession.exercises.map((exercise, exerciseIndex) => {
            const expanded = expandedId === exercise.id;
            const variant = getVariant(exercise.variantId);
+           const variantName = localize(exercise.variantNameSnapshot, locale);
            const previous = latestVariantHistory(sessions.filter((session) => session.id !== activeSession.id), exercise.variantId);
            const doneCount = exercise.sets.filter((set) => set.completedAt).length;
            const superset = supersetMembers(activeSession, exercise.id);
@@ -673,7 +714,7 @@ export function WorkoutPage() {
               <div className="workout-exercise__heading">
                 <button type="button" className="workout-exercise__header" aria-expanded={expanded} aria-controls={`${exercise.id}-details`} onClick={() => setExpandedId(expanded ? undefined : exercise.id)}>
                   <span className="workout-exercise__index">{String(exerciseIndex + 1).padStart(2, "0")}</span>
-                  <div><span className="eyebrow">{localize(exercise.movementNameSnapshot, locale)}{superset.length ? <b className="superset-badge">Superset {exercise.supersetGroup}</b> : null}</span><h2>{localize(exercise.variantNameSnapshot, locale)}</h2><p>{doneCount}/{exercise.sets.length} sets · {exercise.restSeconds}s {locale === "vi" ? "nghỉ" : "rest"}</p></div>
+                  <div><span className="eyebrow">{localize(exercise.movementNameSnapshot, locale)}{superset.length ? <b className="superset-badge">Superset {exercise.supersetGroup}</b> : null}</span><h2>{variantName}</h2><p>{doneCount}/{exercise.sets.length} sets · {exercise.restSeconds}s {locale === "vi" ? "nghỉ" : "rest"}</p></div>
                   <span className="workout-exercise__chevron"><ChevronDown size={20} /></span>
                 </button>
                 {activeSession.exercises.length > 1 ? <ExerciseDragHandle locale={locale} onMove={(target) => moveExercise(exercise.id, target)} /> : null}
@@ -687,7 +728,7 @@ export function WorkoutPage() {
                     <span className="load-mode">{loadModeLabels[exercise.loadEntryModeSnapshot][locale]}</span>
                   </div>
 
-                  <div className="exercise-edit-tools" role="group" aria-label={locale === "vi" ? `Sắp xếp ${localize(exercise.variantNameSnapshot, locale)}` : `Arrange ${localize(exercise.variantNameSnapshot, locale)}`}>
+                  <div className="exercise-edit-tools" role="group" aria-label={`${locale === "vi" ? "Sắp xếp" : "Arrange"} ${variantName}`}>
                     <button type="button" disabled={exerciseIndex === 0} onClick={() => moveExercise(exercise.id, exerciseIndex - 1)} aria-label={locale === "vi" ? "Đưa bài lên trước" : "Move exercise earlier"}><ArrowUp size={17} />{locale === "vi" ? "Lên" : "Up"}</button>
                     <button type="button" disabled={exerciseIndex === activeSession.exercises.length - 1} onClick={() => moveExercise(exercise.id, exerciseIndex + 1)} aria-label={locale === "vi" ? "Đưa bài xuống sau" : "Move exercise later"}><ArrowDown size={17} />{locale === "vi" ? "Xuống" : "Down"}</button>
                     <button type="button" aria-pressed={superset.length > 0} disabled={!superset.length && exerciseIndex === activeSession.exercises.length - 1} onClick={() => toggleSuperset(exercise.id, superset.length > 0)} title={!superset.length && exerciseIndex === activeSession.exercises.length - 1 ? (locale === "vi" ? "Cần có bài phía sau để ghép" : "Needs an exercise after this one") : undefined}><Link2 size={17} />{superset.length ? (locale === "vi" ? "Tách superset" : "Ungroup") : (locale === "vi" ? "Ghép bài sau" : "Superset next")}</button>
@@ -709,7 +750,7 @@ export function WorkoutPage() {
                     <div>
                       <header><strong>{locale === "vi" ? "Gợi ý đúng biến thể" : "Exact-variation advice"}</strong><em>{locale === "vi" ? "Bạn quyết định" : "You decide"}</em></header>
                       <p>{progression.explanation[locale]}</p>
-                      <small>{localize(exercise.variantNameSnapshot, locale)} · {progression.successStreak}/{progression.requiredSuccessSessions} {locale === "vi" ? "buổi đạt mục tiêu" : "successful sessions"}</small>
+                      <small>{variantName} · {progression.successStreak}/{progression.requiredSuccessSessions} {locale === "vi" ? "buổi đạt mục tiêu" : "successful sessions"}</small>
                     </div>
                   </aside>
 
@@ -738,7 +779,7 @@ export function WorkoutPage() {
                       : "Greyed numbers are worked out from your history on this exact variation and the sets you just finished. Tap ✓ to log them as-is, or type new values."}</p>
                   ) : null}
 
-                  <div className="set-table" role="group" aria-label={`${locale === "vi" ? "Các set của" : "Sets for"} ${localize(exercise.variantNameSnapshot, locale)}`}>
+                  <div className="set-table" role="group" aria-label={`${locale === "vi" ? "Các set của" : "Sets for"} ${variantName}`}>
                     <div className="set-table__head" aria-hidden="true"><span>{locale === "vi" ? "LOẠI SET" : "SET TYPE"}</span><span>{locale === "vi" ? "TRƯỚC / MỤC TIÊU" : "PREV / TARGET"}</span><span>{weightHeading}</span><span>{distanceMode ? "M" : timedMode ? (locale === "vi" ? "GIÂY" : "SEC") : "REPS"}</span><span>{distanceMode ? (locale === "vi" ? "GIÂY" : "SEC") : "RIR"}</span><span /></div>
                     {exercise.sets.map((set, setIndex) => {
                       const setNumber = setIndex + 1;
@@ -845,20 +886,18 @@ export function WorkoutPage() {
                     })}
                   </div>
                   <button type="button" className="add-set-button" onClick={() => save(addSet(activeSession, exercise.id))}><Plus size={17} />{locale === "vi" ? "Thêm set" : "Add set"}</button>
-                  <label className="workout-note">
-                    <span>{locale === "vi" ? "Ghi chú bài tập" : "Exercise note"}</span>
-                    <textarea rows={2} defaultValue={exercise.note ?? ""} placeholder={locale === "vi" ? "Ví dụ: chỉnh ghế nấc 4…" : "Example: seat at notch 4…"} onBlur={(event) => patchExerciseNote(exercise.id, event.target.value.trim())} />
-                  </label>
+                  <WorkoutNote label={locale === "vi" ? "Ghi chú bài tập" : "Exercise note"}
+                    rows={2} value={exercise.note} placeholder={locale === "vi" ? "Ví dụ: chỉnh ghế nấc 4…" : "Example: seat at notch 4…"}
+                    onSave={(note) => patchExerciseNote(exercise.id, note)} />
                 </div>
               ) : null}
             </Card>
           );
         })}
         <Card className="session-note-card">
-          <label className="workout-note">
-            <span>{locale === "vi" ? "Ghi chú buổi tập" : "Session notes"}</span>
-            <textarea key={activeSession.id} rows={3} defaultValue={activeSession.notes ?? ""} placeholder={locale === "vi" ? "Cảm nhận, năng lượng hoặc điều cần nhớ…" : "Energy, how you felt, or anything to remember…"} onBlur={(event) => patchSessionNotes(event.target.value.trim())} />
-          </label>
+          <WorkoutNote key={activeSession.id} label={locale === "vi" ? "Ghi chú buổi tập" : "Session notes"}
+            rows={3} value={activeSession.notes} placeholder={locale === "vi" ? "Cảm nhận, năng lượng hoặc điều cần nhớ…" : "Energy, how you felt, or anything to remember…"}
+            onSave={patchSessionNotes} />
         </Card>
       </main>
 

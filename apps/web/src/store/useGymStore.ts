@@ -41,6 +41,7 @@ import {
   getNutritionPackRecord,
   getProfile,
   getSettings,
+  hasRecoveryPoint,
   initializeDatabase,
   listBodyMetrics,
   listCustomExercises,
@@ -50,11 +51,13 @@ import {
   listMealPlans,
   listPantryItems,
   listPrograms,
-  listRecoveryPoints,
   listRecipes,
   listRoutines,
   listSessions,
   listWaterEntries,
+  markBackupCreated,
+  mergeWorkoutSession,
+  observeWorkoutSession,
   replaceAllData,
   saveBodyMetric,
   saveFood,
@@ -72,7 +75,6 @@ import {
   saveRoutine,
   saveSession,
   saveStartedSession,
-  saveSettings,
   saveWaterEntry,
   selectProgram,
   deleteFoodPreference,
@@ -91,6 +93,7 @@ interface GymState {
   ready: boolean;
   busy: boolean;
   error?: string;
+  loadError?: string;
   notice?: string;
   profile?: Profile;
   routines: Routine[];
@@ -132,8 +135,9 @@ interface GymState {
   removeProgram: (programId: string) => Promise<void>;
   selectUserProgram: (programId?: string) => Promise<void>;
   startWorkout: (routine: Routine, programId?: string, createSession?: (routine: Routine, locationId?: string) => WorkoutSession) => Promise<void>;
-  startFreestyleWorkout: () => Promise<void>;
-  setActiveSession: (session: WorkoutSession) => Promise<void>;
+  startFreestyleWorkout: () => Promise<{ resumed: boolean }>;
+  setActiveSession: (session: WorkoutSession, base?: WorkoutSession) => Promise<void>;
+  watchActiveWorkout: (id: string) => () => void;
   completeWorkout: () => Promise<WorkoutSession | undefined>;
   addFood: (food: FoodItem) => Promise<void>;
   addMeal: (entry: MealEntry) => Promise<void>;
@@ -189,7 +193,7 @@ export function nutritionPackRecordAfterFailedInstall(
 }
 
 async function loadSnapshot() {
-  const [profile, routines, programs, sessions, activeSession, foods, meals, recipes, waterEntries, foodPreferences, pantryItems, mealPlans, bodyMetrics, customExercises, settings, recoveryPoints] = await Promise.all([
+  const [profile, routines, programs, sessions, activeSession, foods, meals, recipes, waterEntries, foodPreferences, pantryItems, mealPlans, bodyMetrics, customExercises, settings, recoveryAvailable] = await Promise.all([
     getProfile(),
     listRoutines(),
     listPrograms(),
@@ -205,13 +209,51 @@ async function loadSnapshot() {
     listBodyMetrics(),
     listCustomExercises(),
     getSettings(),
-    listRecoveryPoints()
+    hasRecoveryPoint()
   ]);
   setCustomExercises(customExercises.movements, customExercises.variants);
-  return { profile, routines, programs, sessions, activeSession, foods, meals, recipes, waterEntries, foodPreferences, pantryItems, mealPlans, bodyMetrics, customMovements: customExercises.movements, customVariants: customExercises.variants, settings, recoveryAvailable: recoveryPoints.length > 0 };
+  return { profile, routines, programs, sessions, activeSession, foods, meals, recipes, waterEntries, foodPreferences, pantryItems, mealPlans, bodyMetrics, customMovements: customExercises.movements, customVariants: customExercises.variants, settings, recoveryAvailable };
 }
 
 let lastPersistedActiveSession: WorkoutSession | undefined;
+
+function upsertSession(sessions: WorkoutSession[], session: WorkoutSession) {
+  return sessions.some((item) => item.id === session.id)
+    ? sessions.map((item) => item.id === session.id ? session : item)
+    : [session, ...sessions];
+}
+
+function sharedWorkoutState(state: GymState, id: string, session?: WorkoutSession) {
+  const activeSession = session?.finishedAt ? undefined : session;
+  return {
+    activeSession,
+    sessions: session ? upsertSession(state.sessions, session) : state.sessions.filter((item) => item.id !== id),
+    settings: { ...state.settings, activeSessionId: activeSession?.id },
+    notice: session?.finishedAt
+      ? (state.profile?.locale === "en" ? "Workout finished in another tab." : "Buổi tập đã kết thúc ở tab khác.")
+      : state.notice
+  };
+}
+
+async function startOrResume(candidate: WorkoutSession) {
+  const session = await saveStartedSession(candidate);
+  const resumed = session.id !== candidate.id;
+  lastPersistedActiveSession = session;
+  useGymStore.setState((state) => ({
+    activeSession: session,
+    sessions: [session, ...state.sessions.filter((item) => item.id !== session.id)],
+    settings: {
+      ...state.settings,
+      activeSessionId: session.id,
+      ...(!resumed && session.programId ? { activeProgramId: session.programId } : {})
+    },
+    sessionSaveStatus: "saved",
+    notice: resumed
+      ? (state.profile?.locale === "en" ? "Resumed your unfinished workout." : "Đã tiếp tục buổi tập chưa hoàn tất.")
+      : state.notice
+  }));
+  return { resumed };
+}
 
 export const useGymStore = create<GymState>((set, get) => ({
   ready: false,
@@ -239,14 +281,15 @@ export const useGymStore = create<GymState>((set, get) => ({
   sessionSaveRevision: 0,
 
   async hydrate() {
-    set({ busy: true, error: undefined });
+    set({ busy: true, error: undefined, loadError: undefined });
     try {
       await initializeDatabase();
       const snapshot = await loadSnapshot();
       lastPersistedActiveSession = snapshot.activeSession;
       set({ ...snapshot, ready: true, busy: false, sessionSaveStatus: "idle" });
     } catch (error) {
-      set({ ready: true, busy: false, error: messageFrom(error) });
+      // A failed read says nothing about whether a profile exists, so it must never lead to onboarding.
+      set({ busy: false, loadError: messageFrom(error) });
     }
   },
 
@@ -524,44 +567,57 @@ export const useGymStore = create<GymState>((set, get) => ({
       ...createSession(routine, locationId),
       programId
     };
-    await saveStartedSession(session);
-    lastPersistedActiveSession = session;
-    set((state) => ({
-      activeSession: session,
-      sessions: [session, ...state.sessions],
-      settings: { ...state.settings, activeSessionId: session.id, activeProgramId: programId ?? state.settings.activeProgramId },
-      sessionSaveStatus: "saved"
-    }));
+    await startOrResume(session);
   },
 
   async startFreestyleWorkout() {
     const active = get().activeSession;
     if (active) throw new Error(get().profile?.locale === "en" ? "You already have an unfinished workout" : "Bạn đang có một buổi tập chưa hoàn tất");
     const session = createFreestyleSession({ locationId: get().profile?.activeLocationId });
-    await saveStartedSession(session);
-    lastPersistedActiveSession = session;
-    set((state) => ({
-      activeSession: session,
-      sessions: [session, ...state.sessions],
-      settings: { ...state.settings, activeSessionId: session.id },
-      sessionSaveStatus: "saved"
-    }));
+    return startOrResume(session);
   },
 
-  async setActiveSession(session) {
+  watchActiveWorkout(id) {
+    const revision = get().sessionSaveRevision;
+    return observeWorkoutSession(id, (session) => {
+      const state = get();
+      if (state.activeSession?.id !== id || state.sessionSaveStatus === "saving" || state.sessionSaveRevision !== revision) return;
+      lastPersistedActiveSession = session?.finishedAt ? undefined : session;
+      set(sharedWorkoutState(state, id, session));
+      if (session?.finishedAt) {
+        void listPrograms().then((programs) => set({ programs }), () => undefined);
+      }
+    }, (error) => set({ error: messageFrom(error) }));
+  },
+
+  async setActiveSession(session, base = get().activeSession) {
+    const current = get().activeSession;
+    if (current?.id !== session.id) {
+      if (base?.id === session.id && get().sessions.some((item) => item.id === session.id && item.finishedAt)) {
+        const saved = await saveSession(session, base);
+        set((state) => ({ sessions: upsertSession(state.sessions, saved) }));
+      }
+      return;
+    }
     const revision = get().sessionSaveRevision + 1;
+    const startingSnapshot = base ?? current;
+    const optimistic = mergeWorkoutSession(startingSnapshot, session, current);
     set((state) => ({
-      activeSession: session.finishedAt ? undefined : session,
-      sessions: state.sessions.some((item) => item.id === session.id)
-        ? state.sessions.map((item) => item.id === session.id ? session : item)
-        : [session, ...state.sessions],
+      activeSession: optimistic,
+      sessions: upsertSession(state.sessions, optimistic),
       sessionSaveStatus: "saving",
       sessionSaveRevision: revision
     }));
     try {
-      await saveSession(session);
-      lastPersistedActiveSession = session.finishedAt ? undefined : session;
-      if (get().sessionSaveRevision === revision) set({ sessionSaveStatus: "saved" });
+      const saved = await saveSession(session, startingSnapshot);
+      lastPersistedActiveSession = saved.finishedAt ? undefined : saved;
+      if (get().sessionSaveRevision === revision) {
+        set((state) => ({
+          ...sharedWorkoutState(state, session.id, saved),
+          sessionSaveStatus: "saved"
+        }));
+        if (saved.finishedAt) void listPrograms().then((programs) => set({ programs }), () => undefined);
+      }
     } catch (error) {
       if (get().sessionSaveRevision === revision) {
         set((state) => ({
@@ -578,15 +634,22 @@ export const useGymStore = create<GymState>((set, get) => ({
   },
 
   async completeWorkout() {
-    const active = get().activeSession;
-    if (!active) return undefined;
-    const finished = finishSession(active);
-    const programs = await saveCompletedSessionAndAdvanceProgram(finished);
+    const { activeSession: active, sessionSaveStatus } = get();
+    if (!active || sessionSaveStatus === "saving") return undefined;
+    set((state) => ({ sessionSaveStatus: "saving", sessionSaveRevision: state.sessionSaveRevision + 1 }));
+    let completed: Awaited<ReturnType<typeof saveCompletedSessionAndAdvanceProgram>>;
+    try {
+      completed = await saveCompletedSessionAndAdvanceProgram(finishSession(active), undefined, active);
+    } catch (error) {
+      set({ sessionSaveStatus });
+      throw error;
+    }
+    const { session: finished, programs } = completed;
     lastPersistedActiveSession = undefined;
     set((state) => ({
       activeSession: undefined,
       programs,
-      sessions: state.sessions.map((session) => session.id === finished.id ? finished : session),
+      sessions: upsertSession(state.sessions, finished),
       settings: { ...state.settings, activeSessionId: undefined },
       sessionSaveStatus: "saved",
       notice: state.profile?.locale === "en" ? "Workout saved. Nice work!" : "Buổi tập đã được lưu. Tuyệt vời!"
@@ -814,8 +877,8 @@ export const useGymStore = create<GymState>((set, get) => ({
   },
 
   async markBackup() {
-    const settings = { ...get().settings, lastBackupAt: new Date().toISOString() };
-    await saveSettings(settings);
-    set({ settings });
+    const lastBackupAt = new Date().toISOString();
+    await markBackupCreated(lastBackupAt);
+    set((state) => ({ settings: { ...state.settings, lastBackupAt } }));
   }
 }));

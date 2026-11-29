@@ -1,4 +1,4 @@
-import Dexie, { type EntityTable } from "dexie";
+import Dexie, { liveQuery, type EntityTable } from "dexie";
 import {
   APP_VERSIONS,
   FOOD_GROUP_IDS,
@@ -21,8 +21,10 @@ import {
   type WaterEntry,
   type WorkoutSession
 } from "@gym/contracts";
+import { mergeWorkoutSession } from "./workout-merge";
 
 export * from "./nutrition-pack-client";
+export { mergeWorkoutSession } from "./workout-merge";
 
 export function assertFiniteRecord(value: unknown, path = "record"): void {
   if (typeof value === "number") {
@@ -287,7 +289,7 @@ export const gymDb = new GymDatabase();
 let sessionWriteQueue: Promise<void> = Promise.resolve();
 
 /** Runs session writes one at a time, in call order, even after a failed write. */
-export function queueSessionWrite(commit: () => PromiseLike<unknown>): Promise<unknown> {
+export function queueSessionWrite<T>(commit: () => PromiseLike<T>): Promise<T> {
   const operation = sessionWriteQueue.then(commit, commit);
   sessionWriteQueue = operation.then(() => undefined, () => undefined);
   return operation;
@@ -303,6 +305,8 @@ export const defaultSettings: AppSettings = {
 };
 
 export async function initializeDatabase(db: GymDatabase = gymDb): Promise<void> {
+  // Dexie keeps a failed open and rejects every later query until the database is opened explicitly.
+  if (!db.isOpen()) await db.open();
   const settings = await db.settings.get("app");
   if (!settings) {
     await db.settings.put(defaultSettings);
@@ -399,17 +403,20 @@ export async function deleteProgram(id: string, db: GymDatabase = gymDb): Promis
 }
 
 export async function selectProgram(id: string | undefined, db: GymDatabase = gymDb): Promise<AppSettings> {
-  const settings = (await db.settings.get("app")) ?? defaultSettings;
-  if (id && !(await db.programs.get(id))) throw new Error("Program not found");
-  const updated = { ...settings, activeProgramId: id };
-  await db.settings.put(updated);
-  return updated;
+  return db.transaction("rw", db.settings, db.programs, async () => {
+    const settings = (await db.settings.get("app")) ?? defaultSettings;
+    if (id && !(await db.programs.get(id))) throw new Error("Program not found");
+    const updated = { ...settings, activeProgramId: id };
+    await db.settings.put(updated);
+    return updated;
+  });
 }
 
 export async function saveInitialSetup(profile: Profile, routines: Routine[], db: GymDatabase = gymDb): Promise<void> {
   assertFiniteRecord(profile, "profile");
   assertFiniteRecord(routines, "routines");
   await db.transaction("rw", db.profiles, db.routines, async () => {
+    if ((await db.profiles.toArray()).some((existing) => existing.onboardingComplete)) throw new Error("A profile already exists on this device");
     await db.profiles.put({ ...profile, updatedAt: new Date().toISOString() });
     if (routines.length) {
       await db.routines.bulkPut(routines.map((routine) => ({
@@ -432,23 +439,42 @@ export async function listSessions(db: GymDatabase = gymDb): Promise<WorkoutSess
   return db.sessions.orderBy("startedAt").reverse().toArray();
 }
 
-export async function saveSession(session: WorkoutSession, db: GymDatabase = gymDb): Promise<void> {
+export async function saveSession(session: WorkoutSession, base: WorkoutSession, db: GymDatabase = gymDb): Promise<WorkoutSession> {
+  if (base.id !== session.id) throw new Error("Workout edit does not match its starting snapshot");
   assertFiniteRecord(session, "session");
   const commit = () => db.transaction("rw", db.sessions, db.settings, async () => {
-    await db.sessions.put(session);
     const settings = (await db.settings.get("app")) ?? defaultSettings;
-    await db.settings.put({ ...settings, activeSessionId: session.finishedAt ? undefined : session.id });
+    const previous = await db.sessions.get(session.id);
+    if (!previous) throw new Error("Workout is no longer active");
+    if (!session.finishedAt && !previous.finishedAt) {
+      const active = await readUnfinishedSession(db, settings.activeSessionId);
+      if (active && active.id !== session.id) throw new Error("Workout is no longer active");
+    }
+    const saved = mergeWorkoutSession(base, session, previous);
+    if (previous.finishedAt) {
+      saved.finishedAt = previous.finishedAt;
+      saved.restTimerEndsAt = undefined;
+    }
+    await db.sessions.put(saved);
+    const activeSessionId = saved.finishedAt
+      ? (settings.activeSessionId === session.id ? undefined : settings.activeSessionId)
+      : session.id;
+    if (settings.activeSessionId !== activeSessionId) await db.settings.put({ ...settings, activeSessionId });
+    return saved;
   });
-  await queueSessionWrite(commit);
+  return queueSessionWrite(commit);
 }
 
 export async function saveStartedSession(
   session: WorkoutSession,
   db: GymDatabase = gymDb
-): Promise<void> {
+): Promise<WorkoutSession> {
   assertFiniteRecord(session, "session");
   if (session.finishedAt) throw new Error("Started session cannot already be finished");
   const commit = () => db.transaction("rw", db.sessions, db.settings, db.programs, async () => {
+    const settings = (await db.settings.get("app")) ?? defaultSettings;
+    const active = await readUnfinishedSession(db, settings.activeSessionId);
+    if (active) return active;
     if (session.programId) {
       const program = await db.programs.get(session.programId);
       if (!program) throw new Error("Program not found");
@@ -459,14 +485,14 @@ export async function saveStartedSession(
       }
     }
     await db.sessions.put(session);
-    const settings = (await db.settings.get("app")) ?? defaultSettings;
     await db.settings.put({
       ...settings,
       activeSessionId: session.id,
       activeProgramId: session.programId ?? settings.activeProgramId
     });
+    return session;
   });
-  await queueSessionWrite(commit);
+  return queueSessionWrite(commit);
 }
 
 /**
@@ -476,41 +502,77 @@ export async function saveStartedSession(
  */
 export async function saveCompletedSessionAndAdvanceProgram(
   session: WorkoutSession,
-  db: GymDatabase = gymDb
-): Promise<Program[]> {
+  db: GymDatabase = gymDb,
+  base?: WorkoutSession
+): Promise<{ session: WorkoutSession; programs: Program[] }> {
   assertFiniteRecord(session, "session");
   if (!session.finishedAt) throw new Error("Completed session requires finishedAt");
 
-  let programs: Program[] = [];
   const commit = () => db.transaction("rw", db.sessions, db.settings, db.programs, async () => {
-    await db.sessions.put(session);
-    const settings = (await db.settings.get("app")) ?? defaultSettings;
-    await db.settings.put({ ...settings, activeSessionId: undefined });
-
     const existing = await db.programs.toArray();
+    const sortPrograms = (left: Program, right: Program) => right.updatedAt.localeCompare(left.updatedAt) || left.id.localeCompare(right.id);
+    const previous = await db.sessions.get(session.id);
+    if (!previous && base) throw new Error("Workout is no longer active");
+    const saved = previous ? mergeWorkoutSession(base, session, previous) : { ...session };
+    saved.finishedAt = previous?.finishedAt ?? session.finishedAt;
+    saved.restTimerEndsAt = undefined;
+    if (previous?.finishedAt) {
+      if (base) await db.sessions.put(saved);
+      return { session: base ? saved : previous, programs: existing.sort(sortPrograms) };
+    }
+    await db.sessions.put(saved);
+    const settings = (await db.settings.get("app")) ?? defaultSettings;
+    if (settings.activeSessionId === session.id) await db.settings.put({ ...settings, activeSessionId: undefined });
     const timestamp = new Date().toISOString();
-    const selected = session.programId ? existing.find((program) => program.id === session.programId) : undefined;
+    const selected = saved.programId ? existing.find((program) => program.id === saved.programId) : undefined;
     const activeIndex = selected?.days.length
       ? Math.min(Math.max(0, selected.activeDayIndex), selected.days.length - 1)
       : 0;
     const currentDay = selected ? [...selected.days].sort((left, right) => left.order - right.order)[activeIndex] : undefined;
-    const advanced = selected && session.routineId && currentDay?.routineId === session.routineId ? {
+    const advanced = selected && saved.routineId && currentDay?.routineId === saved.routineId ? {
       ...selected,
       activeDayIndex: (activeIndex + 1) % selected.days.length,
       updatedAt: timestamp
     } : undefined;
     if (advanced) await db.programs.put(advanced);
-    programs = existing
+    const programs = existing
       .map((program) => program.id === advanced?.id ? advanced : program)
-      .sort((left, right) => right.updatedAt.localeCompare(left.updatedAt) || left.id.localeCompare(right.id));
+      .sort(sortPrograms);
+    return { session: saved, programs };
   });
-  await queueSessionWrite(commit);
-  return programs;
+  return queueSessionWrite(commit);
+}
+
+async function readUnfinishedSession(db: GymDatabase, id: string | undefined): Promise<WorkoutSession | undefined> {
+  const session = id ? await db.sessions.get(id) : undefined;
+  return session?.finishedAt ? undefined : session;
 }
 
 export async function getActiveSession(db: GymDatabase = gymDb): Promise<WorkoutSession | undefined> {
-  const settings = await db.settings.get("app");
-  return settings?.activeSessionId ? db.sessions.get(settings.activeSessionId) : undefined;
+  return db.transaction("r", db.settings, db.sessions, async () =>
+    readUnfinishedSession(db, (await db.settings.get("app"))?.activeSessionId)
+  );
+}
+
+export function observeActiveSession(onChange: (session: WorkoutSession | undefined) => void, onError: () => void): () => void {
+  const subscription = liveQuery(() => getActiveSession()).subscribe({ next: onChange, error: onError });
+  return () => subscription.unsubscribe();
+}
+
+export function observeWorkoutSession(
+  id: string, onChange: (session: WorkoutSession | undefined) => void, onError: (error: unknown) => void
+): () => void {
+  const subscription = liveQuery(() => gymDb.sessions.get(id)).subscribe({ next: onChange, error: onError });
+  return () => subscription.unsubscribe();
+}
+
+export function runWhenWorkoutIdle(action: () => void, db: GymDatabase = gymDb): Promise<WorkoutSession | undefined> {
+  // Use the same read-write scope as workout starts so a start cannot commit between the check and the action.
+  return db.transaction("rw", db.settings, db.sessions, async () => {
+    const active = await readUnfinishedSession(db, (await db.settings.get("app"))?.activeSessionId);
+    if (!active) action();
+    return active;
+  });
 }
 
 export async function listFoods(db: GymDatabase = gymDb): Promise<FoodItem[]> {
@@ -800,9 +862,11 @@ export async function getSettings(db: GymDatabase = gymDb): Promise<AppSettings>
   return (await db.settings.get("app")) ?? defaultSettings;
 }
 
-export async function saveSettings(settings: AppSettings, db: GymDatabase = gymDb): Promise<void> {
-  assertFiniteRecord(settings, "settings");
-  await db.settings.put(settings);
+export async function markBackupCreated(lastBackupAt: string, db: GymDatabase = gymDb): Promise<void> {
+  await db.transaction("rw", db.settings, async () => {
+    const settings = await getSettings(db);
+    await db.settings.put({ ...settings, lastBackupAt });
+  });
 }
 
 export async function getNutritionPackRecord(db: GymDatabase = gymDb): Promise<NutritionPackRecord> {
@@ -924,6 +988,10 @@ export async function replaceAllData(data: PersonalDataSnapshot, db: GymDatabase
     if (obsolete.length) await db.recoveryPoints.bulkDelete(obsolete.map((point) => point.id));
     await putSnapshotInCurrentTransaction(data, db);
   });
+}
+
+export async function hasRecoveryPoint(db: GymDatabase = gymDb): Promise<boolean> {
+  return (await db.recoveryPoints.count()) > 0;
 }
 
 export async function listRecoveryPoints(db: GymDatabase = gymDb): Promise<RecoveryPoint[]> {

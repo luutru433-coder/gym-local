@@ -92,6 +92,10 @@ function parseWeight(text: string): number | undefined {
   return weight <= maxTypedWeightKg ? weight : undefined;
 }
 
+function DiscardWeight({ vi, onClick }: { vi: boolean; onClick: () => void }) {
+  return <button type="button" className="focus-link" onClick={onClick}>{vi ? "Hủy sửa mức tạ" : "Discard weight edit"}</button>;
+}
+
 function WeightInput({ weightKey, number, locale, weightDraft: { draft, onChange } }: { weightKey: string; number: FocusNumber; locale: "vi" | "en"; weightDraft: WeightDraftControl }) {
   const errorId = useId();
   const invalid = draft?.status === "invalid";
@@ -139,7 +143,7 @@ function WeightInput({ weightKey, number, locale, weightDraft: { draft, onChange
       {invalid ? (
         <span className="focus-weight-feedback">
           <span role="alert" id={errorId}>{vi ? "Nhập số từ 0 đến 1.000, không kèm đơn vị." : "Enter 0 to 1,000 without units."}</span>
-          <button type="button" className="focus-link" onClick={discard}>{vi ? "Hủy sửa mức tạ" : "Discard weight edit"}</button>
+          <DiscardWeight vi={vi} onClick={discard} />
         </span>
       ) : null}
     </>
@@ -182,18 +186,17 @@ export function SetFocus({ locale, state, alertMuted, wakeLockSupported, lockScr
   const blockedWeightKey = startBlocked && state.phase === "rest" ? state.next?.weightKey : undefined;
   const blockedReasonId = useId();
   const headingSet = state.phase === "rest" ? (state.done ?? state.next) : state.phase === "finished" ? undefined : state.set;
+  const startSet = state.phase === "ready" ? state.set : state.phase === "rest" ? state.next : undefined;
 
   let action: { label: string; detail?: string; onClick: () => void; tone: "start" | "end" | "ghost"; icon: "play" | "stop" | "check"; disabled?: boolean };
   if (state.phase === "running") {
     action = { label: vi ? "Kết thúc set" : "End set", onClick: onEnd, tone: "end", icon: "stop", disabled: !state.canEnd };
-  } else if (state.phase === "ready") {
-    action = { label: vi ? `Bắt đầu set ${state.set.setNumber}` : `Start set ${state.set.setNumber}`, onClick: onStart, tone: "start", icon: "play" };
-  } else if (state.phase === "rest" && state.next) {
+  } else if (startSet) {
     action = {
-      label: vi ? `Bắt đầu set ${state.next.setNumber}` : `Start set ${state.next.setNumber}`,
-      detail: state.next.exerciseName === state.done?.exerciseName ? undefined : state.next.exerciseName,
+      label: `${vi ? "Bắt đầu set" : "Start set"} ${startSet.setNumber}`,
+      detail: state.phase === "rest" && startSet.exerciseName !== state.done?.exerciseName ? startSet.exerciseName : undefined,
       onClick: onStart,
-      tone: restDone ? "start" : "ghost",
+      tone: state.phase === "rest" && !restDone ? "ghost" : "start",
       icon: "play",
       disabled: startBlocked
     };
@@ -303,7 +306,7 @@ export function SetFocus({ locale, state, alertMuted, wakeLockSupported, lockScr
         {blockedWeightKey ? (
           <div className="set-dock__draft">
             <span id={blockedReasonId}>{vi ? "Mức tạ của set tiếp theo chưa được lưu." : "The next set has an unsaved weight edit."}</span>
-            <button type="button" className="focus-link" onClick={() => weightDraft.onChange(blockedWeightKey)}>{vi ? "Hủy sửa mức tạ" : "Discard weight edit"}</button>
+            <DiscardWeight vi={vi} onClick={() => weightDraft.onChange(blockedWeightKey)} />
           </div>
         ) : null}
         {dockReadout ? <div className={`set-dock__readout set-dock__readout--${dockReadout.tone}`} aria-hidden="true"><small>{dockReadout.label}</small><strong>{dockReadout.value}</strong></div> : null}

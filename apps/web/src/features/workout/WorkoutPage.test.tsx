@@ -1,9 +1,11 @@
+import "fake-indexeddb/auto";
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Profile, WorkoutSession } from "@gym/contracts";
 import { getMovement, getTrackingProfile, getVariant } from "@gym/catalog";
+import { gymDb, listSessions, saveStartedSession } from "@gym/storage";
 import { WorkoutPage } from "./WorkoutPage";
 import { setLockScreenTimerEnabled, setRestAlertMuted } from "@gym/storage/device";
 import { useGymStore } from "../../store/useGymStore";
@@ -75,9 +77,13 @@ beforeEach(() => {
   vi.spyOn(window, "confirm").mockReturnValue(true);
 });
 
-afterEach(() => {
+afterEach(async () => {
   cleanup();
   vi.restoreAllMocks();
+  if (gymDb.isOpen()) {
+    gymDb.close();
+    await gymDb.delete();
+  }
 });
 
 function mockWorkoutMedia() {
@@ -268,7 +274,7 @@ describe("live workout editing", () => {
     expect(setActiveSession).toHaveBeenCalledExactlyOnceWith({
       ...base,
       exercises: [base.exercises[1], base.exercises[0]]
-    });
+    }, base);
   });
 
   it("groups two exercises into a superset and alternates sets before resting", async () => {
@@ -323,6 +329,47 @@ describe("live workout editing", () => {
     expect(screen.getByRole("searchbox", { name: "Tìm bài tập" })).toBeInTheDocument();
     expect(useGymStore.getState().activeSession).toMatchObject({ exercises: [] });
     expect(useGymStore.getState().activeSession?.routineId).toBeUndefined();
+  });
+
+  it("syncs remote notes without saving unchanged fields on blur", async () => {
+    const user = userEvent.setup();
+    const first = session();
+    const { setActiveSession } = arrange(first);
+    const sessionNote = screen.getByRole("textbox", { name: "Ghi chú buổi tập" });
+    const exerciseNote = screen.getByRole("textbox", { name: "Ghi chú bài tập" });
+    await user.type(exerciseNote, "Local exercise note");
+    await user.tab();
+    expect(setActiveSession).toHaveBeenCalledTimes(1);
+    await user.click(sessionNote);
+
+    act(() => useGymStore.setState({
+      activeSession: { ...first, notes: "Remote session note", exercises: [{ ...first.exercises[0], note: "Remote exercise note" }] }
+    }));
+
+    expect(exerciseNote).toHaveValue("Remote exercise note");
+    await user.tab();
+    expect(sessionNote).toHaveValue("Remote session note");
+    expect(setActiveSession).toHaveBeenCalledTimes(1);
+    await user.click(exerciseNote);
+    await user.tab();
+    expect(setActiveSession).toHaveBeenCalledTimes(1);
+  });
+
+  it("resumes the shared workout from the empty workout page", async () => {
+    const user = userEvent.setup();
+    await gymDb.open();
+    const shared = await saveStartedSession(session());
+    const { setActiveSession } = arrange(undefined);
+
+    await user.click(screen.getByRole("button", { name: "Tập tự do" }));
+
+    await waitFor(() => expect(useGymStore.getState()).toMatchObject({
+      activeSession: shared,
+      notice: "Đã tiếp tục buổi tập chưa hoàn tất."
+    }));
+    expect(screen.queryByRole("dialog", { name: "Thêm bài tập" })).not.toBeInTheDocument();
+    expect(setActiveSession).not.toHaveBeenCalled();
+    expect(await listSessions()).toEqual([shared]);
   });
 
   it("keeps the failed mutation available for an explicit retry", async () => {
@@ -694,7 +741,7 @@ describe("live workout editing", () => {
     expect(useGymStore.getState().activeSession?.exercises[0].sets[0].completedAt).toBe(phase === "ready" ? undefined : timestamp);
   });
 
-  it("clears the invalid weight draft when switching equipment without changing the set ID", async () => {
+  it("clears the invalid weight draft when switching equipment replaces the set", async () => {
     const user = userEvent.setup();
     const live = session();
     live.restTimerEndsAt = undefined;
@@ -711,12 +758,14 @@ describe("live workout editing", () => {
     const sameVariantPicker = await openPicker();
     await user.click(sameVariantPicker.getByText(getVariant("chest_press__dumbbell")!.name.vi, { exact: true }));
     expect(oldWeight).toHaveValue("22,5 kg");
+    expect(useGymStore.getState().activeSession?.exercises[0].sets[0].id).toBe("set-one");
 
     const differentVariantPicker = await openPicker();
     await user.click(differentVariantPicker.getByText(getVariant("chest_press__barbell")!.name.vi, { exact: true }));
     const exercise = () => useGymStore.getState().activeSession!.exercises[0];
     expect(exercise().variantId).toBe("chest_press__barbell");
-    expect(exercise().sets[0].id).toBe("set-one");
+    expect(exercise().id).not.toBe("exercise-one");
+    expect(exercise().sets[0].id).not.toBe("set-one");
     expect(exercise().sets[0].weightKg).toBeUndefined();
     const newWeight = screen.getByRole("textbox", { name: "Khối lượng (kg)" });
     expect(newWeight).toHaveValue("0");

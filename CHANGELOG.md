@@ -1,5 +1,26 @@
 # Changelog
 
+## Unreleased — Workouts and updates across tabs
+
+- Starting a workout in another tab resumes the workout already in progress instead of creating a duplicate. Sets logged in either tab are saved together, and finishing the workout closes it in the other tab. App updates wait until the workout is finished, even when requested from a different tab.
+- If a finished workout changes in another tab while you are editing it, the editor keeps your draft open and asks you to reopen the workout before saving. If it was deleted, the editor explains why you can no longer save it.
+
+## Unreleased — Faster startup with restore points
+
+- Startup checks whether a backup restore can be undone without loading the saved data from previous restore points.
+
+## Unreleased — Retry when local data can't be read
+
+- If the app can't read your data on startup, it now shows a **Try again** button instead of the first-run setup, so a temporary read error can no longer lead to your profile being replaced. Setup also refuses to overwrite a profile that already exists.
+
+## Unreleased — Workout CSV includes timed and distance sets
+
+- Workout CSV exports now include each set's logged duration, distance, completion timestamp, and exercise variant ID after the existing columns.
+
+## Unreleased — Body measurement date uses your local day
+
+- A new body measurement now defaults to today's date on your phone. Before, between midnight and 07:00 in Vietnam the form picked yesterday's date because it used UTC. A date you pick yourself is saved as chosen.
+
 ## Unreleased — Food barcode camera startup
 
 - The barcode scanner shows the camera frame as soon as it starts and gives specific guidance for camera permission, availability, and preview problems. Barcode lookup now accepts Open Food Facts v3 responses and suggests retrying or entering the food manually if lookup fails.

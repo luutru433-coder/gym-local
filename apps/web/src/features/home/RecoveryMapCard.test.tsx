@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { WorkoutSession } from "@gym/contracts";
 import { getMovement, getTrackingProfile, getVariant } from "@gym/catalog";
+import { WorkoutHistoryConflictError } from "@gym/storage/history";
 import { RecoveryMapCard } from "./RecoveryMapCard";
 
 const updatePastSession = vi.hoisted(() => vi.fn());
@@ -41,7 +42,7 @@ describe("RecoveryMapCard soreness", () => {
     const chest = screen.getByRole("group", { name: "Ngực" });
     await userEvent.click(within(chest).getByRole("button", { name: "Vẫn còn đau" }));
 
-    await waitFor(() => expect(updatePastSession).toHaveBeenCalledWith({ ...session, soreness: { chest: 4 } }));
+    await waitFor(() => expect(updatePastSession).toHaveBeenCalledWith({ ...session, soreness: { chest: 4 } }, session));
   });
 
   it("shows the saved answer, clears it on a second tap, and has no questions without a recent workout", async () => {
@@ -52,7 +53,7 @@ describe("RecoveryMapCard soreness", () => {
     const stillSore = within(screen.getByRole("group", { name: "Chest" })).getByRole("button", { name: "Still sore" });
     expect(stillSore).toHaveAttribute("aria-pressed", "true");
     await userEvent.click(stillSore);
-    await waitFor(() => expect(updatePastSession).toHaveBeenCalledWith({ ...session, soreness: {} }));
+    await waitFor(() => expect(updatePastSession).toHaveBeenCalledWith({ ...session, soreness: {} }, session));
 
     view.rerender(<RecoveryMapCard locale="en" sessions={[]} />);
     expect(screen.queryByRole("group", { name: "Chest" })).toBeNull();
@@ -61,12 +62,34 @@ describe("RecoveryMapCard soreness", () => {
   it("keeps the first answer when a second muscle is rated before the first save comes back", async () => {
     const session = finishedSession();
     session.exercises.push({ ...session.exercises[0], id: "exercise-two", movementId: "squat" });
-    updatePastSession.mockReturnValue(new Promise(() => undefined));
+    let finishFirstSave!: () => void;
+    const firstSave = new Promise<void>((resolve) => { finishFirstSave = resolve; });
+    updatePastSession.mockResolvedValue(undefined).mockReturnValueOnce(firstSave);
     render(<RecoveryMapCard locale="en" sessions={[session]} />);
 
     await userEvent.click(within(screen.getByRole("group", { name: "Chest" })).getByRole("button", { name: "Still sore" }));
     await userEvent.click(within(screen.getByRole("group", { name: "Quads" })).getByRole("button", { name: "Not sore" }));
 
-    expect(updatePastSession).toHaveBeenLastCalledWith({ ...session, soreness: { chest: 4, quadriceps: 1 } });
+    const firstAnswer = { ...session, soreness: { chest: 4 } };
+    expect(updatePastSession).toHaveBeenCalledExactlyOnceWith(firstAnswer, session);
+    finishFirstSave();
+    await waitFor(() => expect(updatePastSession).toHaveBeenLastCalledWith({ ...session, soreness: { chest: 4, quadriceps: 1 } }, firstAnswer));
+  });
+
+  it("identifies each unsaved soreness answer when the first save conflicts", async () => {
+    const session = finishedSession();
+    session.exercises.push({ ...session.exercises[0], id: "exercise-two", movementId: "squat" });
+    let rejectFirstSave!: (error: Error) => void;
+    const firstSave = new Promise<void>((_, reject) => { rejectFirstSave = reject; });
+    updatePastSession.mockReturnValueOnce(firstSave);
+    const view = render(<RecoveryMapCard locale="en" sessions={[session]} />);
+
+    await userEvent.click(within(screen.getByRole("group", { name: "Chest" })).getByRole("button", { name: "Still sore" }));
+    await userEvent.click(within(screen.getByRole("group", { name: "Quads" })).getByRole("button", { name: "Not sore" }));
+    view.rerender(<RecoveryMapCard locale="en" sessions={[]} />);
+    rejectFirstSave(new WorkoutHistoryConflictError());
+
+    await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("Could not save soreness answers for: Chest, Quads. Try again."));
+    expect(updatePastSession).toHaveBeenCalledTimes(1);
   });
 });
