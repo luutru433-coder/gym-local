@@ -114,11 +114,8 @@ function exerciseTracking(exercise: WorkoutSession["exercises"][number]) {
 
 const weightKey = (set: SetLog, exercise: WorkoutSession["exercises"][number]) => `${set.id}:${exercise.variantId}`;
 
-function findDraftSet(session: WorkoutSession, key: string): SetRef | undefined {
-  for (const exercise of session.exercises) {
-    const index = exercise.sets.findIndex((set) => !set.completedAt && weightKey(set, exercise) === key);
-    if (index !== -1) return { exercise, set: exercise.sets[index], setNumber: index + 1 };
-  }
+function invalidDraft(draft?: WeightDraft) {
+  return Boolean(draft && draft.status !== "valid");
 }
 
 export function WorkoutPage() {
@@ -141,10 +138,16 @@ export function WorkoutPage() {
   const [actionError, setActionError] = useState<string>();
   const [barWeights, setBarWeights] = useState<Record<string, number>>({});
   const [summary, setSummary] = useState<{ session: WorkoutSession; records: SessionRecordSet[] }>();
-  const [weightDraft, setWeightDraft] = useState<WeightDraft>();
-  const weightDraftStatus = weightDraft?.status;
-  const weightInvalid = weightDraftStatus === "invalid";
-  const invalidWeightDraft = weightInvalid || weightDraftStatus === "pending";
+  const [weightDrafts, setWeightDrafts] = useState(() => new Map<string, WeightDraft>());
+  const changeWeightDraft = (key: string, draft?: WeightDraft) => {
+    setWeightDrafts((current) => {
+      if (!draft && !current.has(key)) return current;
+      const updated = new Map(current);
+      if (draft) updated.set(key, draft);
+      else updated.delete(key);
+      return updated;
+    });
+  };
   const [restAlertMuted, setRestAlertMutedState] = useState(isRestAlertMuted);
   const availableEquipment = profile.locations.find((location) => location.id === profile.activeLocationId)?.equipment ?? [];
   const customMovements = useGymStore((state) => state.customMovements);
@@ -174,6 +177,14 @@ export function WorkoutPage() {
   const restRemaining = restLabel(activeSession?.restTimerEndsAt, now);
   const restEndsAt = activeSession?.restTimerEndsAt;
   const running = activeSession && runningSet(activeSession);
+  const upcoming = activeSession && nextOpenSet(activeSession);
+  const justDone = activeSession && lastFinishedSet(activeSession);
+  const focused = running ?? (restEndsAt ? justDone : upcoming);
+  const focusedDraft = focused && weightDrafts.get(weightKey(focused.set, focused.exercise));
+  const nextDraft = upcoming && weightDrafts.get(weightKey(upcoming.set, upcoming.exercise));
+  const restCorrection = Boolean(restEndsAt && !running);
+  const invalidRestCorrection = restCorrection && invalidDraft(focusedDraft);
+  const startBlocked = restCorrection && Boolean(nextDraft);
   const liveRecords = useMemo(
     () => activeSession ? sessionRecordSets(sessions, activeSession) : [],
     [sessions, activeSession]
@@ -245,9 +256,10 @@ export function WorkoutPage() {
   };
 
   const completeSet = (exerciseId: string, setId: string, suggestion?: SetSuggestion, extra: SetSuggestion = {}) => {
-    if (!activeSession || invalidWeightDraft) return;
-    const set = activeSession.exercises.find((item) => item.id === exerciseId)?.sets.find((item) => item.id === setId);
-    if (!set) return;
+    if (!activeSession || invalidRestCorrection) return;
+    const exercise = activeSession.exercises.find((item) => item.id === exerciseId);
+    const set = exercise?.sets.find((item) => item.id === setId);
+    if (!exercise || !set || invalidDraft(weightDrafts.get(weightKey(set, exercise)))) return;
     const completed = updateSet(activeSession, exerciseId, setId, { ...applySetSuggestion(set, suggestion), ...extra }, true);
     const updated = advanceSuperset(stampWorkSeconds(completed, exerciseId, setId), exerciseId);
     save(updated);
@@ -264,7 +276,7 @@ export function WorkoutPage() {
     const set = activeSession.exercises.find((item) => item.id === exerciseId)?.sets.find((item) => item.id === setId);
     if (!set) return;
     if (set.completedAt) {
-      if (restEndsAt && !running && invalidWeightDraft) return;
+      if (invalidRestCorrection) return;
       save(reopenSet(activeSession, exerciseId, setId));
     } else completeSet(exerciseId, setId, suggestion);
   };
@@ -272,7 +284,7 @@ export function WorkoutPage() {
   const modifyRest = (seconds?: number) => {
     if (!activeSession) return;
     if (seconds === undefined) {
-      if (invalidWeightDraft) return;
+      if (invalidRestCorrection) return;
       save({ ...activeSession, restTimerEndsAt: undefined });
       return;
     }
@@ -371,6 +383,9 @@ export function WorkoutPage() {
     }
     try {
       const updated = switchExerciseVariant(activeSession, current.id, variant);
+      for (const set of current.sets) {
+        if (!set.completedAt) changeWeightDraft(weightKey(set, current));
+      }
       save(updated);
       setExpandedId(updated.activeExerciseId);
       closeExercisePicker();
@@ -387,7 +402,7 @@ export function WorkoutPage() {
   };
 
   const finish = async () => {
-    if (!activeSession || invalidWeightDraft) return;
+    if (!activeSession || invalidDraft(focusedDraft)) return;
     const incomplete = progress.total - progress.completed;
     const message = incomplete > 0
       ? (locale === "vi" ? `Còn ${incomplete} set chưa hoàn tất. Kết thúc và lưu buổi tập?` : `${incomplete} sets are incomplete. Finish and save anyway?`)
@@ -420,19 +435,15 @@ export function WorkoutPage() {
     );
   }
 
-  const next = nextOpenSet(activeSession);
-  const draftSet = weightDraft && !restEndsAt && !running ? findDraftSet(activeSession, weightDraft.key) : undefined;
-  const upcoming = draftSet ?? next;
-
   const describeSet = ({ exercise, set, setNumber }: SetRef) => {
     const tracking = exerciseTracking(exercise);
     const mode = tracking.effortKind === "distance_duration" ? "distance" as const : tracking.effortKind === "duration" ? "timed" as const : "reps" as const;
     const previous = latestVariantHistory(sessions.filter((session) => session.id !== activeSession.id), exercise.variantId);
     const { suggestion, advice } = suggestFor(exercise, set, previous);
     const filled = { ...set, ...applySetSuggestion(set, suggestion) };
-    const patch = (values: SetSuggestion & Pick<SetLog, "rir">) => {
+    const patch = (values: SetSuggestion & Pick<SetLog, "rir">, preserveFocus = Boolean(set.completedAt)) => {
       const updated = updateSet(activeSession, exercise.id, set.id, values);
-      if (set.completedAt || (draftSet?.set === set && next?.set !== set)) updated.activeExerciseId = activeSession.activeExerciseId;
+      if (preserveFocus) updated.activeExerciseId = activeSession.activeExerciseId;
       save(updated);
     };
     const targetReps = set.targetMaxReps ?? set.targetMinReps;
@@ -446,9 +457,9 @@ export function WorkoutPage() {
       label: loadMode === "per_hand" ? (locale === "vi" ? "kg/tay" : "kg/hand") : loadMode === "per_side" ? (locale === "vi" ? "kg/bên" : "kg/side") : loadMode === "assisted" ? (locale === "vi" ? "kg trợ lực" : "assist kg") : loadMode === "bodyweight_plus" ? (locale === "vi" ? "kg thêm" : "added kg") : "kg",
       step: loadMode === "total_weight" ? 2.5 : 1,
       onStep: (delta) => {
-        if (!invalidWeightDraft) patch({ weightKg: Math.max(0, (filled.weightKg ?? 0) + delta) });
+        if (!invalidDraft(focusedDraft)) patch({ weightKg: Math.max(0, (filled.weightKg ?? 0) + delta) });
       },
-      onValueChange: (weightKg) => patch({ weightKg })
+      onValueChange: (weightKg) => patch({ weightKg }, true)
     };
     const effort: FocusNumber = mode === "reps"
       ? { value: filled.reps ?? repRange ?? 0, unit: locale === "vi" ? "lần" : "reps", label: locale === "vi" ? "lần" : "reps", step: 1, onStep: (delta) => patch({ reps: Math.max(0, (filled.reps ?? targetReps ?? 0) + delta) }) }
@@ -478,7 +489,6 @@ export function WorkoutPage() {
     return { view, mode, suggestion, filled, targetReps, rir };
   };
 
-  const justDone = lastFinishedSet(activeSession);
   const plannedRest = restEndsAt ? restingExercise(activeSession)?.restSeconds ?? 90 : 0;
   const runningInfo = running ? describeSet(running) : undefined;
   const runningElapsed = running ? runningSeconds(running.set, now) : 0;
@@ -502,7 +512,7 @@ export function WorkoutPage() {
   }
 
   const startFocusSet = () => {
-    if (!upcoming || invalidWeightDraft) return;
+    if (!upcoming || startBlocked || invalidDraft(focusedDraft)) return;
     save(startSet(activeSession, upcoming.exercise.id, upcoming.set.id));
     setExpandedId(upcoming.exercise.id);
     syncClock();
@@ -523,7 +533,7 @@ export function WorkoutPage() {
   };
 
   const mediaAction = (action: () => void) => () => {
-    if (!weightDraftStatus && useGymStore.getState().activeSession === activeSession) action();
+    if (!focusedDraft && useGymStore.getState().activeSession === activeSession) action();
   };
 
   const openAddExercise = () => {
@@ -548,7 +558,7 @@ export function WorkoutPage() {
         <button className="icon-button icon-button--dark" type="button" onClick={() => navigate("/")} aria-label={locale === "vi" ? "Quay lại trang chủ" : "Back to home"}><ArrowLeft size={21} /></button>
         <div className="workout-header__title"><span className={sessionSaveStatus === "error" ? "live-dot live-dot--error" : "live-dot"} /> <div><small role="status" aria-live="polite">{saveStatusLabel}</small><strong>{activeSession.routineNameSnapshot ? localize(activeSession.routineNameSnapshot, locale) : (locale === "vi" ? "Buổi tập tự do" : "Freestyle workout")}</strong></div></div>
         <div className="workout-header__timer" role="timer" aria-label={`${locale === "vi" ? "Thời gian buổi tập" : "Workout duration"}: ${durationLabel(activeSession.startedAt, now)}`}><Clock3 size={17} aria-hidden="true" /><span>{durationLabel(activeSession.startedAt, now)}</span></div>
-        <Button variant="secondary" size="sm" disabled={weightInvalid} onClick={() => void finish()}>{locale === "vi" ? "Kết thúc" : "Finish"}<Check size={16} /></Button>
+        <Button variant="secondary" size="sm" disabled={focusedDraft?.status === "invalid"} onClick={() => void finish()}>{locale === "vi" ? "Kết thúc" : "Finish"}<Check size={16} /></Button>
       </header>
 
       <div className="workout-progress">
@@ -582,10 +592,11 @@ export function WorkoutPage() {
         alertMuted={restAlertMuted}
         wakeLockSupported={"wakeLock" in navigator}
         lockScreenTimerEnabled={isLockScreenTimerEnabled() && Boolean(navigator.mediaSession) && typeof MediaMetadata !== "undefined"}
-        weightDraft={{ status: weightDraftStatus, onStatusChange: setWeightDraft }}
+        weightDraft={{ draft: focusedDraft, onChange: changeWeightDraft }}
+        startBlocked={startBlocked}
         onStart={startFocusSet}
         onEnd={endFocusSet}
-        onCancelSet={() => { if (!invalidWeightDraft) save(cancelRunningSet(activeSession)); }}
+        onCancelSet={() => { if (!invalidDraft(focusedDraft)) save(cancelRunningSet(activeSession)); }}
         onFinish={() => void finish()}
         onRest={modifyRest}
         onRestartRest={restartRest}
@@ -826,7 +837,7 @@ export function WorkoutPage() {
                               : numericField(intensityFieldLabel, "rir", set.targetRir ?? 2, false, 10)}
                           </label>
                           <div className="set-row__actions">
-                            <button type="button" className="set-complete" disabled={set.completedAt ? Boolean(restEndsAt && !running && weightInvalid) : weightInvalid || !canComplete} onClick={() => toggleComplete(exercise.id, set.id, suggestion)} aria-label={completeLabel} aria-pressed={Boolean(set.completedAt)} title={!set.completedAt && !canComplete ? (locale === "vi" ? "Nhập số lần, quãng đường hoặc thời gian trước" : "Enter reps, distance, or duration first") : undefined}><Check size={19} aria-hidden="true" /></button>
+                            <button type="button" className="set-complete" disabled={focusedDraft?.status === "invalid" && restCorrection || (!set.completedAt && (weightDrafts.get(weightKey(set, exercise))?.status === "invalid" || !canComplete))} onClick={() => toggleComplete(exercise.id, set.id, suggestion)} aria-label={completeLabel} aria-pressed={Boolean(set.completedAt)} title={!set.completedAt && !canComplete ? (locale === "vi" ? "Nhập số lần, quãng đường hoặc thời gian trước" : "Enter reps, distance, or duration first") : undefined}><Check size={19} aria-hidden="true" /></button>
                             <button type="button" className="set-remove" disabled={Boolean(set.completedAt)} onClick={() => deleteSet(exercise.id, set.id)} aria-label={locale === "vi" ? `Xóa set ${setNumber}` : `Remove set ${setNumber}`} title={set.completedAt ? (locale === "vi" ? "Bỏ hoàn tất trước khi xóa set" : "Undo completion before removing this set") : undefined}><Trash2 size={17} /></button>
                           </div>
                         </div>

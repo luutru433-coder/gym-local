@@ -1,5 +1,5 @@
 import { Bell, BellOff, Check, Minus, Play, Plus, Square, TimerReset } from "lucide-react";
-import { useEffect, useId, useState, type CSSProperties } from "react";
+import { useId, type CSSProperties } from "react";
 import { clock } from "./clock";
 import "./SetFocus.css";
 
@@ -36,13 +36,13 @@ export type FocusState =
   | { phase: "finished" };
 
 export interface WeightDraft {
-  key: string;
+  text: string;
   status: "valid" | "pending" | "invalid";
 }
 
 interface WeightDraftControl {
-  status: WeightDraft["status"] | undefined;
-  onStatusChange: (draft: WeightDraft | undefined) => void;
+  draft?: WeightDraft;
+  onChange: (key: string, draft?: WeightDraft) => void;
 }
 
 interface Props {
@@ -52,6 +52,7 @@ interface Props {
   wakeLockSupported: boolean;
   lockScreenTimerEnabled: boolean;
   weightDraft: WeightDraftControl;
+  startBlocked?: boolean;
   onStart: () => void;
   onEnd: () => void;
   onCancelSet: () => void;
@@ -91,19 +92,13 @@ function parseWeight(text: string): number | undefined {
   return weight <= maxTypedWeightKg ? weight : undefined;
 }
 
-function WeightInput({ weightKey, number, locale, weightDraft: { status, onStatusChange } }: { weightKey: string; number: FocusNumber; locale: "vi" | "en"; weightDraft: WeightDraftControl }) {
-  const [draft, setDraft] = useState<string>();
+function WeightInput({ weightKey, number, locale, weightDraft: { draft, onChange } }: { weightKey: string; number: FocusNumber; locale: "vi" | "en"; weightDraft: WeightDraftControl }) {
   const errorId = useId();
-  const invalid = status === "invalid" && draft !== undefined;
-  const value = String(draft ?? number.value);
+  const invalid = draft?.status === "invalid";
+  const value = String(draft?.text ?? number.value);
   const vi = locale === "vi";
 
-  useEffect(() => () => onStatusChange(undefined), [onStatusChange]);
-
-  const discard = () => {
-    setDraft(undefined);
-    onStatusChange(undefined);
-  };
+  const discard = () => onChange(weightKey);
 
   return (
     <>
@@ -118,14 +113,13 @@ function WeightInput({ weightKey, number, locale, weightDraft: { status, onStatu
         value={value}
         onChange={(event) => {
           const text = event.currentTarget.value;
-          setDraft(text);
-          onStatusChange({ key: weightKey, status: parseWeight(text) !== undefined ? "valid" : invalid ? "invalid" : "pending" });
+          onChange(weightKey, { text, status: parseWeight(text) !== undefined ? "valid" : invalid ? "invalid" : "pending" });
         }}
         onBlur={() => {
           if (draft === undefined) return;
-          const weight = parseWeight(draft);
+          const weight = parseWeight(draft.text);
           if (weight === undefined) {
-            onStatusChange({ key: weightKey, status: "invalid" });
+            onChange(weightKey, { text: draft.text, status: "invalid" });
           } else {
             discard();
             number.onValueChange?.(weight);
@@ -157,7 +151,7 @@ function Numbers({ set, locale, small, weightDraft }: { set: FocusSet; locale: "
     <div className={small ? "focus-numbers focus-numbers--small" : "focus-numbers"}>
       {set.load ? (
         <>
-          <div className="focus-number focus-number--load"><WeightInput key={set.weightKey} weightKey={set.weightKey} number={set.load} locale={locale} weightDraft={weightDraft} /><small>{set.load.label}</small><Stepper number={set.load} locale={locale} disabled={weightDraft.status === "invalid"} /></div>
+          <div className="focus-number focus-number--load"><WeightInput key={set.weightKey} weightKey={set.weightKey} number={set.load} locale={locale} weightDraft={weightDraft} /><small>{set.load.label}</small><Stepper number={set.load} locale={locale} disabled={weightDraft.draft?.status === "invalid"} /></div>
           <span className="focus-numbers__times" aria-hidden="true">×</span>
         </>
       ) : null}
@@ -180,9 +174,9 @@ function Heading({ set }: { set: FocusSet }) {
   );
 }
 
-export function SetFocus({ locale, state, alertMuted, wakeLockSupported, lockScreenTimerEnabled, weightDraft, onStart, onEnd, onCancelSet, onFinish, onRest, onRestartRest, onToggleAlert }: Props) {
+export function SetFocus({ locale, state, alertMuted, wakeLockSupported, lockScreenTimerEnabled, weightDraft, startBlocked, onStart, onEnd, onCancelSet, onFinish, onRest, onRestartRest, onToggleAlert }: Props) {
   const vi = locale === "vi";
-  const invalidWeight = weightDraft.status === "invalid";
+  const invalidWeight = weightDraft.draft?.status === "invalid";
   const restDone = state.phase === "rest" && state.remaining === 0;
   const doneWeightKey = state.phase === "rest" ? state.done?.weightKey : undefined;
   const headingSet = state.phase === "rest" ? (state.done ?? state.next) : state.phase === "finished" ? undefined : state.set;
@@ -198,7 +192,8 @@ export function SetFocus({ locale, state, alertMuted, wakeLockSupported, lockScr
       detail: state.next.exerciseName === state.done?.exerciseName ? undefined : state.next.exerciseName,
       onClick: onStart,
       tone: restDone ? "start" : "ghost",
-      icon: "play"
+      icon: "play",
+      disabled: startBlocked
     };
   } else {
     action = { label: vi ? "Kết thúc buổi tập" : "Finish workout", onClick: onFinish, tone: "start", icon: "check" };
