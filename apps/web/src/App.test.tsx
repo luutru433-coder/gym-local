@@ -1,11 +1,11 @@
 import "fake-indexeddb/auto";
 import { useState } from "react";
-import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Chip, Modal, ProgressBar, ToggleGroup, ToggleGroupItem } from "@gym/ui";
 import type { NutritionPackRecord, Profile, WorkoutSession } from "@gym/contracts";
-import { defaultSettings, exportAllData, getProfile, gymDb, initializeDatabase, listRoutines, saveProfile, saveSession } from "@gym/storage";
+import { defaultSettings, exportAllData, getActiveSession, getProfile, GymDatabase, gymDb, initializeDatabase, listRoutines, saveCompletedSessionAndAdvanceProgram, saveProfile, saveSession, saveStartedSession } from "@gym/storage";
 import { getTrackingProfile, getVariant, getVariantsForMovement, searchCatalog } from "@gym/catalog";
 import type { CustomExerciseInput } from "@gym/catalog/custom";
 import { removeUserCustomExercise, saveUserCustomExercise } from "./features/catalog/customExerciseActions";
@@ -153,6 +153,25 @@ describe("accessible UI primitives", () => {
   });
 });
 
+describe("starting a workout across tabs", () => {
+  it("resumes the shared workout without adding a duplicate to the tab's sessions", async () => {
+    const shared = createFreestyleSession();
+    await saveStartedSession(shared);
+    useGymStore.setState({ sessions: [shared] });
+
+    await useGymStore.getState().markBackup();
+    expect(await getActiveSession()).toEqual(shared);
+    await useGymStore.getState().startFreestyleWorkout();
+
+    expect(useGymStore.getState()).toMatchObject({
+      activeSession: shared,
+      sessions: [shared],
+      settings: { activeSessionId: shared.id },
+      notice: "Đã tiếp tục buổi tập chưa hoàn tất."
+    });
+  });
+});
+
 describe("PWA update prompt", () => {
   it("re-prompts after a deferred workout ends", async () => {
     const user = userEvent.setup();
@@ -194,6 +213,48 @@ describe("PWA update prompt", () => {
       await user.click(screen.getByRole("button", { name: "Cập nhật" }));
       expect(postMessage).toHaveBeenCalledWith({ type: "SKIP_WAITING" });
     } finally {
+      if (originalServiceWorker) Object.defineProperty(navigator, "serviceWorker", originalServiceWorker);
+      else Reflect.deleteProperty(navigator, "serviceWorker");
+    }
+  });
+
+  it("blocks a stale update button until the workout in a different tab finishes", async () => {
+    const postMessage = vi.fn();
+    const originalServiceWorker = Object.getOwnPropertyDescriptor(navigator, "serviceWorker");
+    Object.defineProperty(navigator, "serviceWorker", {
+      configurable: true,
+      value: {
+        controller: {},
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        ready: Promise.resolve({
+          waiting: { postMessage },
+          update: vi.fn().mockResolvedValue(undefined),
+          addEventListener: vi.fn(),
+          removeEventListener: vi.fn()
+        })
+      }
+    });
+    const otherTab = new GymDatabase(gymDb.name);
+
+    try {
+      render(<UpdatePrompt />);
+      await screen.findByRole("button", { name: "Cập nhật" });
+
+      const workout = await saveStartedSession(createFreestyleSession(), otherTab);
+      expect(useGymStore.getState().activeSession).toBeUndefined();
+      fireEvent.click(screen.getByRole("button", { name: "Cập nhật" }));
+
+      expect(await screen.findByRole("button", { name: "Để sau" })).toBeInTheDocument();
+      expect(postMessage).not.toHaveBeenCalled();
+
+      await saveCompletedSessionAndAdvanceProgram({ ...workout, finishedAt: new Date().toISOString() }, otherTab);
+      const update = await screen.findByRole("button", { name: "Cập nhật" });
+      expect(postMessage).not.toHaveBeenCalled();
+      await userEvent.click(update);
+      await waitFor(() => expect(postMessage).toHaveBeenCalledExactlyOnceWith({ type: "SKIP_WAITING" }));
+    } finally {
+      otherTab.close();
       if (originalServiceWorker) Object.defineProperty(navigator, "serviceWorker", originalServiceWorker);
       else Reflect.deleteProperty(navigator, "serviceWorker");
     }

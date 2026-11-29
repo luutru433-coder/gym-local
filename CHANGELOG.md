@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Workouts and updates across tabs
+
+- Starting a workout in another tab resumes the workout already in progress instead of creating a duplicate. App updates wait until the workout is finished, even when requested from a different tab.
+
 ## Unreleased — Food barcode camera startup
 
 - The barcode scanner shows the camera frame as soon as it starts and gives specific guidance for camera permission, availability, and preview problems. Barcode lookup now accepts Open Food Facts v3 responses and suggests retrying or entering the food manually if lookup fails.

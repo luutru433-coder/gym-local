@@ -804,6 +804,38 @@ describe("IndexedDB schema and recovery", () => {
     expect((await db.settings.get("app")) ?? defaultSettings).toMatchObject({ activeSessionId: undefined });
   });
 
+  it("returns the same workout to competing starts and allows a new one after completion", async () => {
+    const db = makeDatabase();
+    const otherTab = new GymDatabase(db.name);
+    const first: WorkoutSession = { id: "session_first_tab", startedAt: "2026-08-10T01:00:00.000Z", exercises: [] };
+    const second = { ...first, id: "session_second_tab" };
+    await initializeDatabase(db);
+
+    try {
+      const [started, resumed] = await Promise.all([
+        saveStartedSession(first, db),
+        saveStartedSession(second, otherTab)
+      ]);
+      expect(started.id).toBe(first.id);
+      expect(resumed).toEqual(started);
+      expect(await listSessions(db)).toEqual([started]);
+      expect(await getActiveSession(db)).toEqual(started);
+      otherTab.close();
+      await otherTab.open();
+      expect(await getActiveSession(otherTab)).toEqual(started);
+
+      await saveCompletedSessionAndAdvanceProgram({ ...started, finishedAt: "2026-08-10T02:00:00.000Z" }, otherTab);
+      const next = { ...second, startedAt: "2026-08-10T03:00:00.000Z" };
+      expect(await saveStartedSession(next, db)).toEqual(next);
+      await expect(saveSession(started, otherTab)).rejects.toThrow("Workout is no longer active");
+      await saveCompletedSessionAndAdvanceProgram({ ...started, finishedAt: "2026-08-10T04:00:00.000Z" }, otherTab);
+      expect(await getActiveSession(otherTab)).toEqual(next);
+      expect((await db.sessions.get(started.id))?.finishedAt).toBe("2026-08-10T02:00:00.000Z");
+    } finally {
+      otherTab.close();
+    }
+  });
+
   it("edits and deletes finished workouts without touching the active workout", async () => {
     const db = makeDatabase();
     await initializeDatabase(db);

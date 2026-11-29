@@ -55,6 +55,7 @@ import {
   listRoutines,
   listSessions,
   listWaterEntries,
+  markBackupCreated,
   replaceAllData,
   saveBodyMetric,
   saveFood,
@@ -72,7 +73,6 @@ import {
   saveRoutine,
   saveSession,
   saveStartedSession,
-  saveSettings,
   saveWaterEntry,
   selectProgram,
   deleteFoodPreference,
@@ -212,6 +212,21 @@ async function loadSnapshot() {
 }
 
 let lastPersistedActiveSession: WorkoutSession | undefined;
+
+async function startOrResume(candidate: WorkoutSession) {
+  const session = await saveStartedSession(candidate);
+  const resumed = session.id !== candidate.id;
+  lastPersistedActiveSession = session;
+  useGymStore.setState((state) => ({
+    activeSession: session,
+    sessions: [session, ...state.sessions.filter((item) => item.id !== session.id)],
+    settings: { ...state.settings, activeSessionId: session.id, activeProgramId: session.programId ?? state.settings.activeProgramId },
+    sessionSaveStatus: "saved",
+    notice: resumed
+      ? (state.profile?.locale === "en" ? "Resumed your unfinished workout." : "Đã tiếp tục buổi tập chưa hoàn tất.")
+      : state.notice
+  }));
+}
 
 export const useGymStore = create<GymState>((set, get) => ({
   ready: false,
@@ -524,28 +539,14 @@ export const useGymStore = create<GymState>((set, get) => ({
       ...createSession(routine, locationId),
       programId
     };
-    await saveStartedSession(session);
-    lastPersistedActiveSession = session;
-    set((state) => ({
-      activeSession: session,
-      sessions: [session, ...state.sessions],
-      settings: { ...state.settings, activeSessionId: session.id, activeProgramId: programId ?? state.settings.activeProgramId },
-      sessionSaveStatus: "saved"
-    }));
+    await startOrResume(session);
   },
 
   async startFreestyleWorkout() {
     const active = get().activeSession;
     if (active) throw new Error(get().profile?.locale === "en" ? "You already have an unfinished workout" : "Bạn đang có một buổi tập chưa hoàn tất");
     const session = createFreestyleSession({ locationId: get().profile?.activeLocationId });
-    await saveStartedSession(session);
-    lastPersistedActiveSession = session;
-    set((state) => ({
-      activeSession: session,
-      sessions: [session, ...state.sessions],
-      settings: { ...state.settings, activeSessionId: session.id },
-      sessionSaveStatus: "saved"
-    }));
+    await startOrResume(session);
   },
 
   async setActiveSession(session) {
@@ -814,8 +815,8 @@ export const useGymStore = create<GymState>((set, get) => ({
   },
 
   async markBackup() {
-    const settings = { ...get().settings, lastBackupAt: new Date().toISOString() };
-    await saveSettings(settings);
-    set({ settings });
+    const lastBackupAt = new Date().toISOString();
+    await markBackupCreated(lastBackupAt);
+    set((state) => ({ settings: { ...state.settings, lastBackupAt } }));
   }
 }));
