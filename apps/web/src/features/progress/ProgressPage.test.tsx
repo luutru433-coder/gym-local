@@ -100,4 +100,40 @@ describe("editing history", () => {
     await user.click(within(screen.getByRole("dialog", { name: "Xóa số đo?" })).getByRole("button", { name: "Xóa" }));
     await waitFor(() => expect(removeBodyMetric).toHaveBeenCalledWith("metric_1"));
   });
+
+  it("defaults a new body measurement to the local date, not the UTC date", async () => {
+    const originalTimeZone = process.env.TZ;
+    process.env.TZ = "Asia/Ho_Chi_Minh";
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-11-28T23:00:00.000Z"));
+    try {
+      const addBodyMetric = vi.fn<(metric: BodyMetric) => Promise<void>>(async () => undefined);
+      const user = setup({ addBodyMetric });
+
+      await user.click(screen.getByRole("button", { name: "Thêm số đo" }));
+      let dialog = screen.getByRole("dialog", { name: "Thêm số đo cơ thể" });
+      const firstDate = dialog.querySelector<HTMLInputElement>("input[type=date]")!;
+      expect(firstDate).toHaveValue("2026-11-29");
+      await user.click(within(dialog).getByRole("button", { name: "Lưu số đo" }));
+      await waitFor(() => expect(addBodyMetric).toHaveBeenLastCalledWith(expect.objectContaining({ date: "2026-11-29", weightKg: 75 })));
+
+      await user.click(screen.getByRole("button", { name: "Thêm số đo" }));
+      dialog = screen.getByRole("dialog", { name: "Thêm số đo cơ thể" });
+      const secondDate = dialog.querySelector<HTMLInputElement>("input[type=date]")!;
+      expect(secondDate).toHaveValue("2026-11-29");
+      await user.clear(secondDate);
+      await user.type(secondDate, "2026-11-27");
+      await user.click(within(dialog).getByRole("button", { name: "Lưu số đo" }));
+      await waitFor(() => expect(addBodyMetric).toHaveBeenLastCalledWith(expect.objectContaining({ date: "2026-11-27" })));
+
+      vi.setSystemTime(new Date("2026-11-29T17:30:00.000Z"));
+      await user.click(screen.getByRole("button", { name: "Thêm số đo" }));
+      dialog = screen.getByRole("dialog", { name: "Thêm số đo cơ thể" });
+      expect(dialog.querySelector("input[type=date]")).toHaveValue("2026-11-30");
+    } finally {
+      vi.useRealTimers();
+      if (originalTimeZone === undefined) delete process.env.TZ;
+      else process.env.TZ = originalTimeZone;
+    }
+  });
 });
