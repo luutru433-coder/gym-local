@@ -530,7 +530,7 @@ describe("startup read failure", () => {
     };
     await initializeDatabase();
     await saveProfile(stored);
-    await saveSession({ id: "session_done", startedAt: timestamp, finishedAt: timestamp, exercises: [] });
+    await saveCompletedSessionAndAdvanceProgram({ id: "session_done", startedAt: timestamp, finishedAt: timestamp, exercises: [] });
 
     let failures = 1;
     const failOnce = (record: unknown) => {
