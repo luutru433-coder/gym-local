@@ -533,6 +533,38 @@ describe("live workout editing", () => {
     expect(screen.getByRole("button", { name: "Xem tiến độ" })).toBeInTheDocument();
   });
 
+  it.each(["saved", "error"] as const)("defers Finish until the weight save is %s", async (saveStatus) => {
+    const user = userEvent.setup();
+    const live = session();
+    live.restTimerEndsAt = undefined;
+    live.exercises[0].sets[0].weightKg = 20;
+    let resolveSave!: () => void;
+    const saving = new Promise<void>((resolve) => { resolveSave = resolve; });
+    arrange(live, async (next) => {
+      useGymStore.setState({ activeSession: next, sessionSaveStatus: "saving" });
+      await saving;
+      useGymStore.setState({ activeSession: saveStatus === "saved" ? next : live, sessionSaveStatus: saveStatus });
+      if (saveStatus === "error") throw new Error("disk full");
+    });
+    const completeWorkout = vi.fn(async () => undefined);
+    useGymStore.setState({ completeWorkout });
+
+    const weight = screen.getByRole("textbox", { name: "Khối lượng (kg/tay)" });
+    await user.clear(weight);
+    await user.type(weight, "22,5");
+    expect(weight).toHaveFocus();
+    await user.click(screen.getByRole("button", { name: "Kết thúc" }));
+    expect(useGymStore.getState().sessionSaveStatus).toBe("saving");
+    expect(window.confirm).not.toHaveBeenCalled();
+    expect(completeWorkout).not.toHaveBeenCalled();
+
+    await act(async () => { resolveSave(); });
+    const saved = saveStatus === "saved";
+    expect(window.confirm).toHaveBeenCalledTimes(saved ? 1 : 0);
+    expect(completeWorkout).toHaveBeenCalledTimes(saved ? 1 : 0);
+    expect(useGymStore.getState().activeSession?.exercises[0].sets[0].weightKg).toBe(saved ? 22.5 : 20);
+  });
+
   it("commits exact decimal weights in the focus panel and keeps the weight steppers", async () => {
     const user = userEvent.setup();
     const live = session("chest_press__barbell");
