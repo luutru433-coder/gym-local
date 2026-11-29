@@ -386,10 +386,13 @@ export function switchExerciseVariant(session: WorkoutSession, exerciseId: strin
   // A load entered or prefilled for one equipment variant is not valid for another.
   for (const set of remaining) delete set.weightKg;
   if (completed.length === 0) {
+    current.id = createId("session_exercise");
     current.variantId = variant.id;
     current.variantNameSnapshot = variant.name;
     current.loadEntryModeSnapshot = variant.loadEntryMode;
     current.trackingProfileSnapshot = trackingProfile;
+    current.sets = remaining.map((set) => ({ ...set, id: createId("set") }));
+    if (updated.activeExerciseId === exerciseId) updated.activeExerciseId = current.id;
     delete current.warmupFeel;
     return updated;
   }

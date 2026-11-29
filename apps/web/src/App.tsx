@@ -25,10 +25,17 @@ export function App() {
   const notice = useGymStore((state) => state.notice);
   const clearNotice = useGymStore((state) => state.clearNotice);
   const hydrate = useGymStore((state) => state.hydrate);
+  const workoutId = useGymStore((state) => state.activeSession?.id);
+  const savingWorkout = useGymStore((state) => state.sessionSaveStatus === "saving");
+  const workoutRevision = useGymStore((state) => state.sessionSaveRevision);
+  const watchActiveWorkout = useGymStore((state) => state.watchActiveWorkout);
 
   useDocumentLanguage(profile?.locale ?? "vi");
 
   useEffect(() => { void hydrate(); }, [hydrate]);
+  useEffect(() => {
+    if (ready && workoutId && !savingWorkout) return watchActiveWorkout(workoutId);
+  }, [ready, workoutId, savingWorkout, workoutRevision, watchActiveWorkout]);
   useEffect(() => {
     if (!notice) return;
     const timer = window.setTimeout(clearNotice, 3500);

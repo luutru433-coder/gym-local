@@ -28,7 +28,6 @@ import {
   addSet,
   applySetSuggestion,
   calculatePlateLoading,
-  createFreestyleSession,
   removeExerciseBlock,
   removeSet,
   reorderExerciseBlock,
@@ -107,11 +106,39 @@ type ExercisePickerState =
   | { mode: "add" }
   | { mode: "replace"; exerciseId: string };
 
+function WorkoutNote({ label, value = "", rows, placeholder, onSave }: {
+  label: string;
+  value?: string;
+  rows: number;
+  placeholder: string;
+  onSave: (value: string) => void;
+}) {
+  const [edit, setEdit] = useState<{ initial: string; draft: string }>();
+  return (
+    <label className="workout-note">
+      <span>{label}</span>
+      <textarea rows={rows} placeholder={placeholder} value={edit?.draft ?? value}
+        onFocus={() => setEdit({ initial: value, draft: value })}
+        onChange={(event) => {
+          const draft = event.target.value;
+          setEdit((current) => ({ initial: current?.initial ?? value, draft }));
+        }}
+        onBlur={() => {
+          setEdit(undefined);
+          const next = edit?.draft.trim();
+          if (next !== undefined && next !== edit?.initial.trim() && next !== value) onSave(next);
+        }}
+      />
+    </label>
+  );
+}
+
 export function WorkoutPage() {
   const navigate = useNavigate();
   const profile = useGymStore((state) => state.profile)!;
   const activeSession = useGymStore((state) => state.activeSession);
   const sessions = useGymStore((state) => state.sessions);
+  const startFreestyleWorkout = useGymStore((state) => state.startFreestyleWorkout);
   const setActiveSession = useGymStore((state) => state.setActiveSession);
   const completeWorkout = useGymStore((state) => state.completeWorkout);
   const sessionSaveStatus = useGymStore((state) => state.sessionSaveStatus);
@@ -123,7 +150,7 @@ export function WorkoutPage() {
   const [exercisePicker, setExercisePicker] = useState<ExercisePickerState>();
   const [exerciseQuery, setExerciseQuery] = useState("");
   const [guideVariant, setGuideVariant] = useState<ExerciseVariant>();
-  const [failedSession, setFailedSession] = useState<WorkoutSession>();
+  const [failedSession, setFailedSession] = useState<{ session: WorkoutSession; base: WorkoutSession | undefined }>();
   const [actionError, setActionError] = useState<string>();
   const [barWeights, setBarWeights] = useState<Record<string, number>>({});
   const [summary, setSummary] = useState<{ session: WorkoutSession; records: SessionRecordSet[] }>();
@@ -198,14 +225,14 @@ export function WorkoutPage() {
     setRestAlertMutedState(muted);
   };
 
-  const persist = async (session: WorkoutSession) => {
+  const persist = async (session: WorkoutSession, base = activeSession) => {
     setFailedSession(undefined);
     setActionError(undefined);
     try {
-      await setActiveSession(session);
+      await setActiveSession(session, base);
     } catch (error) {
       if (useGymStore.getState().sessionSaveStatus === "error") {
-        setFailedSession(session);
+        setFailedSession({ session, base });
         setActionError(error instanceof Error ? error.message : String(error));
       }
     }
@@ -216,8 +243,7 @@ export function WorkoutPage() {
   };
 
   const retrySave = () => {
-    const retry = failedSession ?? activeSession;
-    if (retry) void persist(retry);
+    if (failedSession) void persist(failedSession.session, failedSession.base);
   };
 
   const patchSet = (exerciseId: string, setId: string, values: Partial<Pick<SetLog, "weightKg" | "reps" | "rir" | "rpe" | "durationSeconds" | "distanceMeters" | "type">>) => {
@@ -355,11 +381,17 @@ export function WorkoutPage() {
     }
   };
 
-  const startFreestyle = () => {
-    const session = createFreestyleSession({ locationId: profile.activeLocationId });
-    setExercisePicker({ mode: "add" });
-    setExerciseQuery("");
-    void persist(session);
+  const startFreestyle = async () => {
+    setActionError(undefined);
+    try {
+      const { resumed } = await startFreestyleWorkout();
+      if (!resumed) {
+        setExercisePicker({ mode: "add" });
+        setExerciseQuery("");
+      }
+    } catch (error) {
+      setActionError(error instanceof Error ? error.message : String(error));
+    }
   };
 
   const finish = async () => {
@@ -369,10 +401,12 @@ export function WorkoutPage() {
       ? (locale === "vi" ? `Còn ${incomplete} set chưa hoàn tất. Kết thúc và lưu buổi tập?` : `${incomplete} sets are incomplete. Finish and save anyway?`)
       : (locale === "vi" ? "Hoàn tất và lưu buổi tập?" : "Finish and save this workout?");
     if (!window.confirm(message)) return;
-    const records = liveRecords;
-    const finished = await completeWorkout();
-    if (finished) setSummary({ session: finished, records });
-    else navigate("/progress");
+    try {
+      const finished = await completeWorkout();
+      if (finished) setSummary({ session: finished, records: sessionRecordSets(useGymStore.getState().sessions, finished) });
+    } catch (error) {
+      setActionError(error instanceof Error ? error.message : String(error));
+    }
   };
 
   if (!activeSession) {
@@ -388,10 +422,11 @@ export function WorkoutPage() {
           action={(
             <div className="workout-empty__actions">
               <Button onClick={() => navigate("/routines")}>{locale === "vi" ? "Chọn lịch tập" : "Choose routine"}</Button>
-              <Button variant="secondary" onClick={startFreestyle}><Plus size={17} />{locale === "vi" ? "Tập tự do" : "Freestyle"}</Button>
+              <Button variant="secondary" onClick={() => void startFreestyle()}><Plus size={17} />{locale === "vi" ? "Tập tự do" : "Freestyle"}</Button>
             </div>
           )}
         />
+        {actionError ? <p role="alert">{actionError}</p> : null}
       </div>
     );
   }
@@ -512,7 +547,7 @@ export function WorkoutPage() {
         <button className="icon-button icon-button--dark" type="button" onClick={() => navigate("/")} aria-label={locale === "vi" ? "Quay lại trang chủ" : "Back to home"}><ArrowLeft size={21} /></button>
         <div className="workout-header__title"><span className={sessionSaveStatus === "error" ? "live-dot live-dot--error" : "live-dot"} /> <div><small role="status" aria-live="polite">{saveStatusLabel}</small><strong>{activeSession.routineNameSnapshot ? localize(activeSession.routineNameSnapshot, locale) : (locale === "vi" ? "Buổi tập tự do" : "Freestyle workout")}</strong></div></div>
         <div className="workout-header__timer" role="timer" aria-label={`${locale === "vi" ? "Thời gian buổi tập" : "Workout duration"}: ${durationLabel(activeSession.startedAt, now)}`}><Clock3 size={17} aria-hidden="true" /><span>{durationLabel(activeSession.startedAt, now)}</span></div>
-        <Button variant="secondary" size="sm" onClick={() => void finish()}>{locale === "vi" ? "Kết thúc" : "Finish"}<Check size={16} /></Button>
+        <Button variant="secondary" size="sm" disabled={sessionSaveStatus === "saving"} onClick={() => void finish()}>{locale === "vi" ? "Kết thúc" : "Finish"}<Check size={16} /></Button>
       </header>
 
       <div className="workout-progress">
@@ -777,20 +812,18 @@ export function WorkoutPage() {
                     })}
                   </div>
                   <button type="button" className="add-set-button" onClick={() => save(addSet(activeSession, exercise.id))}><Plus size={17} />{locale === "vi" ? "Thêm set" : "Add set"}</button>
-                  <label className="workout-note">
-                    <span>{locale === "vi" ? "Ghi chú bài tập" : "Exercise note"}</span>
-                    <textarea rows={2} defaultValue={exercise.note ?? ""} placeholder={locale === "vi" ? "Ví dụ: chỉnh ghế nấc 4…" : "Example: seat at notch 4…"} onBlur={(event) => patchExerciseNote(exercise.id, event.target.value.trim())} />
-                  </label>
+                  <WorkoutNote label={locale === "vi" ? "Ghi chú bài tập" : "Exercise note"}
+                    rows={2} value={exercise.note} placeholder={locale === "vi" ? "Ví dụ: chỉnh ghế nấc 4…" : "Example: seat at notch 4…"}
+                    onSave={(note) => patchExerciseNote(exercise.id, note)} />
                 </div>
               ) : null}
             </Card>
           );
         })}
         <Card className="session-note-card">
-          <label className="workout-note">
-            <span>{locale === "vi" ? "Ghi chú buổi tập" : "Session notes"}</span>
-            <textarea key={activeSession.id} rows={3} defaultValue={activeSession.notes ?? ""} placeholder={locale === "vi" ? "Cảm nhận, năng lượng hoặc điều cần nhớ…" : "Energy, how you felt, or anything to remember…"} onBlur={(event) => patchSessionNotes(event.target.value.trim())} />
-          </label>
+          <WorkoutNote key={activeSession.id} label={locale === "vi" ? "Ghi chú buổi tập" : "Session notes"}
+            rows={3} value={activeSession.notes} placeholder={locale === "vi" ? "Cảm nhận, năng lượng hoặc điều cần nhớ…" : "Energy, how you felt, or anything to remember…"}
+            onSave={patchSessionNotes} />
         </Card>
       </main>
 

@@ -1,11 +1,12 @@
 import "fake-indexeddb/auto";
 import { useState } from "react";
-import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Chip, Modal, ProgressBar, ToggleGroup, ToggleGroupItem } from "@gym/ui";
-import type { NutritionPackRecord, Profile, WorkoutSession } from "@gym/contracts";
-import { defaultSettings, exportAllData, getProfile, gymDb, initializeDatabase, listRoutines, saveProfile, saveSession } from "@gym/storage";
+import type { NutritionPackRecord, Profile, Program, WorkoutSession } from "@gym/contracts";
+import { defaultSettings, exportAllData, getActiveSession, getProfile, getSettings, GymDatabase, gymDb, initializeDatabase, listRoutines, saveCompletedSessionAndAdvanceProgram, saveProfile, saveSession, saveStartedSession, selectProgram } from "@gym/storage";
+import { updateFinishedSession } from "@gym/storage/history";
 import { getTrackingProfile, getVariant, getVariantsForMovement, searchCatalog } from "@gym/catalog";
 import type { CustomExerciseInput } from "@gym/catalog/custom";
 import { removeUserCustomExercise, saveUserCustomExercise } from "./features/catalog/customExerciseActions";
@@ -153,6 +154,54 @@ describe("accessible UI primitives", () => {
   });
 });
 
+describe("starting a workout across tabs", () => {
+  it("resumes the shared workout without adding a duplicate to the tab's sessions", async () => {
+    const shared = createFreestyleSession();
+    await saveStartedSession(shared);
+    useGymStore.setState({ sessions: [shared] });
+
+    await useGymStore.getState().markBackup();
+    expect(await getActiveSession()).toEqual(shared);
+    await useGymStore.getState().startFreestyleWorkout();
+
+    expect(useGymStore.getState()).toMatchObject({
+      activeSession: shared,
+      sessions: [shared],
+      settings: { activeSessionId: shared.id },
+      notice: "Đã tiếp tục buổi tập chưa hoàn tất."
+    });
+  });
+
+  it("keeps the selected program when resuming a workout from a different program", async () => {
+    const shared = { ...createFreestyleSession(), routineId: "routine-shared", programId: "program-shared" };
+    const program: Program = {
+      id: shared.programId,
+      name: { vi: "Chương trình", en: "Program" },
+      goal: "hypertrophy",
+      difficulty: "beginner",
+      days: [{ order: 0, routineId: shared.routineId }],
+      activeDayIndex: 0,
+      createdAt: shared.startedAt,
+      updatedAt: shared.startedAt
+    };
+    await gymDb.programs.bulkPut([
+      program,
+      { ...program, id: "program-selected" }
+    ]);
+    await saveStartedSession(shared);
+    const settings = await selectProgram("program-selected");
+    useGymStore.setState({ settings });
+
+    await useGymStore.getState().startFreestyleWorkout();
+
+    expect(useGymStore.getState()).toMatchObject({
+      activeSession: shared,
+      settings: { activeSessionId: shared.id, activeProgramId: "program-selected" }
+    });
+    expect(await getSettings()).toMatchObject({ activeProgramId: "program-selected" });
+  });
+});
+
 describe("PWA update prompt", () => {
   it("re-prompts after a deferred workout ends", async () => {
     const user = userEvent.setup();
@@ -194,6 +243,48 @@ describe("PWA update prompt", () => {
       await user.click(screen.getByRole("button", { name: "Cập nhật" }));
       expect(postMessage).toHaveBeenCalledWith({ type: "SKIP_WAITING" });
     } finally {
+      if (originalServiceWorker) Object.defineProperty(navigator, "serviceWorker", originalServiceWorker);
+      else Reflect.deleteProperty(navigator, "serviceWorker");
+    }
+  });
+
+  it("blocks a stale update button until the workout in a different tab finishes", async () => {
+    const postMessage = vi.fn();
+    const originalServiceWorker = Object.getOwnPropertyDescriptor(navigator, "serviceWorker");
+    Object.defineProperty(navigator, "serviceWorker", {
+      configurable: true,
+      value: {
+        controller: {},
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        ready: Promise.resolve({
+          waiting: { postMessage },
+          update: vi.fn().mockResolvedValue(undefined),
+          addEventListener: vi.fn(),
+          removeEventListener: vi.fn()
+        })
+      }
+    });
+    const otherTab = new GymDatabase(gymDb.name);
+
+    try {
+      render(<UpdatePrompt />);
+      await screen.findByRole("button", { name: "Cập nhật" });
+
+      const workout = await saveStartedSession(createFreestyleSession(), otherTab);
+      expect(useGymStore.getState().activeSession).toBeUndefined();
+      fireEvent.click(screen.getByRole("button", { name: "Cập nhật" }));
+
+      expect(await screen.findByRole("button", { name: "Để sau" })).toBeInTheDocument();
+      expect(postMessage).not.toHaveBeenCalled();
+
+      await saveCompletedSessionAndAdvanceProgram({ ...workout, finishedAt: new Date().toISOString() }, otherTab);
+      const update = await screen.findByRole("button", { name: "Cập nhật" });
+      expect(postMessage).not.toHaveBeenCalled();
+      await userEvent.click(update);
+      await waitFor(() => expect(postMessage).toHaveBeenCalledExactlyOnceWith({ type: "SKIP_WAITING" }));
+    } finally {
+      otherTab.close();
       if (originalServiceWorker) Object.defineProperty(navigator, "serviceWorker", originalServiceWorker);
       else Reflect.deleteProperty(navigator, "serviceWorker");
     }
@@ -243,7 +334,7 @@ describe("workout autosave state", () => {
       startedAt: "2026-08-12T10:00:00.000Z",
       exercises: []
     };
-    await saveSession(persisted);
+    await saveStartedSession(persisted);
     await useGymStore.getState().hydrate();
 
     const failUpdate = () => {
@@ -262,6 +353,56 @@ describe("workout autosave state", () => {
       await expect(exportAllData()).resolves.toMatchObject({ sessions: [persisted] });
     } finally {
       updatingHook.unsubscribe(failUpdate);
+    }
+  });
+
+  it("refreshes the current workout after another tab logs sets or finishes it", async () => {
+    const variant = getVariant("chest_press__dumbbell")!;
+    const base = addExerciseBlock(createFreestyleSession(), variant, { setCount: 3 });
+    const [exercise] = base.exercises;
+    const log = (index: number, reps: number): WorkoutSession => ({
+      ...base,
+      exercises: [{ ...exercise, sets: exercise.sets.map((set, i) => i === index ? { ...set, reps, completedAt: base.startedAt } : set) }]
+    });
+    const profile: Profile = {
+      id: "profile", displayName: "Minh", locale: "en", units: "metric", goal: "general",
+      experience: "beginner", daysPerWeek: 3, locations: [], onboardingComplete: true,
+      createdAt: base.startedAt, updatedAt: base.startedAt
+    };
+    const otherTab = new GymDatabase(gymDb.name);
+    const previousHash = window.location.hash;
+    await saveProfile(profile);
+    await saveStartedSession(base);
+    window.location.hash = "#/workout";
+
+    try {
+      render(<App />);
+      expect(await screen.findByRole("button", { name: "Finish" })).toBeInTheDocument();
+
+      await act(async () => {
+        const remote = saveSession(log(0, 8), base, otherTab);
+        const local = useGymStore.getState().setActiveSession(log(1, 9), base);
+        expect(useGymStore.getState().activeSession?.exercises[0].sets[1].reps).toBe(9);
+        await Promise.all([remote, local]);
+      });
+      expect(useGymStore.getState().activeSession?.exercises[0].sets).toMatchObject([{ reps: 8 }, { reps: 9 }, {}]);
+
+      await saveSession(log(2, 10), base, otherTab);
+      await waitFor(() => expect(useGymStore.getState().activeSession?.exercises[0].sets[2].reps).toBe(10));
+
+      const finishedAt = new Date().toISOString();
+      await saveCompletedSessionAndAdvanceProgram({ ...base, finishedAt }, otherTab, base);
+      expect(await screen.findByText("No active workout")).toBeInTheDocument();
+      expect(screen.getByText("Workout finished in another tab.")).toBeInTheDocument();
+      expect(useGymStore.getState().activeSession).toBeUndefined();
+      expect(useGymStore.getState().sessions[0]).toMatchObject({
+        finishedAt,
+        exercises: [{ sets: [{ reps: 8 }, { reps: 9 }, { reps: 10 }] }]
+      });
+    } finally {
+      cleanup();
+      otherTab.close();
+      window.location.hash = previousHash;
     }
   });
 });
@@ -344,8 +485,8 @@ describe("custom exercises", () => {
     const input: CustomExerciseInput = { name: "Kéo cáp một tay", primaryMuscle: "back", secondaryMuscles: [], equipment: "cable", loadEntryMode: "per_hand" };
     const created = await saveUserCustomExercise(input);
     const variant = getVariantsForMovement(created.id)[0];
-    const logged = addExerciseBlock(createFreestyleSession(), variant);
-    await saveSession({ ...logged, finishedAt: "2026-08-12T11:00:00.000Z" });
+    const logged = { ...addExerciseBlock(createFreestyleSession(), variant), startedAt: "2026-08-12T10:00:00.000Z", finishedAt: "2026-08-12T11:00:00.000Z" };
+    const { session: finished } = await saveCompletedSessionAndAdvanceProgram(logged);
     await useGymStore.getState().hydrate();
     await expect(saveUserCustomExercise({ ...input, loadEntryMode: "total_weight" }, created.id)).resolves.toMatchObject({ id: created.id });
     await saveUserCustomExercise(input, created.id);
@@ -354,7 +495,7 @@ describe("custom exercises", () => {
     useGymStore.setState({ activeSession: undefined });
 
     const completedSet = { id: "set_done", type: "working" as const, weightKg: 20, reps: 8, completedAt: "2026-08-12T10:30:00.000Z" };
-    await saveSession({ ...logged, finishedAt: "2026-08-12T11:00:00.000Z", exercises: logged.exercises.map((exercise) => ({ ...exercise, sets: [completedSet] })) });
+    await updateFinishedSession({ ...finished, exercises: finished.exercises.map((exercise) => ({ ...exercise, sets: [completedSet] })) }, finished);
     await useGymStore.getState().hydrate();
 
     await expect(saveUserCustomExercise({ ...input, loadEntryMode: "total_weight" }, created.id)).rejects.toThrow();
@@ -389,7 +530,7 @@ describe("startup read failure", () => {
     };
     await initializeDatabase();
     await saveProfile(stored);
-    await saveSession({ id: "session_done", startedAt: timestamp, finishedAt: timestamp, exercises: [] });
+    await saveCompletedSessionAndAdvanceProgram({ id: "session_done", startedAt: timestamp, finishedAt: timestamp, exercises: [] });
 
     let failures = 1;
     const failOnce = (record: unknown) => {
