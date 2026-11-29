@@ -1,3 +1,5 @@
+// @vitest-environment node
+
 import { existsSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { fileURLToPath } from "node:url";
