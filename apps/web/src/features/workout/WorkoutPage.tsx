@@ -106,6 +106,33 @@ type ExercisePickerState =
   | { mode: "add" }
   | { mode: "replace"; exerciseId: string };
 
+function WorkoutNote({ label, value = "", rows, placeholder, onSave }: {
+  label: string;
+  value?: string;
+  rows: number;
+  placeholder: string;
+  onSave: (value: string) => void;
+}) {
+  const [edit, setEdit] = useState<{ initial: string; draft: string }>();
+  return (
+    <label className="workout-note">
+      <span>{label}</span>
+      <textarea rows={rows} placeholder={placeholder} value={edit?.draft ?? value}
+        onFocus={() => setEdit({ initial: value, draft: value })}
+        onChange={(event) => {
+          const draft = event.target.value;
+          setEdit((current) => ({ initial: current?.initial ?? value, draft }));
+        }}
+        onBlur={() => {
+          setEdit(undefined);
+          const next = edit?.draft.trim();
+          if (next !== undefined && next !== edit?.initial.trim() && next !== value) onSave(next);
+        }}
+      />
+    </label>
+  );
+}
+
 export function WorkoutPage() {
   const navigate = useNavigate();
   const profile = useGymStore((state) => state.profile)!;
@@ -785,20 +812,18 @@ export function WorkoutPage() {
                     })}
                   </div>
                   <button type="button" className="add-set-button" onClick={() => save(addSet(activeSession, exercise.id))}><Plus size={17} />{locale === "vi" ? "Thêm set" : "Add set"}</button>
-                  <label className="workout-note">
-                    <span>{locale === "vi" ? "Ghi chú bài tập" : "Exercise note"}</span>
-                    <textarea rows={2} defaultValue={exercise.note ?? ""} placeholder={locale === "vi" ? "Ví dụ: chỉnh ghế nấc 4…" : "Example: seat at notch 4…"} onBlur={(event) => patchExerciseNote(exercise.id, event.target.value.trim())} />
-                  </label>
+                  <WorkoutNote label={locale === "vi" ? "Ghi chú bài tập" : "Exercise note"}
+                    rows={2} value={exercise.note} placeholder={locale === "vi" ? "Ví dụ: chỉnh ghế nấc 4…" : "Example: seat at notch 4…"}
+                    onSave={(note) => patchExerciseNote(exercise.id, note)} />
                 </div>
               ) : null}
             </Card>
           );
         })}
         <Card className="session-note-card">
-          <label className="workout-note">
-            <span>{locale === "vi" ? "Ghi chú buổi tập" : "Session notes"}</span>
-            <textarea key={activeSession.id} rows={3} defaultValue={activeSession.notes ?? ""} placeholder={locale === "vi" ? "Cảm nhận, năng lượng hoặc điều cần nhớ…" : "Energy, how you felt, or anything to remember…"} onBlur={(event) => patchSessionNotes(event.target.value.trim())} />
-          </label>
+          <WorkoutNote key={activeSession.id} label={locale === "vi" ? "Ghi chú buổi tập" : "Session notes"}
+            rows={3} value={activeSession.notes} placeholder={locale === "vi" ? "Cảm nhận, năng lượng hoặc điều cần nhớ…" : "Energy, how you felt, or anything to remember…"}
+            onSave={patchSessionNotes} />
         </Card>
       </main>
 

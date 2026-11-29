@@ -297,6 +297,30 @@ describe("live workout editing", () => {
     expect(useGymStore.getState().activeSession?.routineId).toBeUndefined();
   });
 
+  it("syncs remote notes without saving unchanged fields on blur", async () => {
+    const user = userEvent.setup();
+    const first = session();
+    const { setActiveSession } = arrange(first);
+    const sessionNote = screen.getByRole("textbox", { name: "Ghi chú buổi tập" });
+    const exerciseNote = screen.getByRole("textbox", { name: "Ghi chú bài tập" });
+    await user.type(exerciseNote, "Local exercise note");
+    await user.tab();
+    expect(setActiveSession).toHaveBeenCalledTimes(1);
+    await user.click(sessionNote);
+
+    act(() => useGymStore.setState({
+      activeSession: { ...first, notes: "Remote session note", exercises: [{ ...first.exercises[0], note: "Remote exercise note" }] }
+    }));
+
+    expect(exerciseNote).toHaveValue("Remote exercise note");
+    await user.tab();
+    expect(sessionNote).toHaveValue("Remote session note");
+    expect(setActiveSession).toHaveBeenCalledTimes(1);
+    await user.click(exerciseNote);
+    await user.tab();
+    expect(setActiveSession).toHaveBeenCalledTimes(1);
+  });
+
   it("resumes the shared workout from the empty workout page", async () => {
     const user = userEvent.setup();
     await gymDb.open();
