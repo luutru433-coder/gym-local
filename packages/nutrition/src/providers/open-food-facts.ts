@@ -68,8 +68,14 @@ function toOpenFoodFactsCandidate(product: OpenFoodFactsProduct, barcode: string
   if (barcodeMatchKey(code) !== barcodeMatchKey(barcode)) return undefined;
   const name = product.product_name?.trim() || product.product_name_vi?.trim() || product.product_name_en?.trim();
   // Open Food Facts uses _100g keys for values per 100g or 100mL.
-  const volumeBased = [product.serving_quantity_unit, product.product_quantity_unit].some((unit) => /^(ml|cl|dl|l)$/i.test(unit?.trim() ?? ""))
-    || [product.quantity, product.serving_size, name].some((label) => /\d\s*(?:ml|cl|dl|l)\b/i.test(label ?? ""));
+  const servingUnit = product.serving_quantity_unit?.trim().toLowerCase() ?? "";
+  const packageUnit = product.product_quantity_unit?.trim().toLowerCase() ?? "";
+  const massUnit = /^(?:mg|g|kg)$/;
+  const hasVolume = (label?: string) => /\d\s*(?:ml|cl|dl|l)\b/i.test(label ?? "");
+  const volumeBased = [servingUnit, packageUnit].some((unit) => /^(?:ml|cl|dl|l)$/.test(unit))
+    || hasVolume(product.serving_size)
+    || (!massUnit.test(packageUnit) && hasVolume(product.quantity))
+    || (![servingUnit, packageUnit].some((unit) => massUnit.test(unit)) && hasVolume(name));
   const nutriments = volumeBased ? {} : product.nutriments ?? {};
   const calories = nutrientValue(nutriments, "energy-kcal") ?? nutrientValue(nutriments, "energy-kj", 1 / 4.184);
   const protein = nutrientValue(nutriments, "proteins");
