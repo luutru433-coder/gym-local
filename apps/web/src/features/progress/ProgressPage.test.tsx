@@ -1,9 +1,10 @@
+import "fake-indexeddb/auto";
 import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { BodyMetric, Profile, WorkoutSession } from "@gym/contracts";
-import { defaultSettings } from "@gym/storage";
-import { WorkoutHistoryConflictError } from "@gym/storage/history";
+import { defaultSettings, gymDb, saveCompletedSessionAndAdvanceProgram } from "@gym/storage";
+import { updateFinishedSession } from "@gym/storage/history";
 import { useGymStore } from "../../store/useGymStore";
 import { removeBodyMetric, removePastSession, updatePastSession } from "./history-actions";
 import { ProgressPage } from "./ProgressPage";
@@ -84,19 +85,26 @@ describe("editing history", () => {
   });
 
   it("leaves the history editor open and tells the user to reopen after a conflict", async () => {
-    const user = setup();
-    vi.mocked(updatePastSession).mockRejectedValueOnce(new WorkoutHistoryConflictError(pastSession()));
+    await gymDb.open();
+    const { session } = await saveCompletedSessionAndAdvanceProgram(pastSession());
+    const user = setup({ sessions: [session] });
+    const actions = await vi.importActual<typeof import("./history-actions")>("./history-actions");
+    vi.mocked(updatePastSession).mockImplementationOnce(actions.updatePastSession);
 
     await user.click(screen.getByRole("button", { name: /Đẩy ngực tạ đòn|Buổi tập/ }));
     await user.click(screen.getByRole("button", { name: "Sửa buổi tập" }));
     const dialog = screen.getByRole("dialog", { name: "Sửa buổi tập" });
     const notes = within(dialog).getByRole("textbox", { name: "Ghi chú" });
+    await updateFinishedSession({ ...session, notes: "Ghi chú từ tab khác" }, session);
     await user.type(notes, "Chỉnh sửa");
     await user.click(within(dialog).getByRole("button", { name: "Lưu thay đổi" }));
 
     expect(await within(dialog).findByText("Buổi tập này đã thay đổi ở tab khác. Hãy đóng và mở lại để chỉnh sửa.")).toBeInTheDocument();
     expect(dialog).toBeInTheDocument();
     expect(notes).toHaveValue("Chỉnh sửa");
+    await user.click(within(dialog).getByRole("button", { name: "Hủy" }));
+    await user.click(screen.getByRole("button", { name: "Sửa buổi tập" }));
+    expect(within(screen.getByRole("dialog", { name: "Sửa buổi tập" })).getByRole("textbox", { name: "Ghi chú" })).toHaveValue("Ghi chú từ tab khác");
   });
 
   it("edits a body measurement in place and deletes one after confirmation", async () => {
