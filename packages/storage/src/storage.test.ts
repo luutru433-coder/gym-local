@@ -11,6 +11,7 @@ import {
   exportAllData,
   getActiveSession,
   getProfile,
+  hasRecoveryPoint,
   initializeDatabase,
   deleteProgram,
   listBodyMetrics,
@@ -762,13 +763,16 @@ describe("IndexedDB schema and recovery", () => {
       installedAt: "2026-08-10T00:00:00.000Z"
     }, db);
 
+    expect(await hasRecoveryPoint(db)).toBe(false);
     await replaceAllData(snapshot("After restore"), db);
     expect((await getProfile(db))?.displayName).toBe("After restore");
     expect(await listRecoveryPoints(db)).toHaveLength(1);
+    expect(await hasRecoveryPoint(db)).toBe(true);
     expect(await undoLatestRestore(db)).toBe(true);
 
     expect((await getProfile(db))?.displayName).toBe("Before restore");
     expect(await listRecoveryPoints(db)).toEqual([]);
+    expect(await hasRecoveryPoint(db)).toBe(false);
     expect(await undoLatestRestore(db)).toBe(false);
     expect(await getNutritionPackRecord(db)).toMatchObject({ status: "ready", version: "2026.04" });
   });
@@ -785,6 +789,7 @@ describe("IndexedDB schema and recovery", () => {
     const points = await listRecoveryPoints(db);
     expect(points).toHaveLength(2);
     expect(points.map((point) => point.snapshot.profile?.displayName)).toEqual(["C", "B"]);
+    expect(await hasRecoveryPoint(db)).toBe(true);
   });
 
   it("recovers an unfinished session and clears the pointer after finish", async () => {

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Faster startup with restore points
+
+- Startup checks whether a backup restore can be undone without loading the saved data from previous restore points.
+
 ## Unreleased — Food barcode camera startup
 
 - The barcode scanner shows the camera frame as soon as it starts and gives specific guidance for camera permission, availability, and preview problems. Barcode lookup now accepts Open Food Facts v3 responses and suggests retrying or entering the food manually if lookup fails.
