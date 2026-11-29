@@ -14,11 +14,9 @@ function nameKey(value: string): string {
   return value.normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 }
 
-function matchesFoodSearch(food: FoodItem, query: string[]): boolean {
-  return [food.name.vi, food.name.en, ...(food.aliases ?? []), food.brand ?? ""].some((value) => {
-    const words = nameKey(normalizeFoodSearchText(value)).split(" ");
-    return query.every((token) => words.some((word) => word.includes(token)));
-  });
+function matchesFoodSearch(food: FoodItem, query: string): boolean {
+  return [food.name.vi, food.name.en, ...(food.aliases ?? []), food.brand ?? ""]
+    .some((value) => nameKey(normalizeFoodSearchText(value)).includes(query));
 }
 
 export function rankFoodsByPreference(
@@ -28,8 +26,8 @@ export function rankFoodsByPreference(
   query = ""
 ): FoodItem[] {
   const preferenceByFoodId = new Map(preferences.map((preference) => [preference.foodId, preference]));
-  const tokens = nameKey(normalizeFoodSearchText(query)).split(" ").filter(Boolean);
-  const visible = tokens.length ? foods.filter((food) => matchesFoodSearch(food, tokens)) : foods;
+  const normalized = nameKey(normalizeFoodSearchText(query));
+  const visible = normalized ? foods.filter((food) => matchesFoodSearch(food, normalized)) : foods;
   return [...visible].sort((left, right) => {
     const leftPreference = preferenceByFoodId.get(left.id);
     const rightPreference = preferenceByFoodId.get(right.id);
@@ -52,11 +50,26 @@ function comparableNutrition(left: FoodItem, right: FoodItem): boolean {
 
 type NameCandidate = { label: string; food: FoodItem };
 
+function usdaTextureFamily(food: FoodItem): string | undefined {
+  if (food.source !== "usda_fdc" || food.brand) return undefined;
+  const [base, ...qualifiers] = food.name.en.toLowerCase().split(",").map((part) => part.trim());
+  return base && qualifiers.every((part) =>
+    /^(?:creamy|smooth(?: style)?|chunk(?: style|y)?|with salt|without salt|(?:lower|reduced) sodium)$/.test(part)
+  ) ? nameKey(base) : undefined;
+}
+
+function comparableSodium(left: FoodItem, right: FoodItem): boolean {
+  const { sodiumMg: a } = left.per100g;
+  const { sodiumMg: b } = right.per100g;
+  return a != null && b != null && Math.abs(a - b) <= Math.max(50, Math.max(a, b) * 0.25);
+}
+
 export function mergeFoodSearchResults(foods: FoodItem[], savedFoods: FoodItem[] = []): FoodItem[] {
   const ids = new Set<string>();
   const sourceIds = new Set<string>();
   const barcodes = new Set<string>();
   const names = new Map<string, NameCandidate[]>();
+  const families = new Map<string, FoodItem[]>();
   return [...savedFoods, ...foods].filter((food, index) => {
     if (ids.has(food.id)) return false;
     ids.add(food.id);
@@ -71,6 +84,9 @@ export function mergeFoodSearchResults(foods: FoodItem[], savedFoods: FoodItem[]
     if (!saved && sourceId && sourceIds.has(sourceId)) return false;
     if (sourceId) sourceIds.add(sourceId);
     const brand = nameKey(food.brand ?? "");
+    const family = usdaTextureFamily(food);
+    const related = family ? families.get(family) ?? [] : [];
+    if (!saved && related.some((other) => comparableNutrition(food, other) && comparableSodium(food, other))) return false;
     const labels = [...new Set([food.name.vi, food.name.en].map(nameKey).filter(Boolean))];
     const candidates = labels.map((label) => {
       const folded = normalizeFoodSearchText(label);
@@ -85,6 +101,10 @@ export function mergeFoodSearchResults(foods: FoodItem[], savedFoods: FoodItem[]
       const bucket = names.get(key) ?? [];
       bucket.push({ label, food });
       names.set(key, bucket);
+    }
+    if (family) {
+      related.push(food);
+      families.set(family, related);
     }
     return true;
   });

@@ -218,6 +218,28 @@ describe("nutrition", () => {
     expect(mergeFoodSearchResults([fresh, duplicate, dried, other, wrapped, otherProduct]).map(({ id }) => id))
       .toEqual([fresh.id, dried.id, other.id, wrapped.id, otherProduct.id]);
   });
+
+  it("merges equivalent USDA texture labels while keeping different formulations", () => {
+    const generic = {
+      ...createCustomFood("Bơ đậu phộng", { calories: 598, protein: 22.2, carbs: 22.3, fat: 51.4 }),
+      source: "usda_fdc" as const,
+      name: { vi: "Bơ đậu phộng", en: "Peanut butter" }
+    };
+    const variant = (id: string, name: string, sodiumMg: number, fat = 51.4) => ({
+      ...generic,
+      id,
+      name: { vi: `Bơ đậu phộng (${name})`, en: name },
+      per100g: { ...generic.per100g, sodiumMg, fat }
+    });
+    const foods = [
+      { ...generic, per100g: { ...generic.per100g, sodiumMg: 426 } },
+      variant("chunk", "Peanut butter, chunk style, with salt", 486),
+      variant("low-sodium", "Peanut butter, lower sodium", 17),
+      variant("no-salt", "Peanut butter, smooth style, without salt", 17),
+      variant("low-fat", "Peanut butter, reduced fat", 540, 34)
+    ];
+    expect(mergeFoodSearchResults(foods).map((food) => food.id)).toEqual([generic.id, "low-sodium", "low-fat"]);
+  });
 });
 
 describe("copying diary entries from a previous day", () => {
