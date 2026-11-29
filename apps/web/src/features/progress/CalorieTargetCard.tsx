@@ -83,9 +83,11 @@ export function CalorieTargetCard({ trend }: { trend: WeightTrendPoint[] }) {
     }
   };
 
-  const suggestion = (from: number | undefined, next: NutritionTarget, label: string) => acceptedCalories !== undefined
+  const acceptedNotice = acceptedCalories !== undefined
     ? <Notice tone="success">{vi ? `Đã đổi mục tiêu thành ${formatNumber(acceptedCalories, locale, 0)} kcal/ngày.` : `Target changed to ${formatNumber(acceptedCalories, locale, 0)} kcal/day.`}</Notice>
-    : dismissed
+    : undefined;
+  const suggestion = (from: number | undefined, next: NutritionTarget, label: string) => acceptedNotice
+    ?? (dismissed
       ? <p className="calorie-check__text">{vi ? "Đã bỏ qua gợi ý. App sẽ tính lại khi bạn nhập cân mới." : "Suggestion ignored. The app recalculates when you enter a new weight."}</p>
       : <div className="calorie-check__suggestion">
         <p><span>{label}</span><strong>{from !== undefined ? `${formatNumber(from, locale, 0)} → ` : ""}{formatNumber(next.calories, locale, 0)} kcal</strong></p>
@@ -97,7 +99,7 @@ export function CalorieTargetCard({ trend }: { trend: WeightTrendPoint[] }) {
           <Button size="sm" variant="secondary" disabled={saving} onClick={dismiss}>{vi ? "Bỏ qua" : "Ignore"}</Button>
         </div>
         {failed ? <Notice tone="warning">{vi ? "Không thể lưu mục tiêu mới." : "Could not save the new target."}</Notice> : null}
-      </div>;
+      </div>);
 
   let body;
   if (result.status === "insufficient") {
@@ -119,7 +121,7 @@ export function CalorieTargetCard({ trend }: { trend: WeightTrendPoint[] }) {
         <p className="fine-print">{vi
           ? "Mifflin–St Jeor × hệ số hoạt động, cộng/trừ theo mục tiêu (giảm mỡ −0,5%, tăng cơ +0,25% cân nặng mỗi tuần). Chỉ tính lại khi bạn nhập cân mới. Đây là ước tính, không phải tư vấn y tế."
           : "Mifflin–St Jeor × activity factor, adjusted for the goal (fat loss −0.5 %, muscle gain +0.25 % of body weight a week). Recalculated only when you enter a new weight. This is an estimate, not medical advice."}</p>
-      </> : null}
+      </> : acceptedNotice ?? null}
     </>;
   } else {
     body = <>

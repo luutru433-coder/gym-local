@@ -1,4 +1,4 @@
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { MealEntry, Profile } from "@gym/contracts";
@@ -110,6 +110,9 @@ describe("CalorieTargetCard", () => {
     const saved = updateProfile.mock.calls[0]![0];
     expect(saved.weightKg).toBe(78);
     expect(saved.nutritionTarget).toMatchObject({ source: "estimated", formulaVersion: 2, basis: { weightKg: 78, goal: "general" }, confirmedAt: expect.any(String) });
+    act(() => useGymStore.setState({ profile: saved }));
+    expect(await screen.findByText(/Target changed to/)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Use new target" })).not.toBeInTheDocument();
   });
 
   it("shows nothing to accept when the formula target already matches", () => {
