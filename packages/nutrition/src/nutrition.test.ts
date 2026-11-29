@@ -203,6 +203,11 @@ describe("nutrition", () => {
     expect(rankFoodsByPreference([pho, tofu], [], "vi", "PHỞ").map((food) => food.id)).toEqual([pho.id]);
   });
 
+  it("finds a saved food when the query is part of a word", () => {
+    const berries = createCustomFood("Strawberries, raw", { calories: 32, protein: 0.7, carbs: 7.7, fat: 0.3 });
+    expect(rankFoodsByPreference([berries], [], "en", "berries").map((food) => food.id)).toEqual([berries.id]);
+  });
+
   it("merges duplicate labels across sources without conflating preparations, accents, or barcodes", () => {
     const fresh = createCustomFood("Đậu đỏ", { calories: 90, protein: 6, carbs: 10, fat: 2 });
     const duplicate = { ...fresh, id: "pack-duplicate", source: "usda_fdc" as const, name: { vi: "dau do", en: "Red beans" } };

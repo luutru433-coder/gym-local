@@ -17,7 +17,7 @@ function nameKey(value: string): string {
 function matchesFoodSearch(food: FoodItem, query: string[]): boolean {
   return [food.name.vi, food.name.en, ...(food.aliases ?? []), food.brand ?? ""].some((value) => {
     const words = nameKey(normalizeFoodSearchText(value)).split(" ");
-    return query.every((token) => words.some((word) => word.startsWith(token)));
+    return query.every((token) => words.some((word) => word.includes(token)));
   });
 }
 
