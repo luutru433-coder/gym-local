@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "unaccentedVietnamese": ["anh", "axit", "ba", "ban", "bao", "bay", "bia", "ca", "cam", "canxi", "cao", "caramen", "cay", "chai", "chanh", "chao", "chay", "chia", "chim", "cho", "chua", "chung", "con", "cong", "cu", "cua", "cung", "da", "dai", "dinh", "do", "dong", "dung", "em", "enzym", "ga", "gai", "gan", "gia", "giai", "hai", "hay", "heo", "hoa", "hoang", "hon", "hun", "hy", "kali", "kem", "khi", "khoai", "khoanh", "khu", "kim", "kinh", "la", "lai", "lam", "lan", "lang", "lanh", "latinh", "lau", "leo", "linh", "liu", "lon", "ly", "mai", "me", "men", "minh", "mua", "na", "nai", "nam", "ngay", "ngon", "nha", "nhanh", "nheo", "nho", "ninh", "non", "nui", "ong", "pa", "pha", "phi", "phong", "qua", "quanh", "quay", "que", "quy", "ra", "rang", "rau", "ri", "ria", "riu", "rong", "sa", "sam", "sau", "sen", "sinh", "so", "su", "sunfat", "sung", "ta", "tam", "tay", "te", "tham", "thanh", "thao", "thay", "theo", "thi", "thu", "tia", "tim", "tin", "tinh", "to", "trang", "trong", "trung", "tu", "vai", "vang", "vani", "ve", "vi", "voi", "vua", "xanh", "xay", "xen", "xi", "xoong"],
-  "retainedNames": ["a", "abiyuch", "adobo", "agutuk", "alaska", "ancho", "andes", "anjou", "ara", "arizona", "armenia", "ascorbic", "aspartame", "ataulfo", "azuki", "b", "bagel", "bartlett", "beerwurst", "bibb", "bibimbap", "bina", "biryani", "biscayne", "bizon", "bluefish", "bologna", "borage", "bosc", "boston", "bouillabaisse", "boysen", "bratwurst", "brazil", "brownie", "burrito", "butterfish", "butterscotch", "c", "cacao", "caesar", "caffein", "california", "calo", "calzone", "canada", "cannellini", "canola", "cappuccino", "carob", "carrageen", "casaba", "casino", "catalina", "ceviche", "chapati", "cheddar", "chili", "chinook", "chipotle", "choice", "chokecherry", "cholesterol", "chop suey", "chorizo", "chowchow", "chum", "clementine", "clorua", "cola", "colby", "cornish", "cos", "couscous", "creole", "crimini", "crisphead", "crowder", "cuba", "cupcake", "d", "daiquiri", "denver", "dha", "durum", "e", "einkorn", "el salvador", "emi-tsunomata", "empanada", "epazote", "eppaw", "fajita", "falafel", "farro", "flan", "florida", "fonio", "fordhook", "frankfurt", "fudge", "fuji", "fuki", "g", "gala", "gefilte", "glucose", "gluten", "golden delicious", "granny smith", "granola", "great northern", "gumbo", "harvard", "hass", "hawaii", "honeycrisp", "horchata", "hubbard", "hummus", "hungary", "hydro", "iceberg", "idli", "inch", "jalapeño", "jambalaya", "k", "kanpyo", "kefir", "khorasan", "kielbasa", "kiwano", "kiwi", "komatsuna", "kosher", "koyadofu", "lactoza", "lasagna", "latte", "lesueur", "lima", "lingcod", "linoleic", "lo mein", "logan", "lomi", "louisiana", "lulo", "lupin", "maitake", "mamey", "mammea", "manhattan", "manicotti", "manzanilla", "marinara", "marseille", "masa harina", "matzo", "mayonnaise", "medjool", "melba", "mg", "minestrone", "miso", "ml", "mm", "mocha", "monterey", "moth", "mozzarella", "muenster", "muffin", "muscadine", "naan", "nachos", "nance", "natal", "natri", "natto", "new england", "new zealand", "nigari", "nori", "o'brien", "ohelo", "olestra", "omega", "oogruk", "ounce", "paella", "pak choi", "papad", "parmesan", "pasilla", "pastrami", "pe tsai", "pepeao", "pepperoni", "pesto", "pilaf", "pimento", "pioppini", "pita", "pizza", "piña colada", "poblano", "poi", "portabella", "pretzel", "propionat", "provolone", "puerto rico", "pumpernickel", "quinoa", "radicchio", "ramen", "ranch", "rapini", "ravioli", "red delicious", "rennin", "ricotta", "rockefeller", "rocket", "roma", "romaine", "roquefort", "roti", "rowal", "royal red", "ruby red", "russet", "sable", "salad", "salami", "salisbury", "salsa", "salsify", "savoy", "select", "semolina", "serenata", "serrano", "shellie", "shoshone bannock", "smelt", "soba", "somen", "spelt", "spirulina", "sriracha", "steller", "stroganoff", "strudel", "succotash", "surimi", "suriname", "sushi", "t", "taco", "tahiti", "tamale", "tamari", "teff", "tempeh", "tendergreen", "teriyaki", "thermidor", "thompson", "thousand island", "tofu plus", "tomatillo", "tommy atkins", "tortellini", "tortilla", "trans", "triticale", "tteokbokki", "urad", "usda", "valencia", "virginia", "vitamin", "wakame", "wapiti", "wasabi", "whiskey sour", "whitefish", "whiting", "yautia", "yokan"],
-  "brands": ["abbott", "abbott nutrition", "alimentum advance", "amp", "ancient harvest", "applebee's", "archway home style cookies", "bolthouse farms", "bolthouse farms berry boost", "bolthouse farms daily greens", "bolthouse farms green goodness", "breyers", "burger king", "campbell's", "campbell's chunky", "carrabba's italian grill", "chick-fil-a", "chobani", "concord", "cracker barrel", "cream of wheat", "dannon oikos", "de boles", "denny's", "digiorno", "domino's", "enfagrow", "enfamil", "enfamil gentlease", "enfamil infant", "enfamil prosobee", "farley", "farley candy", "fritolay", "fruit splashers", "fuze", "general mills", "gentlease", "gerber", "gerber good start gentle", "gerber good start soy", "glutino", "goldfish", "good start soy", "good start supreme", "graduates", "honey bunches of oats", "hormel always tender", "house foods", "isomil", "kellogg", "kfc", "klondike", "kraft", "lil crunchies", "lipil", "m&m mars", "malt-o-meal", "mars snackfood us", "mcdonald's", "mead johnson", "mori-nu", "nabisco", "naked juice", "naked juice blue machine", "naked juice green machine", "naked juice mighty mango", "nestle", "nutramigen", "o's", "ocean spray", "odwalla", "odwalla original superfood", "olive garden", "on the border", "oscar mayer", "pbm products", "pediasure", "pepperidge farm", "pillsbury", "pizza hut", "popeyes", "post", "prosobee", "protect plus", "quaker", "quaker/mother's", "real lemon", "real medleys", "silk", "similac", "similac advance", "similac isomil soy", "similac sensitive", "slimfast", "smart soup", "starburst", "subway", "sun country", "sunchips", "sunkist", "t.g.i. friday's", "taco bell", "the coca-cola company", "tinkyada", "udi's", "uncle ben's", "uncle bens", "unilever", "v8 splash juice drinks", "v8 splash smoothies", "v8 v-fusion juices", "van's", "vitasoy", "vitasoy usa", "vitasoy usa azumaya", "vitasoy usa nasoya", "vitasoy usa organic nasoya", "vitasoy usa, nasoya", "vitasoy usa, organic nasoya", "wagyu", "wendy's", "wheatena", "yogurt melts", "zespri sungold"],
+  "unaccentedVietnamese": ["anh", "axit", "ba", "ban", "bao", "bay", "bia", "ca", "cam", "canxi", "cao", "caramen", "cay", "chai", "chanh", "chao", "chay", "chia", "chim", "cho", "chua", "chung", "con", "cong", "cu", "cua", "cung", "da", "dai", "dinh", "do", "dong", "dung", "em", "enzym", "ga", "gai", "gan", "gia", "giai", "hai", "hay", "heo", "hoa", "hoang", "hon", "hun", "hy", "kali", "kem", "khai", "khi", "khoai", "khoanh", "khu", "khung", "kim", "kinh", "la", "lai", "lam", "lan", "lang", "lanh", "latinh", "lau", "leo", "linh", "liu", "lon", "ly", "mai", "me", "men", "minh", "mua", "na", "nai", "nam", "ngay", "ngon", "nha", "nhanh", "nheo", "nho", "ninh", "non", "nui", "ong", "pa", "pha", "phi", "phong", "qua", "quanh", "quay", "que", "quy", "ra", "rang", "rau", "ri", "ria", "riu", "rong", "sa", "sam", "sao", "sau", "sen", "sinh", "so", "su", "sunfat", "sung", "ta", "tam", "tay", "te", "tham", "thanh", "thao", "thay", "theo", "thi", "thu", "tia", "tim", "tin", "tinh", "to", "trang", "trong", "trung", "tu", "vai", "vang", "vani", "ve", "vi", "voi", "vua", "xanh", "xay", "xen", "xi", "xoong"],
+  "retainedNames": ["a", "abiyuch", "adobo", "agutuk", "alaska", "ancho", "andes", "anjou", "ara", "arizona", "armenia", "ascorbic", "aspartame", "ataulfo", "azuki", "b", "bagel", "bartlett", "beerwurst", "berliner", "bibb", "bibimbap", "bina", "biryani", "biscayne", "bizon", "bluefish", "bockwurst", "bologna", "borage", "bosc", "boston", "bouillabaisse", "bourgogne", "boysen", "bratwurst", "braunschweiger", "brazil", "brownie", "burrito", "butterfish", "butterscotch", "c", "cacao", "caesar", "caffein", "california", "calo", "calzone", "canada", "cannellini", "canola", "cappuccino", "carob", "carrageen", "casaba", "casino", "catalina", "ceviche", "chapati", "cheddar", "chili", "chinook", "chipotle", "choice", "chokecherry", "cholesterol", "chop suey", "chorizo", "chowchow", "chum", "clementine", "clorua", "cola", "colby", "cordon bleu", "cornish", "cos", "couscous", "creole", "crimini", "crisphead", "crowder", "cuba", "cupcake", "d", "daiquiri", "denver", "dha", "durum", "e", "einkorn", "el salvador", "emi-tsunomata", "empanada", "emu", "epazote", "eppaw", "fajita", "falafel", "farro", "flan", "florida", "fonio", "fordhook", "frankfurt", "fudge", "fuji", "fuki", "g", "gala", "gefilte", "glucose", "gluten", "golden delicious", "granny smith", "granola", "great northern", "guisada", "gumbo", "harvard", "hass", "hawaii", "hayacas", "honeycrisp", "horchata", "hubbard", "hummus", "hungary", "hydro", "iceberg", "idli", "inch", "jalapeño", "jambalaya", "k", "kanpyo", "kefir", "khorasan", "kibby", "kielbasa", "kiwano", "kiwi", "komatsuna", "kosher", "koyadofu", "lactoza", "lasagna", "latte", "lebanon", "lesueur", "lima", "lingcod", "linoleic", "liverwurst", "lo mein", "logan", "lomi", "louisiana", "lulo", "lupin", "maitake", "mamey", "mammea", "manhattan", "manicotti", "manzanilla", "marinara", "marsala", "marseille", "masa harina", "matzo", "mayonnaise", "medjool", "melba", "mesquite", "mg", "minestrone", "miso", "ml", "mm", "mocha", "monterey", "moth", "mother's loaf", "mozzarella", "muenster", "muffin", "muscadine", "naan", "nachos", "nance", "natal", "natri", "natto", "new england", "new york", "new zealand", "nigari", "nori", "o'brien", "ohelo", "olestra", "omega", "oogruk", "opossum", "osso buco", "ounce", "paella", "pak choi", "papad", "parmesan", "parmigiana", "pasilla", "pasteles", "pastrami", "pe tsai", "pepeao", "pepperoni", "pesto", "picnic", "pilaf", "pimento", "pioppini", "pita", "pizza", "piña colada", "poblano", "poi", "portabella", "pretzel", "propionat", "provolone", "puerto rico", "pumpernickel", "quinoa", "radicchio", "ramen", "ranch", "rapini", "ravioli", "red delicious", "rennin", "ricotta", "rockefeller", "rocket", "roma", "romaine", "roquefort", "roti", "rowal", "royal red", "ruby red", "russet", "sable", "salad", "salami", "salisbury", "salsa", "salsify", "savoy", "scallopini", "scrapple", "select", "semolina", "serenata", "serrano", "shellie", "shoshone bannock", "sloppy joe", "smelt", "soba", "somen", "spelt", "spirulina", "sriracha", "steller", "stroganoff", "strudel", "succotash", "surimi", "suriname", "sushi", "swisswurst", "syria", "t", "taco", "tahiti", "tamale", "tamari", "tartare", "teff", "tempeh", "tendergreen", "teriyaki", "thermidor", "thompson", "thousand island", "tofu plus", "tomatillo", "tommy atkins", "tortellini", "tortilla", "trans", "triticale", "truffle", "tteokbokki", "urad", "usda", "valencia", "virginia", "vitamin", "wakame", "wapiti", "wasabi", "wellington", "whiskey sour", "whitefish", "whiting", "yachtwurst", "yautia", "yokan"],
+  "brands": ["abbott", "abbott nutrition", "alimentum advance", "amp", "ancient harvest", "applebee's", "archway home style cookies", "bolthouse farms", "bolthouse farms berry boost", "bolthouse farms daily greens", "bolthouse farms green goodness", "breyers", "burger king", "campbell's", "campbell's chunky", "carrabba's italian grill", "chick-fil-a", "chobani", "concord", "cracker barrel", "cream of wheat", "dannon oikos", "de boles", "denny's", "digiorno", "domino's", "enfagrow", "enfamil", "enfamil gentlease", "enfamil infant", "enfamil prosobee", "farley", "farley candy", "fritolay", "fruit splashers", "fuze", "general mills", "gentlease", "gerber", "gerber good start gentle", "gerber good start soy", "glutino", "goldfish", "good start soy", "good start supreme", "graduates", "honey bunches of oats", "hormel", "hormel always tender", "hormel cure", "hormel pillow pak", "house foods", "isomil", "kellogg", "kfc", "klondike", "kraft", "lil crunchies", "lipil", "m&m mars", "malt-o-meal", "mars snackfood us", "mcdonald's", "mead johnson", "mori-nu", "nabisco", "naked juice", "naked juice blue machine", "naked juice green machine", "naked juice mighty mango", "nestle", "nutramigen", "o's", "ocean spray", "odwalla", "odwalla original superfood", "olive garden", "on the border", "oscar mayer", "pbm products", "pediasure", "pepperidge farm", "pillsbury", "pizza hut", "popeyes", "post", "prosobee", "protect plus", "quaker", "quaker/mother's", "real lemon", "real medleys", "silk", "similac", "similac advance", "similac isomil soy", "similac sensitive", "slimfast", "smart soup", "spam", "spam lite", "starburst", "subway", "sun country", "sunchips", "sunkist", "t.g.i. friday's", "taco bell", "the coca-cola company", "tinkyada", "udi's", "uncle ben's", "uncle bens", "unilever", "v8 splash juice drinks", "v8 splash smoothies", "v8 v-fusion juices", "van's", "vitasoy", "vitasoy usa", "vitasoy usa azumaya", "vitasoy usa nasoya", "vitasoy usa organic nasoya", "vitasoy usa, nasoya", "vitasoy usa, organic nasoya", "wagyu", "wendy's", "wheatena", "yogurt melts", "zespri sungold"],
   "terms": {
     "bread, pita": "bánh mì dẹt pita",
     "beverages, fruit punch drink": "đồ uống pha vị trái cây hỗn hợp",
@@ -1853,6 +1853,1178 @@
     "young pods with seeds": "quả non còn hạt"
   },
   "overrides": {
+  "usda_174013": {
+    "nameEn": "Beef composite, separable lean only, trimmed to 1/8\" fat, choice, cooked",
+    "nameVi": "Thịt bò mẫu gộp hạng Choice, chỉ phần nạc tách được, chừa khoảng 3 mm mỡ ngoài, đã nấu chín"
+  },
+  "usda_171739": {
+    "nameEn": "Beef, Australian, imported, grass-fed, loin, top sirloin cap-off steak/roast, boneless, separable lean and fat, raw",
+    "nameVi": "Thăn hông trên bò Úc nhập khẩu nuôi bằng cỏ, bỏ lớp phủ, không xương, để cắt bít tết hoặc nướng, gồm nạc và mỡ tách được, sống"
+  },
+  "usda_171734": {
+    "nameEn": "Beef, Australian, imported, grass-fed, loin, top sirloin cap-off steak/roast, boneless, separable lean only, raw",
+    "nameVi": "Thăn hông trên bò Úc nhập khẩu nuôi bằng cỏ, bỏ lớp phủ, không xương, để cắt bít tết hoặc nướng, chỉ nạc tách được, sống"
+  },
+  "usda_173975": {
+    "nameEn": "Beef, Australian, imported, grass-fed, rib, ribeye steak/roast lip-on, boneless, separable lean and fat, raw",
+    "nameVi": "Thăn lưng có vân mỡ bò Úc nhập khẩu nuôi bằng cỏ, còn dải rìa, không xương, để cắt bít tết hoặc nướng, gồm nạc và mỡ tách được, sống"
+  },
+  "usda_171735": {
+    "nameEn": "Beef, Australian, imported, grass-fed, rib, ribeye steak/roast lip-on, boneless, separable lean only, raw",
+    "nameVi": "Thăn lưng có vân mỡ bò Úc nhập khẩu nuôi bằng cỏ, còn dải rìa, không xương, để cắt bít tết hoặc nướng, chỉ nạc tách được, sống"
+  },
+  "usda_173977": {
+    "nameEn": "Beef, Australian, imported, grass-fed, round, top round cap-off steak/roast, boneless, separable lean and fat, raw",
+    "nameVi": "Phần trên đùi sau bò Úc nhập khẩu nuôi bằng cỏ, bỏ lớp phủ, không xương, để cắt bít tết hoặc nướng, gồm nạc và mỡ tách được, sống"
+  },
+  "usda_173972": {
+    "nameEn": "Beef, Australian, imported, grass-fed, round, top round cap-off steak/roast, boneless, separable lean only, raw",
+    "nameVi": "Phần trên đùi sau bò Úc nhập khẩu nuôi bằng cỏ, bỏ lớp phủ, không xương, để cắt bít tết hoặc nướng, chỉ nạc tách được, sống"
+  },
+  "usda_168656": {
+    "nameEn": "Beef, brisket, flat half, boneless separable lean only, trimmed to 0\" fat, all grades, raw",
+    "nameVi": "Ức bò nửa dẹt, không xương, chỉ nạc tách được, bỏ hết mỡ ngoài, mọi hạng, sống"
+  },
+  "usda_171782": {
+    "nameEn": "Beef, chuck, clod steak, separable lean only, trimmed to 1/4\" fat, all grades, cooked, braised",
+    "nameVi": "Miếng bít tết nạc vai bò, chỉ nạc tách được, chừa khoảng 6 mm mỡ ngoài, mọi hạng, hầm chín"
+  },
+  "usda_169429": {
+    "nameEn": "Beef, grass-fed, strip steaks, lean only, raw",
+    "nameVi": "Bít tết thăn ngoại bò nuôi bằng cỏ, chỉ nạc, sống"
+  },
+  "usda_168650": {
+    "nameEn": "Beef, ground, 70% lean meat / 30% fat, patty cooked, pan-broiled",
+    "nameVi": "Miếng bò xay 70% nạc và 30% mỡ, áp chảo chín"
+  },
+  "usda_174024": {
+    "nameEn": "Beef, loin, bottom sirloin butt, tri-tip steak, separable lean and fat, trimmed to 0\" fat, all grades, cooked, broiled",
+    "nameVi": "Bít tết chóp tam giác của thăn hông dưới bò, gồm nạc và mỡ tách được, bỏ hết mỡ ngoài, mọi hạng, nướng lửa trên"
+  },
+  "usda_174726": {
+    "nameEn": "Beef, New Zealand, imported, inside, raw",
+    "nameVi": "Thịt mặt trong đùi sau bò New Zealand nhập khẩu, sống"
+  },
+  "usda_174730": {
+    "nameEn": "Beef, New Zealand, imported, manufacturing beef, cooked, boiled",
+    "nameVi": "Thịt bò New Zealand nhập khẩu dùng trong chế biến công nghiệp, luộc chín"
+  },
+  "usda_173086": {
+    "nameEn": "Beef, New Zealand, imported, manufacturing beef, raw",
+    "nameVi": "Thịt bò New Zealand nhập khẩu dùng trong chế biến công nghiệp, sống"
+  },
+  "usda_173089": {
+    "nameEn": "Beef, New Zealand, imported, ribs prepared, cooked, fast roasted",
+    "nameVi": "Sườn bò đã sơ chế, nhập khẩu từ New Zealand, nướng chín nhanh"
+  },
+  "usda_174731": {
+    "nameEn": "Beef, New Zealand, imported, ribs prepared, raw",
+    "nameVi": "Sườn bò đã sơ chế, nhập khẩu từ New Zealand, sống"
+  },
+  "usda_174728": {
+    "nameEn": "Beef, New Zealand, imported, variety meats and by-products liver, cooked, boiled",
+    "nameVi": "Gan bò New Zealand nhập khẩu, luộc chín"
+  },
+  "usda_173095": {
+    "nameEn": "Beef, New Zealand, imported, variety meats and by-products, tripe cooked, boiled",
+    "nameVi": "Dạ dày bò New Zealand nhập khẩu, luộc chín"
+  },
+  "usda_173096": {
+    "nameEn": "Beef, New Zealand, imported, variety meats and by-products, tripe uncooked, raw",
+    "nameVi": "Dạ dày bò New Zealand nhập khẩu, sống"
+  },
+  "usda_171787": {
+    "nameEn": "Beef, plate, inside skirt steak, separable lean and fat, trimmed to 0\" fat, all grades, cooked, broiled",
+    "nameVi": "Bít tết diềm bụng trong bò, gồm nạc và mỡ tách được, bỏ hết mỡ ngoài, mọi hạng, nướng lửa trên"
+  },
+  "usda_168744": {
+    "nameEn": "Beef, plate, inside skirt steak, separable lean only, trimmed to 0\" fat, all grades, cooked, broiled",
+    "nameVi": "Bít tết diềm bụng trong bò, chỉ nạc tách được, bỏ hết mỡ ngoài, mọi hạng, nướng lửa trên"
+  },
+  "usda_171788": {
+    "nameEn": "Beef, plate, outside skirt steak, separable lean and fat, trimmed to 0\" fat, all grades, cooked, broiled",
+    "nameVi": "Bít tết diềm bụng ngoài bò, gồm nạc và mỡ tách được, bỏ hết mỡ ngoài, mọi hạng, nướng lửa trên"
+  },
+  "usda_168745": {
+    "nameEn": "Beef, plate, outside skirt steak, separable lean only, trimmed to 0\" fat, all grades, cooked, broiled",
+    "nameVi": "Bít tết diềm bụng ngoài bò, chỉ nạc tách được, bỏ hết mỡ ngoài, mọi hạng, nướng lửa trên"
+  },
+  "usda_168606": {
+    "nameEn": "Beef, retail cuts, separable fat, cooked",
+    "nameVi": "Mỡ tách từ các phần thịt bò bán lẻ, đã nấu chín"
+  },
+  "usda_168605": {
+    "nameEn": "Beef, retail cuts, separable fat, raw",
+    "nameVi": "Mỡ tách từ các phần thịt bò bán lẻ, sống"
+  },
+  "usda_168648": {
+    "nameEn": "Beef, rib, eye, small end (ribs 10- 12) separable lean only, trimmed to 0\" fat, select, cooked, broiled",
+    "nameVi": "Lõi thăn sườn bò đầu nhỏ (sườn 10–12), chỉ nạc tách được, bỏ hết mỡ ngoài, hạng Select, nướng lửa trên"
+  },
+  "usda_174764": {
+    "nameEn": "Beef, rib, small end (ribs 10-12), separable lean only, trimmed to 1/8\"fat, choice, cooked, broiled",
+    "nameVi": "Thăn sườn bò đầu nhỏ (sườn 10–12), chỉ nạc tách được, chừa khoảng 3 mm mỡ ngoài, hạng Choice, nướng lửa trên"
+  },
+  "usda_170227": {
+    "nameEn": "Beef, round, bottom round roast, separable lean only, trimmed to 0\" fat, select, cooked, roasted",
+    "nameVi": "Khối thịt mặt ngoài đùi sau bò, chỉ nạc tách được, bỏ hết mỡ ngoài, hạng Select, nướng chín"
+  },
+  "usda_173985": {
+    "nameEn": "Beef, round, eye of round steak, boneless separable lean and fat, trimmed to 0\" fat, choice, raw",
+    "nameVi": "Bít tết lõi tròn đùi sau bò không xương, gồm nạc và mỡ tách được, bỏ hết mỡ ngoài, hạng Choice, sống"
+  },
+  "usda_170600": {
+    "nameEn": "Beef, sandwich steaks, flaked, chopped, formed and thinly sliced, raw",
+    "nameVi": "Thịt bò làm nhân bánh mì kẹp, băm vụn, tạo hình rồi cắt lát mỏng, sống"
+  },
+  "usda_169442": {
+    "nameEn": "Beef, shank crosscuts, separable lean only, trimmed to 1/4\" fat, choice, cooked, simmered",
+    "nameVi": "Bắp bò cắt khoanh, chỉ nạc tách được, chừa khoảng 6 mm mỡ ngoài, hạng Choice, nấu liu riu"
+  },
+  "usda_169441": {
+    "nameEn": "Beef, shank crosscuts, separable lean only, trimmed to 1/4\" fat, choice, raw",
+    "nameVi": "Bắp bò cắt khoanh, chỉ nạc tách được, chừa khoảng 6 mm mỡ ngoài, hạng Choice, sống"
+  },
+  "usda_2727572": {
+    "nameEn": "Beef, short loin (NY strip steak), raw",
+    "nameVi": "Bít tết thăn ngoại bò kiểu New York, sống"
+  },
+  "usda_2727574": {
+    "nameEn": "Beef, top sirloin steak, raw",
+    "nameVi": "Bít tết thăn hông trên bò, sống"
+  },
+  "usda_168630": {
+    "nameEn": "Beef, variety meats and by-products, mechanically separated beef, raw",
+    "nameVi": "Thịt bò tách xương bằng máy, sống"
+  },
+  "usda_170193": {
+    "nameEn": "Beef, variety meats and by-products, suet, raw",
+    "nameVi": "Mỡ cứng quanh thận bò, sống"
+  },
+  "usda_175087": {
+    "nameEn": "Game meat, horse, cooked, roasted",
+    "nameVi": "Thịt ngựa nướng chín"
+  },
+  "usda_175086": {
+    "nameEn": "Game meat, horse, raw",
+    "nameVi": "Thịt ngựa sống"
+  },
+  "usda_172519": {
+    "nameEn": "Game meat, muskrat, cooked, roasted",
+    "nameVi": "Thịt chuột xạ Bắc Mỹ nướng chín"
+  },
+  "usda_172518": {
+    "nameEn": "Game meat, muskrat, raw",
+    "nameVi": "Thịt chuột xạ Bắc Mỹ sống"
+  },
+  "usda_172520": {
+    "nameEn": "Game meat, opossum, cooked, roasted",
+    "nameVi": "Thịt thú có túi opossum nướng chín"
+  },
+  "usda_174349": {
+    "nameEn": "Game meat, raccoon, cooked, roasted",
+    "nameVi": "Thịt gấu mèo Bắc Mỹ nướng chín"
+  },
+  "usda_174414": {
+    "nameEn": "Lamb, Australian, imported, fresh, rib chop/rack roast, frenched, bone-in, separable lean and fat, trimmed to 1/8\" fat, raw",
+    "nameVi": "Sườn cừu non tươi nhập khẩu từ Úc, để nguyên dải hoặc cắt cốt lết, lóc thịt quanh đầu xương, còn xương, gồm nạc và mỡ tách được, chừa khoảng 3 mm mỡ ngoài, sống"
+  },
+  "usda_174416": {
+    "nameEn": "Lamb, Australian, imported, fresh, rib chop/rack roast, frenched, bone-in, separable lean only, trimmed to 1/8\" fat, raw",
+    "nameVi": "Sườn cừu non tươi nhập khẩu từ Úc, để nguyên dải hoặc cắt cốt lết, lóc thịt quanh đầu xương, còn xương, chỉ nạc tách được, chừa khoảng 3 mm mỡ ngoài, sống"
+  },
+  "usda_172616": {
+    "nameEn": "Lamb, New Zealand, imported, ground lamb, cooked, braised",
+    "nameVi": "Thịt cừu non xay nhập khẩu từ New Zealand, hầm chín"
+  },
+  "usda_172617": {
+    "nameEn": "Lamb, New Zealand, imported, ground lamb, raw",
+    "nameVi": "Thịt cừu non xay nhập khẩu từ New Zealand, sống"
+  },
+  "usda_172618": {
+    "nameEn": "Lamb, New Zealand, imported, testes, cooked, soaked and fried",
+    "nameVi": "Tinh hoàn cừu non nhập khẩu từ New Zealand, ngâm rồi chiên"
+  },
+  "usda_172619": {
+    "nameEn": "Lamb, New Zealand, imported, testes, raw",
+    "nameVi": "Tinh hoàn cừu non nhập khẩu từ New Zealand, sống"
+  },
+  "usda_172620": {
+    "nameEn": "Lamb, New Zealand, imported, tongue - swiss cut, cooked, soaked and simmered",
+    "nameVi": "Lưỡi cừu non nhập khẩu từ New Zealand, cắt kiểu Thụy Sĩ, ngâm rồi nấu liu riu"
+  },
+  "usda_172621": {
+    "nameEn": "Lamb, New Zealand, imported, tongue - swiss cut, raw",
+    "nameVi": "Lưỡi cừu non nhập khẩu từ New Zealand, cắt kiểu Thụy Sĩ, sống"
+  },
+  "usda_172537": {
+    "nameEn": "Lamb, variety meats and by-products, mechanically separated, raw",
+    "nameVi": "Thịt cừu non tách xương bằng máy, sống"
+  },
+  "usda_173850": {
+    "nameEn": "Veal, Australian, rib, rib roast, separable lean and fat, raw",
+    "nameVi": "Sườn bê Úc nguyên miếng để nướng, gồm nạc và mỡ tách được, sống"
+  },
+  "usda_172478": {
+    "nameEn": "Veal, Australian, rib, rib roast, separable lean only, raw",
+    "nameVi": "Sườn bê Úc nguyên miếng để nướng, chỉ nạc tách được, sống"
+  },
+  "usda_174433": {
+    "nameEn": "Veal, Australian, shank, fore, bone-in, separable lean and fat, raw",
+    "nameVi": "Bắp chân trước bê Úc còn xương, gồm nạc và mỡ tách được, sống"
+  },
+  "usda_174432": {
+    "nameEn": "Veal, Australian, shank, fore, bone-in, separable lean only, raw",
+    "nameVi": "Bắp chân trước bê Úc còn xương, chỉ nạc tách được, sống"
+  },
+  "usda_172607": {
+    "nameEn": "Veal, Australian, shank, hind, bone-in, separable lean and fat, raw",
+    "nameVi": "Bắp chân sau bê Úc còn xương, gồm nạc và mỡ tách được, sống"
+  },
+  "usda_172606": {
+    "nameEn": "Veal, Australian, shank, hind, bone-in, separable lean only, raw",
+    "nameVi": "Bắp chân sau bê Úc còn xương, chỉ nạc tách được, sống"
+  },
+  "usda_174394": {
+    "nameEn": "Veal, breast, plate half, boneless, separable lean and fat, cooked, braised",
+    "nameVi": "Nửa dưới ức bê, không xương, gồm nạc và mỡ tách được, hầm chín"
+  },
+  "usda_175289": {
+    "nameEn": "Veal, cubed for stew (leg and shoulder), separable lean only, cooked, braised",
+    "nameVi": "Nạc đùi và vai bê thái khối để hầm, hầm chín"
+  },
+  "usda_173843": {
+    "nameEn": "Veal, cubed for stew (leg and shoulder), separable lean only, raw",
+    "nameVi": "Nạc đùi và vai bê thái khối để hầm, sống"
+  },
+  "usda_174883": {
+    "nameEn": "Veal, external fat only, cooked",
+    "nameVi": "Mỡ ngoài của bê, đã nấu chín"
+  },
+  "usda_174882": {
+    "nameEn": "Veal, external fat only, raw",
+    "nameVi": "Mỡ ngoài của bê, sống"
+  },
+  "usda_172649": {
+    "nameEn": "Veal, foreshank, osso buco, separable lean and fat, cooked, braised",
+    "nameVi": "Bắp chân trước bê cắt khoanh có xương kiểu osso buco, gồm nạc và mỡ tách được, hầm chín"
+  },
+  "usda_172646": {
+    "nameEn": "Veal, foreshank, osso buco, separable lean only, cooked, braised",
+    "nameVi": "Bắp chân trước bê cắt khoanh có xương kiểu osso buco, chỉ nạc tách được, hầm chín"
+  },
+  "usda_173820": {
+    "nameEn": "Veal, leg (top round), separable lean and fat, cooked, pan-fried, not breaded",
+    "nameVi": "Mặt trong đùi bê, gồm nạc và mỡ tách được, áp chảo không tẩm bột"
+  },
+  "usda_175272": {
+    "nameEn": "Veal, leg (top round), separable lean only, cooked, pan-fried, not breaded",
+    "nameVi": "Mặt trong đùi bê, chỉ nạc tách được, áp chảo không tẩm bột"
+  },
+  "usda_174880": {
+    "nameEn": "Veal, leg, top round, cap off, cutlet, boneless, cooked, grilled",
+    "nameVi": "Lát thịt mặt trong đùi bê không xương, bỏ lớp phủ, nướng vỉ"
+  },
+  "usda_172643": {
+    "nameEn": "Veal, leg, top round, cap off, cutlet, boneless, raw",
+    "nameVi": "Lát thịt mặt trong đùi bê không xương, bỏ lớp phủ, sống"
+  },
+  "usda_172647": {
+    "nameEn": "Veal, seam fat only, cooked",
+    "nameVi": "Mỡ xen giữa các bó cơ bê, đã nấu chín"
+  },
+  "usda_174884": {
+    "nameEn": "Veal, seam fat only, raw",
+    "nameVi": "Mỡ xen giữa các bó cơ bê, sống"
+  },
+  "usda_2706874": {
+    "nameEn": "Antipasto with ham, fish, cheese, vegetables",
+    "nameVi": "Khai vị kiểu Ý gồm giăm bông, cá, phô mai và rau củ"
+  },
+  "usda_2706369": {
+    "nameEn": "Barbecue meat, NFS",
+      "nameVi": "Thịt nướng xốt, không rõ loại"
+  },
+  "usda_2706371": {
+    "nameEn": "Beef burgundy",
+    "nameVi": "Bò hầm rượu vang kiểu Bourgogne"
+  },
+  "usda_2706388": {
+    "nameEn": "Beef curry",
+    "nameVi": "Cà ri bò"
+  },
+  "usda_2706389": {
+    "nameEn": "Beef curry with rice",
+    "nameVi": "Cà ri bò ăn với cơm"
+  },
+  "usda_2706733": {
+    "nameEn": "Beef rolls, stuffed with vegetables or meat mixture, tomato-based sauce",
+    "nameVi": "Bò cuộn nhân rau củ hoặc hỗn hợp thịt, dùng xốt cà chua"
+  },
+  "usda_2706730": {
+    "nameEn": "Beef shish kabob with vegetables, excluding potatoes",
+    "nameVi": "Bò xiên nướng với rau củ, không khoai tây"
+  },
+  "usda_2706754": {
+    "nameEn": "Beef steak with onions, Puerto Rican style",
+    "nameVi": "Bít tết bò với hành tây kiểu Puerto Rico"
+  },
+  "usda_2706503": {
+    "nameEn": "Beef stew with potatoes, Puerto Rican style",
+    "nameVi": "Bò hầm khoai tây kiểu Puerto Rico"
+  },
+  "usda_2706501": {
+    "nameEn": "Beef wellington",
+    "nameVi": "Thăn bò nướng bọc bột ngàn lớp kiểu Wellington"
+  },
+  "usda_2707104": {
+    "nameEn": "Beef with spaetzle or rice, vegetable, frozen meal",
+    "nameVi": "Suất đông lạnh gồm bò, mì sợi kiểu Đức spätzle hoặc cơm, và rau củ"
+  },
+  "usda_2706476": {
+    "nameEn": "Beef, roast, hash",
+    "nameVi": "Bò nướng băm áp chảo"
+  },
+  "usda_2706755": {
+    "nameEn": "Cabbage with ham hocks",
+    "nameVi": "Bắp cải nấu với móng giò heo muối"
+  },
+  "usda_2706409": {
+    "nameEn": "Chili hot dog, no bun",
+    "nameVi": "Xúc xích xốt chili, không có bánh mì"
+  },
+  "usda_2706502": {
+    "nameEn": "Corned beef patty",
+    "nameVi": "Chả thịt bò muối"
+  },
+  "usda_2706383": {
+    "nameEn": "Creamed chipped or dried beef",
+    "nameVi": "Thịt bò thái mỏng hoặc bò khô trong xốt kem"
+  },
+  "usda_2710144": {
+    "nameEn": "Eggplant and meat casserole",
+    "nameVi": "Cà tím đút lò với thịt"
+  },
+  "usda_2706757": {
+    "nameEn": "Frankfurters or hot dogs and sauerkraut",
+    "nameVi": "Xúc xích kiểu Frankfurt với bắp cải muối chua kiểu Đức"
+  },
+  "usda_2706410": {
+    "nameEn": "Frankfurters or hot dogs with tomato-based sauce",
+    "nameVi": "Xúc xích kiểu Frankfurt dùng với xốt cà chua"
+  },
+  "usda_2707095": {
+    "nameEn": "Frozen dinner, NFS",
+    "nameVi": "Suất ăn tối đông lạnh, không rõ món"
+  },
+  "usda_2706372": {
+    "nameEn": "Guisada, beef",
+    "nameVi": "Bò hầm kiểu guisada"
+  },
+  "usda_2706407": {
+    "nameEn": "Guisada, pork",
+    "nameVi": "Heo hầm kiểu guisada"
+  },
+  "usda_2706768": {
+    "nameEn": "Ham and vegetables excluding carrots, broccoli, and dark-green leafy; no potatoes, no sauce",
+    "nameVi": "Giăm bông với rau củ, loại trừ cà rốt, bông cải xanh và rau lá xanh đậm; không khoai tây, không xốt"
+  },
+  "usda_2706767": {
+    "nameEn": "Ham and vegetables including carrots broccoli, and/or dark- green leafy; no potatoes, no sauce",
+    "nameVi": "Giăm bông với rau củ gồm cà rốt, bông cải xanh và/hoặc rau lá xanh đậm; không khoai tây, không xốt"
+  },
+  "usda_2706508": {
+    "nameEn": "Ham croquette",
+    "nameVi": "Viên giăm bông tẩm bột chiên"
+  },
+  "usda_2706636": {
+    "nameEn": "Ham or pork, noodles and vegetables excluding carrots, broccoli, and dark-green leafy; cheese sauce",
+    "nameVi": "Giăm bông hoặc thịt heo với mì và rau củ, loại trừ cà rốt, bông cải xanh và rau lá xanh đậm; dùng xốt phô mai"
+  },
+  "usda_2706634": {
+    "nameEn": "Ham or pork, noodles and vegetables excluding carrots, broccoli, and dark-green leafy; no sauce",
+    "nameVi": "Giăm bông hoặc thịt heo với mì và rau củ, loại trừ cà rốt, bông cải xanh và rau lá xanh đậm; không xốt"
+  },
+  "usda_2706402": {
+    "nameEn": "Ham stroganoff",
+    "nameVi": "Giăm bông xốt kem kiểu Stroganoff"
+  },
+  "usda_2708718": {
+    "nameEn": "Hayacas, Puerto Rican style",
+    "nameVi": "Bánh bột gói lá nhân thịt kiểu Puerto Rico (hayacas)"
+  },
+  "usda_2708716": {
+    "nameEn": "Kibby, Puerto Rican style",
+    "nameVi": "Viên thịt và lúa mì kiểu Puerto Rico (kibby)"
+  },
+  "usda_2706521": {
+    "nameEn": "Lamb or mutton loaf",
+    "nameVi": "Ổ thịt cừu xay nướng, từ cừu non hoặc cừu trưởng thành"
+  },
+  "usda_2706780": {
+    "nameEn": "Lamb shish kabob with vegetables, excluding potatoes",
+    "nameVi": "Thịt cừu non xiên nướng với rau củ, không khoai tây"
+  },
+  "usda_2706876": {
+    "nameEn": "Liver, beef or calves, and onions",
+    "nameVi": "Gan bò hoặc gan bê với hành tây"
+  },
+  "usda_2707121": {
+    "nameEn": "Meat loaf dinner, NFS, frozen meal",
+    "nameVi": "Suất đông lạnh thịt xay nướng dạng ổ, không rõ loại thịt"
+  },
+  "usda_2706504": {
+    "nameEn": "Meat loaf made with ham",
+    "nameVi": "Giăm bông xay nướng dạng ổ"
+  },
+  "usda_2706525": {
+    "nameEn": "Meat loaf made with venison/deer",
+    "nameVi": "Thịt hươu xay nướng dạng ổ"
+  },
+  "usda_2707122": {
+    "nameEn": "Meat loaf with potatoes, vegetable, frozen meal",
+    "nameVi": "Suất đông lạnh thịt xay nướng dạng ổ, kèm khoai tây và rau củ"
+  },
+  "usda_2706579": {
+    "nameEn": "Meat loaf, NS as to type of meat",
+    "nameVi": "Thịt xay nướng dạng ổ, không rõ loại thịt"
+  },
+  "usda_2706468": {
+    "nameEn": "Meat loaf, Puerto Rican style",
+    "nameVi": "Thịt xay nướng dạng ổ kiểu Puerto Rico"
+  },
+  "usda_2707103": {
+    "nameEn": "Meatballs, Swedish, in gravy, with noodles, diet frozen meal",
+    "nameVi": "Suất ăn kiêng đông lạnh gồm thịt viên Thụy Điển xốt thịt và mì"
+  },
+  "usda_2706580": {
+    "nameEn": "Meatballs, with breading, NS as to type of meat, with gravy",
+    "nameVi": "Thịt viên tẩm bột, không rõ loại thịt, dùng xốt thịt"
+  },
+  "usda_2706747": {
+    "nameEn": "Pepper steak",
+    "nameVi": "Bò xào ớt chuông kiểu Mỹ"
+  },
+  "usda_2706496": {
+    "nameEn": "Porcupine balls with mushroom sauce",
+    "nameVi": "Thịt viên trộn gạo dùng xốt nấm"
+  },
+  "usda_2706492": {
+    "nameEn": "Porcupine balls with tomato-based sauce",
+    "nameVi": "Thịt viên trộn gạo dùng xốt cà chua"
+  },
+  "usda_2706766": {
+    "nameEn": "Pork hash",
+    "nameVi": "Thịt heo băm áp chảo"
+  },
+  "usda_2706779": {
+    "nameEn": "Pork shish kabob with vegetables, excluding potatoes",
+    "nameVi": "Thịt heo xiên nướng với rau củ, không khoai tây"
+  },
+  "usda_2710141": {
+    "nameEn": "Puerto Rican pasteles",
+    "nameVi": "Bánh bột rau củ gói lá nhân thịt kiểu Puerto Rico (pasteles)"
+  },
+  "usda_2710140": {
+    "nameEn": "Ripe plantain meat pie, Puerto Rican style",
+    "nameVi": "Bánh nhân thịt phủ chuối nấu ăn chín kiểu Puerto Rico"
+  },
+  "usda_2707100": {
+    "nameEn": "Salisbury steak with gravy, whipped potatoes, vegetable, dessert, frozen meal",
+    "nameVi": "Suất đông lạnh bít tết bò xay kiểu Salisbury xốt thịt, kèm khoai tây nghiền đánh bông, rau củ và món tráng miệng"
+  },
+  "usda_2706774": {
+    "nameEn": "Sausage and vegetables including carrots, broccoli, and/or dark-green leafy; no potatoes, tomato-based sauce",
+    "nameVi": "Xúc xích với rau củ gồm cà rốt, bông cải xanh và/hoặc rau lá xanh đậm; không khoai tây, dùng xốt cà chua"
+  },
+  "usda_2706406": {
+    "nameEn": "Sausage gravy",
+    "nameVi": "Xốt sệt nấu với xúc xích"
+  },
+  "usda_2706594": {
+    "nameEn": "Shepherd's pie",
+    "nameVi": "Thịt cừu xay đút lò phủ khoai tây nghiền kiểu Anh"
+  },
+  "usda_2706378": {
+    "nameEn": "Sloppy joe, no bun",
+    "nameVi": "Thịt bò xay nấu xốt cà chua kiểu sloppy joe, không có bánh mì"
+  },
+  "usda_2706394": {
+    "nameEn": "Steak tartare",
+    "nameVi": "Thịt bò sống băm trộn kiểu tartare"
+  },
+  "usda_2706877": {
+    "nameEn": "Stewed chitterlings, Puerto Rican style",
+    "nameVi": "Ruột heo hầm kiểu Puerto Rico"
+  },
+  "usda_2706397": {
+    "nameEn": "Stewed dried beef, Puerto Rican style",
+    "nameVi": "Thịt bò khô hầm kiểu Puerto Rico"
+  },
+  "usda_2706414": {
+    "nameEn": "Stewed goat, Puerto Rican style",
+    "nameVi": "Thịt dê hầm kiểu Puerto Rico"
+  },
+  "usda_2706518": {
+    "nameEn": "Stewed pig's feet, Puerto Rican style",
+    "nameVi": "Móng giò heo hầm kiểu Puerto Rico"
+  },
+  "usda_2706412": {
+    "nameEn": "Stewed pork, Puerto Rican style",
+    "nameVi": "Thịt heo hầm kiểu Puerto Rico"
+  },
+  "usda_2706661": {
+    "nameEn": "Stewed rabbit, Puerto Rican style",
+    "nameVi": "Thịt thỏ hầm kiểu Puerto Rico"
+  },
+  "usda_2706393": {
+    "nameEn": "Stewed seasoned ground beef, Mexican style",
+    "nameVi": "Thịt bò xay nêm gia vị hầm kiểu México"
+  },
+  "usda_2706396": {
+    "nameEn": "Stewed seasoned ground beef, Puerto Rican style",
+    "nameVi": "Thịt bò xay nêm gia vị hầm kiểu Puerto Rico"
+  },
+  "usda_2706725": {
+    "nameEn": "Stewed tripe, with potatoes, Puerto Rican style",
+    "nameVi": "Dạ dày hầm khoai tây kiểu Puerto Rico"
+  },
+  "usda_2706620": {
+    "nameEn": "Stuffed cabbage rolls with beef and rice",
+    "nameVi": "Bắp cải cuộn nhân bò và cơm"
+  },
+  "usda_2710143": {
+    "nameEn": "Stuffed cabbage, with meat and rice, Syrian dish, Puerto Rican style",
+    "nameVi": "Bắp cải nhồi thịt và cơm kiểu Syria, biến thể Puerto Rico"
+  },
+  "usda_2710142": {
+    "nameEn": "Stuffed cabbage, with meat, Puerto Rican style",
+    "nameVi": "Bắp cải nhồi thịt kiểu Puerto Rico"
+  },
+  "usda_2706621": {
+    "nameEn": "Stuffed grape leaves with beef and rice",
+    "nameVi": "Lá nho cuộn nhân bò và cơm"
+  },
+  "usda_2706659": {
+    "nameEn": "Stuffed grape leaves with lamb and rice",
+    "nameVi": "Lá nho cuộn nhân thịt cừu non và cơm"
+  },
+  "usda_2706633": {
+    "nameEn": "Stuffed green pepper, Puerto Rican style",
+    "nameVi": "Ớt chuông xanh nhồi nhân kiểu Puerto Rico"
+  },
+  "usda_2706384": {
+    "nameEn": "Swedish meatballs with cream or white sauce",
+    "nameVi": "Thịt viên Thụy Điển dùng xốt kem hoặc xốt trắng"
+  },
+  "usda_2706732": {
+    "nameEn": "Swiss steak",
+    "nameVi": "Bít tết bò dần mềm rồi hầm xốt"
+  },
+  "usda_2706418": {
+    "nameEn": "Veal cordon bleu",
+    "nameVi": "Thịt bê cuộn giăm bông và phô mai, tẩm bột kiểu cordon bleu"
+  },
+  "usda_2706416": {
+    "nameEn": "Veal Marsala",
+    "nameVi": "Thịt bê xốt rượu vang Marsala"
+  },
+  "usda_2706417": {
+    "nameEn": "Veal parmigiana",
+    "nameVi": "Thịt bê tẩm bột đút lò với xốt cà chua và phô mai kiểu parmigiana"
+  },
+  "usda_2706415": {
+    "nameEn": "Veal scallopini",
+    "nameVi": "Thịt bê thái lát mỏng áp chảo kiểu scallopini"
+  },
+  "usda_2706585": {
+    "nameEn": "Vienna sausages stewed with potatoes, Puerto Rican style",
+    "nameVi": "Xúc xích Viên hầm khoai tây kiểu Puerto Rico"
+  },
+  "usda_168382": {
+    "nameEn": "Bacon, pre-sliced, reduced/low sodium, unprepared",
+    "nameVi": "Thịt heo muối kiểu xông khói cắt lát sẵn, giảm hoặc ít natri, chưa chế biến thêm"
+  },
+  "usda_168320": {
+    "nameEn": "HORMEL ALWAYS TENDER, Boneless Pork Loin, Fresh Pork",
+    "nameVi": "Thăn heo tươi không xương HORMEL ALWAYS TENDER"
+  },
+  "usda_168319": {
+    "nameEn": "HORMEL ALWAYS TENDER, Center Cut Chops, Fresh Pork",
+    "nameVi": "Cốt lết heo tươi cắt phần giữa HORMEL ALWAYS TENDER"
+  },
+  "usda_168318": {
+    "nameEn": "HORMEL ALWAYS TENDER, Pork Loin Filets, Lemon Garlic-Flavored",
+    "nameVi": "Phi lê thăn heo HORMEL ALWAYS TENDER vị chanh vàng và tỏi"
+  },
+  "usda_168317": {
+    "nameEn": "HORMEL ALWAYS TENDER, Pork Tenderloin, Peppercorn-Flavored",
+    "nameVi": "Thăn nội heo HORMEL ALWAYS TENDER vị hạt tiêu"
+  },
+  "usda_167910": {
+    "nameEn": "HORMEL ALWAYS TENDER, Pork Tenderloin, Teriyaki-Flavored",
+    "nameVi": "Thăn nội heo HORMEL ALWAYS TENDER vị teriyaki"
+  },
+  "usda_167911": {
+    "nameEn": "HORMEL Canadian Style Bacon",
+    "nameVi": "Thịt thăn heo muối kiểu Canada HORMEL"
+  },
+  "usda_167909": {
+    "nameEn": "HORMEL, Cure 81 Ham",
+    "nameVi": "Giăm bông HORMEL Cure 81"
+  },
+  "usda_168377": {
+    "nameEn": "Pork loin, fresh, backribs, bone-in, cooked-roasted, lean only",
+    "nameVi": "Thịt nạc sườn lưng heo tươi còn xương khi nướng"
+  },
+  "usda_168322": {
+    "nameEn": "Pork, cured, bacon, pre-sliced, cooked, pan-fried",
+    "nameVi": "Thịt heo muối kiểu xông khói cắt lát sẵn, chiên áp chảo"
+  },
+  "usda_167871": {
+    "nameEn": "Pork, cured, ham, boneless, extra lean (approximately 5% fat), roasted",
+    "nameVi": "Giăm bông heo không xương, loại rất nạc (khoảng 5% mỡ), nướng chín"
+  },
+  "usda_168111": {
+    "nameEn": "Pork, cured, ham, boneless, low sodium, extra lean (approximately 5% fat), roasted",
+    "nameVi": "Giăm bông heo không xương, ít natri, loại rất nạc (khoảng 5% mỡ), nướng chín"
+  },
+  "usda_167872": {
+    "nameEn": "Pork, cured, ham, boneless, regular (approximately 11% fat), roasted",
+    "nameVi": "Giăm bông heo không xương, loại thường (khoảng 11% mỡ), nướng chín"
+  },
+  "usda_168282": {
+    "nameEn": "Pork, cured, ham, center slice, country-style, separable lean only, raw",
+    "nameVi": "Giăm bông heo kiểu nhà quê, lát giữa, chỉ nạc tách được, sống"
+  },
+  "usda_168280": {
+    "nameEn": "Pork, cured, ham, extra lean (approximately 4% fat), canned, roasted",
+    "nameVi": "Giăm bông heo đóng hộp, loại rất nạc (khoảng 4% mỡ), nướng chín"
+  },
+  "usda_168279": {
+    "nameEn": "Pork, cured, ham, extra lean (approximately 4% fat), canned, unheated",
+    "nameVi": "Giăm bông heo đóng hộp, loại rất nạc (khoảng 4% mỡ), chưa hâm"
+  },
+  "usda_168281": {
+    "nameEn": "Pork, cured, ham, regular (approximately 13% fat), canned, roasted",
+    "nameVi": "Giăm bông heo đóng hộp, loại thường (khoảng 13% mỡ), nướng chín"
+  },
+  "usda_168287": {
+    "nameEn": "Pork, cured, salt pork, raw",
+    "nameVi": "Thịt heo ướp muối, sống"
+  },
+  "usda_167811": {
+    "nameEn": "Pork, fresh, backfat, raw",
+    "nameVi": "Mỡ lưng heo tươi, sống"
+  },
+  "usda_167810": {
+    "nameEn": "Pork, fresh, composite of trimmed leg, loin, shoulder, and spareribs, (includes cuts to be cured), separable lean and fat, raw",
+    "nameVi": "Mẫu gộp thịt heo tươi đã lóc mỡ từ đùi, thăn, vai và sườn bụng (gồm cả phần để ướp muối), gồm nạc và mỡ tách được, sống"
+  },
+  "usda_167855": {
+    "nameEn": "Pork, fresh, composite of trimmed retail cuts (leg, loin, and shoulder), separable lean only, cooked",
+    "nameVi": "Mẫu gộp các phần đùi, thăn và vai heo bán lẻ đã lóc mỡ, chỉ nạc tách được, đã nấu chín"
+  },
+  "usda_168220": {
+    "nameEn": "Pork, fresh, composite of trimmed retail cuts (leg, loin, shoulder), separable lean only, raw",
+    "nameVi": "Mẫu gộp các phần đùi, thăn và vai heo bán lẻ đã lóc mỡ, chỉ nạc tách được, sống"
+  },
+  "usda_168297": {
+    "nameEn": "Pork, fresh, composite of trimmed retail cuts (leg, loin, shoulder, and spareribs), separable lean and fat, cooked",
+    "nameVi": "Mẫu gộp các phần đùi, thăn, vai và sườn bụng heo bán lẻ đã lóc mỡ, gồm nạc và mỡ tách được, đã nấu chín"
+  },
+  "usda_167888": {
+    "nameEn": "Pork, fresh, composite of trimmed retail cuts (leg, loin, shoulder, and spareribs), separable lean and fat, raw",
+    "nameVi": "Mẫu gộp các phần đùi, thăn, vai và sườn bụng heo bán lẻ đã lóc mỡ, gồm nạc và mỡ tách được, sống"
+  },
+  "usda_168381": {
+    "nameEn": "Pork, fresh, loin, blade (chops or roasts), boneless, separable lean and fat only, raw",
+    "nameVi": "Đầu thăn heo giáp bả vai, không xương, dùng cắt cốt lết hoặc nướng, chỉ phần nạc và mỡ tách được, sống"
+  },
+  "usda_168362": {
+    "nameEn": "Pork, fresh, shoulder, (Boston butt), blade (steaks), separable lean only, with added solution cooked, braised",
+    "nameVi": "Miếng bít tết bả vai heo kiểu Boston, chỉ nạc tách được, có bổ sung dung dịch, hầm chín"
+  },
+  "usda_168269": {
+    "nameEn": "Pork, fresh, variety meats and by-products, jowl, raw",
+    "nameVi": "Thịt má dưới của heo, sống"
+  },
+  "usda_168272": {
+    "nameEn": "Pork, fresh, variety meats and by-products, mechanically separated, raw",
+    "nameVi": "Thịt heo tách xương bằng máy, sống"
+  },
+  "usda_168323": {
+    "nameEn": "Pork, fresh, variety meats and by-products, stomach, cooked, simmered",
+    "nameVi": "Dạ dày heo nấu liu riu đến chín"
+  },
+  "usda_167867": {
+    "nameEn": "Pork, fresh, variety meats and by-products, stomach, raw",
+    "nameVi": "Dạ dày heo sống"
+  },
+  "usda_169186": {
+    "nameEn": "Pork, Leg Cap Steak, boneless, separable lean and fat, raw",
+    "nameVi": "Bít tết lớp thịt phủ ngoài đùi heo, không xương, gồm nạc và mỡ tách được, sống"
+  },
+  "usda_168370": {
+    "nameEn": "Pork, Leg sirloin tip roast, boneless, separable lean and fat, cooked, braised",
+    "nameVi": "Miếng chóp đùi heo giáp thăn, không xương, gồm nạc và mỡ tách được, hầm chín"
+  },
+  "usda_168371": {
+    "nameEn": "Pork, Leg sirloin tip roast, boneless, separable lean and fat, raw",
+    "nameVi": "Miếng chóp đùi heo giáp thăn, không xương, gồm nạc và mỡ tách được, sống"
+  },
+  "usda_168368": {
+    "nameEn": "Pork, loin, leg cap steak, boneless, separable lean and fat, cooked, broiled",
+    "nameVi": "Bít tết lớp thịt phủ ngoài đùi heo, không xương, gồm nạc và mỡ tách được, nướng lửa trên"
+  },
+  "usda_169157": {
+    "nameEn": "Pork, pickled pork hocks",
+    "nameVi": "Móng giò heo ngâm chua"
+  },
+  "usda_169188": {
+    "nameEn": "Pork, Shoulder breast, boneless, separable lean and fat, cooked, broiled",
+    "nameVi": "Thịt ức giáp vai heo, không xương, gồm nạc và mỡ tách được, nướng lửa trên"
+  },
+  "usda_169187": {
+    "nameEn": "Pork, Shoulder breast, boneless, separable lean and fat, raw",
+    "nameVi": "Thịt ức giáp vai heo, không xương, gồm nạc và mỡ tách được, sống"
+  },
+  "usda_168369": {
+    "nameEn": "Pork, Shoulder petite tender, boneless, separable lean and fat, raw",
+    "nameVi": "Lõi vai heo mềm, không xương, gồm nạc và mỡ tách được, sống"
+  },
+  "usda_169189": {
+    "nameEn": "Pork, shoulder, petite tender, boneless, separable lean and fat, cooked, broiled",
+    "nameVi": "Lõi vai heo mềm, không xương, gồm nạc và mỡ tách được, nướng lửa trên"
+  },
+  "usda_173634": {
+    "nameEn": "Canada Goose, breast meat only, skinless, raw",
+    "nameVi": "Ức ngỗng Canada, chỉ phần thịt bỏ da, sống"
+  },
+  "usda_174506": {
+    "nameEn": "Chicken, broiler, rotisserie, BBQ, back meat only",
+    "nameVi": "Gà thịt quay xiên kiểu nướng xốt, chỉ phần thịt lưng"
+  },
+  "usda_173622": {
+    "nameEn": "Chicken, broilers or fryers, neck, meat and skin, cooked simmered",
+    "nameVi": "Cổ gà thịt non, gồm thịt và da, nấu liu riu đến chín"
+  },
+  "usda_171099": {
+    "nameEn": "Chicken, canned, meat only, with broth",
+    "nameVi": "Thịt gà đóng hộp trong nước dùng, chỉ phần thịt"
+  },
+  "usda_171110": {
+    "nameEn": "Chicken, canned, no broth",
+    "nameVi": "Gà đóng hộp không có nước dùng"
+  },
+  "usda_2514746": {
+    "nameEn": "Chicken, ground, with additives, raw",
+    "nameVi": "Thịt gà xay có phụ gia, sống"
+  },
+  "usda_171115": {
+    "nameEn": "Chicken, wing, frozen, glazed, barbecue flavored, heated (conventional oven)",
+    "nameVi": "Cánh gà đông lạnh phủ xốt vị thịt nướng, đã hâm bằng lò thường"
+  },
+  "usda_169905": {
+    "nameEn": "Dove, cooked (includes squab)",
+    "nameVi": "Thịt chim cu đã nấu chín, gồm cả bồ câu non"
+  },
+  "usda_174477": {
+    "nameEn": "Emu, fan fillet, cooked, broiled",
+    "nameVi": "Thịt đùi đà điểu emu dạng phi lê xòe, nướng lửa trên"
+  },
+  "usda_174476": {
+    "nameEn": "Emu, fan fillet, raw",
+    "nameVi": "Thịt đùi đà điểu emu dạng phi lê xòe, sống"
+  },
+  "usda_174478": {
+    "nameEn": "Emu, flat fillet, raw",
+    "nameVi": "Thịt đùi đà điểu emu dạng phi lê dẹt, sống"
+  },
+  "usda_172834": {
+    "nameEn": "Emu, full rump, cooked, broiled",
+    "nameVi": "Thịt mông nguyên phần của đà điểu emu, nướng lửa trên"
+  },
+  "usda_174479": {
+    "nameEn": "Emu, full rump, raw",
+    "nameVi": "Thịt mông nguyên phần của đà điểu emu, sống"
+  },
+  "usda_172835": {
+    "nameEn": "Emu, inside drum, raw",
+    "nameVi": "Thịt mặt trong bắp chân đà điểu emu, sống"
+  },
+  "usda_172836": {
+    "nameEn": "Emu, inside drums, cooked, broiled",
+    "nameVi": "Thịt mặt trong bắp chân đà điểu emu, nướng lửa trên"
+  },
+  "usda_172837": {
+    "nameEn": "Emu, outside drum, raw",
+    "nameVi": "Thịt mặt ngoài bắp chân đà điểu emu, sống"
+  },
+  "usda_172416": {
+    "nameEn": "Guinea hen, meat and skin, raw",
+    "nameVi": "Gà sao, gồm thịt và da, sống"
+  },
+  "usda_174471": {
+    "nameEn": "Guinea hen, meat only, raw",
+    "nameVi": "Gà sao, chỉ phần thịt, sống"
+  },
+  "usda_174483": {
+    "nameEn": "Ostrich, fan, raw",
+    "nameVi": "Thịt đùi đà điểu dạng miếng xòe, sống"
+  },
+  "usda_172840": {
+    "nameEn": "Ostrich, inside leg, cooked",
+    "nameVi": "Thịt mặt trong đùi đà điểu, đã nấu chín"
+  },
+  "usda_172839": {
+    "nameEn": "Ostrich, inside leg, raw",
+    "nameVi": "Thịt mặt trong đùi đà điểu, sống"
+  },
+  "usda_172842": {
+    "nameEn": "Ostrich, inside strip, cooked",
+    "nameVi": "Dải thịt phía trong đùi đà điểu, đã nấu chín"
+  },
+  "usda_172841": {
+    "nameEn": "Ostrich, inside strip, raw",
+    "nameVi": "Dải thịt phía trong đùi đà điểu, sống"
+  },
+  "usda_174484": {
+    "nameEn": "Ostrich, outside leg, raw",
+    "nameVi": "Thịt mặt ngoài đùi đà điểu, sống"
+  },
+  "usda_174486": {
+    "nameEn": "Ostrich, outside strip, cooked",
+    "nameVi": "Dải thịt phía ngoài đùi đà điểu, đã nấu chín"
+  },
+  "usda_174485": {
+    "nameEn": "Ostrich, outside strip, raw",
+    "nameVi": "Dải thịt phía ngoài đùi đà điểu, sống"
+  },
+  "usda_174488": {
+    "nameEn": "Ostrich, tip trimmed, cooked",
+    "nameVi": "Thịt chóp đùi đà điểu đã lóc gân mỡ, đã nấu chín"
+  },
+  "usda_172846": {
+    "nameEn": "Ostrich, tip trimmed, raw",
+    "nameVi": "Thịt chóp đùi đà điểu đã lóc gân mỡ, sống"
+  },
+  "usda_171100": {
+    "nameEn": "Pate de foie gras, canned (goose liver pate), smoked",
+    "nameVi": "Pa tê gan ngỗng béo hun khói, đóng hộp"
+  },
+  "usda_169903": {
+    "nameEn": "Pheasant, cooked, total edible",
+    "nameVi": "Chim trĩ đã nấu chín, toàn bộ phần ăn được"
+  },
+  "usda_171106": {
+    "nameEn": "Poultry, mechanically deboned, from mature hens, raw",
+    "nameVi": "Thịt gà mái trưởng thành tách xương bằng máy, sống"
+  },
+  "usda_169902": {
+    "nameEn": "Quail, cooked, total edible",
+    "nameVi": "Chim cút đã nấu chín, toàn bộ phần ăn được"
+  },
+  "usda_172831": {
+    "nameEn": "Ruffed Grouse, breast meat, skinless, raw",
+    "nameVi": "Ức gà gô Bắc Mỹ, bỏ da, sống"
+  },
+  "usda_171501": {
+    "nameEn": "Turkey breast, pre-basted, meat and skin, cooked, roasted",
+    "nameVi": "Ức gà tây tẩm sẵn dung dịch giữ ẩm, gồm thịt và da, nướng chín"
+  },
+  "usda_171503": {
+    "nameEn": "Turkey roast, boneless, frozen, seasoned, light and dark meat, raw",
+    "nameVi": "Khối thịt gà tây không xương để nướng, nêm sẵn, đông lạnh, gồm thịt sáng và sẫm màu, sống"
+  },
+  "usda_171103": {
+    "nameEn": "Turkey sticks, breaded, battered, fried",
+    "nameVi": "Que thịt gà tây áo bột ướt và vụn bánh mì, chiên"
+  },
+  "usda_171502": {
+    "nameEn": "Turkey thigh, pre-basted, meat and skin, cooked, roasted",
+    "nameVi": "Đùi trên gà tây tẩm sẵn dung dịch giữ ẩm, gồm thịt và da, nướng chín"
+  },
+  "usda_171101": {
+    "nameEn": "Turkey, canned, meat only, with broth",
+    "nameVi": "Thịt gà tây đóng hộp trong nước dùng, chỉ phần thịt"
+  },
+  "usda_171095": {
+    "nameEn": "Turkey, fryer-roasters, meat and skin, cooked, roasted",
+    "nameVi": "Gà tây non loại để chiên hoặc nướng, gồm thịt và da, nướng chín"
+  },
+  "usda_171504": {
+    "nameEn": "Turkey, mechanically deboned, from turkey frames, raw",
+    "nameVi": "Thịt gà tây tách bằng máy từ khung xương, sống"
+  },
+  "usda_172866": {
+    "nameEn": "Turkey, skin from whole (light and dark), with added solution, raw",
+    "nameVi": "Da từ gà tây nguyên con (cả vùng thịt sáng và sẫm màu), có bổ sung dung dịch, sống"
+  },
+  "usda_172867": {
+    "nameEn": "Turkey, skin from whole, (light and dark), with added solution, roasted",
+    "nameVi": "Da từ gà tây nguyên con (cả vùng thịt sáng và sẫm màu), có bổ sung dung dịch, nướng chín"
+  },
+  "usda_171499": {
+    "nameEn": "Turkey, young hen, skin only, cooked, roasted",
+    "nameVi": "Da gà tây mái non, nướng chín"
+  },
+  "usda_174602": {
+    "nameEn": "Bacon and beef sticks",
+    "nameVi": "Que thịt bò và thịt heo muối kiểu xông khói"
+  },
+  "usda_171601": {
+    "nameEn": "Barbecue loaf, pork, beef",
+    "nameVi": "Thịt heo và bò dạng ổ vị thịt nướng xốt"
+  },
+  "usda_171618": {
+    "nameEn": "Blood sausage",
+    "nameVi": "Dồi huyết"
+  },
+  "usda_171619": {
+    "nameEn": "Bockwurst, pork, veal, raw",
+    "nameVi": "Xúc xích bockwurst từ thịt heo và thịt bê, sống"
+  },
+  "usda_171622": {
+    "nameEn": "Bratwurst, pork, beef, link",
+    "nameVi": "Xúc xích cây bratwurst từ thịt heo và bò"
+  },
+  "usda_171621": {
+    "nameEn": "Braunschweiger (a liver sausage), pork",
+    "nameVi": "Xúc xích gan heo kiểu Braunschweiger"
+  },
+  "usda_171623": {
+    "nameEn": "Cheesefurter, cheese smokie, pork, beef",
+    "nameVi": "Xúc xích xông khói có phô mai, làm từ thịt heo và bò"
+  },
+  "usda_173874": {
+    "nameEn": "Chicken breast, deli, rotisserie seasoned, sliced, prepackaged",
+    "nameVi": "Ức gà nguội tẩm vị gà quay, cắt lát và đóng gói sẵn"
+  },
+  "usda_172962": {
+    "nameEn": "Chicken breast, fat-free, mesquite flavor, sliced",
+    "nameVi": "Ức gà cắt lát không chất béo, vị khói gỗ mesquite"
+  },
+  "usda_172963": {
+    "nameEn": "Chicken breast, oven-roasted, fat-free, sliced",
+    "nameVi": "Ức gà nướng lò, cắt lát, không chất béo"
+  },
+  "usda_174608": {
+    "nameEn": "Chicken breast, roll, oven-roasted",
+    "nameVi": "Ức gà cuộn nướng lò"
+  },
+  "usda_173860": {
+    "nameEn": "Corned beef loaf, jellied",
+    "nameVi": "Thịt bò muối dạng ổ, đông thạch"
+  },
+  "usda_173861": {
+    "nameEn": "Dutch brand loaf, chicken, pork and beef",
+    "nameVi": "Thịt nguội gà, heo và bò dạng ổ kiểu Hà Lan"
+  },
+  "usda_171628": {
+    "nameEn": "Ham and cheese loaf or roll",
+    "nameVi": "Giăm bông và phô mai dạng ổ hoặc cuộn"
+  },
+  "usda_171627": {
+    "nameEn": "Ham, chopped, not canned",
+    "nameVi": "Giăm bông băm, không đóng hộp"
+  },
+  "usda_332397": {
+    "nameEn": "Ham, sliced, pre-packaged, deli meat (96%fat free, water added)",
+    "nameVi": "Giăm bông nguội cắt lát đóng gói sẵn, tối đa 4% chất béo, có thêm nước"
+  },
+  "usda_173864": {
+    "nameEn": "Ham, sliced, regular (approximately 11% fat)",
+    "nameVi": "Giăm bông cắt lát loại thường (khoảng 11% mỡ)"
+  },
+  "usda_171630": {
+    "nameEn": "Headcheese, pork",
+    "nameVi": "Giò thủ heo"
+  },
+  "usda_172943": {
+    "nameEn": "Honey roll sausage, beef",
+    "nameVi": "Xúc xích cuộn thịt bò vị mật ong"
+  },
+  "usda_174593": {
+    "nameEn": "Hormel Pillow Pak Sliced Turkey Pepperoni",
+    "nameVi": "Xúc xích pepperoni gà tây cắt lát Hormel Pillow Pak"
+  },
+  "usda_173868": {
+    "nameEn": "Lebanon bologna, beef",
+    "nameVi": "Xúc xích bò kiểu Lebanon bologna"
+  },
+  "usda_173869": {
+    "nameEn": "Liver cheese, pork",
+    "nameVi": "Chế phẩm gan heo dạng ổ"
+  },
+  "usda_173870": {
+    "nameEn": "Liver sausage, liverwurst, pork",
+    "nameVi": "Xúc xích gan heo kiểu liverwurst"
+  },
+  "usda_174596": {
+    "nameEn": "Liverwurst spread",
+    "nameVi": "Xúc xích gan dạng phết"
+  },
+  "usda_174594": {
+    "nameEn": "Luncheon meat, pork and chicken, minced, canned, includes Spam Lite",
+    "nameVi": "Thịt nguội heo và gà xay đóng hộp, gồm cả Spam Lite"
+  },
+  "usda_172951": {
+    "nameEn": "Luncheon meat, pork with ham, minced, canned, includes Spam (Hormel)",
+    "nameVi": "Thịt nguội heo xay với giăm bông đóng hộp, gồm cả Spam (Hormel)"
+  },
+  "usda_172950": {
+    "nameEn": "Luncheon meat, pork, ham, and chicken, minced, canned, reduced sodium, added ascorbic acid, includes SPAM, 25% less sodium",
+    "nameVi": "Thịt nguội heo, giăm bông và gà xay đóng hộp, giảm natri, bổ sung axit ascorbic; gồm cả SPAM giảm 25% natri"
+  },
+  "usda_174587": {
+    "nameEn": "Luncheon sausage, pork and beef",
+    "nameVi": "Xúc xích nguội từ thịt heo và bò"
+  },
+  "usda_172931": {
+    "nameEn": "Luxury loaf, pork",
+    "nameVi": "Thịt heo nguội dạng ổ, loại cao cấp"
+  },
+  "usda_172965": {
+    "nameEn": "Macaroni and cheese loaf, chicken, pork and beef",
+    "nameVi": "Thịt gà, heo và bò dạng ổ với nui và phô mai"
+  },
+  "usda_172932": {
+    "nameEn": "Mother's loaf, pork",
+    "nameVi": "Thịt heo nguội dạng ổ kiểu Mother's loaf"
+  },
+  "usda_172926": {
+    "nameEn": "Olive loaf, pork",
+    "nameVi": "Thịt heo nguội dạng ổ với ô liu"
+  },
+  "usda_172944": {
+    "nameEn": "Oscar Mayer, Braunschweiger Liver Sausage (sliced)",
+    "nameVi": "Xúc xích gan kiểu Braunschweiger cắt lát Oscar Mayer"
+  },
+  "usda_172945": {
+    "nameEn": "Oscar Mayer, Chicken Breast (honey glazed)",
+    "nameVi": "Ức gà phủ xốt mật ong Oscar Mayer"
+  },
+  "usda_174590": {
+    "nameEn": "Oscar Mayer, Smokies Sausage Little Cheese (pork, turkey)",
+    "nameVi": "Xúc xích xông khói nhỏ có phô mai Oscar Mayer, làm từ thịt heo và gà tây"
+  },
+  "usda_174591": {
+    "nameEn": "Oscar Mayer, Wieners (beef franks)",
+    "nameVi": "Xúc xích bò kiểu Frankfurt Oscar Mayer"
+  },
+  "usda_172959": {
+    "nameEn": "Pastrami, beef, 98% fat-free",
+    "nameVi": "Thịt bò ướp gia vị hun khói kiểu pastrami, tối đa 2% chất béo"
+  },
+  "usda_172929": {
+    "nameEn": "Pate, goose liver, smoked, canned",
+    "nameVi": "Pa tê gan ngỗng hun khói đóng hộp"
+  },
+  "usda_172930": {
+    "nameEn": "Pate, liver, not specified, canned",
+    "nameVi": "Pa tê gan đóng hộp, không rõ loại gan"
+  },
+  "usda_172967": {
+    "nameEn": "Pate, truffle flavor",
+    "nameVi": "Pa tê vị nấm truffle"
+  },
+  "usda_174574": {
+    "nameEn": "Peppered loaf, pork, beef",
+    "nameVi": "Thịt heo và bò nguội dạng ổ, nêm tiêu"
+  },
+  "usda_174576": {
+    "nameEn": "Pickle and pimiento loaf, pork",
+    "nameVi": "Thịt heo nguội dạng ổ với dưa muối và ớt đỏ pimento"
+  },
+  "usda_172933": {
+    "nameEn": "Picnic loaf, pork, beef",
+    "nameVi": "Thịt heo và bò nguội dạng ổ kiểu picnic"
+  },
+  "usda_174577": {
+    "nameEn": "Polish sausage, pork",
+    "nameVi": "Xúc xích heo kiểu Ba Lan"
+  },
+  "usda_167698": {
+    "nameEn": "Pork sausage rice links, brown and serve, cooked",
+    "nameVi": "Xúc xích cây từ thịt heo và gạo, loại chỉ cần áp chảo cho vàng, đã làm chín"
+  },
+  "usda_174597": {
+    "nameEn": "Roast beef spread",
+    "nameVi": "Thịt bò nướng dạng phết"
+  },
+  "usda_174570": {
+    "nameEn": "Roast beef, deli style, prepackaged, sliced",
+    "nameVi": "Thịt bò nướng kiểu thịt nguội, cắt lát và đóng gói sẵn"
+  },
+  "usda_172966": {
+    "nameEn": "Salami, Italian, pork and beef, dry, sliced, 50% less sodium",
+    "nameVi": "Xúc xích salami khô kiểu Ý từ thịt heo và bò, cắt lát, giảm 50% natri"
+  },
+  "usda_174598": {
+    "nameEn": "Salami, pork, beef, less sodium",
+    "nameVi": "Xúc xích salami từ thịt heo và bò, giảm natri"
+  },
+  "usda_171617": {
+    "nameEn": "Sausage, Berliner, pork, beef",
+    "nameVi": "Xúc xích kiểu Berliner từ thịt heo và bò"
+  },
+  "usda_746779": {
+    "nameEn": "Sausage, breakfast sausage, beef, pre-cooked, unprepared",
+    "nameVi": "Xúc xích bò ăn sáng, đã nấu sẵn, chưa chế biến thêm"
+  },
+  "usda_172952": {
+    "nameEn": "Sausage, Italian, sweet, links",
+    "nameVi": "Xúc xích cây kiểu Ý, loại vị dịu"
+  },
+  "usda_174588": {
+    "nameEn": "Sausage, New england brand, pork, beef",
+    "nameVi": "Xúc xích thịt heo và bò, kiểu New England"
+  },
+  "usda_171632": {
+    "nameEn": "Sausage, pork and turkey, pre-cooked",
+    "nameVi": "Xúc xích thịt heo và gà tây, đã nấu sẵn"
+  },
+  "usda_746781": {
+    "nameEn": "Sausage, pork, chorizo, link or ground, cooked, pan-fried",
+    "nameVi": "Xúc xích heo kiểu chorizo dạng cây hoặc thịt xay, đã áp chảo chín"
+  },
+  "usda_173859": {
+    "nameEn": "Sausage, pork, chorizo, link or ground, raw",
+    "nameVi": "Xúc xích heo kiểu chorizo dạng cây hoặc thịt xay, sống"
+  },
+  "usda_172939": {
+    "nameEn": "Sausage, smoked link sausage, pork and beef (nonfat dry milk added)",
+    "nameVi": "Xúc xích cây hun khói từ thịt heo và bò, có thêm sữa bột tách béo"
+  },
+  "usda_167694": {
+    "nameEn": "Sausage, turkey and pork, fresh, bulk, patty or link, cooked",
+    "nameVi": "Xúc xích tươi từ thịt gà tây và heo, dạng thịt xay rời, miếng dẹt hoặc cây, đã nấu chín"
+  },
+  "usda_746783": {
+    "nameEn": "Sausage, turkey, breakfast links, mild, raw",
+    "nameVi": "Xúc xích cây gà tây ăn sáng, vị dịu, sống"
+  },
+  "usda_172969": {
+    "nameEn": "Scrapple, pork",
+    "nameVi": "Bánh đúc từ thịt heo và bột ngũ cốc kiểu scrapple"
+  },
+  "usda_174601": {
+    "nameEn": "Swisswurst, pork and beef, with swiss cheese, smoked",
+    "nameVi": "Xúc xích swisswurst hun khói từ thịt heo và bò, có phô mai Thụy Sĩ"
+  },
+  "usda_174612": {
+    "nameEn": "Turkey, breast, smoked, lemon pepper flavor, 97% fat-free",
+    "nameVi": "Ức gà tây hun khói vị chanh vàng và tiêu, tối đa 3% chất béo"
+  },
+  "usda_174613": {
+    "nameEn": "Turkey, white, rotisserie, deli cut",
+    "nameVi": "Thịt trắng gà tây quay, cắt kiểu thịt nguội"
+  },
+  "usda_172960": {
+    "nameEn": "Yachtwurst, with pistachio nuts, cooked",
+    "nameVi": "Xúc xích yachtwurst với hạt dẻ cười, đã nấu chín"
+  },
   "usda_170684": {
     "nameEn": "Arrowroot flour",
     "nameVi": "Bột củ dong"
