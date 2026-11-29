@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Body measurement date uses your local day
+
+- A new body measurement now defaults to today's date on your phone. Before, between midnight and 07:00 in Vietnam the form picked yesterday's date because it used UTC. A date you pick yourself is saved as chosen.
+
 ## Unreleased — Food barcode camera startup
 
 - The barcode scanner shows the camera frame as soon as it starts and gives specific guidance for camera permission, availability, and preview problems. Barcode lookup now accepts Open Food Facts v3 responses and suggests retrying or entering the food manually if lookup fails.

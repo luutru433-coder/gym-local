@@ -199,7 +199,7 @@ export function ProgressPage() {
   const rangeStart = rangeStartDate(range.days);
   const inRange = (date: string) => !rangeStart || new Date(date.length === 10 ? `${date}T12:00:00` : date) >= rangeStart;
   const dateFormat = new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-US", rangeKey === "1y" || rangeKey === "all" ? { day: "2-digit", month: "2-digit", year: "2-digit" } : { day: "2-digit", month: "2-digit" });
-  const [metric, setMetric] = useState({ date: new Date().toISOString().slice(0, 10), weightKg: profile.weightKg ? String(profile.weightKg) : "", waistCm: "", chestCm: "", hipsCm: "", armCm: "", thighCm: "" });
+  const [metric, setMetric] = useState({ date: localDateKey(new Date()), weightKg: profile.weightKg ? String(profile.weightKg) : "", waistCm: "", chestCm: "", hipsCm: "", armCm: "", thighCm: "" });
 
   const selectedVariantId = variantSummaries.some((summary) => summary.variantId === requestedVariantId)
     ? requestedVariantId
@@ -299,7 +299,7 @@ export function ProgressPage() {
   const metricText = (value: number | undefined) => value === undefined ? "" : String(value);
   const openNewMetric = () => {
     setEditingMetricId(undefined);
-    setMetric({ date: new Date().toISOString().slice(0, 10), weightKg: profile.weightKg ? String(profile.weightKg) : "", waistCm: "", chestCm: "", hipsCm: "", armCm: "", thighCm: "" });
+    setMetric({ date: localDateKey(new Date()), weightKg: profile.weightKg ? String(profile.weightKg) : "", waistCm: "", chestCm: "", hipsCm: "", armCm: "", thighCm: "" });
     setMetricOpen(true);
   };
   const openMetricEdit = (entry: BodyMetric) => {
