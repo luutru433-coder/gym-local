@@ -929,6 +929,10 @@ export async function replaceAllData(data: PersonalDataSnapshot, db: GymDatabase
   });
 }
 
+export async function hasRecoveryPoint(db: GymDatabase = gymDb): Promise<boolean> {
+  return (await db.recoveryPoints.count()) > 0;
+}
+
 export async function listRecoveryPoints(db: GymDatabase = gymDb): Promise<RecoveryPoint[]> {
   return db.recoveryPoints.orderBy("createdAt").reverse().toArray();
 }

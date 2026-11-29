@@ -1,9 +1,10 @@
+import "fake-indexeddb/auto";
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Profile } from "@gym/contracts";
 import { estimateNutritionTarget } from "@gym/nutrition";
-import { defaultSettings } from "@gym/storage";
+import { defaultSettings, exportAllData, gymDb, replaceAllData, saveProfile } from "@gym/storage";
 import { useGymStore } from "../../store/useGymStore";
 import { SettingsPage } from "./SettingsPage";
 
@@ -37,6 +38,42 @@ function profile(): Profile {
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
+  useGymStore.setState(useGymStore.getInitialState());
+});
+
+describe("undo restore after startup", () => {
+  beforeEach(async () => {
+    await gymDb.open();
+  });
+
+  afterEach(async () => {
+    await gymDb.delete();
+  });
+
+  it.each([0, 1, 2])("reflects %i stored recovery points and updates after undo", async (count) => {
+    await saveProfile(profile());
+    const snapshot = await exportAllData();
+    for (let index = 0; index < count; index++) {
+      await replaceAllData(snapshot);
+    }
+
+    await useGymStore.getState().hydrate();
+    expect(useGymStore.getState()).toMatchObject({ ready: true, error: undefined, recoveryAvailable: count > 0 });
+    render(<SettingsPage />);
+    const user = userEvent.setup();
+    const undoButton = { name: /Hoàn tác khôi phục/ };
+
+    for (let remaining = count; remaining > 0; remaining--) {
+      const button = screen.getByRole("button", undoButton);
+      await waitFor(() => expect(button).toBeEnabled());
+      await user.click(button);
+      await waitFor(() => expect(useGymStore.getState()).toMatchObject({
+        busy: false, error: undefined, recoveryAvailable: remaining > 1
+      }));
+    }
+
+    expect(screen.queryByRole("button", undoButton)).not.toBeInTheDocument();
+  });
 });
 
 describe("nutrition target confirmation", () => {

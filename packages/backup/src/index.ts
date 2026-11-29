@@ -745,7 +745,7 @@ function csvCell(value: unknown): string {
 }
 
 export function workoutCsv(data: BackupPayload["data"]): string {
-  const rows = [["session_id", "date", "movement", "variant", "set_type", "weight_kg", "reps", "rir", "rpe"]];
+  const rows = [["session_id", "date", "movement", "variant", "set_type", "weight_kg", "reps", "rir", "rpe", "duration_seconds", "distance_meters", "completed_at", "variant_id"]];
   data.sessions.forEach((session) => session.exercises.forEach((exercise) => exercise.sets.forEach((set) => {
     rows.push([
       session.id,
@@ -756,7 +756,11 @@ export function workoutCsv(data: BackupPayload["data"]): string {
       set.weightKg ?? "",
       set.reps ?? "",
       set.rir ?? "",
-      set.rpe ?? ""
+      set.rpe ?? "",
+      set.durationSeconds ?? "",
+      set.distanceMeters ?? "",
+      set.completedAt ?? "",
+      exercise.variantId
     ].map(String));
   })));
   return rows.map((row) => row.map(csvCell).join(",")).join("\n");
