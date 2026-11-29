@@ -132,7 +132,7 @@ interface GymState {
   removeProgram: (programId: string) => Promise<void>;
   selectUserProgram: (programId?: string) => Promise<void>;
   startWorkout: (routine: Routine, programId?: string, createSession?: (routine: Routine, locationId?: string) => WorkoutSession) => Promise<void>;
-  startFreestyleWorkout: () => Promise<void>;
+  startFreestyleWorkout: () => Promise<{ resumed: boolean }>;
   setActiveSession: (session: WorkoutSession) => Promise<void>;
   completeWorkout: () => Promise<WorkoutSession | undefined>;
   addFood: (food: FoodItem) => Promise<void>;
@@ -226,6 +226,7 @@ async function startOrResume(candidate: WorkoutSession) {
       ? (state.profile?.locale === "en" ? "Resumed your unfinished workout." : "Đã tiếp tục buổi tập chưa hoàn tất.")
       : state.notice
   }));
+  return { resumed };
 }
 
 export const useGymStore = create<GymState>((set, get) => ({
@@ -546,7 +547,7 @@ export const useGymStore = create<GymState>((set, get) => ({
     const active = get().activeSession;
     if (active) throw new Error(get().profile?.locale === "en" ? "You already have an unfinished workout" : "Bạn đang có một buổi tập chưa hoàn tất");
     const session = createFreestyleSession({ locationId: get().profile?.activeLocationId });
-    await startOrResume(session);
+    return startOrResume(session);
   },
 
   async setActiveSession(session) {

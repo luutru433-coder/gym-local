@@ -28,7 +28,6 @@ import {
   addSet,
   applySetSuggestion,
   calculatePlateLoading,
-  createFreestyleSession,
   removeExerciseBlock,
   removeSet,
   reorderExerciseBlock,
@@ -112,6 +111,7 @@ export function WorkoutPage() {
   const profile = useGymStore((state) => state.profile)!;
   const activeSession = useGymStore((state) => state.activeSession);
   const sessions = useGymStore((state) => state.sessions);
+  const startFreestyleWorkout = useGymStore((state) => state.startFreestyleWorkout);
   const setActiveSession = useGymStore((state) => state.setActiveSession);
   const completeWorkout = useGymStore((state) => state.completeWorkout);
   const sessionSaveStatus = useGymStore((state) => state.sessionSaveStatus);
@@ -355,11 +355,17 @@ export function WorkoutPage() {
     }
   };
 
-  const startFreestyle = () => {
-    const session = createFreestyleSession({ locationId: profile.activeLocationId });
-    setExercisePicker({ mode: "add" });
-    setExerciseQuery("");
-    void persist(session);
+  const startFreestyle = async () => {
+    setActionError(undefined);
+    try {
+      const { resumed } = await startFreestyleWorkout();
+      if (!resumed) {
+        setExercisePicker({ mode: "add" });
+        setExerciseQuery("");
+      }
+    } catch (error) {
+      setActionError(error instanceof Error ? error.message : String(error));
+    }
   };
 
   const finish = async () => {
@@ -388,10 +394,11 @@ export function WorkoutPage() {
           action={(
             <div className="workout-empty__actions">
               <Button onClick={() => navigate("/routines")}>{locale === "vi" ? "Chọn lịch tập" : "Choose routine"}</Button>
-              <Button variant="secondary" onClick={startFreestyle}><Plus size={17} />{locale === "vi" ? "Tập tự do" : "Freestyle"}</Button>
+              <Button variant="secondary" onClick={() => void startFreestyle()}><Plus size={17} />{locale === "vi" ? "Tập tự do" : "Freestyle"}</Button>
             </div>
           )}
         />
+        {actionError ? <p role="alert">{actionError}</p> : null}
       </div>
     );
   }
