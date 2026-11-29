@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "unaccentedVietnamese": ["ai", "anh", "axit", "ba", "ban", "bang", "bao", "bay", "bia", "ca", "cam", "canxi", "cao", "caramen", "cay", "chai", "chanh", "chao", "chay", "chia", "chim", "cho", "chua", "chung", "con", "cong", "cu", "cua", "cung", "da", "dai", "dinh", "do", "dong", "dung", "em", "enzym", "florua", "ga", "gai", "gan", "gia", "giai", "hai", "hay", "heo", "hoa", "hoang", "hon", "hun", "hy", "kali", "kem", "khai", "khi", "khoai", "khoanh", "khu", "khung", "kim", "kinh", "la", "lai", "lam", "lan", "lang", "lanh", "latinh", "lau", "leo", "linh", "liu", "lon", "ly", "ma", "mai", "me", "men", "minh", "mua", "na", "nai", "nam", "nang", "nga", "ngay", "ngon", "nha", "nhanh", "nheo", "nho", "ninh", "non", "nui", "ong", "oxy", "pa", "panh", "pao", "pha", "phi", "pho", "phong", "qua", "quanh", "quay", "que", "quy", "ra", "rang", "rau", "ri", "ria", "riu", "rong", "sa", "sam", "sao", "sau", "sen", "sinh", "so", "su", "sunfat", "sung", "ta", "tam", "tan", "tay", "te", "tham", "thanh", "thao", "thay", "theo", "thi", "thu", "tia", "tim", "tin", "tinh", "to", "trang", "trong", "trung", "tu", "vai", "vang", "vani", "ve", "vi", "voi", "vua", "xanh", "xay", "xen", "xi", "xoong"],
-  "retainedNames": ["a", "abiyuch", "adobo", "agutuk", "alaska", "alfredo", "ancho", "andes", "anise", "anjou", "ara", "arizona", "armenia", "ascorbic", "aspartame", "ataulfo", "azuki", "b", "babassu", "bagel", "balsamic", "barbera", "barfi", "bartlett", "beerwurst", "berliner", "bibb", "bibimbap", "bicarbonat", "bina", "biryani", "biscayne", "bizon", "black russian", "bloody mary", "bluefish", "bockwurst", "bollilo", "bologna", "borage", "bosc", "boston", "bouillabaisse", "bourgogne", "boysen", "brandy", "brandy alexander", "bratwurst", "braunschweiger", "brazil", "brosme", "brownie", "burfi", "burgundy", "burrito", "butterfish", "butterscotch", "c", "cabernet franc", "cabernet sauvignon", "cacao", "caesar", "caffein", "california", "calo", "calzone", "canada", "cannellini", "canola", "cape cod", "cappuccino", "caraway", "carignane", "carob", "carrageen", "casaba", "casino", "catalina", "cayenne", "ceviche", "chapati", "chardonnay", "cheddar", "chenin blanc", "chervil", "chile", "chili", "chinook", "chipotle", "choice", "chokecherry", "cholesterol", "chop suey", "chorizo", "chowchow", "chum", "cisco", "claret", "clementine", "clorua", "cm", "cola", "colby", "cordon bleu", "cornish", "cos", "couscous", "cream of tartar", "creole", "crimini", "crisphead", "crowder", "crème de menthe", "cuba", "cumin", "cupcake", "d", "daiquiri", "denver", "dha", "diglycerid", "divinity", "dungeness", "durum", "e", "einkorn", "el salvador", "emi-tsunomata", "empanada", "emu", "epazote", "eppaw", "fajita", "falafel", "farina", "farro", "firni", "flan", "florida", "fondant", "fonio", "fordhook", "frankfurt", "fructose", "fudge", "fuji", "fuki", "fume blanc", "fuzzy navel", "g", "gala", "gamay", "gefilte", "gefiltefish", "gelatin", "gewurztraminer", "gimlet", "gin", "gin fizz", "glucose", "glug", "gluten", "golden delicious", "granny smith", "granola", "great northern", "green goddess", "greenland", "grenadine", "greyhound", "grigio", "guar", "guisada", "gumbo", "halavah", "harvard", "hass", "haupia", "hawaii", "hayacas", "honeycrisp", "horchata", "hubbard", "hummus", "hungary", "hush puppies", "hydro", "iceberg", "idli", "inch", "ireland", "jagerbomb", "jalapeño", "jamaica", "jambalaya", "k", "kaiser", "kamikaze", "kanpyo", "kefir", "keikitos", "khorasan", "kibby", "kielbasa", "kiwano", "kiwi", "komatsuna", "kosher", "koyadofu", "lactoza", "ladoo", "lasagna", "latte", "lebanon", "lecithin", "lemberger", "lesueur", "lima", "ling", "lingcod", "linoleic", "linolenic", "liverwurst", "lo mein", "logan", "lomi", "long island iced tea", "louisiana", "lox", "lulo", "lupin", "mai tai", "maitake", "mamey", "mammea", "manhattan", "manicotti", "manzanilla", "margarita", "marie", "marinara", "marsala", "marseille", "martini", "masa", "masa harina", "matzo", "mayonnaise", "medjool", "melba", "menhaden", "merlot", "mesquite", "mg", "minestrone", "mint julep", "miso", "ml", "mm", "mocha", "mojito", "monterey", "moscow mule", "moth", "mother's loaf", "mouvedre", "mozzarella", "muenster", "muffin", "muller thurgau", "muscadine", "muscat", "naan", "nacho", "nachos", "nance", "natal", "natri", "natto", "new england", "new york", "new zealand", "nfsmi", "nigari", "nori", "o'brien", "ocean pout", "ohelo", "old fashioned", "oleic", "olestra", "omega", "oogruk", "opossum", "orange blossom", "orange roughy", "oregano", "osso buco", "ounce", "paella", "pak choi", "pan de torta", "pan dulce", "papad", "paprika", "paratha", "parmesan", "parmigiana", "pasilla", "pasteles", "pastelitos de guava", "pastrami", "patagonia", "pe tsai", "pectin", "pepeao", "pepperoni", "pesto", "petite sirah", "phosphat", "phyllo", "picnic", "pilaf", "pimento", "pinot blanc", "pinot gris", "pinot noir", "pioppini", "pita", "pizza", "piña colada", "poblano", "poi", "popover", "portabella", "praline", "pretzel", "propionat", "provolone", "puerto rico", "pumpernickel", "quesadilla salvadorena", "quinoa", "radicchio", "ramen", "ranch", "rapini", "ravioli", "red delicious", "redeye", "rennin", "ricotta", "riesling", "rob roy", "rockefeller", "rocket", "roma", "romaine", "roquefort", "roti", "rowal", "royal red", "ruby red", "rum", "russet", "rusty nail", "sable", "saccharin", "sake", "salad", "salami", "salisbury", "salsa", "salsa verde", "salsify", "saltine", "sangiovese", "santa fe", "sauvignon blanc", "savory", "savoy", "scallopini", "scotland", "scrapple", "screwdriver", "scup", "seabreeze", "seatrout", "select", "semillon", "semolina", "serenata", "serrano", "seven and seven", "shellie", "sherbet", "shortcake", "shoshone bannock", "singapore sling", "sloppy joe", "smelt", "soba", "sofrito", "somen", "sorbet", "sorbitol", "spelt", "spirulina", "sriracha", "steller", "sterol", "stroganoff", "strudel", "succotash", "sucralose", "sulfat", "surimi", "suriname", "sushi", "swisswurst", "syrah", "syria", "t", "taco", "taffy", "tahiti", "tamale", "tamari", "tart", "tartar", "tartare", "tartaric", "teff", "tempeh", "tendergreen", "tequila", "tequila sunrise", "teriyaki", "thermidor", "thompson", "thousand island", "tofu plus", "tom collins", "tomatillo", "tommy atkins", "tonic", "tortellini", "tortilla", "tostada", "trans", "trifle", "triticale", "trolley", "truffle", "tteokbokki", "turbinado", "ucuuba", "urad", "usa", "usda", "valencia", "virginia", "vitamin", "vodka", "wakame", "walleye", "wapiti", "wasabi", "wellington", "whelk", "whey", "whiskey", "whiskey sour", "whisky", "white russian", "whitefish", "whiting", "xitrat", "yachtwurst", "yautia", "yokan", "zinfandel", "×", "ô long"],
-  "brands": ["100 grand", "3 musketeers", "3 musketeers truffle crisp", "5th avenue", "abbott", "abbott nutrition", "after eight", "alimentum advance", "almond joy", "alpen", "alpha-bits", "amber", "amp", "ancient harvest", "andrea's", "apple zings", "applebee's", "aquafina", "arby's", "archway home style cookies", "arizona", "b.l.t.", "baby ruth", "balance", "banana nut crunch", "barbara's puffins", "benecol light spread", "berry colossal crunch", "betty crocker fruit roll ups", "big breakfast", "big daddy's ls", "big mac", "bimbo bakeries usa panque casero", "bit-o'-honey", "blueberry mini spooners", "blueberry morning", "bolthouse farms", "bolthouse farms berry boost", "bolthouse farms daily greens", "bolthouse farms green goodness", "breyers", "brownberry", "bud light", "budweiser", "budweiser select", "bull's-eye", "burger king", "burrito supreme", "butterfinger", "butterfinger crisp", "calistoga", "campbell's", "campbell's chunky", "canola harvest soft spread", "cap'n crunch", "cap'n crunch's halloween crunch", "cap'n crunch's oops! all berries", "cap'n crunch's peanut butter crunch", "caramel nut rush", "caramello", "carrabba's italian grill", "cha! by texas pete", "cheerios", "chick-fil-a", "chick-n-strips", "chicken mcnuggets", "chobani", "chocolate marshmallow mateys", "christmas crunch", "chunky", "cinnamon toasters", "classic double", "classic single", "classico", "clif bar", "coca-cola", "coco-roos", "cocoa dyno-bites", "cocoa pebbles", "cocoavia", "colossal crunch", "combos", "concord", "continental mills", "corn biscuits", "corn bursts", "corn flakes", "cornnuts", "cracker barrel", "cranberry almond crunch", "cream of wheat", "creamsicle", "crisp rice", "crispy hexagons", "crispy rice", "croissan'wich", "crunchberries", "crunchmaster multi-grain crisps", "crunchy bran", "crystal geyser", "cytosport", "dannon", "dannon oikos", "dasani", "dave's hot 'n juicy", "de boles", "denny's", "digiorno", "dinosaur eggs", "domino's", "double quarter pounder", "double stack", "double whopper", "dove", "dr pepper", "eas", "egg mcmuffin", "enfagrow", "enfamil", "enfamil gentlease", "enfamil infant", "enfamil prosobee", "enova", "ensure plus", "equal", "evian", "explosive pizza", "extravaganzza feast", "familia", "farley", "farley candy", "farley fruit snacks", "fiber 7", "filet-o-fish", "flax plus", "french vanilla cafe", "frito's", "fritolay", "frosted flakes", "frosted mini spooners", "frosty", "fruit splashers", "fruity dyno-bites", "fruity pebbles", "fudgsicle", "fuze", "gamesa sabrosas", "gatorade", "gatorade g performance o 2", "gatorade g2", "general mills", "gentlease", "george weston bakeries", "gerber", "gerber good start gentle", "gerber good start soy", "gerolsteiner", "gerolsteiner brunnen gmbh & co. kg", "glaceau vitamin water revive fruit punch", "glutino", "golden crisp", "golden maple", "golden puffs", "goldfish", "goobers", "good start soy", "good start supreme", "goya crackers", "graduates", "grape-nuts", "great grains", "hain celestial group", "harvest cheddar", "health valley", "healthy choice", "heath bites", "heinz home style", "heinz weight watcher", "hershey", "hershey's", "hershey's almond joy bites", "hershey's golden almond solitaires", "hershey's pot of gold", "hersheys", "hi-c flashin' fruit punch", "honey bunches of oats", "honey buzzers", "honey graham oh!s", "honey graham squares", "honey nut scooters", "honey nut shredded wheat", "honey nut toasty o's", "honeycomb", "hormel", "hormel always tender", "hormel cure", "hormel pillow pak", "house foods", "incaparina", "interstate brands corp", "isomil", "kashi golean", "kashi tlc bar", "kc masterpiece", "keebler chocolate graham selects", "kellogg", "kellogg's", "kfc", "king vitaman", "kit kat", "kit kat big kat", "klondike", "krackel", "kraft", "kraft foods", "kraft mayo light mayonnaise", "kraft miracle whip free", "kretschmer", "krusteaz", "kudos", "la moderna rikis cream crackers", "la ricura", "life", "lil crunchies", "lipil", "lipton brisk", "little caesars", "little debbie nutty bars", "luna bar nutz over chocolate", "m&m mars", "m&m's", "m&m's minis", "malt-o-meal", "maple pecan crunch", "mars", "mars snackfood us", "marshmallow mateys", "martha white foods", "martha white's", "mary's gone crackers", "mcchicken", "mcdonald's", "mcflurry", "mcgriddles", "mckee baking", "mcmuffin", "mead johnson", "mezzetta", "milky way", "milky way midnight", "minute maid", "minute maid lemonada", "mission foods mission", "mom's best", "monster", "mori-nu", "mother's", "mother's cinnamon oat crunch", "mother's cocoa bumpers", "mother's graham bumpers", "mother's peanut butter bumpers", "motts", "mounds", "mr. goodbar", "muffin tops", "muscle milk", "nabisco", "nabisco grahams crackers", "nabisco oreo crunchies", "nabisco ritz crackers", "nabisco snackwell's", "nachos supreme", "naked juice", "naked juice blue machine", "naked juice green machine", "naked juice mighty mango", "napa valley bistro", "natreon", "nature valley", "nature valley chewy trail mix", "nature valley sweet&salty nut", "nature's path", "naya", "nestea", "nestle", "nestle boost plus", "nestle crunch", "nutramigen", "nutri-grain", "o's", "oat blenders", "oat bran flakes", "oat cinnamon life", "oat life", "oatmeal squares", "ocean spray", "ocean spray cran cherry", "ocean spray cran grape", "ocean spray cran lemonade", "ocean spray cran pomegranate", "ocean spray cran raspberry", "ocean spray diet cran cherry", "odwalla", "odwalla original superfood", "oh henry!", "olive garden", "on the border", "open pit", "oreo", "oscar mayer", "ovaltine", "ovaltine classic malt", "pam", "papa john's", "payday", "pbm products", "pediasure", "pepperidge farm", "pepsi", "pepsico quaker", "perrier", "pillsbury", "pillsbury golden layer", "pillsbury grands", "pizza hut", "poland spring", "pop'ables", "popcorn chicken", "popeyes", "popsicle", "popsicle scribblers", "post", "post selects", "power bar", "powerade", "powerade zero", "powerade zero ion4", "propel zero", "prosobee", "protect plus", "quaker", "quaker dipps", "quaker oats", "quaker/mother's", "quarter pounder", "raisin bran", "raisinets", "ralston", "ranch snack wrap", "ready crust", "real lemon", "real medleys", "reese's", "reese's bites", "reese's fast break", "reese's nutrageous", "reese's pieces", "reesesticks", "rice krispies treats", "rolo", "rudi's gluten-free bakery", "sage valley", "salpora de arroz con azucar", "schar", "schiff tiger's milk bar", "shake n bake original recipe", "shredded wheat", "shredded wheat n' bran", "silk", "similac", "similac advance", "similac isomil soy", "similac sensitive", "skittles", "skittles sours original", "skor", "slim-a-bear", "slim-fast optima", "slimfast", "smart balance light buttery spread", "smart balance omega plus light", "smart balance omega plus spread", "smart balance regular buttery spread", "smart beat smart squeeze", "smart beat super light", "smart soup", "smartpizza", "smucker's magic shell", "snapple", "snickers", "snickers cruncher", "snickers marathon", "snickers marathon multigrain crunch bar", "snickers munch", "south beach", "spam", "spam lite", "special dark", "splenda", "sprite", "starburst", "stove top", "subway", "subway club", "sun country", "sunchips", "sunkist", "super supreme", "swanson", "sweet baby ray's", "sweet crunch/quisp", "symphony", "t.g.i. friday's", "tabasco", "taco bell", "tasteeos", "terra chips", "the coca-cola company", "the works", "thomas", "tinkyada", "toblerone", "tony's", "tootie fruities", "tootsie roll", "tostitos", "tuong ot sriracha", "twix", "twizzlers", "twizzlers cherry bites", "twizzlers nibs cherry bits", "udi's", "ultimate chicken grill", "uncle ben's", "uncle bens", "uncle sam cereal", "unilever", "v8 splash", "v8 splash juice drinks", "v8 splash smoothies", "v8 v- fusion", "v8 v-fusion", "v8 v-fusion juices", "van's", "van's the perfect 10", "vitasoy", "vitasoy usa", "vitasoy usa azumaya", "vitasoy usa nasoya", "vitasoy usa organic nasoya", "vitasoy usa, nasoya", "vitasoy usa, organic nasoya", "waffle crisp", "wagyu", "weetabix", "weight control", "wend'ys", "wendy's", "whatchamacallit", "wheat-fuls", "wheatena", "whole hearts", "whopper", "wonder", "yogurt melts", "york", "york bites", "zespri sungold", "zevia", "zone perfect classic crunch bar"],
+  "unaccentedVietnamese": ["ai", "anh", "axit", "ba", "ban", "bang", "bao", "bay", "bia", "ca", "cam", "canxi", "cao", "caramen", "cay", "chai", "chanh", "chao", "chay", "chia", "chim", "cho", "chua", "chung", "con", "cong", "cu", "cua", "cung", "da", "dai", "dinh", "do", "dong", "dung", "em", "enzym", "florua", "ga", "gai", "gan", "gia", "giai", "hai", "hay", "heo", "hoa", "hoang", "hon", "hun", "hy", "kali", "kem", "khai", "khan", "khi", "khoai", "khoanh", "khu", "khung", "kim", "kinh", "la", "lai", "lam", "lan", "lang", "lanh", "latinh", "lau", "leo", "linh", "liu", "lon", "ly", "ma", "mai", "me", "men", "minh", "mua", "na", "nai", "nam", "nang", "nga", "ngay", "ngon", "nha", "nhai", "nhanh", "nheo", "nho", "ninh", "non", "nui", "ong", "oxy", "pa", "panh", "pao", "pha", "phi", "pho", "phong", "qua", "quanh", "quay", "que", "quy", "ra", "rang", "rau", "ri", "ria", "riu", "rong", "sa", "sam", "sao", "sau", "sen", "sinh", "so", "su", "sunfat", "sung", "ta", "tam", "tan", "tay", "te", "tham", "thanh", "thao", "thay", "theo", "thi", "thu", "tia", "tim", "tin", "tinh", "to", "trang", "trong", "trung", "tu", "vai", "vang", "vani", "ve", "vi", "voi", "vua", "xanh", "xay", "xe", "xen", "xi", "xoong"],
+  "retainedNames": ["a", "abiyuch", "adobo", "agutuk", "alaska", "alfredo", "ancho", "andes", "anise", "anjou", "ara", "arizona", "armenia", "ascorbic", "aspartame", "ataulfo", "axit amin", "azuki", "b", "babassu", "bagel", "balsamic", "barbera", "barfi", "bartlett", "beerwurst", "benedict", "berliner", "bibb", "bibimbap", "bicarbonat", "bina", "biryani", "biscayne", "bizon", "black russian", "bloody mary", "bluefish", "bockwurst", "bollilo", "bologna", "borage", "bosc", "boston", "bouillabaisse", "bourgogne", "boysen", "brandy", "brandy alexander", "bratwurst", "braunschweiger", "brazil", "brick", "brie", "brosme", "brownie", "burfi", "burgundy", "burrito", "butterfish", "butterscotch", "c", "cabernet franc", "cabernet sauvignon", "cacao", "caesar", "caffein", "california", "calo", "calzone", "camembert", "canada", "cannellini", "canola", "cape cod", "cappuccino", "caraway", "carignane", "carob", "carrageen", "casaba", "caseinat", "casino", "catalina", "cayenne", "ceviche", "chapati", "chardonnay", "cheddar", "chenin blanc", "chervil", "cheshire", "chile", "chili", "chinook", "chipotle", "choice", "chokecherry", "cholesterol", "chop suey", "chorizo", "chowchow", "chum", "cisco", "claret", "clementine", "clorua", "cm", "cola", "colby", "colby jack", "cordon bleu", "cornish", "cos", "cotija", "couscous", "cream of tartar", "creole", "crimini", "crisphead", "crowder", "crème de menthe", "cuba", "cumin", "cupcake", "d", "daiquiri", "denver", "dha", "diglycerid", "divinity", "dulce de leche", "dungeness", "durum", "e", "edam", "eggnog", "einkorn", "el salvador", "emi-tsunomata", "empanada", "emu", "epazote", "eppaw", "fajita", "falafel", "farina", "farro", "feta", "firni", "flan", "florida", "fondant", "fonio", "fontina", "fordhook", "frankfurt", "fructose", "fudge", "fuji", "fuki", "fume blanc", "fuzzy navel", "g", "gala", "gamay", "gefilte", "gefiltefish", "gelatin", "gewurztraminer", "ghee", "gimlet", "gin", "gin fizz", "gjetost", "glucose", "glucoza", "glug", "gluten", "golden delicious", "gouda", "granny smith", "granola", "great northern", "green goddess", "greenland", "grenadine", "greyhound", "grigio", "gruyere", "guar", "guisada", "gumbo", "halavah", "harvard", "hass", "haupia", "hawaii", "hayacas", "honeycrisp", "horchata", "hubbard", "huevos rancheros", "hummus", "hungary", "hush puppies", "hydro", "iceberg", "idli", "inch", "ireland", "jagerbomb", "jalapeño", "jamaica", "jambalaya", "k", "kaiser", "kamikaze", "kanpyo", "kefir", "keikitos", "key", "khorasan", "kibby", "kielbasa", "kiwano", "kiwi", "komatsuna", "kosher", "koyadofu", "lactoza", "ladoo", "lasagna", "latte", "lauric", "lebanon", "lecithin", "lemberger", "lesueur", "lima", "limburger", "ling", "lingcod", "linoleic", "linolenic", "liverwurst", "lo mein", "logan", "lomi", "long island iced tea", "louisiana", "lox", "lulo", "lupin", "mai tai", "maitake", "mamey", "mammea", "manhattan", "manicotti", "manzanilla", "margarita", "marie", "marinara", "marsala", "marseille", "martini", "masa", "masa harina", "matzo", "mayonnaise", "medjool", "melba", "menhaden", "merlot", "mesquite", "mg", "minestrone", "mint julep", "miso", "ml", "mm", "mocha", "mojito", "monterey", "monterey jack", "moscow mule", "moth", "mother's loaf", "mouvedre", "mozzarella", "muenster", "muffin", "muller thurgau", "muscadine", "muscat", "na uy", "naan", "nacho", "nachos", "nance", "natal", "natri", "natto", "neufchatel", "new england", "new york", "new zealand", "nfsmi", "nigari", "nori", "o'brien", "oaxaca", "ocean pout", "ohelo", "old fashioned", "oleic", "olestra", "omega", "oogruk", "opossum", "orange blossom", "orange roughy", "oregano", "osso buco", "ounce", "paella", "pak choi", "pan de torta", "pan dulce", "paneer", "papad", "paprika", "paratha", "parmesan", "parmigiana", "pasilla", "pasteles", "pastelitos de guava", "pastrami", "patagonia", "pe tsai", "pectin", "pepeao", "pepperoni", "pesto", "petite sirah", "phosphat", "phyllo", "picnic", "pilaf", "pimento", "pinot blanc", "pinot gris", "pinot noir", "pioppini", "pita", "pizza", "piña colada", "poblano", "poi", "popover", "port de salut", "port du salut", "portabella", "praline", "pretzel", "propionat", "provolone", "puerto rico", "pumpernickel", "quesadilla salvadorena", "queso anejo", "queso asadero", "queso blanco", "queso chihuahua", "queso cotija", "queso seco", "quinoa", "radicchio", "ramen", "ranch", "rapini", "ravioli", "red delicious", "redeye", "rennin", "ricotta", "riesling", "rob roy", "rockefeller", "rocket", "roma", "romaine", "romano", "roquefort", "roti", "rowal", "royal red", "ruby red", "rum", "russet", "rusty nail", "sable", "saccharin", "sake", "salad", "salami", "salisbury", "salsa", "salsa verde", "salsify", "saltine", "sangiovese", "santa fe", "sauvignon blanc", "savory", "savoy", "scallopini", "scotland", "scrapple", "screwdriver", "scup", "seabreeze", "seatrout", "select", "semillon", "semolina", "serenata", "serrano", "seven and seven", "shellie", "sherbet", "shortcake", "shoshone bannock", "singapore sling", "sloppy joe", "smelt", "soba", "sofrito", "somen", "sorbet", "sorbitol", "spelt", "spirulina", "sriracha", "steller", "sterol", "stroganoff", "strudel", "succotash", "sucralose", "sulfat", "surimi", "suriname", "sushi", "swisswurst", "syrah", "syria", "t", "taco", "taffy", "tahiti", "tamale", "tamari", "tart", "tartar", "tartare", "tartaric", "teff", "tempeh", "tendergreen", "tequila", "tequila sunrise", "teriyaki", "thermidor", "thompson", "thousand island", "tilsit", "tofu plus", "tom collins", "tomatillo", "tommy atkins", "tonic", "tortellini", "tortilla", "tostada", "trans", "trifle", "triticale", "trolley", "truffle", "tteokbokki", "turbinado", "ucuuba", "urad", "usa", "usda", "valencia", "virginia", "vitamin", "vodka", "wakame", "walleye", "wapiti", "wasabi", "wellington", "whelk", "whey", "whiskey", "whiskey sour", "whisky", "white russian", "whitefish", "whiting", "xitrat", "yachtwurst", "yautia", "yokan", "zinfandel", "zwieback", "×", "ô long"],
+  "brands": ["100 grand", "3 musketeers", "3 musketeers truffle crisp", "5th avenue", "abbott", "abbott nutrition", "advantage", "after eight", "alimentum advance", "almond joy", "alpen", "alpha-bits", "amber", "amp", "ancient harvest", "andrea's", "apple zings", "applebee's", "aquafina", "arby's", "archway home style cookies", "arizona", "b.l.t.", "baby mum mum", "baby ruth", "balance", "banana nut crunch", "barbara's puffins", "benecol light spread", "berry colossal crunch", "betty crocker fruit roll ups", "big breakfast", "big daddy's ls", "big mac", "bimbo bakeries usa panque casero", "bit-o'-honey", "blueberry mini spooners", "blueberry morning", "bolthouse farms", "bolthouse farms berry boost", "bolthouse farms daily greens", "bolthouse farms green goodness", "breyers", "brownberry", "bud light", "budweiser", "budweiser select", "bull's-eye", "burger king", "burrito supreme", "butterfinger", "butterfinger crisp", "calistoga", "campbell's", "campbell's chunky", "canola harvest soft spread", "cap'n crunch", "cap'n crunch's halloween crunch", "cap'n crunch's oops! all berries", "cap'n crunch's peanut butter crunch", "caramel nut rush", "caramello", "carrabba's italian grill", "cha! by texas pete", "cheerios", "chick-fil-a", "chick-n-strips", "chicken mcnuggets", "chobani", "chocolate marshmallow mateys", "christmas crunch", "chunky", "cinnamon toasters", "classic double", "classic single", "classico", "clif bar", "clif z bar", "coca-cola", "coco-roos", "cocoa dyno-bites", "cocoa pebbles", "cocoavia", "colossal crunch", "combos", "concord", "continental mills", "corn biscuits", "corn bursts", "corn flakes", "cornnuts", "cracker barrel", "cranberry almond crunch", "cream of wheat", "creamsicle", "crisp rice", "crispy hexagons", "crispy rice", "croissan'wich", "crunchberries", "crunchmaster multi-grain crisps", "crunchy bran", "crystal geyser", "cytosport", "dannon", "dannon oikos", "dasani", "dave's hot 'n juicy", "de boles", "denny's", "digiorno", "dinosaur eggs", "domino's", "double quarter pounder", "double stack", "double whopper", "dove", "dr pepper", "earths best", "eas", "egg mcmuffin", "enfacare", "enfagrow", "enfagrow premium", "enfagrow soy", "enfamil", "enfamil ar", "enfamil enspire", "enfamil for supplementing", "enfamil gentlease", "enfamil infant", "enfamil lipil next step", "enfamil premature", "enfamil premature 30 calories", "enfamil premature high protein 24 calories", "enfamil premium lipil", "enfamil prosobee", "enfamil reguline", "enova", "enspire", "ensure plus", "equal", "evian", "explosive pizza", "extravaganzza feast", "familia", "farley", "farley candy", "farley fruit snacks", "fiber 7", "filet-o-fish", "flax plus", "french vanilla cafe", "frito's", "fritolay", "frosted flakes", "frosted mini spooners", "frosty", "fruit splashers", "fruity dyno-bites", "fruity pebbles", "fudgsicle", "fuze", "gamesa sabrosas", "gatorade", "gatorade g performance o 2", "gatorade g2", "general mills", "gentle", "gentlease", "george weston bakeries", "gerber", "gerber 2nd foods", "gerber 3rd foods", "gerber good start gentle", "gerber good start soy", "gerber graduate fruit strips", "gerber graduates lil biscuits", "gerber graduates puffs", "gerber single grain", "gerolsteiner", "gerolsteiner brunnen gmbh & co. kg", "glaceau vitamin water revive fruit punch", "glutino", "golden crisp", "golden maple", "golden puffs", "goldfish", "goobers", "good start", "good start 2 gentle plus", "good start 2 protect plus", "good start 2 soy", "good start essentials soy", "good start protect plus", "good start soy", "good start supreme", "goya crackers", "graduates", "grape-nuts", "great grains", "hain celestial group", "harvest cheddar", "health valley", "healthy choice", "heath bites", "heinz home style", "heinz weight watcher", "hershey", "hershey's", "hershey's almond joy bites", "hershey's golden almond solitaires", "hershey's pot of gold", "hersheys", "hi-c flashin' fruit punch", "honey bunches of oats", "honey buzzers", "honey graham oh!s", "honey graham squares", "honey nut scooters", "honey nut shredded wheat", "honey nut toasty o's", "honeycomb", "hormel", "hormel always tender", "hormel cure", "hormel pillow pak", "house foods", "incaparina", "interstate brands corp", "isomil", "kashi golean", "kashi tlc bar", "kc masterpiece", "keebler chocolate graham selects", "kellogg", "kellogg's", "kfc", "king vitaman", "kit kat", "kit kat big kat", "klondike", "krackel", "kraft", "kraft breakstone's", "kraft breakstone's free", "kraft cheez whiz", "kraft cheez whiz light", "kraft foods", "kraft free singles", "kraft mayo light mayonnaise", "kraft miracle whip free", "kraft velveeta", "kraft velveeta light", "kretschmer", "krusteaz", "kudos", "la moderna rikis cream crackers", "la ricura", "life", "lifeway", "lil crunchies", "lipil", "lipton brisk", "little caesars", "little debbie nutty bars", "luna bar nutz over chocolate", "m&m mars", "m&m's", "m&m's minis", "malt-o-meal", "maple pecan crunch", "mars", "mars snackfood us", "marshmallow mateys", "martha white foods", "martha white's", "mary's gone crackers", "mcchicken", "mcdonald's", "mcflurry", "mcgriddles", "mckee baking", "mcmuffin", "mead johnson", "mezzetta", "milky way", "milky way midnight", "minute maid", "minute maid lemonada", "mission foods mission", "mom's best", "monster", "mori-nu", "mother's", "mother's cinnamon oat crunch", "mother's cocoa bumpers", "mother's graham bumpers", "mother's peanut butter bumpers", "motts", "mounds", "mr. goodbar", "muffin tops", "muscle milk", "muscle milk light", "nabisco", "nabisco grahams crackers", "nabisco oreo crunchies", "nabisco ritz crackers", "nabisco snackwell's", "nachos supreme", "naked juice", "naked juice blue machine", "naked juice green machine", "naked juice mighty mango", "napa valley bistro", "natreon", "nature valley", "nature valley chewy trail mix", "nature valley sweet&salty nut", "nature's path", "naya", "nestea", "nestle", "nestle boost plus", "nestle crunch", "next step prosobee", "next step prosobee lipil", "nido kinder", "nutramigen", "nutramigen aa", "nutramigen puramino", "nutramigen toddler with lgg", "nutramigen with lgg", "nutri-grain", "o's", "oat blenders", "oat bran flakes", "oat cinnamon life", "oat life", "oatmeal squares", "ocean spray", "ocean spray cran cherry", "ocean spray cran grape", "ocean spray cran lemonade", "ocean spray cran pomegranate", "ocean spray cran raspberry", "ocean spray diet cran cherry", "odwalla", "odwalla original superfood", "oh henry!", "olive garden", "on the border", "open pit", "oreo", "oscar mayer", "ovaltine", "ovaltine classic malt", "pam", "papa john's", "payday", "pbm products", "pediasure", "pepperidge farm", "pepsi", "pepsico quaker", "perrier", "pillsbury", "pillsbury golden layer", "pillsbury grands", "pizza hut", "poland spring", "pop'ables", "popcorn chicken", "popeyes", "popsicle", "popsicle scribblers", "post", "post selects", "power bar", "powerade", "powerade zero", "powerade zero ion4", "pregestimil", "pregestimil 20 calories", "pregestimil 24 calories", "propel zero", "prosobee", "protect plus", "puramino toddler", "quaker", "quaker dipps", "quaker oats", "quaker/mother's", "quarter pounder", "raisin bran", "raisinets", "ralston", "ranch snack wrap", "ready crust", "real lemon", "real medleys", "reddi wip", "reese's", "reese's bites", "reese's fast break", "reese's nutrageous", "reese's pieces", "reesesticks", "rice krispies treats", "rolo", "rudi's gluten-free bakery", "sage valley", "salpora de arroz con azucar", "schar", "schiff tiger's milk bar", "sensitivity", "shake n bake original recipe", "shredded wheat", "shredded wheat n' bran", "silk", "similac", "similac advance", "similac alimentum", "similac expert care diarrhea", "similac for spit up", "similac for spit-up", "similac go and grow", "similac isomil soy", "similac neosure", "similac pm 60/40", "similac sensitive", "skittles", "skittles sours original", "skor", "slim-a-bear", "slim-fast optima", "slimfast", "smart balance light buttery spread", "smart balance omega plus light", "smart balance omega plus spread", "smart balance regular buttery spread", "smart beat smart squeeze", "smart beat super light", "smart soup", "smartpizza", "smucker's magic shell", "snapple", "snickers", "snickers cruncher", "snickers marathon", "snickers marathon multigrain crunch bar", "snickers munch", "south beach", "spam", "spam lite", "special dark", "splenda", "sprite", "starburst", "stove top", "subway", "subway club", "sun country", "sunchips", "sunkist", "super supreme", "swanson", "sweet baby ray's", "sweet crunch/quisp", "symphony", "t.g.i. friday's", "tabasco", "taco bell", "tasteeos", "tender", "terra chips", "the coca-cola company", "the works", "thomas", "tinkyada", "toblerone", "tony's", "tootie fruities", "tootsie roll", "tostitos", "tuong ot sriracha", "twix", "twizzlers", "twizzlers cherry bites", "twizzlers nibs cherry bits", "udi's", "ultimate chicken grill", "uncle ben's", "uncle bens", "uncle sam cereal", "unilever", "v8 splash", "v8 splash juice drinks", "v8 splash smoothies", "v8 v- fusion", "v8 v-fusion", "v8 v-fusion juices", "van's", "van's the perfect 10", "vitasoy", "vitasoy usa", "vitasoy usa azumaya", "vitasoy usa nasoya", "vitasoy usa organic nasoya", "vitasoy usa, nasoya", "vitasoy usa, organic nasoya", "waffle crisp", "wagyu", "weetabix", "weight control", "wend'ys", "wendy's", "whatchamacallit", "wheat-fuls", "wheatena", "whole hearts", "whopper", "wonder", "yogurt melts", "york", "york bites", "zespri sungold", "zevia", "zone perfect classic crunch bar"],
   "terms": {
     "bread, pita": "bánh mì dẹt pita",
     "beverages, fruit punch drink": "đồ uống pha vị trái cây hỗn hợp",
@@ -1853,6 +1853,1218 @@
     "young pods with seeds": "quả non còn hạt"
   },
   "overrides": {
+    "usda_2705520": {
+      "nameEn": "Infant formula, Similac Alimentum, ready-to-feed",
+      "nameVi": "Sữa công thức sơ sinh Similac Alimentum pha sẵn"
+    },
+    "usda_2705530": {
+      "nameEn": "Infant formula, Similac for Spit-Up, ready-to-feed",
+      "nameVi": "Sữa công thức sơ sinh Similac for Spit-Up pha sẵn"
+    },
+    "usda_2705538": {
+      "nameEn": "Infant formula, Enfamil AR, ready-to-feed",
+      "nameVi": "Sữa công thức sơ sinh Enfamil AR pha sẵn"
+    },
+    "usda_2705581": {
+      "nameEn": "Infant formula, Enfamil Pregestimil, ready-to-feed",
+      "nameVi": "Sữa công thức sơ sinh Enfamil Pregestimil pha sẵn"
+    },
+    "usda_167690": {
+      "nameEn": "Babyfood, apple yogurt dessert, strained",
+      "nameVi": "Món tráng miệng táo và sữa chua cho bé, xay rây mịn"
+    },
+    "usda_171351": {
+      "nameEn": "Babyfood, apple-banana juice",
+      "nameVi": "Nước ép táo và chuối cho bé"
+    },
+    "usda_171001": {
+      "nameEn": "Babyfood, Baby MUM MUM Rice Biscuits",
+      "nameVi": "Bánh gạo Baby MUM MUM cho bé"
+    },
+    "usda_169047": {
+      "nameEn": "Babyfood, baked product, finger snacks cereal fortified",
+      "nameVi": "Bánh ngũ cốc cầm tay cho bé, nướng, bổ sung vi chất"
+    },
+    "usda_167733": {
+      "nameEn": "Babyfood, banana apple dessert, strained",
+      "nameVi": "Món tráng miệng chuối và táo cho bé, xay rây mịn"
+    },
+    "usda_168090": {
+      "nameEn": "Babyfood, banana juice with low fat yogurt",
+      "nameVi": "Nước chuối pha sữa chua ít béo cho bé"
+    },
+    "usda_167732": {
+      "nameEn": "Babyfood, banana no tapioca, strained",
+      "nameVi": "Chuối xay rây mịn cho bé, không bột sắn"
+    },
+    "usda_170999": {
+      "nameEn": "Babyfood, banana with mixed berries, strained",
+      "nameVi": "Chuối và các loại quả mọng xay rây mịn cho bé"
+    },
+    "usda_171366": {
+      "nameEn": "Babyfood, cereal, egg yolks and bacon, junior",
+      "nameVi": "Cháo ngũ cốc với lòng đỏ trứng và thịt heo muối xông khói, loại dành cho trẻ tập nhai"
+    },
+    "usda_173509": {
+      "nameEn": "Babyfood, cereal, Oatmeal, dry, GERBER, SINGLE GRAIN, fortified",
+      "nameVi": "Bột yến mạch khô cho bé GERBER SINGLE GRAIN, bổ sung vi chất"
+    },
+    "usda_171364": {
+      "nameEn": "Babyfood, cereal, with egg yolks, junior",
+      "nameVi": "Cháo ngũ cốc với lòng đỏ trứng, loại dành cho trẻ tập nhai"
+    },
+    "usda_170971": {
+      "nameEn": "Babyfood, cereal, with egg yolks, strained",
+      "nameVi": "Cháo ngũ cốc với lòng đỏ trứng cho bé, xay rây mịn"
+    },
+    "usda_170978": {
+      "nameEn": "Babyfood, cherry cobbler, junior",
+      "nameVi": "Bánh anh đào nướng phủ bột, loại dành cho trẻ tập nhai"
+    },
+    "usda_168135": {
+      "nameEn": "Babyfood, dessert, banana yogurt, strained",
+      "nameVi": "Món tráng miệng chuối và sữa chua cho bé, xay rây mịn"
+    },
+    "usda_168134": {
+      "nameEn": "Babyfood, dessert, blueberry yogurt, strained",
+      "nameVi": "Món tráng miệng việt quất và sữa chua cho bé, xay rây mịn"
+    },
+    "usda_171380": {
+      "nameEn": "Babyfood, dessert, custard pudding, vanilla, junior",
+      "nameVi": "Kem trứng sữa vị vani, loại dành cho trẻ tập nhai"
+    },
+    "usda_171379": {
+      "nameEn": "Babyfood, dessert, custard pudding, vanilla, strained",
+      "nameVi": "Kem trứng sữa vani cho bé, xay rây mịn"
+    },
+    "usda_171374": {
+      "nameEn": "Babyfood, dessert, fruit pudding, orange, strained",
+      "nameVi": "Kem tráng miệng vị cam cho bé, xay rây mịn"
+    },
+    "usda_170982": {
+      "nameEn": "Babyfood, dessert, fruit pudding, pineapple, strained",
+      "nameVi": "Kem tráng miệng vị dứa cho bé, xay rây mịn"
+    },
+    "usda_171376": {
+      "nameEn": "Babyfood, dessert, peach cobbler, junior",
+      "nameVi": "Bánh đào nướng phủ bột, loại dành cho trẻ tập nhai"
+    },
+    "usda_171375": {
+      "nameEn": "Babyfood, dessert, peach cobbler, strained",
+      "nameVi": "Bánh đào nướng phủ bột cho bé, xay rây mịn"
+    },
+    "usda_170981": {
+      "nameEn": "Babyfood, dessert, peach melba, junior",
+      "nameVi": "Món đào xốt mâm xôi kiểu Melba, loại dành cho trẻ tập nhai"
+    },
+    "usda_170980": {
+      "nameEn": "Babyfood, dessert, peach melba, strained",
+      "nameVi": "Món đào xốt mâm xôi kiểu Melba cho bé, xay rây mịn"
+    },
+    "usda_168133": {
+      "nameEn": "Babyfood, dessert, peach yogurt",
+      "nameVi": "Món tráng miệng đào và sữa chua cho bé"
+    },
+    "usda_171378": {
+      "nameEn": "Babyfood, dessert, tropical fruit, junior",
+      "nameVi": "Món tráng miệng trái cây nhiệt đới, loại dành cho trẻ tập nhai"
+    },
+    "usda_173489": {
+      "nameEn": "Babyfood, dinner, beef lasagna, toddler",
+      "nameVi": "Mì lá lasagna thịt bò cho trẻ tập đi"
+    },
+    "usda_173497": {
+      "nameEn": "Babyfood, dinner, chicken stew, toddler",
+      "nameVi": "Gà hầm cho trẻ tập đi"
+    },
+    "usda_172281": {
+      "nameEn": "Babyfood, dinner, mixed vegetable, junior",
+      "nameVi": "Món rau củ thập cẩm, loại dành cho trẻ tập nhai"
+    },
+    "usda_173514": {
+      "nameEn": "Babyfood, dinner, mixed vegetable, strained",
+      "nameVi": "Món rau củ thập cẩm cho bé, xay rây mịn"
+    },
+    "usda_173498": {
+      "nameEn": "Babyfood, dinner, vegetables chicken, strained",
+      "nameVi": "Món gà và rau củ cho bé, xay rây mịn"
+    },
+    "usda_172252": {
+      "nameEn": "Babyfood, finger snacks, GERBER, GRADUATES, PUFFS, apple and cinnamon",
+      "nameVi": "Bánh xốp cầm tay GERBER GRADUATES PUFFS vị táo và quế cho bé"
+    },
+    "usda_171388": {
+      "nameEn": "Babyfood, fortified cereal bar, fruit filling",
+      "nameVi": "Thanh ngũ cốc nhân trái cây cho bé, bổ sung vi chất"
+    },
+    "usda_168140": {
+      "nameEn": "Babyfood, fruit supreme dessert",
+      "nameVi": "Món tráng miệng trái cây hỗn hợp cho bé"
+    },
+    "usda_169874": {
+      "nameEn": "Babyfood, fruit, tutti frutti, junior",
+      "nameVi": "Trái cây thập cẩm, loại dành cho trẻ tập nhai"
+    },
+    "usda_169873": {
+      "nameEn": "Babyfood, fruit, tutti frutti, strained",
+      "nameVi": "Trái cây thập cẩm xay rây mịn cho bé"
+    },
+    "usda_173487": {
+      "nameEn": "Babyfood, GERBER, 2nd Foods, apple, carrot and squash, organic",
+      "nameVi": "Táo, cà rốt và bí hữu cơ cho bé GERBER 2nd Foods"
+    },
+    "usda_172254": {
+      "nameEn": "Babyfood, GERBER, 3rd Foods, apple, mango and kiwi",
+      "nameVi": "Táo, xoài và kiwi cho bé GERBER 3rd Foods"
+    },
+    "usda_169792": {
+      "nameEn": "Babyfood, GERBER, Banana with orange medley",
+      "nameVi": "Chuối trộn cam cho bé GERBER"
+    },
+    "usda_171371": {
+      "nameEn": "Babyfood, GERBER, GRADUATES Lil Biscuits Vanilla Wheat",
+      "nameVi": "Bánh quy lúa mì vị vani GERBER GRADUATES Lil Biscuits cho bé"
+    },
+    "usda_173478": {
+      "nameEn": "Babyfood, juice treats, fruit medley, toddler",
+      "nameVi": "Món ăn vặt từ nước ép trái cây hỗn hợp cho trẻ tập đi"
+    },
+    "usda_167729": {
+      "nameEn": "Babyfood, juice, apple - cherry",
+      "nameVi": "Nước ép táo và anh đào cho bé"
+    },
+    "usda_171353": {
+      "nameEn": "Babyfood, juice, apple and prune",
+      "nameVi": "Nước ép táo và mận khô cho bé"
+    },
+    "usda_169042": {
+      "nameEn": "Babyfood, juice, apple-sweet potato",
+      "nameVi": "Nước ép táo và khoai lang cho bé"
+    },
+    "usda_171357": {
+      "nameEn": "Babyfood, juice, mixed fruit",
+      "nameVi": "Nước ép trái cây hỗn hợp cho bé"
+    },
+    "usda_169043": {
+      "nameEn": "Babyfood, juice, orange-carrot",
+      "nameVi": "Nước ép cam và cà rốt cho bé"
+    },
+    "usda_171356": {
+      "nameEn": "Babyfood, juice, prune and orange",
+      "nameVi": "Nước ép mận khô và cam cho bé"
+    },
+    "usda_170989": {
+      "nameEn": "Babyfood, mashed cheddar potatoes and broccoli, toddlers",
+      "nameVi": "Khoai tây nghiền với phô mai cheddar và bông cải xanh cho trẻ tập đi"
+    },
+    "usda_172249": {
+      "nameEn": "Babyfood, meat, chicken sticks, junior",
+      "nameVi": "Que thịt gà, loại dành cho trẻ tập nhai"
+    },
+    "usda_173486": {
+      "nameEn": "Babyfood, meat, meat sticks, junior",
+      "nameVi": "Que thịt, loại dành cho trẻ tập nhai"
+    },
+    "usda_173484": {
+      "nameEn": "Babyfood, meat, turkey sticks, junior",
+      "nameVi": "Que thịt gà tây, loại dành cho trẻ tập nhai"
+    },
+    "usda_168091": {
+      "nameEn": "Babyfood, mixed fruit juice with low fat yogurt",
+      "nameVi": "Nước ép trái cây hỗn hợp pha sữa chua ít béo cho bé"
+    },
+    "usda_167726": {
+      "nameEn": "Babyfood, mixed fruit yogurt, strained",
+      "nameVi": "Sữa chua trái cây hỗn hợp xay rây mịn cho bé"
+    },
+    "usda_171000": {
+      "nameEn": "Babyfood, Multigrain whole grain cereal, dry fortified",
+      "nameVi": "Bột đa ngũ cốc nguyên hạt cho bé, dạng khô, bổ sung vi chất"
+    },
+    "usda_171367": {
+      "nameEn": "Babyfood, oatmeal cereal with fruit, dry, instant, toddler fortified",
+      "nameVi": "Bột yến mạch ăn liền với trái cây cho trẻ tập đi, dạng khô, bổ sung vi chất"
+    },
+    "usda_168975": {
+      "nameEn": "Babyfood, rice cereal, dry, EARTHS BEST ORGANIC WHOLE GRAIN, fortified only with iron",
+      "nameVi": "Bột gạo nguyên hạt hữu cơ EARTHS BEST cho bé, dạng khô, chỉ bổ sung sắt"
+    },
+    "usda_173485": {
+      "nameEn": "Babyfood, snack, GERBER GRADUATE FRUIT STRIPS, Real Fruit Bars",
+      "nameVi": "Thanh trái cây GERBER GRADUATE FRUIT STRIPS cho bé, làm từ trái cây thật"
+    },
+    "usda_172255": {
+      "nameEn": "Babyfood, tropical fruit medley",
+      "nameVi": "Trái cây nhiệt đới hỗn hợp cho bé"
+    },
+    "usda_173510": {
+      "nameEn": "Babyfood, vegetable, butternut squash and corn",
+      "nameVi": "Bí hồ lô và bắp cho bé"
+    },
+    "usda_172284": {
+      "nameEn": "Babyfood, vegetables, garden vegetable, strained",
+      "nameVi": "Rau củ vườn xay rây mịn cho bé"
+    },
+    "usda_172283": {
+      "nameEn": "Babyfood, vegetables, mix vegetables junior",
+      "nameVi": "Rau củ hỗn hợp, loại dành cho trẻ tập nhai"
+    },
+    "usda_173515": {
+      "nameEn": "Babyfood, vegetables, mix vegetables strained",
+      "nameVi": "Rau củ hỗn hợp xay rây mịn cho bé"
+    },
+    "usda_172276": {
+      "nameEn": "Babyfood, vegetables, sweet potatoes strained",
+      "nameVi": "Khoai lang xay rây mịn cho bé"
+    },
+    "usda_172253": {
+      "nameEn": "Babyfood, water, bottled, GERBER, without added fluoride",
+      "nameVi": "Nước đóng chai GERBER cho bé, không thêm florua"
+    },
+    "usda_170987": {
+      "nameEn": "Babyfood, yogurt, whole milk, with fruit, multigrain cereal and added DHA fortified",
+      "nameVi": "Sữa chua nguyên kem với trái cây và đa ngũ cốc cho bé, tăng cường DHA"
+    },
+    "usda_170990": {
+      "nameEn": "Babyfood, yogurt, whole milk, with fruit, multigrain cereal and added iron fortified",
+      "nameVi": "Sữa chua nguyên kem với trái cây và đa ngũ cốc cho bé, tăng cường sắt"
+    },
+    "usda_173550": {
+      "nameEn": "Child formula, ABBOTT NUTRITION, PEDIASURE, ready-to-feed, with iron and fiber",
+      "nameVi": "Sữa công thức trẻ em ABBOTT NUTRITION PEDIASURE pha sẵn, có sắt và chất xơ"
+    },
+    "usda_173477": {
+      "nameEn": "Clif Z bar",
+      "nameVi": "Thanh ngũ cốc Clif Z bar"
+    },
+    "usda_172323": {
+      "nameEn": "Infant formula, ABBOTT NUTRITION, SIMILAC NEOSURE, ready-to-feed, with ARA and DHA",
+      "nameVi": "Sữa công thức sơ sinh ABBOTT NUTRITION SIMILAC NEOSURE pha sẵn, có ARA và DHA"
+    },
+    "usda_172326": {
+      "nameEn": "Infant formula, ABBOTT NUTRITION, SIMILAC, ADVANCE, with iron, liquid concentrate, not reconstituted",
+      "nameVi": "Sữa công thức sơ sinh ABBOTT NUTRITION SIMILAC ADVANCE có sắt, dạng lỏng cô đặc, chưa pha"
+    },
+    "usda_173560": {
+      "nameEn": "Infant formula, ABBOTT NUTRITION, SIMILAC, ADVANCE, with iron, ready-to-feed",
+      "nameVi": "Sữa công thức sơ sinh ABBOTT NUTRITION SIMILAC ADVANCE pha sẵn, có sắt"
+    },
+    "usda_172310": {
+      "nameEn": "Infant formula, ABBOTT NUTRITION, SIMILAC, ALIMENTUM, with iron, ready-to-feed",
+      "nameVi": "Sữa công thức sơ sinh ABBOTT NUTRITION SIMILAC ALIMENTUM pha sẵn, có sắt"
+    },
+    "usda_171396": {
+      "nameEn": "Infant formula, ABBOTT NUTRITION, SIMILAC, Expert Care, Diarrhea, ready- to- feed with ARA and DHA",
+      "nameVi": "Sữa công thức sơ sinh ABBOTT NUTRITION SIMILAC Expert Care Diarrhea pha sẵn, có ARA và DHA"
+    },
+    "usda_171399": {
+      "nameEn": "Infant formula, ABBOTT NUTRITION, SIMILAC, For Spit Up, powder, with ARA and DHA",
+      "nameVi": "Sữa công thức sơ sinh ABBOTT NUTRITION SIMILAC For Spit Up dạng bột, có ARA và DHA"
+    },
+    "usda_171397": {
+      "nameEn": "Infant formula, ABBOTT NUTRITION, SIMILAC, For Spit Up, ready-to-feed, with ARA and DHA",
+      "nameVi": "Sữa công thức sơ sinh ABBOTT NUTRITION SIMILAC For Spit Up pha sẵn, có ARA và DHA"
+    },
+    "usda_168971": {
+      "nameEn": "Infant formula, ABBOTT NUTRITION, SIMILAC, GO AND GROW, powder, with ARA and DHA",
+      "nameVi": "Sữa công thức ABBOTT NUTRITION SIMILAC GO AND GROW dạng bột, có ARA và DHA"
+    },
+    "usda_171395": {
+      "nameEn": "Infant formula, ABBOTT NUTRITION, SIMILAC, GO AND GROW, ready-to-feed, with ARA and DHA",
+      "nameVi": "Sữa công thức ABBOTT NUTRITION SIMILAC GO AND GROW pha sẵn, có ARA và DHA"
+    },
+    "usda_172324": {
+      "nameEn": "Infant formula, ABBOTT NUTRITION, SIMILAC, NEOSURE, powder, with ARA and DHA",
+      "nameVi": "Sữa công thức sơ sinh ABBOTT NUTRITION SIMILAC NEOSURE dạng bột, có ARA và DHA"
+    },
+    "usda_172307": {
+      "nameEn": "Infant formula, ABBOTT NUTRITION, SIMILAC, PM 60/40, powder not reconstituted",
+      "nameVi": "Sữa công thức sơ sinh ABBOTT NUTRITION SIMILAC PM 60/40 dạng bột chưa pha"
+    },
+    "usda_172325": {
+      "nameEn": "Infant formula, ABBOTT NUTRITION, SIMILAC, SENSITIVE (LACTOSE FREE) ready-to-feed, with ARA and DHA",
+      "nameVi": "Sữa công thức sơ sinh ABBOTT NUTRITION SIMILAC SENSITIVE không lactoza, pha sẵn, có ARA và DHA"
+    },
+    "usda_173558": {
+      "nameEn": "Infant formula, ABBOTT NUTRITION, SIMILAC, SENSITIVE, (LACTOSE FREE), liquid concentrate, with ARA and DHA",
+      "nameVi": "Sữa công thức sơ sinh ABBOTT NUTRITION SIMILAC SENSITIVE không lactoza, dạng lỏng cô đặc, có ARA và DHA"
+    },
+    "usda_173559": {
+      "nameEn": "Infant formula, ABBOTT NUTRITION, SIMILAC, SENSITIVE, (LACTOSE FREE), powder, with ARA and DHA",
+      "nameVi": "Sữa công thức sơ sinh ABBOTT NUTRITION SIMILAC SENSITIVE không lactoza, dạng bột, có ARA và DHA"
+    },
+    "usda_169786": {
+      "nameEn": "Infant Formula, GERBER GOOD START 2, GENTLE PLUS, powder",
+      "nameVi": "Sữa công thức sơ sinh GERBER GOOD START 2 GENTLE PLUS dạng bột"
+    },
+    "usda_170997": {
+      "nameEn": "Infant Formula, GERBER GOOD START 2, GENTLE PLUS, ready-to-feed",
+      "nameVi": "Sữa công thức sơ sinh GERBER GOOD START 2 GENTLE PLUS pha sẵn"
+    },
+    "usda_168972": {
+      "nameEn": "Infant formula, GERBER, GOOD START 2 SOY, with iron, powder",
+      "nameVi": "Sữa công thức đậu nành GERBER GOOD START 2 SOY cho trẻ sơ sinh, dạng bột, có sắt"
+    },
+    "usda_170995": {
+      "nameEn": "Infant formula, GERBER, GOOD START 2 Soy, with iron, ready-to-feed",
+      "nameVi": "Sữa công thức đậu nành GERBER GOOD START 2 Soy cho trẻ sơ sinh, pha sẵn, có sắt"
+    },
+    "usda_169787": {
+      "nameEn": "Infant formula, GERBER, GOOD START 2, PROTECT PLUS, powder",
+      "nameVi": "Sữa công thức sơ sinh GERBER GOOD START 2 PROTECT PLUS dạng bột"
+    },
+    "usda_171394": {
+      "nameEn": "Infant formula, GERBER, GOOD START 2, PROTECT PLUS, ready-to-feed",
+      "nameVi": "Sữa công thức sơ sinh GERBER GOOD START 2 PROTECT PLUS pha sẵn"
+    },
+    "usda_169785": {
+      "nameEn": "Infant formula, GERBER, GOOD START, PROTECT PLUS, powder",
+      "nameVi": "Sữa công thức sơ sinh GERBER GOOD START PROTECT PLUS dạng bột"
+    },
+    "usda_170996": {
+      "nameEn": "Infant formula, GERBER, GOOD START, PROTECT PLUS, ready-to-feed",
+      "nameVi": "Sữa công thức sơ sinh GERBER GOOD START PROTECT PLUS pha sẵn"
+    },
+    "usda_173522": {
+      "nameEn": "Infant formula, MEAD JOHNSON, Enfamil 24, ready to feed, with ARA and DHA",
+      "nameVi": "Sữa công thức sơ sinh MEAD JOHNSON Enfamil 24 pha sẵn, có ARA và DHA"
+    },
+    "usda_173523": {
+      "nameEn": "Infant formula, MEAD JOHNSON, Enfamil Enspire Powder, with ARA and DHA, not reconstituted",
+      "nameVi": "Sữa công thức sơ sinh MEAD JOHNSON Enfamil Enspire dạng bột chưa pha, có ARA và DHA"
+    },
+    "usda_172291": {
+      "nameEn": "Infant formula, MEAD JOHNSON, Enfamil for Supplementing, powder, with ARA and DHA, not reconstituted",
+      "nameVi": "Sữa công thức sơ sinh MEAD JOHNSON Enfamil for Supplementing dạng bột chưa pha, có ARA và DHA"
+    },
+    "usda_172295": {
+      "nameEn": "Infant formula, MEAD JOHNSON, Enfamil for Supplementing, ready to feed, with ARA and DHA",
+      "nameVi": "Sữa công thức sơ sinh MEAD JOHNSON Enfamil for Supplementing pha sẵn, có ARA và DHA"
+    },
+    "usda_172290": {
+      "nameEn": "Infant formula, MEAD JOHNSON, Enfamil Premature 30 Calories, ready to feed, with ARA and DHA",
+      "nameVi": "Sữa công thức trẻ sinh non MEAD JOHNSON Enfamil Premature 30 Calories pha sẵn, có ARA và DHA"
+    },
+    "usda_172289": {
+      "nameEn": "Infant formula, MEAD JOHNSON, Enfamil Premature High Protein 24 Calories, ready to feed, with ARA and DHA",
+      "nameVi": "Sữa công thức giàu đạm cho trẻ sinh non MEAD JOHNSON Enfamil Premature High Protein 24 Calories pha sẵn, có ARA và DHA"
+    },
+    "usda_172292": {
+      "nameEn": "Infant formula, MEAD JOHNSON, Enfamil Reguline Powder, with ARA and DHA, not reconstituted",
+      "nameVi": "Sữa công thức sơ sinh MEAD JOHNSON Enfamil Reguline dạng bột chưa pha, có ARA và DHA"
+    },
+    "usda_173524": {
+      "nameEn": "Infant formula, MEAD JOHNSON, Enfamil Reguline, ready to feed, with ARA and DHA",
+      "nameVi": "Sữa công thức sơ sinh MEAD JOHNSON Enfamil Reguline pha sẵn, có ARA và DHA"
+    },
+    "usda_172322": {
+      "nameEn": "Infant formula, MEAD JOHNSON, ENFAMIL, AR, powder, with ARA and DHA",
+      "nameVi": "Sữa công thức sơ sinh MEAD JOHNSON ENFAMIL AR dạng bột, có ARA và DHA"
+    },
+    "usda_172321": {
+      "nameEn": "Infant formula, MEAD JOHNSON, ENFAMIL, AR, ready-to-feed, with ARA and DHA",
+      "nameVi": "Sữa công thức sơ sinh MEAD JOHNSON ENFAMIL AR pha sẵn, có ARA và DHA"
+    },
+    "usda_170986": {
+      "nameEn": "Infant Formula, MEAD JOHNSON, ENFAMIL, ENFACARE, ready-to-feed, with ARA and DHA",
+      "nameVi": "Sữa công thức sơ sinh MEAD JOHNSON ENFAMIL ENFACARE pha sẵn, có ARA và DHA"
+    },
+    "usda_172311": {
+      "nameEn": "Infant formula, MEAD JOHNSON, ENFAMIL, ENFACARE, with iron, powder, with ARA and DHA",
+      "nameVi": "Sữa công thức sơ sinh MEAD JOHNSON ENFAMIL ENFACARE dạng bột, có sắt, ARA và DHA"
+    },
+    "usda_171390": {
+      "nameEn": "Infant formula, MEAD JOHNSON, ENFAMIL, Enfagrow, Soy, Toddler ready-to-feed",
+      "nameVi": "Sữa công thức đậu nành cho trẻ tập đi MEAD JOHNSON ENFAMIL Enfagrow Soy, pha sẵn"
+    },
+    "usda_171389": {
+      "nameEn": "Infant Formula, MEAD JOHNSON, ENFAMIL, GENTLEASE, with ARA and DHA powder not reconstituted",
+      "nameVi": "Sữa công thức sơ sinh MEAD JOHNSON ENFAMIL GENTLEASE dạng bột chưa pha, có ARA và DHA"
+    },
+    "usda_171391": {
+      "nameEn": "Infant formula, MEAD JOHNSON, ENFAMIL, NUTRAMIGEN AA, ready-to-feed",
+      "nameVi": "Sữa công thức sơ sinh MEAD JOHNSON ENFAMIL NUTRAMIGEN AA pha sẵn"
+    },
+    "usda_172308": {
+      "nameEn": "Infant formula, MEAD JOHNSON, ENFAMIL, NUTRAMIGEN WITH LGG, with iron, powder, not reconstituted, with ARA and DHA",
+      "nameVi": "Sữa công thức sơ sinh MEAD JOHNSON ENFAMIL NUTRAMIGEN WITH LGG dạng bột chưa pha, có sắt, ARA và DHA"
+    },
+    "usda_168973": {
+      "nameEn": "Infant formula, MEAD JOHNSON, ENFAMIL, NUTRAMIGEN, PurAmino, powder, not reconstituted",
+      "nameVi": "Sữa công thức sơ sinh MEAD JOHNSON ENFAMIL NUTRAMIGEN PurAmino dạng bột chưa pha"
+    },
+    "usda_173544": {
+      "nameEn": "Infant formula, MEAD JOHNSON, ENFAMIL, NUTRAMIGEN, with iron, liquid concentrate not reconstituted, with ARA and DHA",
+      "nameVi": "Sữa công thức sơ sinh MEAD JOHNSON ENFAMIL NUTRAMIGEN dạng lỏng cô đặc chưa pha, có sắt, ARA và DHA"
+    },
+    "usda_168974": {
+      "nameEn": "Infant formula, MEAD JOHNSON, ENFAMIL, Premature, 20 calories ready-to-feed Low iron",
+      "nameVi": "Sữa công thức trẻ sinh non MEAD JOHNSON ENFAMIL Premature pha sẵn, 20 calo mỗi ounce, ít sắt"
+    },
+    "usda_169789": {
+      "nameEn": "Infant formula, MEAD JOHNSON, ENFAMIL, Premature, 24 calories ready-to-feed Low iron",
+      "nameVi": "Sữa công thức trẻ sinh non MEAD JOHNSON ENFAMIL Premature pha sẵn, 24 calo mỗi ounce, ít sắt"
+    },
+    "usda_171392": {
+      "nameEn": "Infant formula, MEAD JOHNSON, ENFAMIL, Premature, with iron, 20 calories, ready-to-feed",
+      "nameVi": "Sữa công thức trẻ sinh non MEAD JOHNSON ENFAMIL Premature pha sẵn, 20 calo mỗi ounce, có sắt"
+    },
+    "usda_171393": {
+      "nameEn": "Infant formula, MEAD JOHNSON, ENFAMIL, Premature, with iron, 24 calories, ready-to-feed",
+      "nameVi": "Sữa công thức trẻ sinh non MEAD JOHNSON ENFAMIL Premature pha sẵn, 24 calo mỗi ounce, có sắt"
+    },
+    "usda_168968": {
+      "nameEn": "Infant Formula, MEAD JOHNSON, ENFAMIL, Premium LIPIL, Infant, Liquid concentrate, not reconstituted",
+      "nameVi": "Sữa công thức sơ sinh MEAD JOHNSON ENFAMIL Premium LIPIL dạng lỏng cô đặc, chưa pha"
+    },
+    "usda_173552": {
+      "nameEn": "Infant formula, MEAD JOHNSON, NEXT STEP PROSOBEE, powder, not reconstituted",
+      "nameVi": "Sữa công thức sơ sinh MEAD JOHNSON NEXT STEP PROSOBEE dạng bột chưa pha"
+    },
+    "usda_172314": {
+      "nameEn": "Infant formula, MEAD JOHNSON, NEXT STEP, PROSOBEE LIPIL, powder, with ARA and DHA",
+      "nameVi": "Sữa công thức sơ sinh MEAD JOHNSON NEXT STEP PROSOBEE LIPIL dạng bột, có ARA và DHA"
+    },
+    "usda_172315": {
+      "nameEn": "Infant formula, MEAD JOHNSON, NEXT STEP, PROSOBEE, LIPIL, ready to feed, with ARA and DHA",
+      "nameVi": "Sữa công thức sơ sinh MEAD JOHNSON NEXT STEP PROSOBEE LIPIL pha sẵn, có ARA và DHA"
+    },
+    "usda_173527": {
+      "nameEn": "Infant formula, MEAD JOHNSON, Pregestimil 20 Calories, ready to feed, with ARA and DHA",
+      "nameVi": "Sữa công thức sơ sinh MEAD JOHNSON Pregestimil 20 Calories pha sẵn, có ARA và DHA"
+    },
+    "usda_172293": {
+      "nameEn": "Infant formula, MEAD JOHNSON, Pregestimil 24 Calories, ready to feed, with ARA and DHA",
+      "nameVi": "Sữa công thức sơ sinh MEAD JOHNSON Pregestimil 24 Calories pha sẵn, có ARA và DHA"
+    },
+    "usda_173538": {
+      "nameEn": "Infant formula, MEAD JOHNSON, PREGESTIMIL, with iron, powder, with ARA and DHA, not reconstituted",
+      "nameVi": "Sữa công thức sơ sinh MEAD JOHNSON PREGESTIMIL dạng bột chưa pha, có sắt, ARA và DHA"
+    },
+    "usda_173539": {
+      "nameEn": "Infant formula, MEAD JOHNSON, PREGESTIMIL, with iron, with ARA and DHA, prepared from powder",
+      "nameVi": "Sữa công thức sơ sinh MEAD JOHNSON PREGESTIMIL đã pha từ bột, có sắt, ARA và DHA"
+    },
+    "usda_173553": {
+      "nameEn": "Infant formula, MEAD JOHNSON,NEXT STEP PROSOBEE, prepared from powder",
+      "nameVi": "Sữa công thức sơ sinh MEAD JOHNSON NEXT STEP PROSOBEE đã pha từ bột"
+    },
+    "usda_173551": {
+      "nameEn": "Infant formula, NESTLE, GOOD START ESSENTIALS SOY, with iron, powder",
+      "nameVi": "Sữa công thức đậu nành sơ sinh NESTLE GOOD START ESSENTIALS SOY dạng bột, có sắt"
+    },
+    "usda_171386": {
+      "nameEn": "Infant formula, NESTLE, GOOD START SUPREME, with iron, DHA and ARA, prepared from liquid concentrate",
+      "nameVi": "Sữa công thức sơ sinh NESTLE GOOD START SUPREME pha từ dạng lỏng cô đặc, có sắt, DHA và ARA"
+    },
+    "usda_171385": {
+      "nameEn": "Infant formula, NESTLE, GOOD START SUPREME, with iron, DHA and ARA, ready-to-feed",
+      "nameVi": "Sữa công thức sơ sinh NESTLE GOOD START SUPREME pha sẵn, có sắt, DHA và ARA"
+    },
+    "usda_172294": {
+      "nameEn": "Toddler drink, MEAD JOHNSON, PurAmino Toddler Powder, with ARA and DHA, not reconstituted",
+      "nameVi": "Đồ uống cho trẻ tập đi MEAD JOHNSON PurAmino Toddler dạng bột chưa pha, có ARA và DHA"
+    },
+    "usda_170993": {
+      "nameEn": "Toddler formula, MEAD JOHNSON, ENFAGROW PREMIUM (formerly ENFAMIL, LIPIL, NEXT STEP), ready-to-feed",
+      "nameVi": "Sữa công thức cho trẻ tập đi MEAD JOHNSON ENFAGROW PREMIUM (tên cũ ENFAMIL LIPIL NEXT STEP), pha sẵn"
+    },
+    "usda_173526": {
+      "nameEn": "Toddler formula, MEAD JOHNSON, Nutramigen Toddler with LGG Powder, with ARA and DHA, not reconstituted",
+      "nameVi": "Sữa công thức cho trẻ tập đi MEAD JOHNSON Nutramigen Toddler with LGG dạng bột chưa pha, có ARA và DHA"
+    },
+    "usda_171372": {
+      "nameEn": "Zwieback",
+      "nameVi": "Bánh mì nướng hai lần kiểu Zwieback"
+    },
+    "usda_2705861": {
+      "nameEn": "Baby Toddler beef",
+      "nameVi": "Thịt bò cho trẻ tập đi"
+    },
+    "usda_2706151": {
+      "nameEn": "Baby Toddler chicken",
+      "nameVi": "Thịt gà cho trẻ tập đi"
+    },
+    "usda_2705903": {
+      "nameEn": "Baby Toddler ham",
+      "nameVi": "Giăm bông cho trẻ tập đi"
+    },
+    "usda_2705904": {
+      "nameEn": "Baby Toddler meat stick",
+      "nameVi": "Que thịt cho trẻ tập đi"
+    },
+    "usda_2705821": {
+      "nameEn": "Baby Toddler meat, NFS",
+      "nameVi": "Thịt không rõ loại cho trẻ tập đi"
+    },
+    "usda_2706152": {
+      "nameEn": "Baby Toddler turkey",
+      "nameVi": "Thịt gà tây cho trẻ tập đi"
+    },
+    "usda_2708129": {
+      "nameEn": "Baby Toddler bar",
+      "nameVi": "Bánh thanh cho trẻ tập đi"
+    },
+    "usda_2708131": {
+      "nameEn": "Baby Toddler biscuit",
+      "nameVi": "Bánh mì nở nhanh cho trẻ tập đi"
+    },
+    "usda_2708130": {
+      "nameEn": "Baby Toddler cookie",
+      "nameVi": "Bánh quy ngọt cho trẻ tập đi"
+    },
+    "usda_2708190": {
+      "nameEn": "Baby Toddler crackers",
+      "nameVi": "Bánh quy giòn cho trẻ tập đi"
+    },
+    "usda_2708193": {
+      "nameEn": "Baby Toddler crunchies",
+      "nameVi": "Bánh giòn xốp cho trẻ tập đi"
+    },
+    "usda_2709380": {
+      "nameEn": "Baby Toddler pudding",
+      "nameVi": "Kem tráng miệng đặc cho trẻ tập đi"
+    },
+    "usda_2708128": {
+      "nameEn": "Baby Toddler snack, NFS",
+      "nameVi": "Đồ ăn vặt không rõ loại cho trẻ tập đi"
+    },
+    "usda_2708194": {
+      "nameEn": "Baby Toddler wheels",
+      "nameVi": "Bánh ăn vặt hình bánh xe cho trẻ tập đi"
+    },
+    "usda_2709381": {
+      "nameEn": "Baby Toddler yogurt melts",
+      "nameVi": "Viên sữa chua tan trong miệng cho trẻ tập đi"
+    },
+    "usda_2705583": {
+      "nameEn": "Infant formula, amino acids",
+      "nameVi": "Sữa công thức sơ sinh từ axit amin"
+    },
+    "usda_2705539": {
+      "nameEn": "Infant formula, Enfamil AR, powder, made with water",
+      "nameVi": "Sữa công thức sơ sinh Enfamil AR dạng bột đã pha với nước"
+    },
+    "usda_2705582": {
+      "nameEn": "Infant formula, Enfamil Pregestimil, powder, made with water",
+      "nameVi": "Sữa công thức sơ sinh Enfamil Pregestimil dạng bột đã pha với nước"
+    },
+    "usda_2705521": {
+      "nameEn": "Infant formula, Similac Alimentum, powder, made with water",
+      "nameVi": "Sữa công thức sơ sinh Similac Alimentum dạng bột đã pha với nước"
+    },
+    "usda_2705531": {
+      "nameEn": "Infant formula, Similac for Spit-Up, powder, made with water",
+      "nameVi": "Sữa công thức sơ sinh Similac for Spit-Up dạng bột đã pha với nước"
+    },
+    "usda_2705564": {
+      "nameEn": "Infant formula, store brand, added rice",
+      "nameVi": "Sữa công thức sơ sinh nhãn riêng của cửa hàng, có thêm gạo"
+    },
+    "usda_2705561": {
+      "nameEn": "Infant formula, store brand, advantage or tender, powder, made with bottled water",
+      "nameVi": "Sữa công thức sơ sinh nhãn riêng dòng Advantage hoặc Tender, dạng bột pha với nước đóng chai"
+    },
+    "usda_2705560": {
+      "nameEn": "Infant formula, store brand, advantage or tender, powder, made with tap water",
+      "nameVi": "Sữa công thức sơ sinh nhãn riêng dòng Advantage hoặc Tender, dạng bột pha với nước máy"
+    },
+    "usda_2705563": {
+      "nameEn": "Infant formula, store brand, gentle or sensitivity",
+      "nameVi": "Sữa công thức sơ sinh nhãn riêng dòng Gentle hoặc Sensitivity"
+    },
+    "usda_2705555": {
+      "nameEn": "Toddler formula, Gerber Good Start, Stage 3",
+      "nameVi": "Sữa công thức cho trẻ tập đi Gerber Good Start, giai đoạn 3"
+    },
+    "usda_2705546": {
+      "nameEn": "Toddler formula, Nido Kinder",
+      "nameVi": "Sữa công thức cho trẻ tập đi Nido Kinder"
+    },
+    "usda_2705532": {
+      "nameEn": "Toddler formula, Similac Go and Grow",
+      "nameVi": "Sữa công thức cho trẻ tập đi Similac Go and Grow"
+    },
+    "usda_2705547": {
+      "nameEn": "Toddler formula, store brand, beginning or next stage",
+      "nameVi": "Sữa công thức cho trẻ tập đi nhãn riêng, loại giai đoạn đầu hoặc giai đoạn tiếp theo"
+    },
+    "usda_2705548": {
+      "nameEn": "Toddler formula, store brand, pediatric shake",
+      "nameVi": "Đồ uống dinh dưỡng dạng sữa lắc cho trẻ tập đi, nhãn riêng"
+    },
+    "usda_2705781": {
+      "nameEn": "Cheese ball",
+      "nameVi": "Viên phô mai"
+    },
+    "usda_2705776": {
+      "nameEn": "Cheese spread, pressurized can",
+      "nameVi": "Phô mai phết dạng bình xịt"
+    },
+    "usda_2705774": {
+      "nameEn": "Cheese spread, Swiss cheese base",
+      "nameVi": "Phô mai phết nền phô mai Thụy Sĩ"
+    },
+    "usda_2705713": {
+      "nameEn": "Cheese, Colby Jack",
+      "nameVi": "Phô mai Colby Jack"
+    },
+    "usda_2705740": {
+      "nameEn": "Cheese, paneer",
+      "nameVi": "Phô mai tươi paneer"
+    },
+    "usda_2705732": {
+      "nameEn": "Cheese, Port du Salut",
+      "nameVi": "Phô mai Port du Salut"
+    },
+    "usda_2705770": {
+      "nameEn": "Cheese, processed cheese food",
+      "nameVi": "Chế phẩm phô mai chế biến"
+    },
+    "usda_2705771": {
+      "nameEn": "Cheese, processed, with vegetables",
+      "nameVi": "Phô mai chế biến có rau củ"
+    },
+    "usda_2705777": {
+      "nameEn": "Imitation cheese",
+      "nameVi": "Sản phẩm thay thế phô mai"
+    },
+    "usda_2705817": {
+      "nameEn": "Mozzarella sticks, breaded, baked, or fried",
+      "nameVi": "Que phô mai mozzarella tẩm vụn bánh mì, nướng hoặc chiên"
+    },
+    "usda_2705744": {
+      "nameEn": "Queso Asadero",
+      "nameVi": "Phô mai Queso Asadero"
+    },
+    "usda_2705746": {
+      "nameEn": "Queso cotija",
+      "nameVi": "Phô mai Queso cotija"
+    },
+    "usda_169073": {
+      "nameEn": "Beverage, instant breakfast powder, chocolate, not reconstituted",
+      "nameVi": "Bột vị sô cô la pha đồ uống bữa sáng, chưa pha"
+    },
+    "usda_169897": {
+      "nameEn": "Beverage, instant breakfast powder, chocolate, sugar-free, not reconstituted",
+      "nameVi": "Bột vị sô cô la pha đồ uống bữa sáng, không đường, chưa pha"
+    },
+    "usda_173412": {
+      "nameEn": "Butter oil, anhydrous",
+      "nameVi": "Dầu bơ khan"
+    },
+    "usda_171314": {
+      "nameEn": "Butter, Clarified butter (ghee)",
+      "nameVi": "Bơ tinh lọc (ghee)"
+    },
+    "usda_170856": {
+      "nameEn": "Cheese food, cold pack, American",
+      "nameVi": "Chế phẩm phô mai kiểu Mỹ trộn nguội"
+    },
+    "usda_171289": {
+      "nameEn": "Cheese product, pasteurized process, American, vitamin D fortified",
+      "nameVi": "Chế phẩm phô mai kiểu Mỹ chế biến thanh trùng, bổ sung vitamin D"
+    },
+    "usda_172198": {
+      "nameEn": "Cheese substitute, mozzarella",
+      "nameVi": "Sản phẩm thay thế phô mai mozzarella"
+    },
+    "usda_169901": {
+      "nameEn": "Cheese, american cheddar, imitation",
+      "nameVi": "Sản phẩm thay thế phô mai cheddar kiểu Mỹ"
+    },
+    "usda_172176": {
+      "nameEn": "Cheese, brick",
+      "nameVi": "Phô mai Brick"
+    },
+    "usda_172177": {
+      "nameEn": "Cheese, brie",
+      "nameVi": "Phô mai Brie"
+    },
+    "usda_172178": {
+      "nameEn": "Cheese, camembert",
+      "nameVi": "Phô mai Camembert"
+    },
+    "usda_173413": {
+      "nameEn": "Cheese, caraway",
+      "nameVi": "Phô mai với hạt thì là Ba Tư (caraway)"
+    },
+    "usda_170899": {
+      "nameEn": "Cheese, cheddar, sharp, sliced",
+      "nameVi": "Phô mai cheddar vị đậm, cắt lát"
+    },
+    "usda_173415": {
+      "nameEn": "Cheese, cheshire",
+      "nameVi": "Phô mai Cheshire"
+    },
+    "usda_173416": {
+      "nameEn": "Cheese, colby",
+      "nameVi": "Phô mai Colby"
+    },
+    "usda_2647443": {
+      "nameEn": "Cheese, cotija, solid",
+      "nameVi": "Phô mai cotija nguyên khối"
+    },
+    "usda_167703": {
+      "nameEn": "Cheese, cottage, lowfat, 1% milkfat, lactose reduced",
+      "nameVi": "Phô mai tươi dạng hạt, ít béo (1% chất béo sữa), giảm lactoza"
+    },
+    "usda_746765": {
+      "nameEn": "Cheese, dry white, queso seco",
+      "nameVi": "Phô mai trắng khô kiểu queso seco"
+    },
+    "usda_173419": {
+      "nameEn": "Cheese, edam",
+      "nameVi": "Phô mai Edam"
+    },
+    "usda_173420": {
+      "nameEn": "Cheese, feta",
+      "nameVi": "Phô mai Feta"
+    },
+    "usda_2259796": {
+      "nameEn": "Cheese, feta, whole milk, crumbled",
+      "nameVi": "Phô mai Feta từ sữa nguyên kem, bóp vụn"
+    },
+    "usda_170843": {
+      "nameEn": "Cheese, fontina",
+      "nameVi": "Phô mai Fontina"
+    },
+    "usda_171240": {
+      "nameEn": "Cheese, gjetost",
+      "nameVi": "Phô mai nâu kiểu Na Uy (gjetost)"
+    },
+    "usda_172197": {
+      "nameEn": "Cheese, goat, hard type",
+      "nameVi": "Phô mai sữa dê loại cứng"
+    },
+    "usda_173435": {
+      "nameEn": "Cheese, goat, soft type",
+      "nameVi": "Phô mai sữa dê loại mềm"
+    },
+    "usda_171241": {
+      "nameEn": "Cheese, gouda",
+      "nameVi": "Phô mai Gouda"
+    },
+    "usda_171242": {
+      "nameEn": "Cheese, gruyere",
+      "nameVi": "Phô mai Gruyere"
+    },
+    "usda_171243": {
+      "nameEn": "Cheese, limburger",
+      "nameVi": "Phô mai Limburger"
+    },
+    "usda_171288": {
+      "nameEn": "Cheese, Mexican blend",
+      "nameVi": "Hỗn hợp phô mai kiểu México"
+    },
+    "usda_172216": {
+      "nameEn": "Cheese, Mexican, blend, reduced fat",
+      "nameVi": "Hỗn hợp phô mai kiểu México, giảm béo"
+    },
+    "usda_172201": {
+      "nameEn": "Cheese, mexican, queso anejo",
+      "nameVi": "Phô mai México ủ lâu kiểu queso anejo"
+    },
+    "usda_173437": {
+      "nameEn": "Cheese, mexican, queso asadero",
+      "nameVi": "Phô mai México dễ chảy kiểu queso asadero"
+    },
+    "usda_173438": {
+      "nameEn": "Cheese, mexican, queso chihuahua",
+      "nameVi": "Phô mai México kiểu queso chihuahua"
+    },
+    "usda_170898": {
+      "nameEn": "Cheese, mexican, queso cotija",
+      "nameVi": "Phô mai México mặn kiểu queso cotija"
+    },
+    "usda_2647438": {
+      "nameEn": "Cheese, monterey jack, solid",
+      "nameVi": "Phô mai Monterey Jack nguyên khối"
+    },
+    "usda_329370": {
+      "nameEn": "Cheese, mozzarella, low moisture, part-skim",
+      "nameVi": "Phô mai mozzarella ít ẩm từ sữa tách béo một phần"
+    },
+    "usda_170900": {
+      "nameEn": "Cheese, mozzarella, low moisture, part-skim, shredded",
+      "nameVi": "Phô mai mozzarella ít ẩm từ sữa tách béo một phần, bào sợi"
+    },
+    "usda_170847": {
+      "nameEn": "Cheese, mozzarella, part skim milk",
+      "nameVi": "Phô mai mozzarella từ sữa tách béo một phần"
+    },
+    "usda_171246": {
+      "nameEn": "Cheese, neufchatel",
+      "nameVi": "Phô mai Neufchatel"
+    },
+    "usda_2647441": {
+      "nameEn": "Cheese, oaxaca, solid",
+      "nameVi": "Phô mai Oaxaca nguyên khối"
+    },
+    "usda_2647439": {
+      "nameEn": "Cheese, pasteurized process cheese food or product, American, singles",
+      "nameVi": "Chế phẩm phô mai kiểu Mỹ chế biến thanh trùng, dạng lát đơn"
+    },
+    "usda_170854": {
+      "nameEn": "Cheese, pasteurized process, pimento",
+      "nameVi": "Phô mai chế biến thanh trùng có ớt pimento"
+    },
+    "usda_170849": {
+      "nameEn": "Cheese, port de salut",
+      "nameVi": "Phô mai Port de Salut"
+    },
+    "usda_171248": {
+      "nameEn": "Cheese, ricotta, part skim milk",
+      "nameVi": "Phô mai ricotta từ sữa tách béo một phần"
+    },
+    "usda_171249": {
+      "nameEn": "Cheese, romano",
+      "nameVi": "Phô mai Romano"
+    },
+    "usda_171250": {
+      "nameEn": "Cheese, roquefort",
+      "nameVi": "Phô mai Roquefort"
+    },
+    "usda_170852": {
+      "nameEn": "Cheese, tilsit",
+      "nameVi": "Phô mai Tilsit"
+    },
+    "usda_172224": {
+      "nameEn": "Cheese, white, queso blanco",
+      "nameVi": "Phô mai trắng kiểu queso blanco"
+    },
+    "usda_171261": {
+      "nameEn": "Cream substitute, liquid, with hydrogenated vegetable oil and soy protein",
+      "nameVi": "Kem thay thế dạng lỏng, từ dầu thực vật hydro hóa và đạm đậu nành"
+    },
+    "usda_171262": {
+      "nameEn": "Cream substitute, liquid, with lauric acid oil and sodium caseinate",
+      "nameVi": "Kem thay thế dạng lỏng, từ dầu giàu axit lauric và natri caseinat"
+    },
+    "usda_170859": {
+      "nameEn": "Cream, fluid, heavy whipping",
+      "nameVi": "Kem sữa lỏng béo cao dùng để đánh bông"
+    },
+    "usda_170858": {
+      "nameEn": "Cream, fluid, light whipping",
+      "nameVi": "Kem sữa lỏng ít béo hơn dùng để đánh bông"
+    },
+    "usda_2346386": {
+      "nameEn": "Cream, heavy",
+      "nameVi": "Kem sữa béo cao"
+    },
+    "usda_170860": {
+      "nameEn": "Cream, whipped, cream topping, pressurized",
+      "nameVi": "Kem sữa đánh bông phủ món tráng miệng, dạng bình xịt"
+    },
+    "usda_170866": {
+      "nameEn": "Dessert topping, powdered, 1.5 ounce prepared with 1/2 cup milk",
+      "nameVi": "Kem phủ món tráng miệng, pha 1,5 ounce bột với nửa cốc sữa"
+    },
+    "usda_170867": {
+      "nameEn": "Dessert topping, pressurized",
+      "nameVi": "Kem phủ món tráng miệng dạng bình xịt"
+    },
+    "usda_170868": {
+      "nameEn": "Dessert topping, semi solid, frozen",
+      "nameVi": "Kem phủ món tráng miệng dạng sệt, đông lạnh"
+    },
+    "usda_173461": {
+      "nameEn": "Dulce de Leche",
+      "nameVi": "Kem sữa cô đặc thắng đường kiểu Dulce de Leche"
+    },
+    "usda_173426": {
+      "nameEn": "Egg, white, dried, flakes, stabilized, glucose reduced",
+      "nameVi": "Lòng trắng trứng sấy dạng mảnh, đã ổn định, giảm glucoza"
+    },
+    "usda_172186": {
+      "nameEn": "Egg, whole, cooked, poached",
+      "nameVi": "Trứng nguyên quả chần nước"
+    },
+    "usda_173422": {
+      "nameEn": "Egg, yolk, raw, frozen, sugared, pasteurized",
+      "nameVi": "Lòng đỏ trứng sống, có đường, thanh trùng và đông lạnh"
+    },
+    "usda_171258": {
+      "nameEn": "Eggnog",
+      "nameVi": "Sữa trứng kiểu eggnog"
+    },
+    "usda_748967": {
+      "nameEn": "Eggs, Grade A, Large, egg whole",
+      "nameVi": "Trứng nguyên quả hạng A, cỡ lớn"
+    },
+    "usda_169904": {
+      "nameEn": "Eggs, scrambled, frozen mixture",
+      "nameVi": "Hỗn hợp trứng khuấy đông lạnh"
+    },
+    "usda_173467": {
+      "nameEn": "Fat free ice cream, no sugar added, flavors other than chocolate",
+      "nameVi": "Kem không béo, không thêm đường, các vị trừ sô cô la"
+    },
+    "usda_171305": {
+      "nameEn": "Ice cream bar, covered with chocolate and nuts",
+      "nameVi": "Kem thanh phủ sô cô la và hạt"
+    },
+    "usda_171294": {
+      "nameEn": "Ice cream bar, stick or nugget, with crunch coating",
+      "nameVi": "Kem thanh dạng que hoặc viên, phủ lớp giòn"
+    },
+    "usda_172227": {
+      "nameEn": "Ice cream cookie sandwich",
+      "nameVi": "Kem kẹp bánh quy"
+    },
+    "usda_171306": {
+      "nameEn": "Ice cream sundae cone",
+      "nameVi": "Kem ốc quế kiểu kem ly có xốt phủ"
+    },
+    "usda_173466": {
+      "nameEn": "Ice cream, bar or stick, chocolate covered",
+      "nameVi": "Kem thanh hoặc kem que phủ sô cô la"
+    },
+    "usda_170911": {
+      "nameEn": "Ice cream, lowfat, no sugar added, cone, added peanuts and chocolate sauce",
+      "nameVi": "Kem ốc quế ít béo, không thêm đường, có đậu phộng và xốt sô cô la"
+    },
+    "usda_170904": {
+      "nameEn": "Kefir, lowfat, plain, LIFEWAY",
+      "nameVi": "Sữa lên men kefir LIFEWAY, ít béo, nguyên vị"
+    },
+    "usda_171301": {
+      "nameEn": "Kefir, lowfat, strawberry, LIFEWAY",
+      "nameVi": "Sữa lên men kefir LIFEWAY, ít béo, vị dâu tây"
+    },
+    "usda_172211": {
+      "nameEn": "KRAFT BREAKSTONE'S FREE Fat Free Sour Cream",
+      "nameVi": "Kem chua không béo KRAFT BREAKSTONE'S FREE"
+    },
+    "usda_172210": {
+      "nameEn": "KRAFT BREAKSTONE'S Reduced Fat Sour Cream",
+      "nameVi": "Kem chua giảm béo KRAFT BREAKSTONE'S"
+    },
+    "usda_173446": {
+      "nameEn": "KRAFT CHEEZ WHIZ LIGHT Pasteurized Process Cheese Product",
+      "nameVi": "Chế phẩm phô mai chế biến thanh trùng KRAFT CHEEZ WHIZ LIGHT"
+    },
+    "usda_172209": {
+      "nameEn": "KRAFT CHEEZ WHIZ Pasteurized Process Cheese Sauce",
+      "nameVi": "Xốt phô mai chế biến thanh trùng KRAFT CHEEZ WHIZ"
+    },
+    "usda_173447": {
+      "nameEn": "KRAFT FREE Singles American Nonfat Pasteurized Process Cheese Product",
+      "nameVi": "Chế phẩm phô mai kiểu Mỹ không béo, chế biến thanh trùng, KRAFT FREE Singles"
+    },
+    "usda_173449": {
+      "nameEn": "KRAFT VELVEETA LIGHT Reduced Fat Pasteurized Process Cheese Product",
+      "nameVi": "Chế phẩm phô mai chế biến thanh trùng giảm béo KRAFT VELVEETA LIGHT"
+    },
+    "usda_173448": {
+      "nameEn": "KRAFT VELVEETA Pasteurized Process Cheese Spread",
+      "nameVi": "Phô mai phết chế biến thanh trùng KRAFT VELVEETA"
+    },
+    "usda_170890": {
+      "nameEn": "Milk dessert bar, frozen, made from lowfat milk",
+      "nameVi": "Món tráng miệng dạng thanh đông lạnh từ sữa ít béo"
+    },
+    "usda_170883": {
+      "nameEn": "Milk shakes, thick chocolate",
+      "nameVi": "Sữa lắc đặc vị sô cô la"
+    },
+    "usda_170884": {
+      "nameEn": "Milk shakes, thick vanilla",
+      "nameVi": "Sữa lắc đặc vị vani"
+    },
+    "usda_171264": {
+      "nameEn": "Milk substitutes, fluid, with lauric acid oil",
+      "nameVi": "Sữa thay thế dạng lỏng có dầu giàu axit lauric"
+    },
+    "usda_171277": {
+      "nameEn": "Milk, chocolate beverage, hot cocoa, homemade",
+      "nameVi": "Sữa ca cao nóng làm tại nhà"
+    },
+    "usda_171273": {
+      "nameEn": "Milk, dry, nonfat, calcium reduced",
+      "nameVi": "Sữa bột tách béo, giảm canxi"
+    },
+    "usda_170861": {
+      "nameEn": "Milk, filled, fluid, with blend of hydrogenated vegetable oils",
+      "nameVi": "Sữa dạng lỏng thay mỡ sữa bằng hỗn hợp dầu thực vật hydro hóa"
+    },
+    "usda_170862": {
+      "nameEn": "Milk, filled, fluid, with lauric acid oil",
+      "nameVi": "Sữa dạng lỏng thay mỡ sữa bằng dầu giàu axit lauric"
+    },
+    "usda_171279": {
+      "nameEn": "Milk, human, mature, fluid (For Reference Only)",
+      "nameVi": "Sữa mẹ trưởng thành dạng lỏng (chỉ để tham khảo)"
+    },
+    "usda_167730": {
+      "nameEn": "Milk, imitation, non-soy",
+      "nameVi": "Sữa thay thế không làm từ đậu nành"
+    },
+    "usda_171280": {
+      "nameEn": "Milk, indian buffalo, fluid",
+      "nameVi": "Sữa trâu Ấn Độ dạng lỏng"
+    },
+    "usda_171266": {
+      "nameEn": "Milk, producer, fluid, 3.7% milkfat",
+      "nameVi": "Sữa tươi nguyên liệu dạng lỏng, 3,7% chất béo sữa"
+    },
+    "usda_170882": {
+      "nameEn": "Milk, sheep, fluid",
+      "nameVi": "Sữa cừu dạng lỏng"
+    },
+    "usda_170892": {
+      "nameEn": "Nutritional supplement for people with diabetes, liquid",
+      "nameVi": "Sản phẩm bổ sung dinh dưỡng dạng lỏng cho người đái tháo đường"
+    },
+    "usda_173460": {
+      "nameEn": "Protein supplement, milk based, Muscle Milk Light, powder",
+      "nameVi": "Bột bổ sung đạm từ sữa Muscle Milk Light"
+    },
+    "usda_173459": {
+      "nameEn": "Protein supplement, milk based, Muscle Milk, powder",
+      "nameVi": "Bột bổ sung đạm từ sữa Muscle Milk"
+    },
+    "usda_172213": {
+      "nameEn": "Reddi Wip Fat Free Whipped Topping",
+      "nameVi": "Kem đánh bông phủ món tráng miệng Reddi Wip, không béo"
+    },
+    "usda_171259": {
+      "nameEn": "Sour dressing, non-butterfat, cultured, filled cream-type",
+      "nameVi": "Xốt chua lên men kiểu kem, không có mỡ sữa"
+    },
+    "usda_169899": {
+      "nameEn": "Whipped cream substitute, dietetic, made from powdered mix",
+      "nameVi": "Kem đánh bông thay thế loại ăn kiêng, pha từ bột"
+    },
+    "usda_173464": {
+      "nameEn": "Yogurt, frozen, flavors not chocolate, nonfat milk, with low-calorie sweetener",
+      "nameVi": "Sữa chua đông lạnh từ sữa tách béo, các vị trừ sô cô la, có chất tạo ngọt ít calo"
+    },
+    "usda_169898": {
+      "nameEn": "Yogurt, fruit variety, nonfat",
+      "nameVi": "Sữa chua không béo, nhiều vị trái cây"
+    },
+    "usda_173458": {
+      "nameEn": "Yogurt, fruit variety, nonfat, fortified with vitamin D",
+      "nameVi": "Sữa chua không béo nhiều vị trái cây, bổ sung vitamin D"
+    },
+    "usda_171286": {
+      "nameEn": "Yogurt, fruit, low fat, 11g protein/8 oz",
+      "nameVi": "Sữa chua trái cây ít béo, có 11 g đạm mỗi 8 ounce"
+    },
+    "usda_173456": {
+      "nameEn": "Yogurt, fruit, low fat, 9 grams protein per 8 ounce, fortified with vitamin D",
+      "nameVi": "Sữa chua trái cây ít béo, có 9 g đạm mỗi 8 ounce, bổ sung vitamin D"
+    },
+    "usda_170889": {
+      "nameEn": "Yogurt, fruit, low fat,9 g protein/8 oz",
+      "nameVi": "Sữa chua trái cây ít béo, có 9 g đạm mỗi 8 ounce"
+    },
+    "usda_173434": {
+      "nameEn": "Yogurt, Greek, 2% fat, key lime blend, CHOBANI",
+      "nameVi": "Sữa chua Hy Lạp CHOBANI 2% béo, trộn chanh xanh Key"
+    },
+    "usda_170891": {
+      "nameEn": "Yogurt, Greek, 2% fat,mixed berry blend, CHOBANI",
+      "nameVi": "Sữa chua Hy Lạp CHOBANI 2% béo, trộn các loại quả mọng"
+    },
+    "usda_171260": {
+      "nameEn": "Yogurt, Greek, 2%fat, coconut blend, CHOBANI",
+      "nameVi": "Sữa chua Hy Lạp CHOBANI 2% béo, trộn dừa"
+    },
+    "usda_171310": {
+      "nameEn": "Yogurt, Greek, nonfat, lemon blend, CHOBANI",
+      "nameVi": "Sữa chua Hy Lạp CHOBANI không béo, trộn chanh vàng"
+    },
+    "usda_173463": {
+      "nameEn": "Yogurt, vanilla flavor, lowfat milk, sweetened with low calorie sweetener",
+      "nameVi": "Sữa chua vani từ sữa ít béo, dùng chất tạo ngọt ít calo"
+    },
+    "usda_173445": {
+      "nameEn": "Yogurt, vanilla or lemon flavor, nonfat milk, sweetened with low-calorie sweetener",
+      "nameVi": "Sữa chua vị vani hoặc chanh vàng từ sữa tách béo, dùng chất tạo ngọt ít calo"
+    },
+    "usda_172220": {
+      "nameEn": "Yogurt, vanilla or lemon flavor, nonfat milk, sweetened with low-calorie sweetener, fortified with vitamin D",
+      "nameVi": "Sữa chua vị vani hoặc chanh vàng từ sữa tách béo, dùng chất tạo ngọt ít calo, bổ sung vitamin D"
+    },
+    "usda_170906": {
+      "nameEn": "Yogurt, vanilla, non-fat",
+      "nameVi": "Sữa chua vani không béo"
+    },
+    "usda_2705792": {
+      "nameEn": "Cheese souffle",
+      "nameVi": "Bánh phô mai nướng phồng"
+    },
+    "usda_2707176": {
+      "nameEn": "Duck egg, cooked",
+      "nameVi": "Trứng vịt chín"
+    },
+    "usda_2707192": {
+      "nameEn": "Egg casserole with bread, cheese, milk and meat",
+      "nameVi": "Trứng đút lò với bánh mì, phô mai, sữa và thịt"
+    },
+    "usda_2707250": {
+      "nameEn": "Egg omelet or scrambled egg, with cheese and vegetables other than dark green and/or tomatoes, fat added",
+      "nameVi": "Trứng tráng hoặc trứng khuấy với phô mai và rau củ không gồm rau xanh đậm và/hoặc cà chua, có thêm chất béo"
+    },
+    "usda_2707251": {
+      "nameEn": "Egg omelet or scrambled egg, with cheese and vegetables other than dark green and/or tomatoes, no added fat",
+      "nameVi": "Trứng tráng hoặc trứng khuấy với phô mai và rau củ không gồm rau xanh đậm và/hoặc cà chua, không thêm chất béo"
+    },
+    "usda_2707262": {
+      "nameEn": "Egg omelet or scrambled egg, with meat and vegetables other than dark-green and/or tomatoes, fat added",
+      "nameVi": "Trứng tráng hoặc trứng khuấy với thịt và rau củ không gồm rau xanh đậm và/hoặc cà chua, có thêm chất béo"
+    },
+    "usda_2707263": {
+      "nameEn": "Egg omelet or scrambled egg, with meat and vegetables other than dark-green and/or tomatoes, no added fat",
+      "nameVi": "Trứng tráng hoặc trứng khuấy với thịt và rau củ không gồm rau xanh đậm và/hoặc cà chua, không thêm chất béo"
+    },
+    "usda_2707238": {
+      "nameEn": "Egg omelet or scrambled egg, with vegetables other than dark green and/or tomatoes, fat added",
+      "nameVi": "Trứng tráng hoặc trứng khuấy với rau củ không gồm rau xanh đậm và/hoặc cà chua, có thêm chất béo"
+    },
+    "usda_2707239": {
+      "nameEn": "Egg omelet or scrambled egg, with vegetables other than dark green and/or tomatoes, no added fat",
+      "nameVi": "Trứng tráng hoặc trứng khuấy với rau củ không gồm rau xanh đậm và/hoặc cà chua, không thêm chất béo"
+    },
+    "usda_2707180": {
+      "nameEn": "Egg, Benedict",
+      "nameVi": "Trứng chần kiểu Benedict với bánh mì và xốt bơ trứng"
+    },
+    "usda_2707181": {
+      "nameEn": "Egg, deviled",
+      "nameVi": "Trứng luộc nhồi lòng đỏ trộn gia vị"
+    },
+    "usda_2707168": {
+      "nameEn": "Egg, white only, raw",
+      "nameVi": "Lòng trắng trứng sống"
+    },
+    "usda_2707154": {
+      "nameEn": "Egg, whole, boiled or poached",
+      "nameVi": "Trứng nguyên quả luộc hoặc chần"
+    },
+    "usda_2707156": {
+      "nameEn": "Egg, whole, fried no added fat",
+      "nameVi": "Trứng nguyên quả chiên không thêm chất béo"
+    },
+    "usda_2707160": {
+      "nameEn": "Egg, whole, fried with animal fat or meat drippings",
+      "nameVi": "Trứng nguyên quả chiên với mỡ động vật hoặc mỡ chảy từ thịt"
+    },
+    "usda_2707177": {
+      "nameEn": "Goose egg, cooked",
+      "nameVi": "Trứng ngỗng chín"
+    },
+    "usda_2707191": {
+      "nameEn": "Huevos rancheros",
+      "nameVi": "Trứng chiên kiểu México với bánh tortilla và xốt (Huevos rancheros)"
+    },
+    "usda_2707178": {
+      "nameEn": "Quail egg, canned",
+      "nameVi": "Trứng cút đóng hộp"
+    },
     "usda_2706899": {
       "nameEn": "Whopper with cheese (Burger King)",
       "nameVi": "Bánh mì kẹp bò Whopper của Burger King, có phô mai"
