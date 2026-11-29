@@ -87,7 +87,13 @@ describe("editing history", () => {
   it("leaves the history editor open and tells the user to reopen after a conflict", async () => {
     await gymDb.open();
     const { session } = await saveCompletedSessionAndAdvanceProgram(pastSession());
-    const user = setup({ sessions: [session] });
+    const otherSession = {
+      ...pastSession(), id: "session_other",
+      startedAt: "2026-08-09T11:00:00.000Z", finishedAt: "2026-08-09T12:00:00.000Z",
+      routineNameSnapshot: { vi: "Buổi chân", en: "Leg day" }, exercises: []
+    };
+    await saveCompletedSessionAndAdvanceProgram(otherSession);
+    const user = setup({ sessions: [session, otherSession] });
     const actions = await vi.importActual<typeof import("./history-actions")>("./history-actions");
     vi.mocked(updatePastSession).mockImplementationOnce(actions.updatePastSession);
 
@@ -95,13 +101,14 @@ describe("editing history", () => {
     await user.click(screen.getByRole("button", { name: "Sửa buổi tập" }));
     const dialog = screen.getByRole("dialog", { name: "Sửa buổi tập" });
     const notes = within(dialog).getByRole("textbox", { name: "Ghi chú" });
-    await updateFinishedSession({ ...session, notes: "Ghi chú từ tab khác" }, session);
+    await updateFinishedSession({ ...session, startedAt: "2026-08-08T11:00:00.000Z", notes: "Ghi chú từ tab khác" }, session);
     await user.type(notes, "Chỉnh sửa");
     await user.click(within(dialog).getByRole("button", { name: "Lưu thay đổi" }));
 
     expect(await within(dialog).findByText("Buổi tập này đã thay đổi ở tab khác. Hãy đóng và mở lại để chỉnh sửa.")).toBeInTheDocument();
     expect(dialog).toBeInTheDocument();
     expect(notes).toHaveValue("Chỉnh sửa");
+    expect(useGymStore.getState().sessions.map(({ id }) => id)).toEqual([otherSession.id, session.id]);
     await user.click(within(dialog).getByRole("button", { name: "Hủy" }));
     await user.click(screen.getByRole("button", { name: "Sửa buổi tập" }));
     expect(within(screen.getByRole("dialog", { name: "Sửa buổi tập" })).getByRole("textbox", { name: "Ghi chú" })).toHaveValue("Ghi chú từ tab khác");

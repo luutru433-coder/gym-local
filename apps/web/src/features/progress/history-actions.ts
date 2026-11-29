@@ -17,7 +17,9 @@ export async function updatePastSession(session: WorkoutSession, base: WorkoutSe
       const current = error.current;
       useGymStore.setState((state) => ({
         sessions: current
-          ? state.sessions.map((item) => item.id === current.id ? current : item)
+          ? state.sessions
+            .map((item) => item.id === current.id ? current : item)
+            .sort((left, right) => right.startedAt.localeCompare(left.startedAt))
           : state.sessions.filter((item) => item.id !== session.id)
       }));
     }
