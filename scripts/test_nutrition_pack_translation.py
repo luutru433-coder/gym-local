@@ -86,6 +86,15 @@ class VietnameseFoodTranslationsTest(unittest.TestCase):
                 self.assertEqual((label, problems), (f"Bánh mì {translated} kẹp gà tây và giăm bông", []))
         self.assertEqual(self.translations.translate_phrase("white"), "màu trắng")
 
+    def test_translates_produce_peel_without_changing_meat_skin(self) -> None:
+        for food_id, description, expected in (
+            ("usda_170034", "Potatoes, baked, skin, without salt", "Vỏ khoai tây nướng, không thêm muối"),
+            ("usda_1", "Apples, raw, without skin", "Táo, sống, bỏ vỏ"),
+            ("usda_2", "Chicken, skin", "Thịt gà, da"),
+        ):
+            with self.subTest(description=description):
+                self.assertEqual(self.translations.translate(food(food_id, description)), (expected, []))
+
     def test_translates_units_semicolons_and_compound_dish_names(self) -> None:
         self.assertEqual(self.translations.translate_phrase('14" pizza'), "pizza cỡ 14 inch")
         self.assertEqual(self.translations.translate_phrase("85% lean meat / 15% fat"), "85% thịt nạc / 15% mỡ")

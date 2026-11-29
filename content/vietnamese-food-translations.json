@@ -1856,6 +1856,14 @@
     "young pods with seeds": "quả non còn hạt"
   },
   "overrides": {
+    "usda_170034": {
+      "nameEn": "Potatoes, baked, skin, without salt",
+      "nameVi": "Vỏ khoai tây nướng, không thêm muối"
+    },
+    "usda_170113": {
+      "nameEn": "Potatoes, baked, skin only, with salt",
+      "nameVi": "Vỏ khoai tây nướng, có muối"
+    },
     "usda_2706148": {
       "nameEn": "Dove, fried",
       "nameVi": "Thịt chim bồ câu chiên"

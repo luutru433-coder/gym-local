@@ -38,6 +38,13 @@ DATASET_QUALIFIERS = {
     "usda-sr-legacy": "dữ liệu tham chiếu lưu trữ của USDA",
     "usda-fndds": "dữ liệu khảo sát khẩu phần của USDA",
 }
+PRODUCE_WITH_PEEL = re.compile(r"^(?:apples?|plums?|potato(?:es)?|sweet potatoes?|sweet potato|squash)\b")
+PEEL_QUALIFIERS = {
+    "skin": "vỏ", "flesh and skin": "phần thịt và vỏ", "includes skin": "gồm cả vỏ",
+    "in skin": "còn vỏ", "with skin": "còn vỏ", "without skin": "bỏ vỏ",
+    "cooked without skin": "nấu chín sau khi bỏ vỏ", "baked in skin": "nướng nguyên vỏ",
+    "skin with salt": "vỏ có muối", "skin only": "chỉ lấy vỏ",
+}
 
 
 def source_key(value: str) -> str:
@@ -205,13 +212,14 @@ class VietnameseFoodTranslations:
             return record["name_vi"], self.invalid_words(record["name_vi"])
 
         segments = split_description(description)
+        produce_with_peel = bool(segments and PRODUCE_WITH_PEEL.match(source_key(segments[0])))
         translated = []
         missing = []
         start = 0
         while start < len(segments):
             for end in range(min(len(segments), start + self.max_segments), start, -1):
                 phrase = ", ".join(segments[start:end])
-                translated_phrase = self.translate_phrase(phrase)
+                translated_phrase = self.translate_qualifier(phrase, produce_with_peel)
                 if translated_phrase:
                     translated.append(translated_phrase)
                     start = end
@@ -231,13 +239,18 @@ class VietnameseFoodTranslations:
             candidate = candidate[:1].upper() + candidate[1:]
         return candidate, self.invalid_words(candidate)
 
+    def translate_qualifier(self, phrase: str, produce_with_peel: bool) -> str | None:
+        if produce_with_peel and (peel := PEEL_QUALIFIERS.get(source_key(phrase))):
+            return peel
+        return self.translate_phrase(phrase)
+
     def disambiguate(self, matches: list[tuple[dict[str, Any], str]]) -> list[tuple[dict[str, Any], str]]:
         if len(matches) < 2:
             return matches
         qualifiers = [
             list(dict.fromkeys(
                 part for segment in split_description(record["description"])[1:]
-                if (part := self.translate_phrase(segment))
+                if (part := self.translate_qualifier(segment, bool(PRODUCE_WITH_PEEL.match(source_key(record["description"])))))
             ))
             for record, _ in matches
         ]
