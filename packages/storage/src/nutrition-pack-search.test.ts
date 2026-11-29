@@ -144,6 +144,11 @@ describe("Vietnamese names on the released pack", () => {
       expect(search("cơm trắng").map(({ id }) => id)).toEqual(expect.arrayContaining([
         "usda_2708404", "usda_2708405", "usda_2708406"
       ]));
+      for (const query of ["xôi trắng", "xoi trang"]) {
+        const [first, ...otherResults] = search(query);
+        expect(first?.name_vi, query).toBe("Xôi trắng");
+        expect(otherResults, query).toContainEqual(expect.objectContaining({ id: "usda_2708422" }));
+      }
       const oilResults = search("dầu");
       const oliveOilIndex = oilResults.findIndex((food) => food.name_en === "Olive oil");
       expect(oliveOilIndex).toBeGreaterThanOrEqual(0);

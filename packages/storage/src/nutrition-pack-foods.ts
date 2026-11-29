@@ -82,6 +82,12 @@ export function searchNutritionPackFoods(
     };
   });
   const aliasesFor = (row: Record<string, unknown>) => Array.isArray(row.search_aliases) ? row.search_aliases.map(String) : [];
+  const matchesEntireName = (name: string) => wholeFoodNameRank(name, query) === 0
+    && (!hasAccents || exactFoodNameRank(name, query) === 0);
+  const entireNameRankFor = (row: Record<string, unknown>) => {
+    if ([String(row.name_vi), String(row.name_en)].some(matchesEntireName)) return 0;
+    return aliasesFor(row).some(matchesEntireName) ? 1 : 2;
+  };
   const exactRankFor = (row: Record<string, unknown>) => Math.min(
     exactFoodNameRank(String(row.name_vi), query), ...aliasesFor(row).map((alias) => exactFoodNameRank(alias, query))
   );
@@ -89,7 +95,8 @@ export function searchNutritionPackFoods(
     wholeFoodNameRank(String(row.name_vi), query), wholeFoodNameRank(String(row.name_en), query),
     ...aliasesFor(row).map((alias) => wholeFoodNameRank(alias, query))
   );
-  results.sort((a, b) => (hasAccents ? exactRankFor(a) - exactRankFor(b) : 0)
+  results.sort((a, b) => entireNameRankFor(a) - entireNameRankFor(b)
+    || (hasAccents ? exactRankFor(a) - exactRankFor(b) : 0)
     || wholeRankFor(a) - wholeRankFor(b));
   return results.slice(0, maxResults);
 }
