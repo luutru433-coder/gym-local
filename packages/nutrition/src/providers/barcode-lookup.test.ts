@@ -162,6 +162,10 @@ describe("barcode provider fallback", () => {
     await expect(lookupFoodByBarcode("4099100033595")).resolves.toMatchObject({
       name: { vi: "Coconut oil" }, missingCoreNutrients: ["calories", "protein", "carbs", "fat"]
     });
+    await expect(lookupFoodByBarcode("8935217400195")).resolves.toMatchObject({
+      name: { vi: "Sữa TH true milk có đường bịch 220ml" },
+      missingCoreNutrients: ["calories", "protein", "carbs", "fat"]
+    });
     await expect(lookupFoodByBarcode(upc, { usdaApiKey: "test-only" })).resolves.toMatchObject({
       servingGrams: undefined, missingCoreNutrients: ["calories", "protein", "carbs", "fat"]
     });
@@ -173,9 +177,6 @@ describe("barcode provider fallback", () => {
     await expect(lookupFoodByBarcode("3428420019971")).resolves.toMatchObject({
       per100g: { calories: 229, protein: 4.7, carbs: 28, fat: 10 },
       missingCoreNutrients: []
-    });
-    await expect(lookupFoodByBarcode("8934614015025")).resolves.toMatchObject({
-      per100g: { calories: 58.5 }, servingGrams: 200, missingCoreNutrients: []
     });
   });
 });

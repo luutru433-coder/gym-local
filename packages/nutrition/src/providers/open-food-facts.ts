@@ -70,12 +70,12 @@ function toOpenFoodFactsCandidate(product: OpenFoodFactsProduct, barcode: string
   // Open Food Facts uses _100g keys for values per 100g or 100mL.
   const servingUnit = product.serving_quantity_unit?.trim().toLowerCase() ?? "";
   const packageUnit = product.product_quantity_unit?.trim().toLowerCase() ?? "";
-  const massUnit = /^(?:mg|g|kg)$/;
   const hasVolume = (label?: string) => /\d\s*(?:ml|cl|dl|l)\b/i.test(label ?? "");
+  const packageHasWeight = /^(?:mg|g|kg)$/.test(packageUnit) && /\d\s*(?:mg|g|kg)\b/i.test(product.quantity ?? "");
   const volumeBased = [servingUnit, packageUnit].some((unit) => /^(?:ml|cl|dl|l)$/.test(unit))
     || hasVolume(product.serving_size)
-    || (!massUnit.test(packageUnit) && hasVolume(product.quantity))
-    || (![servingUnit, packageUnit].some((unit) => massUnit.test(unit)) && hasVolume(name));
+    || (!packageHasWeight && hasVolume(product.quantity))
+    || hasVolume(name);
   const nutriments = volumeBased ? {} : product.nutriments ?? {};
   const calories = nutrientValue(nutriments, "energy-kcal") ?? nutrientValue(nutriments, "energy-kj", 1 / 4.184);
   const protein = nutrientValue(nutriments, "proteins");
