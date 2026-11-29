@@ -220,7 +220,11 @@ async function startOrResume(candidate: WorkoutSession) {
   useGymStore.setState((state) => ({
     activeSession: session,
     sessions: [session, ...state.sessions.filter((item) => item.id !== session.id)],
-    settings: { ...state.settings, activeSessionId: session.id, activeProgramId: session.programId ?? state.settings.activeProgramId },
+    settings: {
+      ...state.settings,
+      activeSessionId: session.id,
+      ...(!resumed && session.programId ? { activeProgramId: session.programId } : {})
+    },
     sessionSaveStatus: "saved",
     notice: resumed
       ? (state.profile?.locale === "en" ? "Resumed your unfinished workout." : "Đã tiếp tục buổi tập chưa hoàn tất.")

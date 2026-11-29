@@ -4,8 +4,8 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-libra
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Chip, Modal, ProgressBar, ToggleGroup, ToggleGroupItem } from "@gym/ui";
-import type { NutritionPackRecord, Profile, WorkoutSession } from "@gym/contracts";
-import { defaultSettings, exportAllData, getActiveSession, getProfile, GymDatabase, gymDb, initializeDatabase, listRoutines, saveCompletedSessionAndAdvanceProgram, saveProfile, saveSession, saveStartedSession } from "@gym/storage";
+import type { NutritionPackRecord, Profile, Program, WorkoutSession } from "@gym/contracts";
+import { defaultSettings, exportAllData, getActiveSession, getProfile, getSettings, GymDatabase, gymDb, initializeDatabase, listRoutines, saveCompletedSessionAndAdvanceProgram, saveProfile, saveSession, saveStartedSession, selectProgram } from "@gym/storage";
 import { getTrackingProfile, getVariant, getVariantsForMovement, searchCatalog } from "@gym/catalog";
 import type { CustomExerciseInput } from "@gym/catalog/custom";
 import { removeUserCustomExercise, saveUserCustomExercise } from "./features/catalog/customExerciseActions";
@@ -169,6 +169,35 @@ describe("starting a workout across tabs", () => {
       settings: { activeSessionId: shared.id },
       notice: "Đã tiếp tục buổi tập chưa hoàn tất."
     });
+  });
+
+  it("keeps the selected program when resuming a workout from a different program", async () => {
+    const shared = { ...createFreestyleSession(), routineId: "routine-shared", programId: "program-shared" };
+    const program: Program = {
+      id: shared.programId,
+      name: { vi: "Chương trình", en: "Program" },
+      goal: "hypertrophy",
+      difficulty: "beginner",
+      days: [{ order: 0, routineId: shared.routineId }],
+      activeDayIndex: 0,
+      createdAt: shared.startedAt,
+      updatedAt: shared.startedAt
+    };
+    await gymDb.programs.bulkPut([
+      program,
+      { ...program, id: "program-selected" }
+    ]);
+    await saveStartedSession(shared);
+    const settings = await selectProgram("program-selected");
+    useGymStore.setState({ settings });
+
+    await useGymStore.getState().startFreestyleWorkout();
+
+    expect(useGymStore.getState()).toMatchObject({
+      activeSession: shared,
+      settings: { activeSessionId: shared.id, activeProgramId: "program-selected" }
+    });
+    expect(await getSettings()).toMatchObject({ activeProgramId: "program-selected" });
   });
 });
 
