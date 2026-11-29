@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "unaccentedVietnamese": ["anh", "axit", "ba", "ban", "bao", "bay", "bia", "ca", "cam", "canxi", "cao", "caramen", "cay", "chai", "chanh", "chay", "chia", "chim", "cho", "chua", "chung", "con", "cong", "cu", "cua", "da", "dai", "dinh", "do", "dong", "dung", "em", "enzym", "ga", "gai", "gan", "gia", "giai", "hai", "heo", "hoa", "hoang", "hon", "hun", "hy", "kem", "khi", "khoai", "khoanh", "khu", "kinh", "la", "lai", "lam", "lan", "lang", "lanh", "latinh", "lau", "leo", "linh", "liu", "lon", "ly", "mai", "me", "men", "minh", "mua", "nai", "nam", "ngay", "ngon", "nha", "nhanh", "nheo", "nho", "ninh", "non", "nui", "ong", "pa", "pha", "phi", "phong", "qua", "quanh", "quay", "que", "quy", "ra", "rang", "rau", "ria", "riu", "rong", "sa", "sam", "sau", "sen", "sinh", "so", "su", "sunfat", "sung", "ta", "tam", "tay", "te", "tham", "thanh", "thao", "thay", "theo", "thi", "thu", "tia", "tim", "tin", "tinh", "to", "trang", "trong", "trung", "vai", "vang", "vani", "vi", "voi", "vua", "xanh", "xay", "xen", "xi", "xoong"],
-  "retainedNames": ["a", "adobo", "agutuk", "alaska", "ara", "armenia", "ascorbic", "aspartame", "azuki", "b", "bagel", "beerwurst", "bizon", "bluefish", "bologna", "borage", "boston", "boysen", "bratwurst", "brazil", "brownie", "burrito", "butterfish", "butterscotch", "c", "cacao", "caesar", "caffein", "california", "calo", "calzone", "canada", "cannellini", "canola", "cappuccino", "carob", "catalina", "chapati", "cheddar", "chili", "chinook", "chipotle", "choice", "chokecherry", "cholesterol", "chop suey", "chorizo", "chum", "cola", "colby", "cornish", "couscous", "crowder", "cuba", "cupcake", "d", "daiquiri", "denver", "dha", "e", "el salvador", "emi-tsunomata", "empanada", "fajita", "flan", "florida", "fordhook", "frankfurt", "fudge", "g", "glucose", "gluten", "granola", "great northern", "gumbo", "hawaii", "horchata", "hubbard", "hummus", "hungary", "hydro", "inch", "jalapeño", "k", "kefir", "khorasan", "kielbasa", "kiwi", "komatsuna", "lactoza", "lasagna", "latte", "lima", "lingcod", "linoleic", "lo mein", "lupin", "manhattan", "manicotti", "marinara", "matzo", "mayonnaise", "melba", "mg", "minestrone", "miso", "ml", "mm", "mocha", "monterey", "moth", "mozzarella", "muenster", "muffin", "naan", "nachos", "natri", "new england", "new zealand", "o'brien", "olestra", "oogruk", "ounce", "pak choi", "parmesan", "pastrami", "pe tsai", "pepperoni", "pesto", "pita", "pizza", "piña colada", "portabella", "pretzel", "propionat", "provolone", "puerto rico", "pumpernickel", "ramen", "ranch", "rapini", "ravioli", "rennin", "ricotta", "rocket", "roquefort", "roti", "royal red", "russet", "sable", "salad", "salami", "salisbury", "salsa", "salsify", "savoy", "select", "shoshone bannock", "smelt", "spelt", "sriracha", "steller", "stroganoff", "strudel", "surimi", "sushi", "t", "taco", "tahiti", "tamale", "tamari", "tempeh", "tendergreen", "thousand island", "tortellini", "tortilla", "trans", "urad", "usda", "valencia", "virginia", "vitamin", "wapiti", "wasabi", "whiskey sour", "whitefish", "whiting"],
-  "brands": ["abbott", "abbott nutrition", "alimentum advance", "amp", "applebee's", "archway home style cookies", "bolthouse farms", "breyers", "burger king", "campbell's", "campbell's chunky", "carrabba's italian grill", "chick-fil-a", "chobani", "cracker barrel", "cream of wheat", "dannon oikos", "denny's", "digiorno", "domino's", "enfagrow", "enfamil", "enfamil gentlease", "enfamil infant", "enfamil prosobee", "farley", "farley candy", "fritolay", "fruit splashers", "fuze", "general mills", "gentlease", "gerber", "gerber good start gentle", "gerber good start soy", "glutino", "goldfish", "good start soy", "good start supreme", "graduates", "honey bunches of oats", "hormel always tender", "isomil", "kellogg", "kfc", "klondike", "kraft", "lil crunchies", "lipil", "m&m mars", "malt-o-meal", "mars snackfood us", "mcdonald's", "mead johnson", "mori-nu", "nabisco", "naked juice", "nestle", "nutramigen", "o's", "ocean spray", "olive garden", "on the border", "oscar mayer", "pbm products", "pediasure", "pepperidge farm", "pillsbury", "pizza hut", "popeyes", "post", "prosobee", "protect plus", "quaker", "quaker/mother's", "real medleys", "similac", "similac advance", "similac isomil soy", "similac sensitive", "slimfast", "smart soup", "starburst", "subway", "sun country", "sunchips", "sunkist", "t.g.i. friday's", "taco bell", "the coca-cola company", "udi's", "unilever", "v8 splash juice drinks", "v8 splash smoothies", "v8 v-fusion juices", "van's", "vitasoy usa", "vitasoy usa azumaya", "vitasoy usa organic nasoya", "wagyu", "wendy's", "wheatena", "yogurt melts"],
+  "unaccentedVietnamese": ["anh", "axit", "ba", "ban", "bao", "bay", "bia", "ca", "cam", "canxi", "cao", "caramen", "cay", "chai", "chanh", "chay", "chia", "chim", "cho", "chua", "chung", "con", "cong", "cu", "cua", "da", "dai", "dinh", "do", "dong", "dung", "em", "enzym", "ga", "gai", "gan", "gia", "giai", "hai", "heo", "hoa", "hoang", "hon", "hun", "hy", "kali", "kem", "khi", "khoai", "khoanh", "khu", "kim", "kinh", "la", "lai", "lam", "lan", "lang", "lanh", "latinh", "lau", "leo", "linh", "liu", "lon", "ly", "mai", "me", "men", "minh", "mua", "na", "nai", "nam", "ngay", "ngon", "nha", "nhanh", "nheo", "nho", "ninh", "non", "nui", "ong", "pa", "pha", "phi", "phong", "qua", "quanh", "quay", "que", "quy", "ra", "rang", "rau", "ri", "ria", "riu", "rong", "sa", "sam", "sau", "sen", "sinh", "so", "su", "sunfat", "sung", "ta", "tam", "tay", "te", "tham", "thanh", "thao", "thay", "theo", "thi", "thu", "tia", "tim", "tin", "tinh", "to", "trang", "trong", "trung", "vai", "vang", "vani", "ve", "vi", "voi", "vua", "xanh", "xay", "xen", "xi", "xoong"],
+  "retainedNames": ["a", "abiyuch", "adobo", "agutuk", "alaska", "ancho", "andes", "anjou", "ara", "arizona", "armenia", "ascorbic", "aspartame", "ataulfo", "azuki", "b", "bagel", "bartlett", "beerwurst", "bibb", "bina", "bizon", "bluefish", "bologna", "borage", "bosc", "boston", "boysen", "bratwurst", "brazil", "brownie", "burrito", "butterfish", "butterscotch", "c", "cacao", "caesar", "caffein", "california", "calo", "calzone", "canada", "cannellini", "canola", "cappuccino", "carob", "carrageen", "casaba", "catalina", "chapati", "cheddar", "chili", "chinook", "chipotle", "choice", "chokecherry", "cholesterol", "chop suey", "chorizo", "chowchow", "chum", "clementine", "cola", "colby", "cornish", "cos", "couscous", "crimini", "crisphead", "crowder", "cuba", "cupcake", "d", "daiquiri", "denver", "dha", "e", "el salvador", "emi-tsunomata", "empanada", "epazote", "eppaw", "fajita", "flan", "florida", "fordhook", "frankfurt", "fudge", "fuji", "fuki", "g", "gala", "glucose", "gluten", "golden delicious", "granny smith", "granola", "great northern", "gumbo", "harvard", "hass", "hawaii", "honeycrisp", "horchata", "hubbard", "hummus", "hungary", "hydro", "iceberg", "inch", "jalapeño", "k", "kanpyo", "kefir", "khorasan", "kielbasa", "kiwano", "kiwi", "komatsuna", "kosher", "lactoza", "lasagna", "latte", "lesueur", "lima", "lingcod", "linoleic", "lo mein", "logan", "lulo", "lupin", "maitake", "mamey", "mammea", "manhattan", "manicotti", "manzanilla", "marinara", "matzo", "mayonnaise", "medjool", "melba", "mg", "minestrone", "miso", "ml", "mm", "mocha", "monterey", "moth", "mozzarella", "muenster", "muffin", "muscadine", "naan", "nachos", "nance", "natal", "natri", "new england", "new zealand", "nori", "o'brien", "ohelo", "olestra", "oogruk", "ounce", "pak choi", "parmesan", "pasilla", "pastrami", "pe tsai", "pepeao", "pepperoni", "pesto", "pimento", "pioppini", "pita", "pizza", "piña colada", "poblano", "poi", "portabella", "pretzel", "propionat", "provolone", "puerto rico", "pumpernickel", "radicchio", "ramen", "ranch", "rapini", "ravioli", "red delicious", "rennin", "ricotta", "rocket", "roma", "romaine", "roquefort", "roti", "rowal", "royal red", "ruby red", "russet", "sable", "salad", "salami", "salisbury", "salsa", "salsify", "savoy", "select", "serrano", "shellie", "shoshone bannock", "smelt", "spelt", "spirulina", "sriracha", "steller", "stroganoff", "strudel", "succotash", "surimi", "suriname", "sushi", "t", "taco", "tahiti", "tamale", "tamari", "tempeh", "tendergreen", "thompson", "thousand island", "tomatillo", "tommy atkins", "tortellini", "tortilla", "trans", "urad", "usda", "valencia", "virginia", "vitamin", "wakame", "wapiti", "wasabi", "whiskey sour", "whitefish", "whiting", "yautia"],
+  "brands": ["abbott", "abbott nutrition", "alimentum advance", "amp", "applebee's", "archway home style cookies", "bolthouse farms", "bolthouse farms berry boost", "bolthouse farms daily greens", "bolthouse farms green goodness", "breyers", "burger king", "campbell's", "campbell's chunky", "carrabba's italian grill", "chick-fil-a", "chobani", "concord", "cracker barrel", "cream of wheat", "dannon oikos", "denny's", "digiorno", "domino's", "enfagrow", "enfamil", "enfamil gentlease", "enfamil infant", "enfamil prosobee", "farley", "farley candy", "fritolay", "fruit splashers", "fuze", "general mills", "gentlease", "gerber", "gerber good start gentle", "gerber good start soy", "glutino", "goldfish", "good start soy", "good start supreme", "graduates", "honey bunches of oats", "hormel always tender", "isomil", "kellogg", "kfc", "klondike", "kraft", "lil crunchies", "lipil", "m&m mars", "malt-o-meal", "mars snackfood us", "mcdonald's", "mead johnson", "mori-nu", "nabisco", "naked juice", "naked juice blue machine", "naked juice green machine", "naked juice mighty mango", "nestle", "nutramigen", "o's", "ocean spray", "odwalla", "odwalla original superfood", "olive garden", "on the border", "oscar mayer", "pbm products", "pediasure", "pepperidge farm", "pillsbury", "pizza hut", "popeyes", "post", "prosobee", "protect plus", "quaker", "quaker/mother's", "real lemon", "real medleys", "similac", "similac advance", "similac isomil soy", "similac sensitive", "slimfast", "smart soup", "starburst", "subway", "sun country", "sunchips", "sunkist", "t.g.i. friday's", "taco bell", "the coca-cola company", "udi's", "unilever", "v8 splash juice drinks", "v8 splash smoothies", "v8 v-fusion juices", "van's", "vitasoy usa", "vitasoy usa azumaya", "vitasoy usa organic nasoya", "wagyu", "wendy's", "wheatena", "yogurt melts", "zespri sungold"],
   "terms": {
     "bread, pita": "bánh mì dẹt pita",
     "beverages, fruit punch drink": "đồ uống pha vị trái cây hỗn hợp",
@@ -1853,6 +1853,1170 @@
     "young pods with seeds": "quả non còn hạt"
   },
   "overrides": {
+  "usda_167782": {
+    "nameEn": "Abiyuch, raw",
+    "nameVi": "Quả abiyuch sống"
+  },
+  "usda_171687": {
+    "nameEn": "Acerola juice, raw",
+    "nameVi": "Nước ép sơ ri tươi, chưa qua gia nhiệt"
+  },
+  "usda_171686": {
+    "nameEn": "Acerola, (west indian cherry), raw",
+    "nameVi": "Quả sơ ri sống"
+  },
+  "usda_167800": {
+    "nameEn": "Apple juice, canned or bottled, unsweetened, with added ascorbic acid, calcium, and potassium",
+    "nameVi": "Nước ép táo đóng lon hoặc chai, không thêm chất tạo ngọt, bổ sung axit ascorbic, canxi và kali"
+  },
+  "usda_173935": {
+    "nameEn": "Apple juice, frozen concentrate, unsweetened, diluted with 3 volume water without added ascorbic acid",
+    "nameVi": "Nước ép táo cô đặc đông lạnh, không thêm chất tạo ngọt, pha với ba phần nước, không bổ sung axit ascorbic"
+  },
+  "usda_1750340": {
+    "nameEn": "Apples, fuji, with skin, raw",
+    "nameVi": "Táo Fuji sống, còn vỏ"
+  },
+  "usda_1750341": {
+    "nameEn": "Apples, gala, with skin, raw",
+    "nameVi": "Táo Gala sống, còn vỏ"
+  },
+  "usda_1750342": {
+    "nameEn": "Apples, granny smith, with skin, raw",
+    "nameVi": "Táo Granny Smith sống, còn vỏ"
+  },
+  "usda_1750343": {
+    "nameEn": "Apples, honeycrisp, with skin, raw",
+    "nameVi": "Táo Honeycrisp sống, còn vỏ"
+  },
+  "usda_167793": {
+    "nameEn": "Apples, raw, fuji, with skin (Includes foods for USDA's Food Distribution Program)",
+    "nameVi": "Táo Fuji sống, còn vỏ (gồm hàng thuộc chương trình phân phối của USDA)"
+  },
+  "usda_168204": {
+    "nameEn": "Apples, raw, gala, with skin (Includes foods for USDA's Food Distribution Program)",
+    "nameVi": "Táo Gala sống, còn vỏ (gồm hàng thuộc chương trình phân phối của USDA)"
+  },
+  "usda_168202": {
+    "nameEn": "Apples, raw, golden delicious, with skin",
+    "nameVi": "Táo Golden Delicious sống, còn vỏ"
+  },
+  "usda_168203": {
+    "nameEn": "Apples, raw, granny smith, with skin (Includes foods for USDA's Food Distribution Program)",
+    "nameVi": "Táo Granny Smith sống, còn vỏ (gồm hàng thuộc chương trình phân phối của USDA)"
+  },
+  "usda_168201": {
+    "nameEn": "Apples, raw, red delicious, with skin (Includes foods for USDA's Food Distribution Program)",
+    "nameVi": "Táo Red Delicious sống, còn vỏ (gồm hàng thuộc chương trình phân phối của USDA)"
+  },
+  "usda_1750339": {
+    "nameEn": "Apples, red delicious, with skin, raw",
+    "nameVi": "Táo Red Delicious sống, còn vỏ"
+  },
+  "usda_173938": {
+    "nameEn": "Apricots, canned, extra light syrup pack, with skin, solids and liquids (Includes foods for USDA's Food Distribution Program)",
+    "nameVi": "Quả mơ còn vỏ đóng hộp trong xi rô rất loãng, cả cái lẫn nước (gồm hàng thuộc chương trình phân phối của USDA)"
+  },
+  "usda_2710824": {
+    "nameEn": "Avocado, Hass, peeled, raw",
+    "nameVi": "Bơ Hass sống, bỏ vỏ"
+  },
+  "usda_1105073": {
+    "nameEn": "Bananas, overripe, raw",
+    "nameVi": "Chuối quá chín, chưa nấu"
+  },
+  "usda_1105314": {
+    "nameEn": "Bananas, ripe and slightly ripe, raw",
+    "nameVi": "Chuối chín hoặc vừa chín tới, chưa nấu"
+  },
+  "usda_167806": {
+    "nameEn": "Baobab powder",
+    "nameVi": "Bột quả bao báp"
+  },
+  "usda_167781": {
+    "nameEn": "Candied fruit",
+    "nameVi": "Trái cây tẩm đường"
+  },
+  "usda_173952": {
+    "nameEn": "Carissa, (natal-plum), raw",
+    "nameVi": "Quả mận Natal sống"
+  },
+  "usda_173953": {
+    "nameEn": "Cherimoya, raw",
+    "nameVi": "Quả na Andes sống"
+  },
+  "usda_173960": {
+    "nameEn": "Cherries, sweet, canned, pitted, heavy syrup pack, solids and liquids",
+    "nameVi": "Anh đào ngọt bỏ hạt, đóng hộp trong xi rô đậm đặc, cả cái lẫn nước"
+  },
+  "usda_167770": {
+    "nameEn": "Cherries, sweet, canned, pitted, heavy syrup, drained",
+    "nameVi": "Anh đào ngọt bỏ hạt, đóng hộp trong xi rô đậm đặc, đã để ráo"
+  },
+  "usda_2346399": {
+    "nameEn": "Cherries, sweet, dark red, raw",
+    "nameVi": "Anh đào ngọt đỏ sẫm, sống"
+  },
+  "usda_168195": {
+    "nameEn": "Clementines, raw",
+    "nameVi": "Quýt Clementine sống"
+  },
+  "usda_171721": {
+    "nameEn": "Crabapples, raw",
+    "nameVi": "Táo dại quả nhỏ, sống"
+  },
+  "usda_173962": {
+    "nameEn": "Cranberry-orange relish, canned",
+    "nameVi": "Xốt nam việt quất và cam đóng hộp"
+  },
+  "usda_173963": {
+    "nameEn": "Currants, european black, raw",
+    "nameVi": "Lý chua đen châu Âu, sống"
+  },
+  "usda_171725": {
+    "nameEn": "Custard-apple, (bullock's-heart), raw",
+    "nameVi": "Bình bát sống"
+  },
+  "usda_168191": {
+    "nameEn": "Dates, medjool",
+    "nameVi": "Chà là Medjool"
+  },
+  "usda_171727": {
+    "nameEn": "Elderberries, raw",
+    "nameVi": "Quả cơm cháy sống"
+  },
+  "usda_168176": {
+    "nameEn": "Feijoa, raw",
+    "nameVi": "Quả ổi dứa sống"
+  },
+  "usda_173029": {
+    "nameEn": "Fruit cocktail, (peach and pineapple and pear and grape and cherry), canned, extra heavy syrup, solids and liquids",
+    "nameVi": "Đào, thơm, lê, nho và anh đào đóng hộp trong xi rô rất đậm đặc, cả cái lẫn nước"
+  },
+  "usda_173026": {
+    "nameEn": "Fruit cocktail, (peach and pineapple and pear and grape and cherry), canned, extra light syrup, solids and liquids",
+    "nameVi": "Đào, thơm, lê, nho và anh đào đóng hộp trong xi rô rất loãng, cả cái lẫn nước"
+  },
+  "usda_167797": {
+    "nameEn": "Fruit juice smoothie, BOLTHOUSE FARMS, BERRY BOOST",
+    "nameVi": "Sinh tố pha nước ép trái cây BOLTHOUSE FARMS BERRY BOOST"
+  },
+  "usda_167798": {
+    "nameEn": "Fruit juice smoothie, BOLTHOUSE FARMS, GREEN GOODNESS",
+    "nameVi": "Sinh tố pha nước ép trái cây BOLTHOUSE FARMS GREEN GOODNESS"
+  },
+  "usda_168206": {
+    "nameEn": "Fruit juice smoothie, NAKED JUICE, BLUE MACHINE",
+    "nameVi": "Sinh tố pha nước ép trái cây NAKED JUICE BLUE MACHINE"
+  },
+  "usda_167796": {
+    "nameEn": "Fruit juice smoothie, NAKED JUICE, GREEN MACHINE",
+    "nameVi": "Sinh tố pha nước ép trái cây NAKED JUICE GREEN MACHINE"
+  },
+  "usda_167795": {
+    "nameEn": "Fruit juice smoothie, NAKED JUICE, MIGHTY MANGO",
+    "nameVi": "Sinh tố pha nước ép trái cây NAKED JUICE MIGHTY MANGO"
+  },
+  "usda_168208": {
+    "nameEn": "Fruit juice smoothie, ODWALLA, ORIGINAL SUPERFOOD",
+    "nameVi": "Sinh tố pha nước ép trái cây ODWALLA ORIGINAL SUPERFOOD"
+  },
+  "usda_168213": {
+    "nameEn": "Fruit juice smoothie, ODWALLA, strawberry banana",
+    "nameVi": "Sinh tố pha nước ép trái cây ODWALLA vị dâu tây và chuối"
+  },
+  "usda_174672": {
+    "nameEn": "Fruit salad, (peach and pear and apricot and pineapple and cherry), canned, extra heavy syrup, solids and liquids",
+    "nameVi": "Đào, lê, mơ, thơm và anh đào đóng hộp trong xi rô rất đậm đặc, cả cái lẫn nước"
+  },
+  "usda_173032": {
+    "nameEn": "Goji berries, dried",
+    "nameVi": "Kỷ tử khô"
+  },
+  "usda_173031": {
+    "nameEn": "Gooseberries, canned, light syrup pack, solids and liquids",
+    "nameVi": "Quả lý gai đóng hộp trong xi rô loãng, cả cái lẫn nước"
+  },
+  "usda_173030": {
+    "nameEn": "Gooseberries, raw",
+    "nameVi": "Quả lý gai sống"
+  },
+  "usda_174674": {
+    "nameEn": "Grapefruit, raw, pink and red, California and Arizona",
+    "nameVi": "Bưởi chùm ruột hồng hoặc đỏ từ California và Arizona, sống"
+  },
+  "usda_173036": {
+    "nameEn": "Grapefruit, sections, canned, juice pack, solids and liquids",
+    "nameVi": "Múi bưởi chùm đóng hộp trong nước ép, cả cái lẫn nước"
+  },
+  "usda_173037": {
+    "nameEn": "Grapefruit, sections, canned, light syrup pack, solids and liquids",
+    "nameVi": "Múi bưởi chùm đóng hộp trong xi rô loãng, cả cái lẫn nước"
+  },
+  "usda_174682": {
+    "nameEn": "Grapes, american type (slip skin), raw",
+    "nameVi": "Nho kiểu Mỹ dễ tuột vỏ, sống"
+  },
+  "usda_174685": {
+    "nameEn": "Grapes, canned, thompson seedless, heavy syrup pack, solids and liquids",
+    "nameVi": "Nho Thompson không hạt đóng hộp trong xi rô đậm đặc, cả cái lẫn nước"
+  },
+  "usda_174684": {
+    "nameEn": "Grapes, canned, thompson seedless, water pack, solids and liquids",
+    "nameVi": "Nho Thompson không hạt đóng hộp trong nước, cả cái lẫn nước"
+  },
+  "usda_173040": {
+    "nameEn": "Grapes, muscadine, raw",
+    "nameVi": "Nho muscadine sống"
+  },
+  "usda_174683": {
+    "nameEn": "Grapes, red or green (European type, such as Thompson seedless), raw",
+    "nameVi": "Nho đỏ hoặc xanh kiểu châu Âu, chẳng hạn nho Thompson không hạt, sống"
+  },
+  "usda_173043": {
+    "nameEn": "Groundcherries, (cape-gooseberries or poha), raw",
+    "nameVi": "Tầm bóp vàng sống"
+  },
+  "usda_168196": {
+    "nameEn": "Guanabana nectar, canned",
+    "nameVi": "Nước quả mãng cầu xiêm đóng lon"
+  },
+  "usda_167784": {
+    "nameEn": "Guava nectar, canned, with added ascorbic acid",
+    "nameVi": "Nước quả ổi đóng lon, bổ sung axit ascorbic"
+  },
+  "usda_167791": {
+    "nameEn": "Horned melon (Kiwano)",
+    "nameVi": "Dưa sừng kiwano"
+  },
+  "usda_168150": {
+    "nameEn": "Java-plum, (jambolan), raw",
+    "nameVi": "Quả trâm sống"
+  },
+  "usda_168197": {
+    "nameEn": "Juice, apple and grape blend, with added ascorbic acid",
+    "nameVi": "Nước ép táo và nho, bổ sung axit ascorbic"
+  },
+  "usda_168198": {
+    "nameEn": "Juice, apple, grape and pear blend, with added ascorbic acid and calcium",
+    "nameVi": "Nước ép táo, nho và lê, bổ sung axit ascorbic và canxi"
+  },
+  "usda_168152": {
+    "nameEn": "Jujube, Chinese, fresh, dried",
+    "nameVi": "Táo tàu Trung Quốc, sấy từ quả tươi"
+  },
+  "usda_168151": {
+    "nameEn": "Jujube, raw",
+    "nameVi": "Táo tàu tươi, chưa nấu"
+  },
+  "usda_168211": {
+    "nameEn": "Kiwifruit, ZESPRI SunGold, raw",
+    "nameVi": "Kiwi vàng ZESPRI SunGold sống"
+  },
+  "usda_167801": {
+    "nameEn": "Lemon juice from concentrate, bottled, CONCORD",
+    "nameVi": "Nước chanh vàng CONCORD pha từ cốt cô đặc, đóng chai"
+  },
+  "usda_167802": {
+    "nameEn": "Lemon juice from concentrate, bottled, REAL LEMON",
+    "nameVi": "Nước chanh vàng REAL LEMON pha từ cốt cô đặc, đóng chai"
+  },
+  "usda_167749": {
+    "nameEn": "Lemon peel, raw",
+    "nameVi": "Vỏ chanh vàng sống"
+  },
+  "usda_169088": {
+    "nameEn": "Loganberries, frozen",
+    "nameVi": "Quả mâm xôi lai logan đông lạnh"
+  },
+  "usda_169908": {
+    "nameEn": "Loquats, raw",
+    "nameVi": "Quả tỳ bà sống"
+  },
+  "usda_169909": {
+    "nameEn": "Mammy-apple, (mamey), raw",
+    "nameVi": "Quả mamey châu Mỹ sống (mammea)"
+  },
+  "usda_2710834": {
+    "nameEn": "Mango, Ataulfo, peeled, raw",
+    "nameVi": "Xoài Ataulfo sống, bỏ vỏ"
+  },
+  "usda_2710833": {
+    "nameEn": "Mango, Tommy Atkins, peeled, raw",
+    "nameVi": "Xoài Tommy Atkins sống, bỏ vỏ"
+  },
+  "usda_169912": {
+    "nameEn": "Melon balls, frozen",
+    "nameVi": "Dưa khoét viên tròn, đông lạnh"
+  },
+  "usda_169093": {
+    "nameEn": "Melons, casaba, raw",
+    "nameVi": "Dưa casaba sống"
+  },
+  "usda_2710816": {
+    "nameEn": "Melons, honeydew, raw",
+    "nameVi": "Dưa mật ruột xanh, sống"
+  },
+  "usda_169913": {
+    "nameEn": "Mulberries, raw",
+    "nameVi": "Dâu tằm sống"
+  },
+  "usda_167788": {
+    "nameEn": "Nance, canned, syrup, drained",
+    "nameVi": "Quả nance đóng hộp trong xi rô, đã để ráo"
+  },
+  "usda_167789": {
+    "nameEn": "Nance, frozen, unsweetened",
+    "nameVi": "Quả nance đông lạnh, không thêm chất tạo ngọt"
+  },
+  "usda_167790": {
+    "nameEn": "Naranjilla (lulo) pulp, frozen, unsweetened",
+    "nameVi": "Thịt quả lulo đông lạnh, không thêm chất tạo ngọt"
+  },
+  "usda_169915": {
+    "nameEn": "Oheloberries, raw",
+    "nameVi": "Quả ohelo sống"
+  },
+  "usda_332791": {
+    "nameEn": "Olives, green, Manzanilla, stuffed with pimiento",
+    "nameVi": "Ô liu xanh Manzanilla nhồi ớt đỏ ngọt"
+  },
+  "usda_169095": {
+    "nameEn": "Olives, ripe, canned (jumbo-super colossal)",
+    "nameVi": "Ô liu chín đóng hộp, cỡ rất lớn đến cực lớn"
+  },
+  "usda_169103": {
+    "nameEn": "Orange peel, raw",
+    "nameVi": "Vỏ cam sống"
+  },
+  "usda_167792": {
+    "nameEn": "Orange Pineapple Juice Blend",
+    "nameVi": "Nước ép cam và thơm"
+  },
+  "usda_169104": {
+    "nameEn": "Orange-grapefruit juice, canned or bottled, unsweetened",
+    "nameVi": "Nước ép cam và bưởi chùm đóng lon hoặc chai, không thêm chất tạo ngọt"
+  },
+  "usda_169097": {
+    "nameEn": "Oranges, raw, all commercial varieties",
+    "nameVi": "Cam sống, mọi giống bán trên thị trường"
+  },
+  "usda_746771": {
+    "nameEn": "Oranges, raw, navels",
+    "nameVi": "Cam rốn sống"
+  },
+  "usda_169917": {
+    "nameEn": "Oranges, raw, navels (Includes foods for USDA's Food Distribution Program)",
+    "nameVi": "Cam rốn sống (gồm hàng thuộc chương trình phân phối của USDA)"
+  },
+  "usda_169919": {
+    "nameEn": "Oranges, raw, with peel",
+    "nameVi": "Cam sống, tính cả vỏ"
+  },
+  "usda_168185": {
+    "nameEn": "Peach nectar, canned, with added ascorbic acid",
+    "nameVi": "Nước quả đào đóng lon, bổ sung axit ascorbic"
+  },
+  "usda_169931": {
+    "nameEn": "Peaches, canned, extra light syrup, solids and liquids (Includes foods for USDA's Food Distribution Program)",
+    "nameVi": "Đào đóng hộp trong xi rô rất loãng, cả cái lẫn nước (gồm hàng thuộc chương trình phân phối của USDA)"
+  },
+  "usda_169114": {
+    "nameEn": "Peaches, spiced, canned, heavy syrup pack, solids and liquids",
+    "nameVi": "Đào ướp gia vị, đóng hộp trong xi rô đậm đặc, cả cái lẫn nước"
+  },
+  "usda_168186": {
+    "nameEn": "Pear nectar, canned, with added ascorbic acid",
+    "nameVi": "Nước quả lê đóng lon, bổ sung axit ascorbic"
+  },
+  "usda_2710836": {
+    "nameEn": "Pear, Anjou, green, with skin, raw",
+    "nameVi": "Lê Anjou xanh, sống, còn vỏ"
+  },
+  "usda_169937": {
+    "nameEn": "Pears, canned, extra light syrup pack, solids and liquids (Includes foods for USDA's Food Distribution Program)",
+    "nameVi": "Lê đóng hộp trong xi rô rất loãng, cả cái lẫn nước (gồm hàng thuộc chương trình phân phối của USDA)"
+  },
+  "usda_746773": {
+    "nameEn": "Pears, raw, bartlett",
+    "nameVi": "Lê Bartlett sống"
+  },
+  "usda_167776": {
+    "nameEn": "Pears, raw, bartlett (Includes foods for USDA's Food Distribution Program)",
+    "nameVi": "Lê Bartlett sống (gồm hàng thuộc chương trình phân phối của USDA)"
+  },
+  "usda_167778": {
+    "nameEn": "Pears, raw, bosc (Includes foods for USDA's Food Distribution Program)",
+    "nameVi": "Lê Bosc sống (gồm hàng thuộc chương trình phân phối của USDA)"
+  },
+  "usda_167779": {
+    "nameEn": "Pears, raw, green anjou (Includes foods for USDA's Food Distribution Program)",
+    "nameVi": "Lê Anjou xanh, sống (gồm hàng thuộc chương trình phân phối của USDA)"
+  },
+  "usda_167777": {
+    "nameEn": "Pears, raw, red anjou",
+    "nameVi": "Lê Anjou đỏ, sống"
+  },
+  "usda_169946": {
+    "nameEn": "Pineapple, frozen, chunks, sweetened",
+    "nameVi": "Thơm cắt miếng đông lạnh, có thêm chất tạo ngọt"
+  },
+  "usda_168194": {
+    "nameEn": "Pineapple, raw, extra sweet variety",
+    "nameVi": "Thơm giống siêu ngọt, sống"
+  },
+  "usda_168193": {
+    "nameEn": "Pineapple, raw, traditional varieties",
+    "nameVi": "Thơm giống truyền thống, sống"
+  },
+  "usda_169129": {
+    "nameEn": "Pitanga, (surinam-cherry), raw",
+    "nameVi": "Quả anh đào Suriname sống"
+  },
+  "usda_2710843": {
+    "nameEn": "Plantains, overripe, raw",
+    "nameVi": "Chuối nấu ăn quá chín, chưa nấu"
+  },
+  "usda_2710818": {
+    "nameEn": "Plantains, underripe, raw",
+    "nameVi": "Chuối nấu ăn chưa chín tới, chưa nấu"
+  },
+  "usda_168200": {
+    "nameEn": "Plantains, yellow, fried, Latino restaurant",
+    "nameVi": "Chuối nấu ăn vỏ vàng chiên kiểu nhà hàng Mỹ Latinh"
+  },
+  "usda_167753": {
+    "nameEn": "Prune juice, canned",
+    "nameVi": "Nước ép mận khô đóng lon"
+  },
+  "usda_167780": {
+    "nameEn": "Prune puree",
+    "nameVi": "Mận khô xay nhuyễn"
+  },
+  "usda_168163": {
+    "nameEn": "Quinces, raw",
+    "nameVi": "Quả mộc qua sống"
+  },
+  "usda_168164": {
+    "nameEn": "Raisins, golden, seedless",
+    "nameVi": "Nho khô vàng không hạt"
+  },
+  "usda_168217": {
+    "nameEn": "Raspberry juice concentrate",
+    "nameVi": "Nước ép mâm xôi cô đặc"
+  },
+  "usda_168171": {
+    "nameEn": "Rose-apples, raw",
+    "nameVi": "Quả trâm hồng sống"
+  },
+  "usda_168170": {
+    "nameEn": "Roselle, raw",
+    "nameVi": "Bụp giấm sống"
+  },
+  "usda_167783": {
+    "nameEn": "Rowal, raw",
+    "nameVi": "Quả rowal sống"
+  },
+  "usda_167805": {
+    "nameEn": "Ruby Red grapefruit juice blend (grapefruit, grape, apple), OCEAN SPRAY, bottled, with added vitamin C",
+    "nameVi": "Nước ép bưởi chùm đỏ Ruby Red, nho và táo OCEAN SPRAY, đóng chai, bổ sung vitamin C"
+  },
+  "usda_167760": {
+    "nameEn": "Sapote, mamey, raw",
+    "nameVi": "Quả hồng xiêm mamey sống"
+  },
+  "usda_168175": {
+    "nameEn": "Sugar-apples, (sweetsop), raw",
+    "nameVi": "Na (mãng cầu ta) sống"
+  },
+  "usda_167786": {
+    "nameEn": "Tamarind nectar, canned",
+    "nameVi": "Nước quả me đóng lon"
+  },
+  "usda_2747676": {
+    "nameEn": "Watermelon, seedless, rind only, raw",
+    "nameVi": "Vỏ dưa hấu không hạt, sống"
+  },
+  "usda_168384": {
+    "nameEn": "Alfalfa seeds, sprouted, raw",
+    "nameVi": "Mầm cỏ linh lăng sống"
+  },
+  "usda_168574": {
+    "nameEn": "Beans, fava, in pod, raw",
+    "nameVi": "Đậu tằm tươi còn nguyên vỏ quả, sống"
+  },
+  "usda_170079": {
+    "nameEn": "Beans, mung, mature seeds, sprouted, canned, drained solids",
+    "nameVi": "Giá đậu xanh đóng hộp, chỉ phần cái đã để ráo"
+  },
+  "usda_169960": {
+    "nameEn": "Beans, shellie, canned, solids and liquids",
+    "nameVi": "Đậu cô ve và đậu hạt kiểu shellie đóng hộp, cả cái lẫn nước"
+  },
+  "usda_168506": {
+    "nameEn": "Beets, cooked, boiled. drained, with salt",
+    "nameVi": "Củ dền luộc để ráo, có muối"
+  },
+  "usda_170479": {
+    "nameEn": "Beets, harvard, canned, solids and liquids",
+    "nameVi": "Củ dền kiểu Harvard đóng hộp với xốt chua ngọt, cả cái lẫn nước"
+  },
+  "usda_169330": {
+    "nameEn": "Broccoli, flower clusters, raw",
+    "nameVi": "Bông cải xanh, phần bông sống"
+  },
+  "usda_169331": {
+    "nameEn": "Broccoli, stalks, raw",
+    "nameVi": "Bông cải xanh, phần cuống sống"
+  },
+  "usda_170385": {
+    "nameEn": "Butterbur, (fuki), raw",
+    "nameVi": "Rau fuki (khoản đông Nhật) sống"
+  },
+  "usda_2685572": {
+    "nameEn": "Cabbage, bok choy, raw",
+    "nameVi": "Cải thìa sống"
+  },
+  "usda_169335": {
+    "nameEn": "Cabbage, common (danish, domestic, and pointed types), freshly harvest, raw",
+    "nameVi": "Bắp cải thường giống Đan Mạch, giống nội địa Mỹ hoặc giống đầu nhọn, mới thu hoạch, sống"
+  },
+  "usda_169336": {
+    "nameEn": "Cabbage, common (danish, domestic, and pointed types), stored, raw",
+    "nameVi": "Bắp cải thường giống Đan Mạch, giống nội địa Mỹ hoặc giống đầu nhọn, đã bảo quản, sống"
+  },
+  "usda_168572": {
+    "nameEn": "Cabbage, napa, cooked",
+    "nameVi": "Cải thảo đã nấu chín"
+  },
+  "usda_169990": {
+    "nameEn": "Celtuce, raw",
+    "nameVi": "Xà lách lấy thân, sống"
+  },
+  "usda_169992": {
+    "nameEn": "Chicory greens, raw",
+    "nameVi": "Lá rau diếp xoăn sống"
+  },
+  "usda_169993": {
+    "nameEn": "Chicory roots, raw",
+    "nameVi": "Rễ rau diếp xoăn sống"
+  },
+  "usda_170404": {
+    "nameEn": "Chicory, witloof, raw",
+    "nameVi": "Rau diếp xoăn Bỉ sống"
+  },
+  "usda_168491": {
+    "nameEn": "Chrysanthemum leaves, raw",
+    "nameVi": "Rau cải cúc (tần ô) sống"
+  },
+  "usda_170492": {
+    "nameEn": "Corn pudding, home prepared",
+    "nameVi": "Bánh bắp mềm đút lò làm tại nhà"
+  },
+  "usda_169218": {
+    "nameEn": "Corn with red and green peppers, canned, solids and liquids",
+    "nameVi": "Bắp với ớt chuông đỏ và xanh đóng hộp, cả cái lẫn nước"
+  },
+  "usda_2710826": {
+    "nameEn": "Corn, sweet, yellow and white kernels, fresh, raw",
+    "nameVi": "Bắp ngọt tươi hạt vàng và trắng, sống"
+  },
+  "usda_170409": {
+    "nameEn": "Corn, sweet, yellow, canned, brine pack, regular pack, solids and liquids",
+    "nameVi": "Bắp ngọt vàng đóng hộp kiểu thường trong nước muối, cả cái lẫn nước"
+  },
+  "usda_168397": {
+    "nameEn": "Corn, sweet, yellow, canned, drained solids, rinsed with tap water",
+    "nameVi": "Bắp ngọt vàng đóng hộp, lấy phần hạt, rửa bằng nước máy rồi để ráo"
+  },
+  "usda_169348": {
+    "nameEn": "Corn, sweet, yellow, frozen, kernels, cut off cob, boiled, drained, with salt",
+    "nameVi": "Hạt bắp ngọt vàng tách lõi, đông lạnh, luộc với muối rồi để ráo"
+  },
+  "usda_169219": {
+    "nameEn": "Cornsalad, raw",
+    "nameVi": "Xà lách cừu sống"
+  },
+  "usda_169350": {
+    "nameEn": "Cress, garden, cooked, boiled, drained, with salt",
+    "nameVi": "Cải xoong cạn luộc để ráo, có muối"
+  },
+  "usda_168408": {
+    "nameEn": "Cress, garden, cooked, boiled, drained, without salt",
+    "nameVi": "Cải xoong cạn luộc để ráo, không muối"
+  },
+  "usda_168412": {
+    "nameEn": "Endive, raw",
+    "nameVi": "Rau diếp đắng sống"
+  },
+  "usda_169398": {
+    "nameEn": "Epazote, raw",
+    "nameVi": "Rau dền hôi México (epazote) sống"
+  },
+  "usda_170078": {
+    "nameEn": "Eppaw, raw",
+    "nameVi": "Eppaw sống"
+  },
+  "usda_168413": {
+    "nameEn": "Escarole, cooked, boiled, drained, no salt added",
+    "nameVi": "Rau diếp xoăn lá rộng luộc để ráo, không thêm muối"
+  },
+  "usda_2747655": {
+    "nameEn": "Fennel, bulb, raw",
+    "nameVi": "Củ thì là tây sống"
+  },
+  "usda_168584": {
+    "nameEn": "Fiddlehead ferns, frozen, unprepared",
+    "nameVi": "Đọt dương xỉ non đông lạnh, chưa chế biến"
+  },
+  "usda_169405": {
+    "nameEn": "Fiddlehead ferns, raw",
+    "nameVi": "Đọt dương xỉ non sống"
+  },
+  "usda_169399": {
+    "nameEn": "Fireweed, leaves, raw",
+    "nameVi": "Lá liễu lan sống"
+  },
+  "usda_168581": {
+    "nameEn": "Fungi, Cloud ears, dried",
+    "nameVi": "Mộc nhĩ vân mây khô"
+  },
+  "usda_169393": {
+    "nameEn": "Grape leaves, canned",
+    "nameVi": "Lá nho đóng hộp"
+  },
+  "usda_168575": {
+    "nameEn": "Grape leaves, raw",
+    "nameVi": "Lá nho sống"
+  },
+  "usda_168569": {
+    "nameEn": "Hearts of palm, canned",
+    "nameVi": "Đọt cọ non đóng hộp"
+  },
+  "usda_167714": {
+    "nameEn": "Hearts of palm, raw",
+    "nameVi": "Đọt cọ non sống"
+  },
+  "usda_169236": {
+    "nameEn": "Jerusalem-artichokes, raw",
+    "nameVi": "Củ hướng dương atisô sống"
+  },
+  "usda_169237": {
+    "nameEn": "Jew's ear, (pepeao), raw",
+    "nameVi": "Mộc nhĩ pepeao sống"
+  },
+  "usda_169241": {
+    "nameEn": "Kanpyo, (dried gourd strips)",
+    "nameVi": "Dải bầu phơi khô kiểu Nhật (kanpyo)"
+  },
+  "usda_170485": {
+    "nameEn": "Leeks, (bulb and lower-leaf portion), freeze-dried",
+    "nameVi": "Tỏi tây sấy thăng hoa, phần gốc và bẹ lá dưới"
+  },
+  "usda_168429": {
+    "nameEn": "Lettuce, butterhead (includes boston and bibb types), raw",
+    "nameVi": "Xà lách bơ sống, gồm giống Boston và Bibb"
+  },
+  "usda_746769": {
+    "nameEn": "Lettuce, cos or romaine, raw",
+    "nameVi": "Xà lách romaine (cos) sống"
+  },
+  "usda_169249": {
+    "nameEn": "Lettuce, green leaf, raw",
+    "nameVi": "Xà lách lá xanh sống"
+  },
+  "usda_169248": {
+    "nameEn": "Lettuce, iceberg (includes crisphead types), raw",
+    "nameVi": "Xà lách cuộn giòn sống, gồm nhóm giống crisphead"
+  },
+  "usda_2346388": {
+    "nameEn": "Lettuce, iceberg, raw",
+    "nameVi": "Xà lách cuộn giòn iceberg sống"
+  },
+  "usda_168431": {
+    "nameEn": "Lettuce, red leaf, raw",
+    "nameVi": "Xà lách lá đỏ sống"
+  },
+  "usda_2346389": {
+    "nameEn": "Lettuce, romaine, green, raw",
+    "nameVi": "Xà lách romaine lá xanh, sống"
+  },
+  "usda_169400": {
+    "nameEn": "Malabar spinach, cooked",
+    "nameVi": "Rau mồng tơi đã nấu chín"
+  },
+  "usda_2003603": {
+    "nameEn": "Mushroom, beech",
+    "nameVi": "Nấm ngọc châm"
+  },
+  "usda_2003601": {
+    "nameEn": "Mushroom, crimini",
+    "nameVi": "Nấm mỡ nâu crimini"
+  },
+  "usda_2003600": {
+    "nameEn": "Mushroom, enoki",
+    "nameVi": "Nấm kim châm"
+  },
+  "usda_2003599": {
+    "nameEn": "Mushroom, king oyster",
+    "nameVi": "Nấm đùi gà"
+  },
+  "usda_1999626": {
+    "nameEn": "Mushroom, lion's mane",
+    "nameVi": "Nấm hầu thủ"
+  },
+  "usda_2003602": {
+    "nameEn": "Mushroom, maitake",
+    "nameVi": "Nấm múa maitake"
+  },
+  "usda_2003604": {
+    "nameEn": "Mushroom, pioppini",
+    "nameVi": "Nấm pioppini"
+  },
+  "usda_168557": {
+    "nameEn": "Mushrooms, brown, italian, or crimini, exposed to ultraviolet light, raw",
+    "nameVi": "Nấm mỡ nâu crimini sống, đã chiếu tia cực tím"
+  },
+  "usda_168434": {
+    "nameEn": "Mushrooms, brown, italian, or crimini, raw",
+    "nameVi": "Nấm mỡ nâu crimini sống"
+  },
+  "usda_168422": {
+    "nameEn": "Mushrooms, Chanterelle, raw",
+    "nameVi": "Nấm mồng gà sống"
+  },
+  "usda_169382": {
+    "nameEn": "Mushrooms, enoki, raw",
+    "nameVi": "Nấm kim châm sống"
+  },
+  "usda_169403": {
+    "nameEn": "Mushrooms, maitake, raw",
+    "nameVi": "Nấm múa maitake sống"
+  },
+  "usda_168423": {
+    "nameEn": "Mushrooms, morel, raw",
+    "nameVi": "Nấm bụng dê sống"
+  },
+  "usda_168582": {
+    "nameEn": "Mushrooms, straw, canned, drained solids",
+    "nameVi": "Nấm rơm đóng hộp, chỉ phần cái đã để ráo"
+  },
+  "usda_1999629": {
+    "nameEn": "Mushrooms, white button",
+    "nameVi": "Nấm mỡ trắng"
+  },
+  "usda_169388": {
+    "nameEn": "Nopales, cooked, without salt",
+    "nameVi": "Bẹ xương rồng lê gai đã nấu chín, không muối"
+  },
+  "usda_168571": {
+    "nameEn": "Nopales, raw",
+    "nameVi": "Bẹ xương rồng lê gai sống"
+  },
+  "usda_170002": {
+    "nameEn": "Onions, dehydrated flakes",
+    "nameVi": "Hành tây sấy khô dạng vảy"
+  },
+  "usda_170007": {
+    "nameEn": "Onions, welsh, raw",
+    "nameVi": "Hành hoa sống"
+  },
+  "usda_170006": {
+    "nameEn": "Onions, young green, tops only",
+    "nameVi": "Phần lá hành non"
+  },
+  "usda_170013": {
+    "nameEn": "Peas, green (includes baby and lesuer types), canned, drained solids, unprepared",
+    "nameVi": "Đậu Hà Lan xanh đóng hộp, gồm cả loại hạt non và LeSueur, chỉ phần cái đã để ráo, chưa chế biến thêm"
+  },
+  "usda_168418": {
+    "nameEn": "Pepeao, dried",
+    "nameVi": "Mộc nhĩ pepeao khô"
+  },
+  "usda_169396": {
+    "nameEn": "Peppers, ancho, dried",
+    "nameVi": "Ớt ancho khô"
+  },
+  "usda_2747660": {
+    "nameEn": "Peppers, banana or Hungarian wax, seeded, raw",
+    "nameVi": "Ớt sừng vàng hoặc ớt sáp Hungary sống, bỏ hạt"
+  },
+  "usda_168578": {
+    "nameEn": "Peppers, hungarian, raw",
+    "nameVi": "Ớt Hungary sống"
+  },
+  "usda_168579": {
+    "nameEn": "Peppers, pasilla, dried",
+    "nameVi": "Ớt pasilla khô"
+  },
+  "usda_2747662": {
+    "nameEn": "Peppers, poblano, seeded, raw",
+    "nameVi": "Ớt poblano sống, bỏ hạt"
+  },
+  "usda_169395": {
+    "nameEn": "Peppers, serrano, raw",
+    "nameVi": "Ớt serrano sống"
+  },
+  "usda_2747663": {
+    "nameEn": "Peppers, serrano, seeded, raw",
+    "nameVi": "Ớt serrano sống, bỏ hạt"
+  },
+  "usda_169386": {
+    "nameEn": "Pickle relish, hamburger",
+    "nameVi": "Rau củ ngâm chua băm nhỏ dùng cho bánh mì kẹp thịt bò"
+  },
+  "usda_168560": {
+    "nameEn": "Pickle relish, hot dog",
+    "nameVi": "Rau củ ngâm chua băm nhỏ dùng cho bánh mì kẹp xúc xích"
+  },
+  "usda_169397": {
+    "nameEn": "Pickles, chowchow, with cauliflower onion mustard, sweet",
+    "nameVi": "Súp lơ, hành tây và mù tạt ngâm chua ngọt kiểu chowchow"
+  },
+  "usda_324653": {
+    "nameEn": "Pickles, cucumber, dill or kosher dill",
+    "nameVi": "Dưa leo muối thì là, loại thường hoặc kiểu kosher"
+  },
+  "usda_169380": {
+    "nameEn": "Pickles, cucumber, sweet, low sodium (includes bread and butter pickles)",
+    "nameVi": "Dưa leo ngâm chua ngọt ít natri, gồm loại lát ngâm kiểu Mỹ"
+  },
+  "usda_168559": {
+    "nameEn": "Pimento, canned",
+    "nameVi": "Ớt đỏ pimento đóng hộp"
+  },
+  "usda_170431": {
+    "nameEn": "Poi",
+    "nameVi": "Khoai môn giã nhuyễn kiểu Hawaii (poi)"
+  },
+  "usda_168446": {
+    "nameEn": "Potato flour",
+    "nameVi": "Bột khoai tây"
+  },
+  "usda_170092": {
+    "nameEn": "Potato pancakes",
+    "nameVi": "Bánh khoai tây áp chảo"
+  },
+  "usda_170048": {
+    "nameEn": "Potato puffs, frozen, oven-heated",
+    "nameVi": "Viên khoai tây xốp đông lạnh, đã hâm bằng lò"
+  },
+  "usda_170047": {
+    "nameEn": "Potato puffs, frozen, unprepared",
+    "nameVi": "Viên khoai tây xốp đông lạnh, chưa chế biến thêm"
+  },
+  "usda_168443": {
+    "nameEn": "Potato wedges, frozen (Includes foods for USDA's Food Distribution Program)",
+    "nameVi": "Khoai tây cắt múi đông lạnh (gồm hàng thuộc chương trình phân phối của USDA)"
+  },
+  "usda_170442": {
+    "nameEn": "Potatoes, au gratin, home-prepared from recipe using butter",
+    "nameVi": "Khoai tây đút lò phủ lớp mặt vàng, làm tại nhà với bơ sữa"
+  },
+  "usda_170524": {
+    "nameEn": "Potatoes, au gratin, home-prepared from recipe using margarine",
+    "nameVi": "Khoai tây đút lò phủ lớp mặt vàng, làm tại nhà với bơ thực vật"
+  },
+  "usda_169264": {
+    "nameEn": "Potatoes, french fried, all types, salt added in processing, frozen, home-prepared, oven heated",
+    "nameVi": "Khoai tây chiên đông lạnh các kiểu, có thêm muối khi sản xuất, đã hâm lò tại nhà"
+  },
+  "usda_170436": {
+    "nameEn": "Potatoes, french fried, crinkle or regular cut, salt added in processing, frozen, as purchased",
+    "nameVi": "Khoai tây chiên dạng que lượn sóng hoặc que thẳng, đông lạnh, có thêm muối khi sản xuất, nguyên trạng khi mua"
+  },
+  "usda_170437": {
+    "nameEn": "Potatoes, french fried, crinkle or regular cut, salt added in processing, frozen, oven-heated",
+    "nameVi": "Khoai tây chiên cắt que gợn sóng hoặc que thường, đông lạnh, có thêm muối khi sản xuất, đã hâm lò"
+  },
+  "usda_168948": {
+    "nameEn": "Potatoes, french fried, cross cut, frozen, unprepared",
+    "nameVi": "Khoai tây chiên cắt lát lưới, đông lạnh, chưa chế biến thêm"
+  },
+  "usda_170451": {
+    "nameEn": "Potatoes, french fried, shoestring, salt added in processing, frozen, as purchased",
+    "nameVi": "Khoai tây chiên que sợi nhỏ, đông lạnh, có thêm muối khi sản xuất, chưa chế biến thêm"
+  },
+  "usda_170452": {
+    "nameEn": "Potatoes, french fried, shoestring, salt added in processing, frozen, oven-heated",
+    "nameVi": "Khoai tây chiên que sợi nhỏ, đông lạnh, có thêm muối khi sản xuất, đã hâm lò"
+  },
+  "usda_168947": {
+    "nameEn": "Potatoes, french fried, steak cut, salt not added in processing, frozen, unprepared",
+    "nameVi": "Khoai tây chiên que bản dày, đông lạnh, không thêm muối khi sản xuất, chưa chế biến thêm"
+  },
+  "usda_168946": {
+    "nameEn": "Potatoes, french fried, wedge cut, frozen, unprepared",
+    "nameVi": "Khoai tây chiên cắt múi, đông lạnh, chưa chế biến thêm"
+  },
+  "usda_2346403": {
+    "nameEn": "Potatoes, gold, without skin, raw",
+    "nameVi": "Khoai tây ruột vàng sống, bỏ vỏ"
+  },
+  "usda_170044": {
+    "nameEn": "Potatoes, hash brown, frozen, plain, prepared, pan fried in canola oil",
+    "nameVi": "Bánh khoai tây bào đông lạnh, loại không thêm vị, đã áp chảo bằng dầu cải canola"
+  },
+  "usda_170445": {
+    "nameEn": "Potatoes, mashed, dehydrated, flakes without milk, dry form",
+    "nameVi": "Khoai tây nghiền sấy khô dạng vảy, không chứa sữa, chưa pha"
+  },
+  "usda_170041": {
+    "nameEn": "Potatoes, mashed, dehydrated, granules with milk, dry form",
+    "nameVi": "Khoai tây nghiền sấy khô dạng hạt, có sữa, chưa pha"
+  },
+  "usda_170039": {
+    "nameEn": "Potatoes, mashed, dehydrated, granules without milk, dry form",
+    "nameVi": "Khoai tây nghiền sấy khô dạng hạt, không chứa sữa, chưa pha"
+  },
+  "usda_170446": {
+    "nameEn": "Potatoes, mashed, dehydrated, prepared from flakes without milk, whole milk and butter added",
+    "nameVi": "Khoai tây nghiền pha từ vảy khô không chứa sữa, thêm sữa nguyên kem và bơ sữa"
+  },
+  "usda_169372": {
+    "nameEn": "Potatoes, mashed, dehydrated, prepared from flakes without milk, whole milk and margarine added",
+    "nameVi": "Khoai tây nghiền pha từ vảy khô không chứa sữa, thêm sữa nguyên kem và bơ thực vật"
+  },
+  "usda_170042": {
+    "nameEn": "Potatoes, mashed, dehydrated, prepared from granules with milk, water and margarine added",
+    "nameVi": "Khoai tây nghiền pha từ hạt khô có sữa, thêm nước và bơ thực vật"
+  },
+  "usda_170040": {
+    "nameEn": "Potatoes, mashed, dehydrated, prepared from granules without milk, whole milk and butter added",
+    "nameVi": "Khoai tây nghiền pha từ hạt khô không chứa sữa, thêm sữa nguyên kem và bơ sữa"
+  },
+  "usda_170493": {
+    "nameEn": "Potatoes, mashed, home-prepared, whole milk added",
+    "nameVi": "Khoai tây nghiền làm tại nhà, thêm sữa nguyên kem"
+  },
+  "usda_170037": {
+    "nameEn": "Potatoes, mashed, home-prepared, whole milk and margarine added",
+    "nameVi": "Khoai tây nghiền làm tại nhà, thêm sữa nguyên kem và bơ thực vật"
+  },
+  "usda_168554": {
+    "nameEn": "Potatoes, mashed, prepared from granules, without milk, whole milk and margarine",
+    "nameVi": "Khoai tây nghiền pha từ hạt không chứa sữa, dùng sữa nguyên kem và bơ thực vật"
+  },
+  "usda_169271": {
+    "nameEn": "Pumpkin flowers, cooked, boiled, drained, without salt",
+    "nameVi": "Bông bí đỏ luộc để ráo, không muối"
+  },
+  "usda_169270": {
+    "nameEn": "Pumpkin flowers, raw",
+    "nameVi": "Bông bí đỏ sống"
+  },
+  "usda_169273": {
+    "nameEn": "Pumpkin pie mix, canned",
+    "nameVi": "Hỗn hợp làm nhân bánh bí đỏ nướng, đóng hộp"
+  },
+  "usda_170119": {
+    "nameEn": "Pumpkin, flowers, cooked, boiled, drained, with salt",
+    "nameVi": "Bông bí đỏ luộc để ráo, có muối"
+  },
+  "usda_2747664": {
+    "nameEn": "Radicchio, raw",
+    "nameVi": "Rau diếp xoăn tím radicchio sống"
+  },
+  "usda_170095": {
+    "nameEn": "Radish seeds, sprouted, raw",
+    "nameVi": "Mầm củ cải sống"
+  },
+  "usda_170081": {
+    "nameEn": "Radishes, white icicle, raw",
+    "nameVi": "Củ cải trắng thuôn dài, sống"
+  },
+  "usda_169277": {
+    "nameEn": "Salsify, (vegetable oyster), raw",
+    "nameVi": "Rễ salsify sống"
+  },
+  "usda_169279": {
+    "nameEn": "Sauerkraut, canned, solids and liquids",
+    "nameVi": "Bắp cải muối chua kiểu Đức đóng hộp, cả cái lẫn nước"
+  },
+  "usda_167603": {
+    "nameEn": "Seaweed, Canadian Cultivated EMI-TSUNOMATA, rehydrated",
+    "nameVi": "Rong biển EMI-TSUNOMATA nuôi ở Canada, đã ngâm nước"
+  },
+  "usda_168456": {
+    "nameEn": "Seaweed, irishmoss, raw",
+    "nameVi": "Rong đỏ carrageen sống"
+  },
+  "usda_168457": {
+    "nameEn": "Seaweed, kelp, raw",
+    "nameVi": "Tảo bẹ sống"
+  },
+  "usda_168458": {
+    "nameEn": "Seaweed, laver, raw",
+    "nameVi": "Rong biển lá mỏng dùng làm nori, sống"
+  },
+  "usda_170495": {
+    "nameEn": "Seaweed, spirulina, dried",
+    "nameVi": "Tảo xoắn spirulina khô"
+  },
+  "usda_170091": {
+    "nameEn": "Seaweed, spirulina, raw",
+    "nameVi": "Tảo xoắn spirulina sống"
+  },
+  "usda_170496": {
+    "nameEn": "Seaweed, wakame, raw",
+    "nameVi": "Rong biển wakame sống"
+  },
+  "usda_170494": {
+    "nameEn": "Spinach souffle",
+    "nameVi": "Bánh trứng bông đút lò với cải bó xôi"
+  },
+  "usda_168463": {
+    "nameEn": "Spinach, cooked, boiled, drained, without salt",
+    "nameVi": "Rau bina luộc"
+  },
+  "usda_168478": {
+    "nameEn": "Succotash, (corn and limas), canned, with cream style corn",
+    "nameVi": "Bắp và đậu lima kiểu succotash đóng hộp, dùng bắp nghiền sệt"
+  },
+  "usda_168479": {
+    "nameEn": "Succotash, (corn and limas), canned, with whole kernel corn, solids and liquids",
+    "nameVi": "Bắp nguyên hạt và đậu lima kiểu succotash đóng hộp, cả cái lẫn nước"
+  },
+  "usda_168016": {
+    "nameEn": "Sweet Potato puffs, frozen, unprepared",
+    "nameVi": "Viên khoai lang xốp đông lạnh, chưa chế biến thêm"
+  },
+  "usda_168015": {
+    "nameEn": "Sweet Potatoes, french fried, crosscut, frozen, unprepared",
+    "nameVi": "Khoai lang chiên cắt lát lưới, đông lạnh, chưa chế biến thêm"
+  },
+  "usda_167606": {
+    "nameEn": "Sweet Potatoes, french fried, frozen as packaged, salt added in processing",
+    "nameVi": "Khoai lang chiên đông lạnh trong bao bì, có thêm muối khi sản xuất"
+  },
+  "usda_2346404": {
+    "nameEn": "Sweet potatoes, orange flesh, without skin, raw",
+    "nameVi": "Khoai lang ruột cam sống, bỏ vỏ"
+  },
+  "usda_169309": {
+    "nameEn": "Taro shoots, cooked, without salt",
+    "nameVi": "Ngó khoai môn đã nấu chín, không muối"
+  },
+  "usda_168489": {
+    "nameEn": "Taro shoots, raw",
+    "nameVi": "Ngó khoai môn sống"
+  },
+  "usda_170135": {
+    "nameEn": "Taro, shoots, cooked, with salt",
+    "nameVi": "Ngó khoai môn đã nấu chín, có muối"
+  },
+  "usda_168566": {
+    "nameEn": "Tomatillos, raw",
+    "nameVi": "Cà chua vỏ đèn lồng tomatillo sống"
+  },
+  "usda_2003596": {
+    "nameEn": "Tomato juice, with added ingredients, from concentrate, shelf stable",
+    "nameVi": "Nước ép cà chua pha từ cốt cô đặc, có thêm nguyên liệu khác, bảo quản được ở nhiệt độ phòng"
+  },
+  "usda_170057": {
+    "nameEn": "Tomato products, canned, sauce, with herbs and cheese",
+    "nameVi": "Xốt cà chua đóng hộp với rau thơm và phô mai"
+  },
+  "usda_170462": {
+    "nameEn": "Tomato products, canned, sauce, with onions, green peppers, and celery",
+    "nameVi": "Xốt cà chua đóng hộp với hành tây, ớt chuông xanh và cần tây"
+  },
+  "usda_170463": {
+    "nameEn": "Tomato products, canned, sauce, with tomato tidbits",
+    "nameVi": "Xốt cà chua đóng hộp có miếng cà chua nhỏ"
+  },
+  "usda_1999634": {
+    "nameEn": "Tomato, roma",
+    "nameVi": "Cà chua giống Roma"
+  },
+  "usda_2685581": {
+    "nameEn": "Tomatoes, crushed, canned",
+    "nameVi": "Cà chua nghiền dập đóng hộp"
+  },
+  "usda_170051": {
+    "nameEn": "Tomatoes, red, ripe, canned, packed in tomato juice",
+    "nameVi": "Cà chua đỏ chín đóng hộp trong nước ép cà chua"
+  },
+  "usda_170138": {
+    "nameEn": "Tomatoes, red, ripe, canned, packed in tomato juice, no salt added",
+    "nameVi": "Cà chua đỏ chín đóng hộp trong nước ép cà chua, không thêm muối"
+  },
+  "usda_170053": {
+    "nameEn": "Tomatoes, red, ripe, canned, with green chilies",
+    "nameVi": "Cà chua đỏ chín đóng hộp với ớt xanh"
+  },
+  "usda_169384": {
+    "nameEn": "Tomatoes, sun-dried, packed in oil, drained",
+    "nameVi": "Cà chua phơi nắng ngâm dầu, đã để ráo"
+  },
+  "usda_168553": {
+    "nameEn": "Tree fern, cooked, with salt",
+    "nameVi": "Rau dương xỉ thân gỗ nấu chín, có muối"
+  },
+  "usda_170464": {
+    "nameEn": "Tree fern, cooked, without salt",
+    "nameVi": "Rau dương xỉ thân gỗ nấu chín, không muối"
+  },
+  "usda_170063": {
+    "nameEn": "Vegetable juice cocktail, canned",
+    "nameVi": "Nước ép rau củ hỗn hợp đóng lon"
+  },
+  "usda_170473": {
+    "nameEn": "Vegetable juice cocktail, low sodium, canned",
+    "nameVi": "Nước ép rau củ hỗn hợp ít natri, đóng lon"
+  },
+  "usda_169767": {
+    "nameEn": "Vegetable juice, BOLTHOUSE FARMS, DAILY GREENS",
+    "nameVi": "Nước ép rau củ BOLTHOUSE FARMS DAILY GREENS"
+  },
+  "usda_169085": {
+    "nameEn": "Vegetables, mixed (corn, lima beans, peas, green beans, carrots) canned, no salt added",
+    "nameVi": "Bắp, đậu lima, đậu Hà Lan, đậu cô ve và cà rốt đóng hộp, không thêm muối"
+  },
+  "usda_170474": {
+    "nameEn": "Vinespinach, (basella), raw",
+    "nameVi": "Rau mồng tơi sống"
+  },
+  "usda_168583": {
+    "nameEn": "Wasabi, root, raw",
+    "nameVi": "Thân rễ wasabi sống"
+  },
+  "usda_170066": {
+    "nameEn": "Waterchestnuts, chinese, (matai), raw",
+    "nameVi": "Củ năng sống"
+  },
+  "usda_170067": {
+    "nameEn": "Waterchestnuts, chinese, canned, solids and liquids",
+    "nameVi": "Củ năng đóng hộp, cả cái lẫn nước"
+  },
+  "usda_170478": {
+    "nameEn": "Winged bean leaves, raw",
+    "nameVi": "Lá đậu rồng sống"
+  },
+  "usda_170070": {
+    "nameEn": "Winged bean tuber, raw",
+    "nameVi": "Củ đậu rồng sống"
+  },
+  "usda_170550": {
+    "nameEn": "Winged bean, immature seeds, cooked, boiled, drained, with salt",
+    "nameVi": "Hạt đậu rồng non luộc để ráo, có muối"
+  },
+  "usda_169358": {
+    "nameEn": "Yambean (jicama), cooked, boiled, drained, with salt",
+    "nameVi": "Củ sắn (củ đậu) luộc để ráo, có muối"
+  },
+  "usda_170074": {
+    "nameEn": "Yambean (jicama), cooked, boiled, drained, without salt",
+    "nameVi": "Củ sắn (củ đậu) luộc để ráo, không muối"
+  },
+  "usda_169401": {
+    "nameEn": "Yautia (tannier), raw",
+    "nameVi": "Củ khoai môn Mỹ yautia sống"
+  },
+  "usda_167717": {
+    "nameEn": "Yeast extract spread",
+    "nameVi": "Hỗn hợp chiết xuất men dạng phết"
+  },
     "usda_168391": {
       "nameEn": "Balsam-pear (bitter gourd), leafy tips, raw",
       "nameVi": "Đọt và lá khổ qua non sống"

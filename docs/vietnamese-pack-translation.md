@@ -29,3 +29,7 @@ python scripts/build-nutrition-pack.py \
 The audit lists unresolved IDs and phrases, then exits nonzero if anything is unresolved. The report directory gets accepted ID/source/label rows and separate frequency tables for unresolved tokens and phrases. The third expansion passed 8,653 of 12,532 rows (1,917 newly accepted); 3,879 still need work. See the [30-row spot check](vietnamese-pack-translation-batch3.tsv). When food labels collide, the resolver appends a distinguishing Vietnamese qualifier from the description or, if there is no food qualifier, the translated USDA dataset description. An unresolved collision still fails the audit. When all labels are ready, use them in the versioned build and check that the same IDs, nutrient data, and English search aliases are preserved. Bump the manifest and Pages asset together and verify the rebuilt artifact before publishing.
 
 Run the resolver tests with `python -m unittest discover -s scripts -p test_nutrition_pack_translation.py`.
+
+## Row-by-row translation batches
+
+The remaining rows are translated directly as source-keyed overrides, grouped using USDA's source food categories. Batch 1 covers Fruits and Fruit Juices (121 rows) and Vegetables and Vegetable Products (170 rows). The strict audit now accepts 8,945 of 12,532 rows; 3,587 still need work. See the [20-label spot check](vietnamese-pack-translation-overrides-batch1.tsv).
