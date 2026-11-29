@@ -234,11 +234,19 @@ describe("nutrition", () => {
     const foods = [
       { ...generic, per100g: { ...generic.per100g, sodiumMg: 426 } },
       variant("chunk", "Peanut butter, chunk style, with salt", 486),
+      variant("creamy", "Peanut butter, creamy", 221),
+      variant("reduced-sodium", "Peanut butter, reduced sodium", 203),
+      {
+        ...variant("different-sugar", "Peanut butter, creamy", 221),
+        per100g: { ...generic.per100g, sodiumMg: 221, sugar: 9.29 }
+      },
       variant("low-sodium", "Peanut butter, lower sodium", 17),
       variant("no-salt", "Peanut butter, smooth style, without salt", 17),
       variant("low-fat", "Peanut butter, reduced fat", 540, 34)
     ];
-    expect(mergeFoodSearchResults(foods).map((food) => food.id)).toEqual([generic.id, "low-sodium", "low-fat"]);
+    expect(mergeFoodSearchResults(foods).map((food) => food.id)).toEqual([
+      generic.id, "chunk", "creamy", "reduced-sodium", "different-sugar", "low-sodium", "low-fat"
+    ]);
   });
 });
 

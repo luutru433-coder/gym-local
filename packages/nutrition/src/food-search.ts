@@ -41,10 +41,13 @@ export function rankFoodsByPreference(
 }
 
 function comparableNutrition(left: FoodItem, right: FoodItem): boolean {
-  return (["calories", "protein", "carbs", "fat"] as const).every((key) => {
+  const keys = new Set([...Object.keys(left.per100g), ...Object.keys(right.per100g)] as (keyof FoodItem["per100g"])[]);
+  return [...keys].every((key) => {
     const a = left.per100g[key];
     const b = right.per100g[key];
-    return Math.abs(a - b) <= Math.max(key === "calories" ? 5 : 1, Math.max(a, b) * 0.2);
+    if (a == null || b == null) return a == null && b == null;
+    const absoluteTolerance = key === "calories" || key === "sodiumMg" ? 1 : 0.01;
+    return Math.abs(a - b) <= Math.max(absoluteTolerance, Math.max(a, b) * 0.01);
   });
 }
 
@@ -56,12 +59,6 @@ function usdaTextureFamily(food: FoodItem): string | undefined {
   return base && qualifiers.every((part) =>
     /^(?:creamy|smooth(?: style)?|chunk(?: style|y)?|with salt|without salt|(?:lower|reduced) sodium)$/.test(part)
   ) ? nameKey(base) : undefined;
-}
-
-function comparableSodium(left: FoodItem, right: FoodItem): boolean {
-  const { sodiumMg: a } = left.per100g;
-  const { sodiumMg: b } = right.per100g;
-  return a != null && b != null && Math.abs(a - b) <= Math.max(50, Math.max(a, b) * 0.25);
 }
 
 export function mergeFoodSearchResults(foods: FoodItem[], savedFoods: FoodItem[] = []): FoodItem[] {
@@ -86,7 +83,7 @@ export function mergeFoodSearchResults(foods: FoodItem[], savedFoods: FoodItem[]
     const brand = nameKey(food.brand ?? "");
     const family = usdaTextureFamily(food);
     const related = family ? families.get(family) ?? [] : [];
-    if (!saved && related.some((other) => comparableNutrition(food, other) && comparableSodium(food, other))) return false;
+    if (!saved && related.some((other) => comparableNutrition(food, other))) return false;
     const labels = [...new Set([food.name.vi, food.name.en].map(nameKey).filter(Boolean))];
     const candidates = labels.map((label) => {
       const folded = normalizeFoodSearchText(label);
