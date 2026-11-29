@@ -102,6 +102,13 @@
   display: flex; align-items: center; gap: 12px;
   background: linear-gradient(to top, var(--paper) 72%, transparent);
 }
+.set-dock--blocked { flex-wrap: wrap; }
+.set-dock--blocked .set-dock__action, .set-dock--blocked .set-dock__action span { min-width: 0; }
+.set-dock__draft {
+  flex: 0 0 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  padding: 0 10px; color: var(--ink); background: var(--surface); border-radius: 10px; font-size: 13px;
+}
+.set-dock__draft .focus-link { margin: 0; }
 .set-dock__readout { min-width: 78px; text-align: left; }
 .set-dock__readout small { display: block; color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
 .set-dock__readout strong { display: block; font-size: 26px; line-height: 1.05; font-weight: 900; letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: var(--ink); }

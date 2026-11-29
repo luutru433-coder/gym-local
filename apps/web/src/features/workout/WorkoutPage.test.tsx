@@ -521,6 +521,36 @@ describe("live workout editing", () => {
     expect(setActiveSession).not.toHaveBeenCalled();
   });
 
+  it("explains the next set's blocked Start and discards its draft without ending rest", async () => {
+    const user = userEvent.setup();
+    const live = session();
+    live.restTimerEndsAt = undefined;
+    live.exercises[0].sets[0] = { id: "set-one", type: "working", weightKg: 20, reps: 10 };
+    live.exercises[0].sets[1] = { id: "set-two", type: "working", weightKg: 25, reps: 10 };
+    const { setActiveSession } = arrange(live);
+
+    const weight = screen.getByRole("textbox", { name: "Khối lượng (kg/tay)" });
+    await user.clear(weight);
+    await user.type(weight, "22,5 kg");
+    await user.click(screen.getByRole("button", { name: "Hoàn tất set 2" }));
+    const resting = useGymStore.getState().activeSession!;
+    expect(resting.restTimerEndsAt).toBeDefined();
+
+    const start = screen.getByRole("button", { name: "Bắt đầu set 1" });
+    expect(start).toBeDisabled();
+    expect(start).toHaveAccessibleDescription("Mức tạ của set tiếp theo chưa được lưu.");
+    expect(screen.getByRole("textbox", { name: "Khối lượng (kg/tay)" })).toHaveValue("25");
+    await user.click(screen.getByRole("button", { name: "Hủy sửa mức tạ" }));
+    expect(start).toBeEnabled();
+    expect(start).not.toHaveAccessibleDescription();
+    expect(screen.getByRole("region", { name: "Bộ đếm thời gian nghỉ" })).toBeInTheDocument();
+    expect(useGymStore.getState().activeSession).toBe(resting);
+    expect(setActiveSession).toHaveBeenCalledTimes(1);
+
+    await user.click(start);
+    expect(screen.getByRole("textbox", { name: "Khối lượng (kg/tay)" })).toHaveValue("20");
+  });
+
   it("retains an invalid weight offscreen when another exercise is added or edited", async () => {
     const user = userEvent.setup();
     const live = session();

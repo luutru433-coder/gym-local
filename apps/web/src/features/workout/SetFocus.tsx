@@ -179,6 +179,8 @@ export function SetFocus({ locale, state, alertMuted, wakeLockSupported, lockScr
   const invalidWeight = weightDraft.draft?.status === "invalid";
   const restDone = state.phase === "rest" && state.remaining === 0;
   const doneWeightKey = state.phase === "rest" ? state.done?.weightKey : undefined;
+  const blockedWeightKey = startBlocked && state.phase === "rest" ? state.next?.weightKey : undefined;
+  const blockedReasonId = useId();
   const headingSet = state.phase === "rest" ? (state.done ?? state.next) : state.phase === "finished" ? undefined : state.set;
 
   let action: { label: string; detail?: string; onClick: () => void; tone: "start" | "end" | "ghost"; icon: "play" | "stop" | "check"; disabled?: boolean };
@@ -297,9 +299,15 @@ export function SetFocus({ locale, state, alertMuted, wakeLockSupported, lockScr
 
       {restDone ? <div className="rest-flash" aria-hidden="true" /> : null}
 
-      <div className={`set-dock set-dock--${action.tone}`}>
+      <div className={`set-dock set-dock--${action.tone}${blockedWeightKey ? " set-dock--blocked" : ""}`}>
+        {blockedWeightKey ? (
+          <div className="set-dock__draft">
+            <span id={blockedReasonId}>{vi ? "Mức tạ của set tiếp theo chưa được lưu." : "The next set has an unsaved weight edit."}</span>
+            <button type="button" className="focus-link" onClick={() => weightDraft.onChange(blockedWeightKey)}>{vi ? "Hủy sửa mức tạ" : "Discard weight edit"}</button>
+          </div>
+        ) : null}
         {dockReadout ? <div className={`set-dock__readout set-dock__readout--${dockReadout.tone}`} aria-hidden="true"><small>{dockReadout.label}</small><strong>{dockReadout.value}</strong></div> : null}
-        <button type="button" className="set-dock__action" disabled={action.disabled || invalidWeight} onClick={action.onClick}>
+        <button type="button" className="set-dock__action" disabled={action.disabled || invalidWeight} aria-describedby={blockedWeightKey ? blockedReasonId : undefined} onClick={action.onClick}>
           {action.icon === "play" ? <Play size={18} fill="currentColor" aria-hidden="true" /> : action.icon === "stop" ? <Square size={16} fill="currentColor" aria-hidden="true" /> : <Check size={19} aria-hidden="true" />}
           <span>{action.label}{action.detail ? <small>{action.detail}</small> : null}</span>
         </button>
