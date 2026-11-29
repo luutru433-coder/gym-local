@@ -52,22 +52,23 @@ function comparableNutrition(left: FoodItem, right: FoodItem): boolean {
 
 type NameCandidate = { label: string; food: FoodItem };
 
-export function mergeFoodSearchResults(foods: FoodItem[]): FoodItem[] {
+export function mergeFoodSearchResults(foods: FoodItem[], savedFoods: FoodItem[] = []): FoodItem[] {
   const ids = new Set<string>();
   const sourceIds = new Set<string>();
   const barcodes = new Set<string>();
   const names = new Map<string, NameCandidate[]>();
-  return foods.filter((food) => {
+  return [...savedFoods, ...foods].filter((food, index) => {
     if (ids.has(food.id)) return false;
     ids.add(food.id);
+    const saved = index < savedFoods.length;
     if (food.barcode) {
-      if (barcodes.has(food.barcode)) return false;
+      if (!saved && barcodes.has(food.barcode)) return false;
       barcodes.add(food.barcode);
       return true;
     }
     if (food.source === "open_food_facts") return true;
     const sourceId = food.sourceFoodId ? `${food.source}:${food.sourceFoodId}` : undefined;
-    if (sourceId && sourceIds.has(sourceId)) return false;
+    if (!saved && sourceId && sourceIds.has(sourceId)) return false;
     if (sourceId) sourceIds.add(sourceId);
     const brand = nameKey(food.brand ?? "");
     const labels = [...new Set([food.name.vi, food.name.en].map(nameKey).filter(Boolean))];
@@ -76,7 +77,7 @@ export function mergeFoodSearchResults(foods: FoodItem[]): FoodItem[] {
       const key = `${brand}:${folded}`;
       return { label, folded, key, existing: names.get(key) ?? [] };
     });
-    if (candidates.some(({ label, folded, existing }) => existing.some((candidate) =>
+    if (!saved && candidates.some(({ label, folded, existing }) => existing.some((candidate) =>
       (label === candidate.label || label === folded || candidate.label === folded)
       && comparableNutrition(food, candidate.food)
     ))) return false;

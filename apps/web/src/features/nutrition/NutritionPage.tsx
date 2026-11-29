@@ -137,7 +137,7 @@ export function NutritionPage() {
       const current = byId.get(food.id);
       return current ? { ...food, name: current.name, aliases: current.aliases ?? food.aliases } : food;
     });
-    return mergeFoodSearchResults([...saved, ...currentResults]);
+    return mergeFoodSearchResults(currentResults, saved);
   }, [filteredFoods, foodQuery, offlineResults, offlineSearchBusy, offlineSearchQuery]);
   const packUpdateAvailable = packRecord.status === "ready"
     && Boolean(packManifest)

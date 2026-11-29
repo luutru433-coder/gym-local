@@ -317,6 +317,21 @@ describe("fast meal logging", () => {
     expect(screen.getByRole("button", { name: "Yêu thích Phở bò" })).toBeVisible();
   });
 
+  it("keeps distinct saved entries even when their names and nutrition are similar", async () => {
+    const user = userEvent.setup();
+    const first = { ...packFood, id: "saved-pho-1", source: "custom" as const };
+    const second = { ...first, id: "saved-pho-2", per100g: { ...first.per100g, calories: 95 } };
+    useGymStore.setState({ foods: [first, second] });
+    render(<NutritionPage />);
+
+    await user.click(screen.getByRole("button", { name: "Add lunch" }));
+    await user.type(screen.getByRole("searchbox", { name: "Tìm thực phẩm" }), "pho bo");
+
+    expect(screen.getAllByText("Phở bò")).toHaveLength(2);
+    expect(screen.getByText(/90 kcal/)).toBeVisible();
+    expect(screen.getByText(/95 kcal/)).toBeVisible();
+  });
+
   it("lists recently logged foods first and logs the last amount in one tap", async () => {
     const user = userEvent.setup();
     useGymStore.setState({
