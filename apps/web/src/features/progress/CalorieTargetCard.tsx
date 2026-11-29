@@ -48,7 +48,7 @@ export function CalorieTargetCard({ trend }: { trend: WeightTrendPoint[] }) {
   const latestWeightKg = latest ? Math.round(latest.value * 10) / 10 : undefined;
   const currentTarget = profile.nutritionTarget?.confirmedAt ? profile.nutritionTarget : undefined;
   // Anchored to the latest weigh-in, so the suggestion only changes when a new weight is entered.
-  const anchor = latest?.date ?? today;
+  const anchor = latest && latest.date < today ? latest.date : today;
   const weighInKey = latest ? `${latest.date}:${latest.value}` : undefined;
   const acceptedCalories = accepted && accepted.weighIn === weighInKey ? accepted.calories : undefined;
   const result = suggestCalorieTarget({
