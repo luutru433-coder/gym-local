@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { MealEntry, MealPlanRequest, NutrientProfile, PantryItem } from "@gym/contracts";
+import { APP_VERSIONS, type MealEntry, type MealPlanRequest, type NutrientProfile, type PantryItem } from "@gym/contracts";
 import type {
   NutritionPackRecipeDataset,
   NutritionPackRecipeIngredientRow,
@@ -17,7 +17,7 @@ const target = {
   protein: 140,
   carbs: 250,
   fat: 60,
-  formulaVersion: 1,
+  formulaVersion: APP_VERSIONS.nutritionFormula,
   confirmedAt: "2026-08-14T00:00:00.000Z",
   source: "manual" as const
 };

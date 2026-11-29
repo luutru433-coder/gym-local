@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { GeneratedMealPlan, Profile, SavedMealPlan } from "@gym/contracts";
+import { APP_VERSIONS, type GeneratedMealPlan, type Profile, type SavedMealPlan } from "@gym/contracts";
 import { useGymStore } from "../../../store/useGymStore";
 import { MealPlanSection } from "./MealPlanSection";
 
@@ -20,7 +20,7 @@ const profile: Profile = {
     carbs: 250,
     fat: 60,
     waterMl: 2_500,
-    formulaVersion: 1,
+    formulaVersion: APP_VERSIONS.nutritionFormula,
     confirmedAt: timestamp,
     source: "manual"
   },
@@ -38,7 +38,7 @@ const generated: GeneratedMealPlan = {
     protein: 140,
     carbs: 250,
     fat: 60,
-    formulaVersion: 1,
+    formulaVersion: APP_VERSIONS.nutritionFormula,
     confirmedAt: timestamp,
     source: "manual"
   },
@@ -165,7 +165,7 @@ describe("Vietnamese seven-day meal-plan UI", () => {
       durationDays: 7,
       dietaryTags: ["vegan"],
       excludedAllergens: ["peanut"],
-      target: expect.objectContaining({ confirmedAt: timestamp, formulaVersion: 1 })
+      target: expect.objectContaining({ confirmedAt: timestamp, formulaVersion: APP_VERSIONS.nutritionFormula })
     })));
   });
 

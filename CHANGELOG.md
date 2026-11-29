@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — Calorie and macro targets follow your goal and weight
+
+- Nutrition formula v2: fat loss plans about −0.5 % of body weight a week, muscle gain about +0.25 %, maintenance keeps weight. Protein is 2.0 g/kg when losing fat, 1.8 g/kg when gaining and 1.6 g/kg at maintenance; fat stays at 25 % of calories (at least 15 %). Calories never go below 1200 kcal for women or 1500 kcal for men. Your saved target asks for confirmation once.
+- The calorie check on Progress is recalculated only when you enter a new weight. With enough weigh-ins and food diary days it adjusts from your real intake and weight trend; before that it offers the formula target at the new weight. Ignoring a suggestion hides it until your next weigh-in.
+- The maintenance goal is now labelled "Giữ cân · sức khỏe chung" / "Maintain · general fitness".
+
 ## Unreleased — Workouts and updates across tabs
 
 - Starting a workout in another tab resumes the workout already in progress instead of creating a duplicate. Sets logged in either tab are saved together, and finishing the workout closes it in the other tab. App updates wait until the workout is finished, even when requested from a different tab.

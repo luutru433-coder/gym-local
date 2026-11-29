@@ -24,21 +24,40 @@ describe("suggestCalorieTarget", () => {
     expect(result).toMatchObject({ status: "on_track", averageIntake: 2500, estimatedExpenditure: 2500, suggestedCalories: 2500, weighIns: 4, spanDays: 20, loggedDays: 21 });
   });
 
-  it("estimates expenditure from intake and trend change and applies the goal factor", () => {
-    // Losing 1 kg in 20 days on 2200 kcal: 2200 + 7700 / 20 = 2585 kcal spent.
+  it("estimates expenditure from intake and trend change and applies the fat-loss deficit", () => {
+    // Losing 1 kg in 20 days on 2200 kcal: 2200 + 7700 / 20 = 2585 kcal spent; minus 0.5 % of 74 kg a week ≈ 407 kcal a day.
     const trend = [0, 10, 20].map((offset) => ({ date: day(offset), trend: 75 - offset / 20 }));
-    const result = suggestCalorieTarget({ trend, meals: meals(everyDay, 2200), target, goal: "fat_loss", today: day(21) });
-    expect(result).toMatchObject({ status: "adjust", estimatedExpenditure: 2585, trendChangeKg: -1, weeklyChangeKg: -0.35, suggestedCalories: 2330, limited: false });
+    const result = suggestCalorieTarget({ trend, meals: meals(everyDay, 2200), target: { ...target, calories: 2400 }, goal: "fat_loss", today: day(21) });
+    expect(result).toMatchObject({ status: "adjust", estimatedExpenditure: 2585, trendChangeKg: -1, weeklyChangeKg: -0.35, goalWeeklyChangeKg: -0.37, suggestedCalories: 2180, limited: false });
     if (result.status !== "adjust") throw new Error("expected a suggestion");
-    expect(result.suggestedTarget).toEqual({ calories: 2330, protein: 120, carbs: 316, fat: 65, waterMl: 2625, formulaVersion: 1, source: "manual" });
+    expect(result.suggestedTarget).toEqual({ calories: 2180, protein: 148, carbs: 260, fat: 61, waterMl: 2590, formulaVersion: 2, source: "manual" });
     expect(nutritionTargetNeedsConfirmation(confirmNutritionTarget(result.suggestedTarget))).toBe(false);
   });
 
-  it("keeps protein and fat within the suggested calories for a high-protein target", () => {
-    const result = suggestCalorieTarget({ trend: flat, meals: meals(everyDay, 1100), target: { ...target, calories: 1500, protein: 250 }, goal: "fat_loss", today: day(21) });
-    expect(result).toMatchObject({ suggestedCalories: 1200, suggestedTarget: { protein: 250, fat: 22, carbs: 1 } });
-    const extreme = suggestCalorieTarget({ trend: flat, meals: meals(everyDay, 1100), target: { ...target, calories: 1500, protein: 320 }, goal: "fat_loss", today: day(21) });
-    expect(extreme).toMatchObject({ suggestedTarget: { protein: 300, fat: 0, carbs: 0 } });
+  it("adds a small surplus for muscle gain", () => {
+    const result = suggestCalorieTarget({ trend: flat, meals: meals(everyDay, 2500), target, goal: "hypertrophy", today: day(21) });
+    expect(result).toMatchObject({ status: "adjust", estimatedExpenditure: 2500, goalWeeklyChangeKg: 0.19, suggestedCalories: 2710, suggestedTarget: { protein: 135, fat: 75, carbs: 374 } });
+  });
+
+  it("follows a goal switch on the next weigh-in", () => {
+    const base = { trend: flat, meals: meals(everyDay, 2500), target, today: day(21) };
+    expect(suggestCalorieTarget({ ...base, goal: "general" })).toMatchObject({ status: "on_track", suggestedCalories: 2500 });
+    expect(suggestCalorieTarget({ ...base, goal: "fat_loss" })).toMatchObject({ status: "adjust", suggestedCalories: 2200, limited: true });
+    expect(suggestCalorieTarget({ ...base, goal: "strength" })).toMatchObject({ status: "adjust", suggestedCalories: 2710 });
+  });
+
+  it("keeps protein and fat within the suggested calories", () => {
+    const heavy = [0, 7, 14, 20].map((offset) => ({ date: day(offset), trend: 150 }));
+    const result = suggestCalorieTarget({ trend: heavy, meals: meals(everyDay, 1100), target: { ...target, calories: 1500 }, goal: "fat_loss", today: day(21) });
+    if (result.status === "insufficient") throw new Error("expected a suggestion");
+    expect(result.suggestedTarget).toMatchObject({ calories: 1200, protein: 255, fat: 20, carbs: 0 });
+    expect(result.suggestedTarget.protein * 4 + result.suggestedTarget.fat * 9).toBeLessThanOrEqual(1200);
+  });
+
+  it("suggests new macros when protein moves even though calories hold", () => {
+    const base = { trend: flat, meals: meals(everyDay, 2500), target, goal: "general" as const, today: day(21) };
+    expect(suggestCalorieTarget(base)).toMatchObject({ status: "on_track" });
+    expect(suggestCalorieTarget({ ...base, target: { ...target, protein: 100 } })).toMatchObject({ status: "adjust", suggestedCalories: 2500, suggestedTarget: { protein: 120 } });
   });
 
   it("limits one suggestion to 300 kcal", () => {
@@ -46,10 +65,11 @@ describe("suggestCalorieTarget", () => {
     expect(result).toMatchObject({ status: "adjust", suggestedCalories: 2200, limited: true });
   });
 
-  it("never suggests going below 1200 kcal and never raises a lower target to it", () => {
-    const low = suggestCalorieTarget({ trend: flat, meals: meals(everyDay, 1050), target: { ...target, calories: 1300 }, goal: "fat_loss", today: day(21) });
-    expect(low).toMatchObject({ status: "adjust", suggestedCalories: 1200 });
-    const lower = suggestCalorieTarget({ trend: flat, meals: meals(everyDay, 1050), target: { ...target, calories: 1100 }, goal: "fat_loss", today: day(21) });
+  it("uses a 1200 kcal floor for women and 1500 kcal for men, and never raises a lower target to it", () => {
+    const base = { trend: flat, meals: meals(everyDay, 1300), target: { ...target, calories: 1500, protein: 150 }, goal: "fat_loss" as const, today: day(21) };
+    expect(suggestCalorieTarget({ ...base, biologicalSex: "female" })).toMatchObject({ status: "adjust", suggestedCalories: 1200, limited: true });
+    expect(suggestCalorieTarget({ ...base, biologicalSex: "male" })).toMatchObject({ status: "on_track", suggestedCalories: 1500 });
+    const lower = suggestCalorieTarget({ ...base, meals: meals(everyDay, 1050), target: { ...target, calories: 1100, protein: 150 }, biologicalSex: "female" });
     expect(lower).toMatchObject({ status: "on_track", suggestedCalories: 1100 });
   });
 
