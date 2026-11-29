@@ -119,6 +119,17 @@ class VietnameseFoodTranslationsTest(unittest.TestCase):
         self.assertEqual(self.translations.translate_phrase("96% lean / 4% fat"), "96% thịt nạc / 4% mỡ")
         self.assertIsNone(self.translations.translate_phrase("with added unknown nutrient"))
 
+    def test_disambiguates_punctuation_only_differences(self) -> None:
+        original_ids = [food(food_id, row["nameEn"]) for food_id, row in self.translations.overrides.items()]
+        rows = [
+            dict(food("usda_1", "Flour, soy, defatted"), dataset_id="usda-foundation"),
+            dict(food("usda_2", "Soy flour, defatted"), dataset_id="usda-sr-legacy"),
+        ]
+        with redirect_stdout(io.StringIO()):
+            labels = self.translations.audit([*original_ids, *rows])
+        self.assertIn("dữ liệu phân tích nền tảng của USDA", labels["usda_1"])
+        self.assertIn("dữ liệu tham chiếu lưu trữ của USDA", labels["usda_2"])
+
     def test_uses_distinguishing_qualifier_before_dataset(self) -> None:
         original_ids = [food(food_id, row["nameEn"]) for food_id, row in self.translations.overrides.items()]
         rows = [

@@ -44,6 +44,10 @@ def source_key(value: str) -> str:
     return " ".join(unicodedata.normalize("NFC", value).casefold().split())
 
 
+def display_label_key(value: str) -> str:
+    return " ".join(re.findall(r"[^\W_]+", source_key(value)))
+
+
 def split_description(description: str, delimiter: str = ",") -> list[str]:
     segments = []
     depth = start = 0
@@ -240,11 +244,11 @@ class VietnameseFoodTranslations:
                 label = f"{label} ({', '.join(distinct)})"
             labels.append((record, label))
 
-        duplicates = Counter(source_key(label) for _, label in labels)
+        duplicates = Counter(display_label_key(label) for _, label in labels)
         resolved = []
         for record, label in labels:
             dataset = DATASET_QUALIFIERS.get(record.get("dataset_id"))
-            if duplicates[source_key(label)] > 1 and dataset and record["naming"] != "curated":
+            if duplicates[display_label_key(label)] > 1 and dataset and record["naming"] != "curated":
                 label = f"{label} ({dataset})"
             resolved.append((record, label))
         return resolved
@@ -262,7 +266,7 @@ class VietnameseFoodTranslations:
                 frequency.update(problems)
                 failures += 1
                 continue
-            candidates.setdefault(source_key(label), []).append((record, label))
+            candidates.setdefault(display_label_key(label), []).append((record, label))
         resolved: dict[str, list[tuple[dict[str, Any], str]]] = {}
         for matches in candidates.values():
             for record, label in self.disambiguate(matches):
@@ -271,7 +275,7 @@ class VietnameseFoodTranslations:
                     frequency.update(problems)
                     failures += 1
                     continue
-                resolved.setdefault(source_key(label), []).append((record, label))
+                resolved.setdefault(display_label_key(label), []).append((record, label))
         for matches in resolved.values():
             if len(matches) > 1:
                 ids = ", ".join(record["id"] for record, _ in matches)

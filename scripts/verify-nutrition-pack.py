@@ -9,7 +9,7 @@ import json
 import sqlite3
 from pathlib import Path
 
-from nutrition_pack_translation import VietnameseFoodTranslations
+from nutrition_pack_translation import VietnameseFoodTranslations, display_label_key
 
 
 EXPECTED_CUISINES = {
@@ -190,9 +190,13 @@ invalid_ingredient_names = connection.execute(
 assert invalid_ingredient_names is None, "recipe ingredients must use reviewed bilingual display names"
 
 translations = VietnameseFoodTranslations(Path("content/vietnamese-food-translations.json"))
+usda_display_labels = {}
 for row in connection.execute("SELECT id, name_vi FROM foods WHERE source='usda_fdc'"):
     invalid_words = translations.invalid_words(row["name_vi"])
     assert not invalid_words, f"unapproved vocabulary in Vietnamese name for {row['id']}: {invalid_words}"
+    key = display_label_key(row["name_vi"])
+    assert key not in usda_display_labels, f"USDA foods share a display name: {usda_display_labels[key]} and {row['id']}"
+    usda_display_labels[key] = row["id"]
 
 missing_english_alias = connection.execute(
     """
