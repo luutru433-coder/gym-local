@@ -38,6 +38,10 @@
 ## Unreleased — Type a workout set's weight
 
 - Tap the weight in the workout focus panel to type an exact number, including decimals. The plus and minus buttons still work.
+- If a weight entry is invalid, the workout keeps the text and explains what to enter. Fix it or discard the edit before recording the set.
+- Adding, reordering, or undoing exercises and sets still updates the current set as usual. If you return to a set with an invalid weight entry, the draft is still there; switching its equipment clears that draft.
+- During rest, Start explains when the next set has an unsaved weight edit and lets you discard it without skipping the timer.
+- Tapping Finish while editing a valid weight waits for the weight to save, then asks you to confirm.
 
 ## Unreleased — Experimental iPhone lock-screen workout timer
 
