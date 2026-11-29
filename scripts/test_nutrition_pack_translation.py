@@ -47,6 +47,10 @@ class VietnameseFoodTranslationsTest(unittest.TestCase):
             ("McDONALD'S, bánh mì với phô mai và thịt muối kiểu xông khói (ít chất béo)", []),
         )
         self.assertEqual(self.translations.translate_phrase("made with whole milk"), "làm với sữa nguyên kem")
+        self.assertEqual(
+            self.translations.translate_phrase('DOMINO\'S 14" pepperoni pizza'),
+            "DOMINO'S, pizza xúc xích pepperoni cỡ 14 inch",
+        )
         self.assertIsNone(self.translations.translate_phrase("cheese with an unknown ingredient"))
 
     def test_writes_frequency_and_accepted_ids_when_audit_fails(self) -> None:
@@ -87,6 +91,36 @@ class VietnameseFoodTranslationsTest(unittest.TestCase):
             ])
         self.assertIn("UNTRANSLATED usda_1", output.getvalue())
         self.assertIn("AMBIGUOUS VIETNAMESE LABEL 'Đậu trắng': usda_2, usda_3", output.getvalue())
+
+    def test_composes_fortification_without_guessing_unknown_nutrients(self) -> None:
+        self.assertEqual(self.translations.translate_phrase("with added calcium"), "bổ sung canxi")
+        self.assertEqual(self.translations.translate_phrase("with calcium added"), "bổ sung canxi")
+        self.assertEqual(
+            self.translations.translate_phrase("with added vitamin A and vitamin D"),
+            "bổ sung vitamin A và vitamin D",
+        )
+        self.assertEqual(self.translations.translate_phrase("fortified with vitamin B12"), "bổ sung vitamin B12")
+        self.assertEqual(
+            self.translations.translate_phrase("fortified with vitamins A, C, E, B6"),
+            "bổ sung vitamin A, C, E, B6",
+        )
+        self.assertEqual(self.translations.translate_phrase("96% lean / 4% fat"), "96% thịt nạc / 4% mỡ")
+        self.assertIsNone(self.translations.translate_phrase("with added unknown nutrient"))
+
+    def test_uses_distinguishing_qualifier_before_dataset(self) -> None:
+        original_ids = [food(food_id, row["nameEn"]) for food_id, row in self.translations.overrides.items()]
+        rows = [
+            dict(food("usda_1", "Example food, regular", "Bánh mì", "dictionary_complete"), dataset_id="usda-sr-legacy"),
+            dict(food("usda_2", "Example food, lowfat", "Bánh mì", "dictionary_complete"), dataset_id="usda-sr-legacy"),
+            dict(food("usda_3", "Beans, white"), dataset_id="usda-sr-legacy"),
+            dict(food("usda_4", "Beans, white"), dataset_id="usda-fndds"),
+        ]
+        with redirect_stdout(io.StringIO()):
+            labels = self.translations.audit([*original_ids, *rows])
+        self.assertEqual(labels["usda_1"], "Bánh mì (loại thường)")
+        self.assertEqual(labels["usda_2"], "Bánh mì (ít chất béo)")
+        self.assertEqual(labels["usda_3"], "Đậu trắng (dữ liệu tham chiếu lưu trữ của USDA)")
+        self.assertEqual(labels["usda_4"], "Đậu trắng (dữ liệu khảo sát khẩu phần của USDA)")
 
 
 if __name__ == "__main__":

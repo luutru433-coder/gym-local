@@ -14,10 +14,11 @@ from typing import Any
 WORDS = re.compile(r"[^\W\d_]+", re.UNICODE)
 SOURCE_TOKENS = re.compile(r"[^\W_]+(?:[-'’][^\W_]+)*", re.UNICODE)
 CONNECTIVES = {"and/or": "và/hoặc", "and": "và", "or": "hoặc"}
+VITAMIN_CODE = r"[abcdek]|b(?:1|2|3|5|6|7|9|12)|d[23]|k[12]"
 PREFIXES = {
     "made with": "làm với", "prepared with": "chế biến với",
     "made from": "làm từ", "cooked with": "nấu với",
-    "prepared from": "chế biến từ", "with added": "có bổ sung",
+    "prepared from": "chế biến từ", "with added": "bổ sung",
     "with no added": "không thêm", "without added": "không thêm",
     "no added": "không thêm", "without": "không có", "with": "có",
     "no": "không có", "from": "từ", "in": "trong", "on": "trên",
@@ -27,10 +28,15 @@ PREFIXES = {
 }
 NOUN_SUFFIXES = {
     "flavored drink": "đồ uống vị", "juice drink": "đồ uống từ nước ép",
-    "sandwich": "bánh mì kẹp", "topping": "phần phủ", "style": "kiểu",
+    "sandwich": "bánh mì kẹp", "pizza": "pizza", "topping": "phần phủ", "style": "kiểu",
     "soup": "súp", "broth": "nước dùng", "salad": "món trộn",
     "juice": "nước ép", "syrup": "xi rô", "powder": "bột",
     "sauce": "xốt", "spread": "dạng phết", "flavor": "vị", "based": "có nền từ",
+}
+DATASET_QUALIFIERS = {
+    "usda-foundation": "dữ liệu phân tích nền tảng của USDA",
+    "usda-sr-legacy": "dữ liệu tham chiếu lưu trữ của USDA",
+    "usda-fndds": "dữ liệu khảo sát khẩu phần của USDA",
 }
 
 
@@ -62,6 +68,7 @@ class VietnameseFoodTranslations:
         self.max_segments = max((term.count(",") + 1 for term in self.terms), default=1)
         self.overrides = content["overrides"]
         self.brands = set(content.get("brands", []))
+        self.brand_prefixes = sorted(self.brands, key=lambda name: (-len(name), name))
         retained = set(content["retainedNames"]) | self.brands
         self.allowed_words = set(content["unaccentedVietnamese"]) | {name for name in retained if WORDS.fullmatch(name)}
         self.retained_phrases = tuple(
@@ -102,6 +109,20 @@ class VietnameseFoodTranslations:
             return self.terms[key]
         if key in self.base_terms:
             return self.base_terms[key]
+        for brand in self.brand_prefixes:
+            if key.startswith(brand + " ") and (product := self.translate_phrase(phrase[len(brand) + 1:])):
+                return f"{phrase[:len(brand)]}, {product}"
+        if match := re.fullmatch(rf"vitamin ({VITAMIN_CODE})", key):
+            return f"vitamin {match[1].upper()}"
+        if key.startswith("vitamins "):
+            codes = re.split(r",\s*(?:and\s+)?|\s+and\s+", key.removeprefix("vitamins "))
+            if all(re.fullmatch(VITAMIN_CODE, code) for code in codes):
+                return "vitamin " + (" và ".join(code.upper() for code in codes) if len(codes) < 3 else ", ".join(code.upper() for code in codes))
+        if key.endswith(" fortified") and (nutrient := self.translate_phrase(phrase[:-len(" fortified")])):
+            return f"bổ sung {nutrient}"
+        if match := re.fullmatch(r"with (.+) added", phrase, re.IGNORECASE):
+            if nutrient := self.translate_phrase(match[1]):
+                return f"bổ sung {nutrient}"
         for ending, replacement in (("ies", "y"), ("es", ""), ("s", "")):
             if not re.fullmatch(r"[a-z]+", key) or not key.endswith(ending) or len(key) < len(ending) + 3:
                 continue
@@ -113,8 +134,12 @@ class VietnameseFoodTranslations:
         if match := re.fullmatch(r"(\d+(?:\.\d+)?)% (fat|milkfat)", key):
             shared = "chất béo sữa" if match[2] == "milkfat" else "chất béo"
             return f"{match[1]}% {shared}"
-        if match := re.fullmatch(r"(\d+)% lean meat\s*/\s*(\d+)% fat", key):
-            return f"{match[1]}% thịt nạc / {match[2]}% mỡ"
+        if match := re.fullmatch(r"(\d+)% lean(?: meat)?(?:\s*/\s*(\d+)% fat)?", key):
+            return f"{match[1]}% thịt nạc" + (f" / {match[2]}% mỡ" if match[2] else "")
+        if match := re.fullmatch(r"(\d+(?:\.\d+)?)% protein", key):
+            return f"{match[1]}% chất đạm"
+        if match := re.fullmatch(r"(\d+(?: \d+/\d+)?) minutes? cook time", key):
+            return f"nấu trong {match[1]} phút"
         if match := re.fullmatch(r"(\d+(?:\.\d+)?)\s*(?:\"|inch) (.+)", key):
             if item := self.translate_phrase(phrase[match.start(2):]):
                 return f"{item} cỡ {match[1]} inch"
@@ -190,12 +215,41 @@ class VietnameseFoodTranslations:
             candidate = record["name_vi"]
         else:
             return "", missing
-        starts_with_brand = source_key(segments[0]) in self.brands if segments else False
+        head = source_key(segments[0]) if segments else ""
+        starts_with_brand = any(head == brand or head.startswith(brand + " ") for brand in self.brand_prefixes)
         if candidate and not starts_with_brand:
             candidate = candidate[:1].upper() + candidate[1:]
         return candidate, self.invalid_words(candidate)
 
-    def audit(self, records: list[dict[str, Any]], report_dir: Path | None = None) -> None:
+    def disambiguate(self, matches: list[tuple[dict[str, Any], str]]) -> list[tuple[dict[str, Any], str]]:
+        if len(matches) < 2:
+            return matches
+        qualifiers = [
+            list(dict.fromkeys(
+                part for segment in split_description(record["description"])[1:]
+                if (part := self.translate_phrase(segment))
+            ))
+            for record, _ in matches
+        ]
+        counts = Counter(source_key(part) for parts in qualifiers for part in parts)
+        labels = []
+        for (record, label), parts in zip(matches, qualifiers):
+            label_segments = set(map(source_key, split_description(label)))
+            distinct = [part for part in parts if counts[source_key(part)] == 1 and source_key(part) not in label_segments]
+            if distinct and record["naming"] != "curated":
+                label = f"{label} ({', '.join(distinct)})"
+            labels.append((record, label))
+
+        duplicates = Counter(source_key(label) for _, label in labels)
+        resolved = []
+        for record, label in labels:
+            dataset = DATASET_QUALIFIERS.get(record.get("dataset_id"))
+            if duplicates[source_key(label)] > 1 and dataset and record["naming"] != "curated":
+                label = f"{label} ({dataset})"
+            resolved.append((record, label))
+        return resolved
+
+    def audit(self, records: list[dict[str, Any]], report_dir: Path | None = None) -> dict[str, str]:
         candidates: dict[str, list[tuple[dict[str, Any], str]]] = {}
         frequency: Counter[str] = Counter()
         failures = 0
@@ -209,7 +263,16 @@ class VietnameseFoodTranslations:
                 failures += 1
                 continue
             candidates.setdefault(source_key(label), []).append((record, label))
+        resolved: dict[str, list[tuple[dict[str, Any], str]]] = {}
         for matches in candidates.values():
+            for record, label in self.disambiguate(matches):
+                if problems := self.invalid_words(label):
+                    print(f"UNTRANSLATED {record['id']} {record['description']!r}: {'; '.join(problems)}")
+                    frequency.update(problems)
+                    failures += 1
+                    continue
+                resolved.setdefault(source_key(label), []).append((record, label))
+        for matches in resolved.values():
             if len(matches) > 1:
                 ids = ", ".join(record["id"] for record, _ in matches)
                 print(f"AMBIGUOUS VIETNAMESE LABEL {matches[0][1]!r}: {ids}")
@@ -218,11 +281,12 @@ class VietnameseFoodTranslations:
         for food_id in sorted(remaining_overrides):
             print(f"UNUSED VIETNAMESE OVERRIDE {food_id}")
         if report_dir is not None:
-            self.write_report(report_dir, candidates, frequency)
+            self.write_report(report_dir, resolved, frequency)
         print(f"Vietnamese translation audit: {len(records) - failures}/{len(records)} USDA labels ready, "
               f"{failures} rows need work, {len(remaining_overrides)} unused overrides")
         if failures or remaining_overrides:
             raise SystemExit("Vietnamese food translation audit failed")
+        return {record["id"]: label for [(record, label)] in resolved.values()}
 
     @staticmethod
     def write_report(path: Path, candidates: dict[str, list[tuple[dict[str, Any], str]]],
