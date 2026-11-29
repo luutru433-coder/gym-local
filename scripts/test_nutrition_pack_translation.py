@@ -95,6 +95,15 @@ class VietnameseFoodTranslationsTest(unittest.TestCase):
             with self.subTest(description=description):
                 self.assertEqual(self.translations.translate(food(food_id, description)), (expected, []))
 
+    def test_keeps_meatless_chow_mein_and_chop_suey_distinct(self) -> None:
+        for suffix, expected in (
+            ("no noodles", "Rau củ xào kiểu chop suey, không thịt, không mì"),
+            ("with noodles", "Mì xào rau củ kiểu Hoa, không thịt"),
+        ):
+            with self.subTest(suffix=suffix):
+                entry = food("usda_1", f"Chow mein or chop suey, meatless, {suffix}")
+                self.assertEqual(self.translations.translate(entry), (expected, []))
+
     def test_translates_units_semicolons_and_compound_dish_names(self) -> None:
         self.assertEqual(self.translations.translate_phrase('14" pizza'), "pizza cỡ 14 inch")
         self.assertEqual(self.translations.translate_phrase("85% lean meat / 15% fat"), "85% thịt nạc / 15% mỡ")

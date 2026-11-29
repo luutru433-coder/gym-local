@@ -467,7 +467,8 @@
     "chitterlings": "ruột heo",
     "chocolate-coated": "phủ sô cô la",
     "chorizo": "xúc xích chorizo",
-    "chow mein or chop suey": "mì xào kiểu Hoa hoặc rau thịt xào kiểu chop suey",
+    "chow mein or chop suey, meatless, no noodles": "rau củ xào kiểu chop suey, không thịt, không mì",
+    "chow mein or chop suey, meatless, with noodles": "mì xào rau củ kiểu Hoa, không thịt",
     "cinnamon sugar coated": "phủ đường quế",
     "cinnamon with crumb topping": "vị quế, phủ vụn bánh",
     "coating eaten": "ăn cả lớp áo",
@@ -3382,7 +3383,7 @@
     },
     "usda_2706742": {
       "nameEn": "Beef chow mein or chop suey, no noodles",
-      "nameVi": "Bò xào kiểu chow mein hoặc chop suey, không mì"
+      "nameVi": "Bò xào kiểu chop suey, không mì"
     },
     "usda_2706687": {
       "nameEn": "Chicken or turkey chow mein or chop suey with noodles",
@@ -3390,7 +3391,7 @@
     },
     "usda_2706798": {
       "nameEn": "Chicken or turkey chow mein or chop suey, no noodles",
-      "nameVi": "Gà hoặc gà tây xào kiểu chow mein hoặc chop suey, không mì"
+      "nameVi": "Gà hoặc gà tây xào kiểu chop suey, không mì"
     },
     "usda_2708796": {
       "nameEn": "Chow fun noodles with meat and vegetables",
@@ -3426,7 +3427,7 @@
     },
     "usda_2706771": {
       "nameEn": "Pork chow mein or chop suey, no noodles",
-      "nameVi": "Heo xào kiểu chow mein hoặc chop suey, không mì"
+      "nameVi": "Heo xào kiểu chop suey, không mì"
     },
     "usda_2706712": {
       "nameEn": "Shrimp chow mein or chop suey with noodles",
@@ -3434,7 +3435,7 @@
     },
     "usda_2706827": {
       "nameEn": "Shrimp chow mein or chop suey, no noodles",
-      "nameVi": "Tôm xào kiểu chow mein hoặc chop suey, không mì"
+      "nameVi": "Tôm xào kiểu chop suey, không mì"
     },
     "usda_2708931": {
       "nameEn": "Yat Ga Mein with meat, fish, or poultry",
