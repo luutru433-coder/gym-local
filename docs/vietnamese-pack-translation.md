@@ -1,6 +1,6 @@
 # Vietnamese USDA pack translation audit
 
-The translation corpus is in progress. This audit works against the same USDA records, stable IDs, and duplicate selection as the pack builder. It does not change or replace the released pack.
+The strict audit passes for all 12,532 deduplicated USDA foods. It works against the same USDA records, stable IDs, and duplicate selection as the pack builder. Audit mode does not write a pack.
 
 The [initial 50-row spot check](vietnamese-pack-translation-sample.tsv) sampled 25 previously English-only and 25 previously bilingual rows from the covered subset (FDC ID order, seed `20261129`). The first expansion moves the strict audit from 1,099 to 4,410 of 12,532 USDA labels, with 8,122 rows still unresolved. Its [30-row spot check](vietnamese-pack-translation-batch1.tsv) samples newly accepted IDs in FDC ID order with seed `20261130`.
 
@@ -32,7 +32,7 @@ Run the resolver tests with `python -m unittest discover -s scripts -p test_nutr
 
 ## Row-by-row translation batches
 
-The remaining rows are translated directly as source-keyed overrides, grouped using USDA's source food categories. The strict audit now accepts 12,265 of 12,532 rows; 267 still need work.
+The remaining rows were translated directly as source-keyed overrides, grouped using USDA's source food categories. The strict audit accepts all 12,532 labels, with zero unresolved rows and zero unused overrides. The [final 50-label spot check](vietnamese-pack-translation-final-sample.tsv) samples the entire audited USDA catalog in FDC ID order with seed `20261129`.
 
 | Batch | USDA food groups | Overrides | Spot check |
 | --- | --- | ---: | --- |
@@ -48,3 +48,4 @@ The remaining rows are translated directly as source-keyed overrides, grouped us
 | 10 | American Indian/Alaska Native Foods; Nut and Seed Products; ready meals; poultry mixed dishes; Restaurant Foods | 304 | [20 labels](vietnamese-pack-translation-overrides-batch10.tsv) |
 | 11 | Remaining bakery products; grain snacks; cereals and bars; frozen desserts; drinks and fruit preparations | 323 | [20 labels](vietnamese-pack-translation-overrides-batch11.tsv) |
 | 12 | Meat and seafood; sandwiches; pizza and pasta; soups and rice dishes; condiments and dressings | 309 | [20 labels](vietnamese-pack-translation-overrides-batch12.tsv) |
+| 13 | Vegetables and legumes; miscellaneous ingredients and foods; final sample corrections | 273 | [20 labels](vietnamese-pack-translation-overrides-batch13.tsv) |
