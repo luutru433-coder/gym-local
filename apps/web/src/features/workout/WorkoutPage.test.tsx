@@ -580,6 +580,37 @@ describe("live workout editing", () => {
     expect(saved.exercises[2].sets[0].weightKg).toBe(action === "discard" ? 20 : 22.5);
   });
 
+  it.each(["ready", "rest"] as const)("only allows undo if it keeps the invalid weight visible (%s)", async (phase) => {
+    const user = userEvent.setup();
+    const live = session("squat__barbell");
+    live.exercises[0].sets = [{ id: "set-one", type: "working", completedAt: timestamp }];
+    live.exercises.push({
+      ...session().exercises[0],
+      id: "edited",
+      sets: phase === "rest"
+        ? [{ id: "edit-set", type: "working", weightKg: 20, completedAt: "2026-08-13T10:01:00.000Z" }]
+        : [{ id: "edit-set", type: "working", weightKg: 20, reps: 10 }]
+    });
+    if (phase === "ready") live.restTimerEndsAt = undefined;
+    arrange(live);
+    const weight = screen.getByRole("textbox", { name: "Khối lượng (kg/tay)" });
+    await user.clear(weight);
+    await user.type(weight, "22,5 kg{Enter}");
+
+    const undo = screen.getByRole("button", { name: "Bỏ hoàn tất set 1" });
+    if (phase === "ready") {
+      expect(undo).toBeEnabled();
+      await user.click(undo);
+      expect(screen.getByRole("button", { name: /Set 1: nhập số lần/ })).toBeDisabled();
+      expect(screen.getByRole("button", { name: "Bắt đầu set 1" })).toBeDisabled();
+    } else {
+      expect(undo).toBeDisabled();
+    }
+    expect(weight).toHaveValue("22,5 kg");
+    expect(weight).toHaveAttribute("aria-invalid", "true");
+    expect(useGymStore.getState().activeSession?.exercises[0].sets[0].completedAt).toBe(phase === "ready" ? undefined : timestamp);
+  });
+
   it("clears the invalid weight draft when switching equipment without changing the set ID", async () => {
     const user = userEvent.setup();
     const live = session();

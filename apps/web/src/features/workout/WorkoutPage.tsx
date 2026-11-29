@@ -143,7 +143,8 @@ export function WorkoutPage() {
   const [summary, setSummary] = useState<{ session: WorkoutSession; records: SessionRecordSet[] }>();
   const [weightDraft, setWeightDraft] = useState<WeightDraft>();
   const weightDraftStatus = weightDraft?.status;
-  const invalidWeightDraft = weightDraftStatus === "invalid" || weightDraftStatus === "pending";
+  const weightInvalid = weightDraftStatus === "invalid";
+  const invalidWeightDraft = weightInvalid || weightDraftStatus === "pending";
   const [restAlertMuted, setRestAlertMutedState] = useState(isRestAlertMuted);
   const availableEquipment = profile.locations.find((location) => location.id === profile.activeLocationId)?.equipment ?? [];
   const customMovements = useGymStore((state) => state.customMovements);
@@ -259,11 +260,13 @@ export function WorkoutPage() {
   };
 
   const toggleComplete = (exerciseId: string, setId: string, suggestion?: SetSuggestion) => {
-    if (!activeSession || invalidWeightDraft) return;
+    if (!activeSession) return;
     const set = activeSession.exercises.find((item) => item.id === exerciseId)?.sets.find((item) => item.id === setId);
     if (!set) return;
-    if (set.completedAt) save(reopenSet(activeSession, exerciseId, setId));
-    else completeSet(exerciseId, setId, suggestion);
+    if (set.completedAt) {
+      if (restEndsAt && !running && invalidWeightDraft) return;
+      save(reopenSet(activeSession, exerciseId, setId));
+    } else completeSet(exerciseId, setId, suggestion);
   };
 
   const modifyRest = (seconds?: number) => {
@@ -545,7 +548,7 @@ export function WorkoutPage() {
         <button className="icon-button icon-button--dark" type="button" onClick={() => navigate("/")} aria-label={locale === "vi" ? "Quay lại trang chủ" : "Back to home"}><ArrowLeft size={21} /></button>
         <div className="workout-header__title"><span className={sessionSaveStatus === "error" ? "live-dot live-dot--error" : "live-dot"} /> <div><small role="status" aria-live="polite">{saveStatusLabel}</small><strong>{activeSession.routineNameSnapshot ? localize(activeSession.routineNameSnapshot, locale) : (locale === "vi" ? "Buổi tập tự do" : "Freestyle workout")}</strong></div></div>
         <div className="workout-header__timer" role="timer" aria-label={`${locale === "vi" ? "Thời gian buổi tập" : "Workout duration"}: ${durationLabel(activeSession.startedAt, now)}`}><Clock3 size={17} aria-hidden="true" /><span>{durationLabel(activeSession.startedAt, now)}</span></div>
-        <Button variant="secondary" size="sm" disabled={weightDraftStatus === "invalid"} onClick={() => void finish()}>{locale === "vi" ? "Kết thúc" : "Finish"}<Check size={16} /></Button>
+        <Button variant="secondary" size="sm" disabled={weightInvalid} onClick={() => void finish()}>{locale === "vi" ? "Kết thúc" : "Finish"}<Check size={16} /></Button>
       </header>
 
       <div className="workout-progress">
@@ -767,6 +770,27 @@ export function WorkoutPage() {
                             ? (locale === "vi" ? `Hoàn tất set ${setNumber} với ${filledLabel}` : `Complete set ${setNumber} with ${filledLabel}`)
                             : (locale === "vi" ? `Hoàn tất set ${setNumber}` : `Complete set ${setNumber}`))
                           : (locale === "vi" ? `Set ${setNumber}: nhập số lần, quãng đường hoặc thời gian trước` : `Set ${setNumber}: enter reps, distance, or duration first`);
+                      const numericField = (
+                        label: string,
+                        field: "weightKg" | "distanceMeters" | "durationSeconds" | "reps" | "rir",
+                        placeholder: number | string,
+                        decimal = false,
+                        maximum?: number
+                      ) => (
+                        <input
+                          disabled={Boolean(set.completedAt)}
+                          aria-label={`Set ${setNumber}, ${label}`}
+                          inputMode={decimal ? "decimal" : "numeric"}
+                          min="0"
+                          max={maximum}
+                          step={field === "weightKg" ? "0.5" : "1"}
+                          value={set[field] ?? ""}
+                          placeholder={String(placeholder)}
+                          onChange={({ target: { value } }) => patchSet(exercise.id, set.id, {
+                            [field]: decimal ? nonNegativeNumber(value) : nonNegativeInteger(value, maximum)
+                          })}
+                        />
+                      );
                       return (
                         <div className={set.completedAt ? "set-row set-row--done" : set.startedAt ? "set-row set-row--running" : "set-row"} key={set.id}>
                           <label className="set-type-field">
@@ -778,7 +802,7 @@ export function WorkoutPage() {
                           <span className="previous-value"><span className="sr-only">{locale === "vi" ? "Trước hoặc mục tiêu: " : "Previous or target: "}</span>{previousLabel}{set.completedAt && set.workSeconds !== undefined ? <span className="set-time" title={locale === "vi" ? "Thời gian set và nghỉ thực tế trước set" : "Set time and real rest before the set"}>{clock(set.workSeconds)}{set.restBeforeSeconds !== undefined ? ` · ${locale === "vi" ? "nghỉ" : "rest"} ${clock(set.restBeforeSeconds)}` : ""}</span> : null}{setRecord ? <span className="set-record-badge" title={recordKindsLabel(setRecord.kinds, locale)}><Trophy size={12} aria-hidden="true" />{locale === "vi" ? "Kỷ lục mới" : "New record"}<span className="sr-only">: {recordKindsLabel(setRecord.kinds, locale)}</span></span> : null}</span>
                           <div className="set-field set-field--load">
                             <span className="set-field__label">{loadFieldLabel}</span>
-                            {repsOnly ? <span className="set-input-placeholder" aria-hidden="true">—</span> : <input disabled={Boolean(set.completedAt)} aria-label={`${locale === "vi" ? "Set" : "Set"} ${setNumber}, ${loadFieldLabel}`} inputMode="decimal" min="0" step="0.5" value={set.weightKg ?? ""} placeholder={String(suggestion?.weightKg ?? 0)} onChange={(event) => patchSet(exercise.id, set.id, { weightKg: nonNegativeNumber(event.target.value) })} />}
+                            {repsOnly ? <span className="set-input-placeholder" aria-hidden="true">—</span> : numericField(loadFieldLabel, "weightKg", suggestion?.weightKg ?? 0, true)}
                             {plateGuide ? (
                               <small className="plate-hint" aria-label={locale === "vi"
                                 ? `Set ${setNumber}: mỗi bên ${plateGuide.platesPerSideKg.join(" cộng ") || "không thêm bánh"}; thanh ${plateGuide.barWeightKg} kg${plateGuide.exact ? "" : `; xếp gần nhất ${plateGuide.achievedTotalKg} kg`}`
@@ -789,20 +813,20 @@ export function WorkoutPage() {
                           </div>
                           <label className="set-field set-field--effort">
                             <span className="set-field__label">{effortFieldLabel}</span>
-                          {distanceMode
-                            ? <input disabled={Boolean(set.completedAt)} aria-label={`${locale === "vi" ? "Set" : "Set"} ${setNumber}, ${effortFieldLabel}`} inputMode="decimal" min="0" step="1" value={set.distanceMeters ?? ""} placeholder={String(suggestion?.distanceMeters ?? "m")} onChange={(event) => patchSet(exercise.id, set.id, { distanceMeters: nonNegativeNumber(event.target.value) })} />
-                            : timedMode
-                              ? <input disabled={Boolean(set.completedAt)} aria-label={`${locale === "vi" ? "Set" : "Set"} ${setNumber}, ${effortFieldLabel}`} inputMode="numeric" min="0" step="1" value={set.durationSeconds ?? ""} placeholder={String(suggestion?.durationSeconds ?? "s")} onChange={(event) => patchSet(exercise.id, set.id, { durationSeconds: nonNegativeInteger(event.target.value) })} />
-                            : <input disabled={Boolean(set.completedAt)} aria-label={`${locale === "vi" ? "Set" : "Set"} ${setNumber}, ${effortFieldLabel}`} inputMode="numeric" min="0" step="1" value={set.reps ?? ""} placeholder={String(suggestion?.reps ?? 0)} onChange={(event) => patchSet(exercise.id, set.id, { reps: nonNegativeInteger(event.target.value) })} />}
+                            {distanceMode
+                              ? numericField(effortFieldLabel, "distanceMeters", suggestion?.distanceMeters ?? "m", true)
+                              : timedMode
+                                ? numericField(effortFieldLabel, "durationSeconds", suggestion?.durationSeconds ?? "s")
+                                : numericField(effortFieldLabel, "reps", suggestion?.reps ?? 0)}
                           </label>
                           <label className="set-field set-field--intensity">
                             <span className="set-field__label">{intensityFieldLabel}</span>
-                          {distanceMode
-                            ? <input disabled={Boolean(set.completedAt)} aria-label={`${locale === "vi" ? "Set" : "Set"} ${setNumber}, ${intensityFieldLabel}`} inputMode="numeric" min="0" step="1" value={set.durationSeconds ?? ""} placeholder={String(suggestion?.durationSeconds ?? "s")} onChange={(event) => patchSet(exercise.id, set.id, { durationSeconds: nonNegativeInteger(event.target.value) })} />
-                            : <input disabled={Boolean(set.completedAt)} aria-label={`Set ${setNumber}, RIR`} inputMode="numeric" min="0" max="10" step="1" value={set.rir ?? ""} placeholder={String(set.targetRir ?? 2)} onChange={(event) => patchSet(exercise.id, set.id, { rir: nonNegativeInteger(event.target.value, 10) })} />}
+                            {distanceMode
+                              ? numericField(intensityFieldLabel, "durationSeconds", suggestion?.durationSeconds ?? "s")
+                              : numericField(intensityFieldLabel, "rir", set.targetRir ?? 2, false, 10)}
                           </label>
                           <div className="set-row__actions">
-                            <button type="button" className="set-complete" disabled={weightDraftStatus === "invalid" || (!set.completedAt && !canComplete)} onClick={() => toggleComplete(exercise.id, set.id, suggestion)} aria-label={completeLabel} aria-pressed={Boolean(set.completedAt)} title={!set.completedAt && !canComplete ? (locale === "vi" ? "Nhập số lần, quãng đường hoặc thời gian trước" : "Enter reps, distance, or duration first") : undefined}><Check size={19} aria-hidden="true" /></button>
+                            <button type="button" className="set-complete" disabled={set.completedAt ? Boolean(restEndsAt && !running && weightInvalid) : weightInvalid || !canComplete} onClick={() => toggleComplete(exercise.id, set.id, suggestion)} aria-label={completeLabel} aria-pressed={Boolean(set.completedAt)} title={!set.completedAt && !canComplete ? (locale === "vi" ? "Nhập số lần, quãng đường hoặc thời gian trước" : "Enter reps, distance, or duration first") : undefined}><Check size={19} aria-hidden="true" /></button>
                             <button type="button" className="set-remove" disabled={Boolean(set.completedAt)} onClick={() => deleteSet(exercise.id, set.id)} aria-label={locale === "vi" ? `Xóa set ${setNumber}` : `Remove set ${setNumber}`} title={set.completedAt ? (locale === "vi" ? "Bỏ hoàn tất trước khi xóa set" : "Undo completion before removing this set") : undefined}><Trash2 size={17} /></button>
                           </div>
                         </div>

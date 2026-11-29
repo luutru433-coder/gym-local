@@ -13,6 +13,7 @@
 - Tap the weight in the workout focus panel to type an exact number, including decimals. The plus and minus buttons still work.
 - If a weight entry is invalid, the workout keeps the text and explains what to enter. Fix it or discard the edit before recording the set.
 - Adding another exercise keeps the invalid entry in focus. Switching equipment resets the weight field for the new variant.
+- Reordering exercises takes effect after you fix or discard an invalid weight. Before starting a set, you can still undo another set's completion without losing the edit.
 
 ## Unreleased — Experimental iPhone lock-screen workout timer
 
