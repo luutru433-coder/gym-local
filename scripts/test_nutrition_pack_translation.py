@@ -80,7 +80,7 @@ class VietnameseFoodTranslationsTest(unittest.TestCase):
             self.assertIn("usda_169869\tPeanut butter, reduced sodium\t", (report / "accepted-labels.tsv").read_text())
 
     def test_translates_sandwich_bread_shorthand(self) -> None:
-        for bread, translated in (("white", "trắng"), ("wheat", "nguyên cám")):
+        for bread, translated in (("white", "trắng"), ("wheat", "lúa mì"), ("whole wheat", "nguyên cám")):
             with self.subTest(bread=bread):
                 label, problems = self.translations.translate(food("usda_1", f"Turkey and ham sandwich on {bread}"))
                 self.assertEqual((label, problems), (f"Bánh mì {translated} kẹp gà tây và giăm bông", []))
