@@ -79,6 +79,13 @@ class VietnameseFoodTranslationsTest(unittest.TestCase):
             self.assertEqual((report / "unresolved-tokens.tsv").read_text(), "2\tunknown\n1\tcut\n1\tqualifier\n")
             self.assertIn("usda_169869\tPeanut butter, reduced sodium\t", (report / "accepted-labels.tsv").read_text())
 
+    def test_translates_sandwich_bread_shorthand(self) -> None:
+        for bread, translated in (("white", "trắng"), ("wheat", "nguyên cám")):
+            with self.subTest(bread=bread):
+                label, problems = self.translations.translate(food("usda_1", f"Turkey and ham sandwich on {bread}"))
+                self.assertEqual((label, problems), (f"Bánh mì {translated} kẹp gà tây và giăm bông", []))
+        self.assertEqual(self.translations.translate_phrase("white"), "màu trắng")
+
     def test_translates_units_semicolons_and_compound_dish_names(self) -> None:
         self.assertEqual(self.translations.translate_phrase('14" pizza'), "pizza cỡ 14 inch")
         self.assertEqual(self.translations.translate_phrase("85% lean meat / 15% fat"), "85% thịt nạc / 15% mỡ")

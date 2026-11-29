@@ -222,7 +222,9 @@
     "chunk style": "dạng còn miếng",
     "egg sandwich": "bánh mì kẹp trứng",
     "egg sandwich on white bread": "bánh mì trắng kẹp trứng",
-    "egg sandwich on wheat bread": "bánh mì lúa mì kẹp trứng",
+    "egg sandwich on wheat bread": "bánh mì nguyên cám kẹp trứng",
+    "turkey and ham sandwich": "bánh mì kẹp gà tây và giăm bông",
+    "bacon, lettuce, tomato sandwich": "bánh mì kẹp thịt muối xông khói, xà lách và cà chua",
     "large or small curd": "dạng hạt đông cỡ lớn hoặc nhỏ",
     "block": "dạng khối",
     "composite of separable fat": "mẫu gộp phần mỡ tách được",
@@ -3048,7 +3050,7 @@
     },
     "usda_2707019": {
       "nameEn": "Turkey or chicken burger, on wheat bun",
-      "nameVi": "Bánh mì tròn lúa mì kẹp chả gà tây hoặc gà"
+      "nameVi": "Bánh mì nguyên cám dạng tròn kẹp chả gà tây hoặc gà"
     },
     "usda_2707018": {
       "nameEn": "Turkey or chicken burger, on white bun",
@@ -3168,11 +3170,11 @@
     },
     "usda_2706995": {
       "nameEn": "Club sandwich on wheat",
-      "nameVi": "Bánh mì lúa mì kẹp nhiều tầng kiểu club"
+      "nameVi": "Bánh mì nguyên cám kẹp nhiều tầng kiểu club"
     },
     "usda_2706996": {
       "nameEn": "Club sandwich on wheat, with cheese",
-      "nameVi": "Bánh mì lúa mì kẹp nhiều tầng kiểu club, có phô mai"
+      "nameVi": "Bánh mì nguyên cám kẹp nhiều tầng kiểu club, có phô mai"
     },
     "usda_2706993": {
       "nameEn": "Club sandwich on white",
@@ -3208,15 +3210,15 @@
     },
     "usda_2707054": {
       "nameEn": "Italian sausage sandwich on wheat",
-      "nameVi": "Bánh mì lúa mì kẹp xúc xích kiểu Ý"
+      "nameVi": "Bánh mì nguyên cám kẹp xúc xích kiểu Ý"
     },
     "usda_2707084": {
       "nameEn": "Multiple meat sandwich on wheat",
-      "nameVi": "Bánh mì lúa mì kẹp nhiều loại thịt"
+      "nameVi": "Bánh mì nguyên cám kẹp nhiều loại thịt"
     },
     "usda_2707085": {
       "nameEn": "Multiple meat sandwich on wheat, with cheese",
-      "nameVi": "Bánh mì lúa mì kẹp nhiều loại thịt và phô mai"
+      "nameVi": "Bánh mì nguyên cám kẹp nhiều loại thịt và phô mai"
     },
     "usda_2707082": {
       "nameEn": "Multiple meat sandwich on white",
@@ -3244,11 +3246,11 @@
     },
     "usda_2706955": {
       "nameEn": "Roast beef sandwich on wheat",
-      "nameVi": "Bánh mì lúa mì kẹp bò nướng"
+      "nameVi": "Bánh mì nguyên cám kẹp bò nướng"
     },
     "usda_2706956": {
       "nameEn": "Roast beef sandwich on wheat, with cheese",
-      "nameVi": "Bánh mì lúa mì kẹp bò nướng và phô mai"
+      "nameVi": "Bánh mì nguyên cám kẹp bò nướng và phô mai"
     },
     "usda_2706953": {
       "nameEn": "Roast beef sandwich on white",
@@ -3484,7 +3486,7 @@
     },
     "usda_2706961": {
       "nameEn": "Cheese steak sandwich or sub on wheat",
-      "nameVi": "Bánh mì lúa mì kẹp bít tết và phô mai, loại lát hoặc ổ dài"
+      "nameVi": "Bánh mì nguyên cám kẹp bít tết và phô mai, loại lát hoặc ổ dài"
     },
     "usda_2706960": {
       "nameEn": "Cheese steak sandwich or sub on white",
@@ -3504,7 +3506,7 @@
     },
     "usda_2706884": {
       "nameEn": "Sloppy joe sandwich, on wheat bun",
-      "nameVi": "Bánh mì tròn lúa mì kẹp thịt băm xốt kiểu Sloppy joe"
+      "nameVi": "Bánh mì nguyên cám dạng tròn kẹp thịt băm xốt kiểu Sloppy joe"
     },
     "usda_2706883": {
       "nameEn": "Sloppy joe sandwich, on white bun",
@@ -3512,7 +3514,7 @@
     },
     "usda_2706959": {
       "nameEn": "Steak sandwich or sub on wheat",
-      "nameVi": "Bánh mì lúa mì kẹp bít tết, loại lát hoặc ổ dài"
+      "nameVi": "Bánh mì nguyên cám kẹp bít tết, loại lát hoặc ổ dài"
     },
     "usda_2706958": {
       "nameEn": "Steak sandwich or sub on white",
@@ -3596,11 +3598,11 @@
     },
     "usda_2709139": {
       "nameEn": "Jelly sandwich, on wheat bread",
-      "nameVi": "Bánh mì lúa mì kẹp mứt"
+      "nameVi": "Bánh mì nguyên cám kẹp mứt"
     },
     "usda_2707567": {
       "nameEn": "Nutella sandwich on wheat bread",
-      "nameVi": "Bánh mì lúa mì phết Nutella"
+      "nameVi": "Bánh mì nguyên cám phết Nutella"
     },
     "usda_2707566": {
       "nameEn": "Nutella sandwich on white bread",
@@ -3608,7 +3610,7 @@
     },
     "usda_2707560": {
       "nameEn": "Peanut butter and jelly sandwich, with regular peanut butter, reduced sugar jelly, on wheat bread",
-      "nameVi": "Bánh mì lúa mì kẹp bơ đậu phộng loại thường và mứt giảm đường"
+      "nameVi": "Bánh mì nguyên cám kẹp bơ đậu phộng loại thường và mứt giảm đường"
     },
     "usda_2707559": {
       "nameEn": "Peanut butter and jelly sandwich, with regular peanut butter, reduced sugar jelly, on white bread",
@@ -3616,7 +3618,7 @@
     },
     "usda_2707556": {
       "nameEn": "Peanut butter and jelly sandwich, with regular peanut butter, regular jelly, on wheat bread",
-      "nameVi": "Bánh mì lúa mì kẹp bơ đậu phộng và mứt loại thường"
+      "nameVi": "Bánh mì nguyên cám kẹp bơ đậu phộng và mứt loại thường"
     },
     "usda_2708686": {
       "nameEn": "Pizza rolls",

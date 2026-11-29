@@ -113,6 +113,12 @@ class VietnameseFoodTranslations:
             return phrase
         if key in self.base_terms:
             return self.base_terms[key]
+        if match := re.fullmatch(r"(.+ sandwich(?: or sub)?) on (white|wheat)(?: bread)?", key):
+            if sandwich := self.translate_phrase(phrase[:match.end(1)]):
+                bread = "bánh mì trắng" if match[2] == "white" else "bánh mì nguyên cám"
+                if sandwich.startswith("bánh mì "):
+                    return f"{bread} {sandwich.removeprefix('bánh mì ')}"
+                return f"{sandwich}, dùng {bread}"
         for brand in self.brand_prefixes:
             if key.startswith(brand + " ") and (product := self.translate_phrase(phrase[len(brand) + 1:])):
                 return f"{phrase[:len(brand)]}, {product}"
