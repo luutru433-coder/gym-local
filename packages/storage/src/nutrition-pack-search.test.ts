@@ -1,7 +1,12 @@
+import { existsSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { exactFoodNameRank, nutritionPackSearchQueries } from "./nutrition-pack-search";
 import { estimateVietnameseDish, vietnameseDishEstimates, vietnameseFoodName, vietnameseFoodsMatching } from "./vietnamese-food-names";
+
+const releasedPackPath = process.env.GYM_NUTRITION_PACK_DB
+  ?? fileURLToPath(new URL("../../../public/gym-local-nutrition-2026.11.1.sqlite3", import.meta.url));
 
 describe("nutritionPackSearchQueries", () => {
   it("returns nothing to search for an empty or punctuation-only query", () => {
@@ -85,5 +90,29 @@ describe("Vietnamese names on the released pack", () => {
     });
     rows.delete("usda_168914");
     expect(estimateVietnameseDish(dish, rows)).toBeUndefined();
+  });
+
+  it.skipIf(!process.env.GYM_NUTRITION_PACK_DB && !existsSync(releasedPackPath))("resolves both dish estimates from the released SQLite pack", () => {
+    const db = new DatabaseSync(releasedPackPath, { readOnly: true });
+    try {
+      const foodById = db.prepare("SELECT * FROM foods WHERE source = 'usda_fdc' AND id = ?");
+      for (const [query, id, weight, calories] of [
+        ["pho bo", "vi_search_pho_bo", 475, 72.431579],
+        ["com tam", "vi_search_com_tam_suon_trung", 340, 144.544118]
+      ] as const) {
+        const dish = vietnameseFoodsMatching(query).dishes.find((candidate) => candidate.id === id)!;
+        const ingredients = new Map<string, Record<string, unknown>>();
+        for (const ingredientId of Object.keys(dish.ingredients)) {
+          const food = foodById.get(ingredientId);
+          expect(food, ingredientId).toBeDefined();
+          if (food) ingredients.set(ingredientId, food);
+        }
+        const result = estimateVietnameseDish(dish, ingredients);
+        expect(result).toMatchObject({ id, serving_grams: weight, data_quality: "estimated_recipe" });
+        expect(result?.calories).toBeCloseTo(calories, 5);
+      }
+    } finally {
+      db.close();
+    }
   });
 });
