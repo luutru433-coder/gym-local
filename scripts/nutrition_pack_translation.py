@@ -206,10 +206,11 @@ class VietnameseFoodTranslations:
                 return "", [f"override source changed from {override['nameEn']!r}"]
             if record["naming"] == "curated" and record["name_vi"] != override["nameVi"]:
                 return "", ["override conflicts with the recipe ingredient catalog"]
-            return override["nameVi"], []
+            return override["nameVi"], self.missing_ns_qualifiers(description, override["nameVi"])
 
         if record["naming"] == "curated":
-            return record["name_vi"], self.invalid_words(record["name_vi"])
+            label = record["name_vi"]
+            return label, self.invalid_words(label) + self.missing_ns_qualifiers(description, label)
 
         segments = split_description(description)
         produce_with_peel = bool(segments and PRODUCE_WITH_PEEL.match(source_key(segments[0])))
@@ -237,7 +238,20 @@ class VietnameseFoodTranslations:
         starts_with_brand = any(head == brand or head.startswith(brand + " ") for brand in self.brand_prefixes)
         if candidate and not starts_with_brand:
             candidate = candidate[:1].upper() + candidate[1:]
-        return candidate, self.invalid_words(candidate)
+        return candidate, self.invalid_words(candidate) + self.missing_ns_qualifiers(description, candidate)
+
+    def missing_ns_qualifiers(self, description: str, label: str) -> list[str]:
+        label_key = display_label_key(label).replace("không rõ về ", "không rõ ")
+        missing = []
+        for qualifier in re.findall(r"\bns as to [^,;()]+", source_key(description)):
+            translated = self.translate_phrase(qualifier)
+            alternatives = (translated, "không rõ có thêm chất béo hay không") if qualifier == "ns as to fat" else (translated,)
+            if not any(
+                text and f" {display_label_key(text).replace('không rõ về ', 'không rõ ')} " in f" {label_key} "
+                for text in alternatives
+            ):
+                missing.append(qualifier)
+        return missing
 
     def translate_qualifier(self, phrase: str, produce_with_peel: bool) -> str | None:
         if produce_with_peel and (peel := PEEL_QUALIFIERS.get(source_key(phrase))):

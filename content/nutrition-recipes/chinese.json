@@ -2,7 +2,7 @@
   {
     "id": "asia_cn_001",
     "status": "active",
-    "nameVi": "Cơm trắng đùi gà và dưa leo và nấm hương – Trung Hoa",
+    "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không) đùi gà và dưa leo và nấm hương – Trung Hoa",
     "nameEn": "Chinese-inspired white rice chicken thigh with cucumber with peel and unsalted shiitake mushrooms",
     "cuisine": "chinese",
     "region": "national",
@@ -30,7 +30,7 @@
         "key": "white_rice",
         "query": "rice, white, cooked",
         "sourceFoodId": "usda_2708403",
-        "nameVi": "Cơm trắng",
+        "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked white rice",
         "grams": 150,
         "role": "base",
@@ -118,12 +118,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm trắng, đùi gà quay bỏ da và dưa leo tươi; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm trắng (không rõ có thêm chất béo hay không), đùi gà quay bỏ da và dưa leo tươi; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked white rice, roasted skinless chicken thigh, and raw cucumber with peel; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm trắng và đùi gà quay bỏ da đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm trắng (không rõ có thêm chất béo hay không) và đùi gà quay bỏ da đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked white rice and roasted skinless chicken thigh evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -514,7 +514,7 @@
   {
     "id": "asia_cn_005",
     "status": "active",
-    "nameVi": "Đậu gà với cơm trắng và bắp cải và xà lách romaine – Trung Hoa",
+    "nameVi": "Đậu gà với cơm trắng (không rõ có thêm chất béo hay không) và bắp cải và xà lách romaine – Trung Hoa",
     "nameEn": "Chinese-inspired unsalted chickpeas with white rice with cabbage and romaine lettuce",
     "cuisine": "chinese",
     "region": "national",
@@ -545,7 +545,7 @@
         "key": "white_rice",
         "query": "rice, white, cooked",
         "sourceFoodId": "usda_2708403",
-        "nameVi": "Cơm trắng",
+        "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked white rice",
         "grams": 105,
         "role": "base",
@@ -622,12 +622,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm trắng, đậu gà luộc và bắp cải sống; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm trắng (không rõ có thêm chất béo hay không), đậu gà luộc và bắp cải sống; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked white rice, unsalted cooked chickpeas, and raw cabbage; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm trắng và đậu gà luộc đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm trắng (không rõ có thêm chất béo hay không) và đậu gà luộc đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked white rice and unsalted cooked chickpeas evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -652,7 +652,7 @@
   {
     "id": "asia_cn_006",
     "status": "active",
-    "nameVi": "Thịt vịt với cơm trắng và giá đỗ – Trung Hoa",
+    "nameVi": "Thịt vịt với cơm trắng (không rõ có thêm chất béo hay không) và giá đỗ – Trung Hoa",
     "nameEn": "Chinese-inspired duck with white rice with mung bean sprouts",
     "cuisine": "chinese",
     "region": "national",
@@ -680,7 +680,7 @@
         "key": "white_rice",
         "query": "rice, white, cooked",
         "sourceFoodId": "usda_2708403",
-        "nameVi": "Cơm trắng",
+        "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked white rice",
         "grams": 120,
         "role": "base",
@@ -746,12 +746,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm trắng, thịt vịt quay bỏ da và giá đỗ sống; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm trắng (không rõ có thêm chất béo hay không), thịt vịt quay bỏ da và giá đỗ sống; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked white rice, roasted skinless duck, and raw mung bean sprouts; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm trắng và thịt vịt quay bỏ da đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm trắng (không rõ có thêm chất béo hay không) và thịt vịt quay bỏ da đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked white rice and roasted skinless duck evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -923,7 +923,7 @@
   {
     "id": "asia_cn_008",
     "status": "active",
-    "nameVi": "Trứng với cơm gạo lứt và dưa leo – Trung Hoa",
+    "nameVi": "Trứng với cơm gạo lứt (không rõ có thêm chất béo hay không) và dưa leo – Trung Hoa",
     "nameEn": "Chinese-inspired hard- egg with brown rice with cucumber with peel",
     "cuisine": "chinese",
     "region": "national",
@@ -954,7 +954,7 @@
         "key": "brown_rice",
         "query": "rice, brown, cooked",
         "sourceFoodId": "usda_2708409",
-        "nameVi": "Cơm gạo lứt",
+        "nameVi": "Cơm gạo lứt (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked brown rice",
         "grams": 150,
         "role": "base",
@@ -1020,12 +1020,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm gạo lứt, trứng luộc chín và dưa leo tươi; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm gạo lứt (không rõ có thêm chất béo hay không), trứng luộc chín và dưa leo tươi; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked brown rice, hard-boiled egg, and raw cucumber with peel; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm gạo lứt và trứng luộc chín đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm gạo lứt (không rõ có thêm chất béo hay không) và trứng luộc chín đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked brown rice and hard-boiled egg evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -1050,7 +1050,7 @@
   {
     "id": "asia_cn_009",
     "status": "active",
-    "nameVi": "Đậu nành xanh với cơm trắng và hành tây và cải thảo – Trung Hoa",
+    "nameVi": "Đậu nành xanh với cơm trắng (không rõ có thêm chất béo hay không) và hành tây và cải thảo – Trung Hoa",
     "nameEn": "Chinese-inspired unsalted green soybeans with white rice with onion and chinese cabbage",
     "cuisine": "chinese",
     "region": "national",
@@ -1081,7 +1081,7 @@
         "key": "white_rice",
         "query": "rice, white, cooked",
         "sourceFoodId": "usda_2708403",
-        "nameVi": "Cơm trắng",
+        "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked white rice",
         "grams": 165,
         "role": "base",
@@ -1158,12 +1158,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm trắng, đậu nành xanh luộc và hành tây sống; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm trắng (không rõ có thêm chất béo hay không), đậu nành xanh luộc và hành tây sống; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked white rice, unsalted cooked green soybeans, and raw onion; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm trắng và đậu nành xanh luộc đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm trắng (không rõ có thêm chất béo hay không) và đậu nành xanh luộc đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked white rice and unsalted cooked green soybeans evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -1188,7 +1188,7 @@
   {
     "id": "asia_cn_010",
     "status": "active",
-    "nameVi": "Cơm trắng đậu gà và rau bina – Trung Hoa",
+    "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không) đậu gà và rau bina – Trung Hoa",
     "nameEn": "Chinese-inspired white rice unsalted chickpeas with unsalted spinach",
     "cuisine": "chinese",
     "region": "national",
@@ -1219,7 +1219,7 @@
         "key": "white_rice",
         "query": "rice, white, cooked",
         "sourceFoodId": "usda_2708403",
-        "nameVi": "Cơm trắng",
+        "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked white rice",
         "grams": 180,
         "role": "base",
@@ -1296,12 +1296,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm trắng, đậu gà luộc và rau bina luộc; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm trắng (không rõ có thêm chất béo hay không), đậu gà luộc và rau bina luộc; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked white rice, unsalted cooked chickpeas, and unsalted boiled spinach; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm trắng và đậu gà luộc đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm trắng (không rõ có thêm chất béo hay không) và đậu gà luộc đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked white rice and unsalted cooked chickpeas evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -1326,7 +1326,7 @@
   {
     "id": "asia_cn_011",
     "status": "active",
-    "nameVi": "Thịt bò xay với cơm trắng và đậu hà lan và hành lá – Trung Hoa",
+    "nameVi": "Thịt bò xay với cơm trắng (không rõ có thêm chất béo hay không) và đậu hà lan và hành lá – Trung Hoa",
     "nameEn": "Chinese-inspired ground beef with white rice with unsalted green peas and spring onion",
     "cuisine": "chinese",
     "region": "national",
@@ -1354,7 +1354,7 @@
         "key": "white_rice",
         "query": "rice, white, cooked",
         "sourceFoodId": "usda_2708403",
-        "nameVi": "Cơm trắng",
+        "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked white rice",
         "grams": 90,
         "role": "base",
@@ -1431,12 +1431,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm trắng, thịt bò xay chín và đậu hà lan luộc; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm trắng (không rõ có thêm chất béo hay không), thịt bò xay chín và đậu hà lan luộc; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked white rice, cooked ground beef, and unsalted cooked green peas; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm trắng và thịt bò xay chín đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm trắng (không rõ có thêm chất béo hay không) và thịt bò xay chín đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked white rice and cooked ground beef evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -1826,7 +1826,7 @@
   {
     "id": "asia_cn_015",
     "status": "active",
-    "nameVi": "Đậu gà với cơm trắng và dưa leo và nấm hương – Trung Hoa",
+    "nameVi": "Đậu gà với cơm trắng (không rõ có thêm chất béo hay không) và dưa leo và nấm hương – Trung Hoa",
     "nameEn": "Chinese-inspired unsalted chickpeas with white rice with cucumber with peel and unsalted shiitake mushrooms",
     "cuisine": "chinese",
     "region": "national",
@@ -1857,7 +1857,7 @@
         "key": "white_rice",
         "query": "rice, white, cooked",
         "sourceFoodId": "usda_2708403",
-        "nameVi": "Cơm trắng",
+        "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked white rice",
         "grams": 150,
         "role": "base",
@@ -1934,12 +1934,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm trắng, đậu gà luộc và dưa leo tươi; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm trắng (không rõ có thêm chất béo hay không), đậu gà luộc và dưa leo tươi; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked white rice, unsalted cooked chickpeas, and raw cucumber with peel; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm trắng và đậu gà luộc đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm trắng (không rõ có thêm chất béo hay không) và đậu gà luộc đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked white rice and unsalted cooked chickpeas evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -1964,7 +1964,7 @@
   {
     "id": "asia_cn_016",
     "status": "active",
-    "nameVi": "Cơm trắng thăn heo quay và hành tây – Trung Hoa",
+    "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không) thăn heo quay và hành tây – Trung Hoa",
     "nameEn": "Chinese-inspired white rice roasted pork tenderloin with onion",
     "cuisine": "chinese",
     "region": "national",
@@ -1992,7 +1992,7 @@
         "key": "white_rice",
         "query": "rice, white, cooked",
         "sourceFoodId": "usda_2708403",
-        "nameVi": "Cơm trắng",
+        "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked white rice",
         "grams": 165,
         "role": "base",
@@ -2069,12 +2069,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm trắng, thăn heo quay và hành tây sống; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm trắng (không rõ có thêm chất béo hay không), thăn heo quay và hành tây sống; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked white rice, roasted pork tenderloin, and raw onion; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm trắng và thăn heo quay đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm trắng (không rõ có thêm chất béo hay không) và thăn heo quay đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked white rice and roasted pork tenderloin evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -2235,7 +2235,7 @@
   {
     "id": "asia_cn_018",
     "status": "active",
-    "nameVi": "Trứng với cơm gạo lứt và đậu hà lan – Trung Hoa",
+    "nameVi": "Trứng với cơm gạo lứt (không rõ có thêm chất béo hay không) và đậu hà lan – Trung Hoa",
     "nameEn": "Chinese-inspired hard- egg with brown rice with unsalted green peas",
     "cuisine": "chinese",
     "region": "national",
@@ -2266,7 +2266,7 @@
         "key": "brown_rice",
         "query": "rice, brown, cooked",
         "sourceFoodId": "usda_2708409",
-        "nameVi": "Cơm gạo lứt",
+        "nameVi": "Cơm gạo lứt (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked brown rice",
         "grams": 90,
         "role": "base",
@@ -2332,12 +2332,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm gạo lứt, trứng luộc chín và đậu hà lan luộc; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm gạo lứt (không rõ có thêm chất béo hay không), trứng luộc chín và đậu hà lan luộc; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked brown rice, hard-boiled egg, and unsalted cooked green peas; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm gạo lứt và trứng luộc chín đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm gạo lứt (không rõ có thêm chất béo hay không) và trứng luộc chín đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked brown rice and hard-boiled egg evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -2362,7 +2362,7 @@
   {
     "id": "asia_cn_019",
     "status": "active",
-    "nameVi": "Cơm trắng đậu nành xanh và bắp cải và xà lách romaine – Trung Hoa",
+    "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không) đậu nành xanh và bắp cải và xà lách romaine – Trung Hoa",
     "nameEn": "Chinese-inspired white rice unsalted green soybeans with cabbage and romaine lettuce",
     "cuisine": "chinese",
     "region": "national",
@@ -2393,7 +2393,7 @@
         "key": "white_rice",
         "query": "rice, white, cooked",
         "sourceFoodId": "usda_2708403",
-        "nameVi": "Cơm trắng",
+        "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked white rice",
         "grams": 105,
         "role": "base",
@@ -2481,12 +2481,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm trắng, đậu nành xanh luộc và bắp cải sống; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm trắng (không rõ có thêm chất béo hay không), đậu nành xanh luộc và bắp cải sống; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked white rice, unsalted cooked green soybeans, and raw cabbage; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm trắng và đậu nành xanh luộc đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm trắng (không rõ có thêm chất béo hay không) và đậu nành xanh luộc đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked white rice and unsalted cooked green soybeans evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -2511,7 +2511,7 @@
   {
     "id": "asia_cn_020",
     "status": "active",
-    "nameVi": "Đậu gà với cơm trắng và giá đỗ – Trung Hoa",
+    "nameVi": "Đậu gà với cơm trắng (không rõ có thêm chất béo hay không) và giá đỗ – Trung Hoa",
     "nameEn": "Chinese-inspired unsalted chickpeas with white rice with mung bean sprouts",
     "cuisine": "chinese",
     "region": "national",
@@ -2542,7 +2542,7 @@
         "key": "white_rice",
         "query": "rice, white, cooked",
         "sourceFoodId": "usda_2708403",
-        "nameVi": "Cơm trắng",
+        "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked white rice",
         "grams": 120,
         "role": "base",
@@ -2608,12 +2608,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm trắng, đậu gà luộc và giá đỗ sống; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm trắng (không rõ có thêm chất béo hay không), đậu gà luộc và giá đỗ sống; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked white rice, unsalted cooked chickpeas, and raw mung bean sprouts; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm trắng và đậu gà luộc đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm trắng (không rõ có thêm chất béo hay không) và đậu gà luộc đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked white rice and unsalted cooked chickpeas evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -2638,7 +2638,7 @@
   {
     "id": "asia_cn_021",
     "status": "active",
-    "nameVi": "Ức gà với cơm trắng và bông cải xanh và cà chua – Trung Hoa",
+    "nameVi": "Ức gà với cơm trắng (không rõ có thêm chất béo hay không) và bông cải xanh và cà chua – Trung Hoa",
     "nameEn": "Chinese-inspired chicken breast with white rice with unsalted broccoli and ripe tomato",
     "cuisine": "chinese",
     "region": "national",
@@ -2666,7 +2666,7 @@
         "key": "white_rice",
         "query": "rice, white, cooked",
         "sourceFoodId": "usda_2708403",
-        "nameVi": "Cơm trắng",
+        "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked white rice",
         "grams": 135,
         "role": "base",
@@ -2743,12 +2743,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm trắng, ức gà quay bỏ da và bông cải xanh luộc; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm trắng (không rõ có thêm chất béo hay không), ức gà quay bỏ da và bông cải xanh luộc; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked white rice, roasted skinless chicken breast, and unsalted boiled broccoli; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm trắng và ức gà quay bỏ da đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm trắng (không rõ có thêm chất béo hay không) và ức gà quay bỏ da đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked white rice and roasted skinless chicken breast evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -3149,7 +3149,7 @@
   {
     "id": "asia_cn_025",
     "status": "active",
-    "nameVi": "Cơm trắng đậu gà và đậu hà lan và hành lá – Trung Hoa",
+    "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không) đậu gà và đậu hà lan và hành lá – Trung Hoa",
     "nameEn": "Chinese-inspired white rice unsalted chickpeas with unsalted green peas and spring onion",
     "cuisine": "chinese",
     "region": "national",
@@ -3180,7 +3180,7 @@
         "key": "white_rice",
         "query": "rice, white, cooked",
         "sourceFoodId": "usda_2708403",
-        "nameVi": "Cơm trắng",
+        "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked white rice",
         "grams": 90,
         "role": "base",
@@ -3257,12 +3257,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm trắng, đậu gà luộc và đậu hà lan luộc; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm trắng (không rõ có thêm chất béo hay không), đậu gà luộc và đậu hà lan luộc; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked white rice, unsalted cooked chickpeas, and unsalted cooked green peas; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm trắng và đậu gà luộc đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm trắng (không rõ có thêm chất béo hay không) và đậu gà luộc đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked white rice and unsalted cooked chickpeas evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -3287,7 +3287,7 @@
   {
     "id": "asia_cn_026",
     "status": "active",
-    "nameVi": "Đùi gà với cơm trắng và bắp cải – Trung Hoa",
+    "nameVi": "Đùi gà với cơm trắng (không rõ có thêm chất béo hay không) và bắp cải – Trung Hoa",
     "nameEn": "Chinese-inspired chicken thigh with white rice with cabbage",
     "cuisine": "chinese",
     "region": "national",
@@ -3315,7 +3315,7 @@
         "key": "white_rice",
         "query": "rice, white, cooked",
         "sourceFoodId": "usda_2708403",
-        "nameVi": "Cơm trắng",
+        "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked white rice",
         "grams": 105,
         "role": "base",
@@ -3381,12 +3381,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm trắng, đùi gà quay bỏ da và bắp cải sống; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm trắng (không rõ có thêm chất béo hay không), đùi gà quay bỏ da và bắp cải sống; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked white rice, roasted skinless chicken thigh, and raw cabbage; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm trắng và đùi gà quay bỏ da đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm trắng (không rõ có thêm chất béo hay không) và đùi gà quay bỏ da đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked white rice and roasted skinless chicken thigh evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -3547,7 +3547,7 @@
   {
     "id": "asia_cn_028",
     "status": "active",
-    "nameVi": "Cơm gạo lứt trứng và bông cải xanh – Trung Hoa",
+    "nameVi": "Cơm gạo lứt (không rõ có thêm chất béo hay không) trứng và bông cải xanh – Trung Hoa",
     "nameEn": "Chinese-inspired brown rice hard- egg with unsalted broccoli",
     "cuisine": "chinese",
     "region": "national",
@@ -3578,7 +3578,7 @@
         "key": "brown_rice",
         "query": "rice, brown, cooked",
         "sourceFoodId": "usda_2708409",
-        "nameVi": "Cơm gạo lứt",
+        "nameVi": "Cơm gạo lứt (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked brown rice",
         "grams": 135,
         "role": "base",
@@ -3655,12 +3655,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm gạo lứt, trứng luộc chín và bông cải xanh luộc; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm gạo lứt (không rõ có thêm chất béo hay không), trứng luộc chín và bông cải xanh luộc; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked brown rice, hard-boiled egg, and unsalted boiled broccoli; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm gạo lứt và trứng luộc chín đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm gạo lứt (không rõ có thêm chất béo hay không) và trứng luộc chín đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked brown rice and hard-boiled egg evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -3685,7 +3685,7 @@
   {
     "id": "asia_cn_029",
     "status": "active",
-    "nameVi": "Đậu nành xanh với cơm trắng và dưa leo và nấm hương – Trung Hoa",
+    "nameVi": "Đậu nành xanh với cơm trắng (không rõ có thêm chất béo hay không) và dưa leo và nấm hương – Trung Hoa",
     "nameEn": "Chinese-inspired unsalted green soybeans with white rice with cucumber with peel and unsalted shiitake mushrooms",
     "cuisine": "chinese",
     "region": "national",
@@ -3716,7 +3716,7 @@
         "key": "white_rice",
         "query": "rice, white, cooked",
         "sourceFoodId": "usda_2708403",
-        "nameVi": "Cơm trắng",
+        "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked white rice",
         "grams": 150,
         "role": "base",
@@ -3793,12 +3793,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm trắng, đậu nành xanh luộc và dưa leo tươi; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm trắng (không rõ có thêm chất béo hay không), đậu nành xanh luộc và dưa leo tươi; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked white rice, unsalted cooked green soybeans, and raw cucumber with peel; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm trắng và đậu nành xanh luộc đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm trắng (không rõ có thêm chất béo hay không) và đậu nành xanh luộc đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked white rice and unsalted cooked green soybeans evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -3823,7 +3823,7 @@
   {
     "id": "asia_cn_030",
     "status": "active",
-    "nameVi": "Đậu gà với cơm trắng và hành tây – Trung Hoa",
+    "nameVi": "Đậu gà với cơm trắng (không rõ có thêm chất béo hay không) và hành tây – Trung Hoa",
     "nameEn": "Chinese-inspired unsalted chickpeas with white rice with onion",
     "cuisine": "chinese",
     "region": "national",
@@ -3854,7 +3854,7 @@
         "key": "white_rice",
         "query": "rice, white, cooked",
         "sourceFoodId": "usda_2708403",
-        "nameVi": "Cơm trắng",
+        "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked white rice",
         "grams": 165,
         "role": "base",
@@ -3920,12 +3920,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm trắng, đậu gà luộc và hành tây sống; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm trắng (không rõ có thêm chất béo hay không), đậu gà luộc và hành tây sống; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked white rice, unsalted cooked chickpeas, and raw onion; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm trắng và đậu gà luộc đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm trắng (không rõ có thêm chất béo hay không) và đậu gà luộc đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked white rice and unsalted cooked chickpeas evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -3950,7 +3950,7 @@
   {
     "id": "asia_cn_031",
     "status": "active",
-    "nameVi": "Cơm trắng thịt vịt và rau bina và cà rốt – Trung Hoa",
+    "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không) thịt vịt và rau bina và cà rốt – Trung Hoa",
     "nameEn": "Chinese-inspired white rice duck with unsalted spinach and unsalted carrots",
     "cuisine": "chinese",
     "region": "national",
@@ -3978,7 +3978,7 @@
         "key": "white_rice",
         "query": "rice, white, cooked",
         "sourceFoodId": "usda_2708403",
-        "nameVi": "Cơm trắng",
+        "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked white rice",
         "grams": 180,
         "role": "base",
@@ -4066,12 +4066,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm trắng, thịt vịt quay bỏ da và rau bina luộc; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm trắng (không rõ có thêm chất béo hay không), thịt vịt quay bỏ da và rau bina luộc; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked white rice, roasted skinless duck, and unsalted boiled spinach; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm trắng và thịt vịt quay bỏ da đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm trắng (không rõ có thêm chất béo hay không) và thịt vịt quay bỏ da đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked white rice and roasted skinless duck evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -4462,7 +4462,7 @@
   {
     "id": "asia_cn_035",
     "status": "active",
-    "nameVi": "Đậu gà với cơm trắng và bông cải xanh và cà chua – Trung Hoa",
+    "nameVi": "Đậu gà với cơm trắng (không rõ có thêm chất béo hay không) và bông cải xanh và cà chua – Trung Hoa",
     "nameEn": "Chinese-inspired unsalted chickpeas with white rice with unsalted broccoli and ripe tomato",
     "cuisine": "chinese",
     "region": "national",
@@ -4493,7 +4493,7 @@
         "key": "white_rice",
         "query": "rice, white, cooked",
         "sourceFoodId": "usda_2708403",
-        "nameVi": "Cơm trắng",
+        "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked white rice",
         "grams": 135,
         "role": "base",
@@ -4570,12 +4570,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm trắng, đậu gà luộc và bông cải xanh luộc; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm trắng (không rõ có thêm chất béo hay không), đậu gà luộc và bông cải xanh luộc; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked white rice, unsalted cooked chickpeas, and unsalted boiled broccoli; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm trắng và đậu gà luộc đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm trắng (không rõ có thêm chất béo hay không) và đậu gà luộc đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked white rice and unsalted cooked chickpeas evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -4600,7 +4600,7 @@
   {
     "id": "asia_cn_036",
     "status": "active",
-    "nameVi": "Thịt bò xay với cơm trắng và dưa leo – Trung Hoa",
+    "nameVi": "Thịt bò xay với cơm trắng (không rõ có thêm chất béo hay không) và dưa leo – Trung Hoa",
     "nameEn": "Chinese-inspired ground beef with white rice with cucumber with peel",
     "cuisine": "chinese",
     "region": "national",
@@ -4628,7 +4628,7 @@
         "key": "white_rice",
         "query": "rice, white, cooked",
         "sourceFoodId": "usda_2708403",
-        "nameVi": "Cơm trắng",
+        "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked white rice",
         "grams": 150,
         "role": "base",
@@ -4694,12 +4694,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm trắng, thịt bò xay chín và dưa leo tươi; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm trắng (không rõ có thêm chất béo hay không), thịt bò xay chín và dưa leo tươi; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked white rice, cooked ground beef, and raw cucumber with peel; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm trắng và thịt bò xay chín đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm trắng (không rõ có thêm chất béo hay không) và thịt bò xay chín đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked white rice and cooked ground beef evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -4871,7 +4871,7 @@
   {
     "id": "asia_cn_038",
     "status": "active",
-    "nameVi": "Trứng với cơm gạo lứt và rau bina – Trung Hoa",
+    "nameVi": "Trứng với cơm gạo lứt (không rõ có thêm chất béo hay không) và rau bina – Trung Hoa",
     "nameEn": "Chinese-inspired hard- egg with brown rice with unsalted spinach",
     "cuisine": "chinese",
     "region": "national",
@@ -4902,7 +4902,7 @@
         "key": "brown_rice",
         "query": "rice, brown, cooked",
         "sourceFoodId": "usda_2708409",
-        "nameVi": "Cơm gạo lứt",
+        "nameVi": "Cơm gạo lứt (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked brown rice",
         "grams": 180,
         "role": "base",
@@ -4968,12 +4968,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm gạo lứt, trứng luộc chín và rau bina luộc; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm gạo lứt (không rõ có thêm chất béo hay không), trứng luộc chín và rau bina luộc; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked brown rice, hard-boiled egg, and unsalted boiled spinach; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm gạo lứt và trứng luộc chín đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm gạo lứt (không rõ có thêm chất béo hay không) và trứng luộc chín đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked brown rice and hard-boiled egg evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -4998,7 +4998,7 @@
   {
     "id": "asia_cn_039",
     "status": "active",
-    "nameVi": "Đậu nành xanh với cơm trắng và đậu hà lan và hành lá – Trung Hoa",
+    "nameVi": "Đậu nành xanh với cơm trắng (không rõ có thêm chất béo hay không) và đậu hà lan và hành lá – Trung Hoa",
     "nameEn": "Chinese-inspired unsalted green soybeans with white rice with unsalted green peas and spring onion",
     "cuisine": "chinese",
     "region": "national",
@@ -5029,7 +5029,7 @@
         "key": "white_rice",
         "query": "rice, white, cooked",
         "sourceFoodId": "usda_2708403",
-        "nameVi": "Cơm trắng",
+        "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked white rice",
         "grams": 90,
         "role": "base",
@@ -5106,12 +5106,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm trắng, đậu nành xanh luộc và đậu hà lan luộc; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm trắng (không rõ có thêm chất béo hay không), đậu nành xanh luộc và đậu hà lan luộc; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked white rice, unsalted cooked green soybeans, and unsalted cooked green peas; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm trắng và đậu nành xanh luộc đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm trắng (không rõ có thêm chất béo hay không) và đậu nành xanh luộc đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked white rice and unsalted cooked green soybeans evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -5136,7 +5136,7 @@
   {
     "id": "asia_cn_040",
     "status": "active",
-    "nameVi": "Cơm trắng đậu gà và bắp cải – Trung Hoa",
+    "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không) đậu gà và bắp cải – Trung Hoa",
     "nameEn": "Chinese-inspired white rice unsalted chickpeas with cabbage",
     "cuisine": "chinese",
     "region": "national",
@@ -5167,7 +5167,7 @@
         "key": "white_rice",
         "query": "rice, white, cooked",
         "sourceFoodId": "usda_2708403",
-        "nameVi": "Cơm trắng",
+        "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked white rice",
         "grams": 105,
         "role": "base",
@@ -5244,12 +5244,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm trắng, đậu gà luộc và bắp cải sống; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm trắng (không rõ có thêm chất béo hay không), đậu gà luộc và bắp cải sống; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked white rice, unsalted cooked chickpeas, and raw cabbage; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm trắng và đậu gà luộc đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm trắng (không rõ có thêm chất béo hay không) và đậu gà luộc đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked white rice and unsalted cooked chickpeas evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -5274,7 +5274,7 @@
   {
     "id": "asia_cn_041",
     "status": "active",
-    "nameVi": "Thăn heo quay với cơm trắng và giá đỗ và đậu que – Trung Hoa",
+    "nameVi": "Thăn heo quay với cơm trắng (không rõ có thêm chất béo hay không) và giá đỗ và đậu que – Trung Hoa",
     "nameEn": "Chinese-inspired roasted pork tenderloin with white rice with mung bean sprouts and unsalted green beans",
     "cuisine": "chinese",
     "region": "national",
@@ -5302,7 +5302,7 @@
         "key": "white_rice",
         "query": "rice, white, cooked",
         "sourceFoodId": "usda_2708403",
-        "nameVi": "Cơm trắng",
+        "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked white rice",
         "grams": 120,
         "role": "base",
@@ -5379,12 +5379,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm trắng, thăn heo quay và giá đỗ sống; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm trắng (không rõ có thêm chất béo hay không), thăn heo quay và giá đỗ sống; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked white rice, roasted pork tenderloin, and raw mung bean sprouts; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm trắng và thăn heo quay đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm trắng (không rõ có thêm chất béo hay không) và thăn heo quay đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked white rice and roasted pork tenderloin evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -5774,7 +5774,7 @@
   {
     "id": "asia_cn_045",
     "status": "active",
-    "nameVi": "Đậu gà với cơm trắng và rau bina và cà rốt – Trung Hoa",
+    "nameVi": "Đậu gà với cơm trắng (không rõ có thêm chất béo hay không) và rau bina và cà rốt – Trung Hoa",
     "nameEn": "Chinese-inspired unsalted chickpeas with white rice with unsalted spinach and unsalted carrots",
     "cuisine": "chinese",
     "region": "national",
@@ -5805,7 +5805,7 @@
         "key": "white_rice",
         "query": "rice, white, cooked",
         "sourceFoodId": "usda_2708403",
-        "nameVi": "Cơm trắng",
+        "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked white rice",
         "grams": 180,
         "role": "base",
@@ -5882,12 +5882,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm trắng, đậu gà luộc và rau bina luộc; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm trắng (không rõ có thêm chất béo hay không), đậu gà luộc và rau bina luộc; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked white rice, unsalted cooked chickpeas, and unsalted boiled spinach; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm trắng và đậu gà luộc đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm trắng (không rõ có thêm chất béo hay không) và đậu gà luộc đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked white rice and unsalted cooked chickpeas evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -5912,7 +5912,7 @@
   {
     "id": "asia_cn_046",
     "status": "active",
-    "nameVi": "Cơm trắng ức gà và đậu hà lan – Trung Hoa",
+    "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không) ức gà và đậu hà lan – Trung Hoa",
     "nameEn": "Chinese-inspired white rice chicken breast with unsalted green peas",
     "cuisine": "chinese",
     "region": "national",
@@ -5940,7 +5940,7 @@
         "key": "white_rice",
         "query": "rice, white, cooked",
         "sourceFoodId": "usda_2708403",
-        "nameVi": "Cơm trắng",
+        "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked white rice",
         "grams": 90,
         "role": "base",
@@ -6017,12 +6017,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm trắng, ức gà quay bỏ da và đậu hà lan luộc; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm trắng (không rõ có thêm chất béo hay không), ức gà quay bỏ da và đậu hà lan luộc; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked white rice, roasted skinless chicken breast, and unsalted cooked green peas; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm trắng và ức gà quay bỏ da đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm trắng (không rõ có thêm chất béo hay không) và ức gà quay bỏ da đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked white rice and roasted skinless chicken breast evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -6183,7 +6183,7 @@
   {
     "id": "asia_cn_048",
     "status": "active",
-    "nameVi": "Trứng với cơm gạo lứt và giá đỗ – Trung Hoa",
+    "nameVi": "Trứng với cơm gạo lứt (không rõ có thêm chất béo hay không) và giá đỗ – Trung Hoa",
     "nameEn": "Chinese-inspired hard- egg with brown rice with mung bean sprouts",
     "cuisine": "chinese",
     "region": "national",
@@ -6214,7 +6214,7 @@
         "key": "brown_rice",
         "query": "rice, brown, cooked",
         "sourceFoodId": "usda_2708409",
-        "nameVi": "Cơm gạo lứt",
+        "nameVi": "Cơm gạo lứt (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked brown rice",
         "grams": 120,
         "role": "base",
@@ -6280,12 +6280,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm gạo lứt, trứng luộc chín và giá đỗ sống; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm gạo lứt (không rõ có thêm chất béo hay không), trứng luộc chín và giá đỗ sống; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked brown rice, hard-boiled egg, and raw mung bean sprouts; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm gạo lứt và trứng luộc chín đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm gạo lứt (không rõ có thêm chất béo hay không) và trứng luộc chín đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked brown rice and hard-boiled egg evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -6310,7 +6310,7 @@
   {
     "id": "asia_cn_049",
     "status": "active",
-    "nameVi": "Cơm trắng đậu nành xanh và bông cải xanh và cà chua – Trung Hoa",
+    "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không) đậu nành xanh và bông cải xanh và cà chua – Trung Hoa",
     "nameEn": "Chinese-inspired white rice unsalted green soybeans with unsalted broccoli and ripe tomato",
     "cuisine": "chinese",
     "region": "national",
@@ -6341,7 +6341,7 @@
         "key": "white_rice",
         "query": "rice, white, cooked",
         "sourceFoodId": "usda_2708403",
-        "nameVi": "Cơm trắng",
+        "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked white rice",
         "grams": 135,
         "role": "base",
@@ -6429,12 +6429,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm trắng, đậu nành xanh luộc và bông cải xanh luộc; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm trắng (không rõ có thêm chất béo hay không), đậu nành xanh luộc và bông cải xanh luộc; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked white rice, unsalted cooked green soybeans, and unsalted boiled broccoli; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm trắng và đậu nành xanh luộc đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm trắng (không rõ có thêm chất béo hay không) và đậu nành xanh luộc đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked white rice and unsalted cooked green soybeans evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -6459,7 +6459,7 @@
   {
     "id": "asia_cn_050",
     "status": "active",
-    "nameVi": "Đậu gà với cơm trắng và dưa leo – Trung Hoa",
+    "nameVi": "Đậu gà với cơm trắng (không rõ có thêm chất béo hay không) và dưa leo – Trung Hoa",
     "nameEn": "Chinese-inspired unsalted chickpeas with white rice with cucumber with peel",
     "cuisine": "chinese",
     "region": "national",
@@ -6490,7 +6490,7 @@
         "key": "white_rice",
         "query": "rice, white, cooked",
         "sourceFoodId": "usda_2708403",
-        "nameVi": "Cơm trắng",
+        "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked white rice",
         "grams": 150,
         "role": "base",
@@ -6556,12 +6556,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm trắng, đậu gà luộc và dưa leo tươi; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm trắng (không rõ có thêm chất béo hay không), đậu gà luộc và dưa leo tươi; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked white rice, unsalted cooked chickpeas, and raw cucumber with peel; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm trắng và đậu gà luộc đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm trắng (không rõ có thêm chất béo hay không) và đậu gà luộc đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked white rice and unsalted cooked chickpeas evenly; keep raw vegetables separate from cooked foods."
       },
       {

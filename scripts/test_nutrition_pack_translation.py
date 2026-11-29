@@ -155,6 +155,14 @@ class VietnameseFoodTranslationsTest(unittest.TestCase):
         self.assertIn("dữ liệu phân tích nền tảng của USDA", labels["usda_1"])
         self.assertIn("dữ liệu tham chiếu lưu trữ của USDA", labels["usda_2"])
 
+    def test_requires_unspecified_qualifiers_even_for_legacy_labels(self) -> None:
+        source = "Yogurt, NS as to type of milk, plain"
+        omitted = food("usda_1", source, "Sữa chua nguyên vị", "curated")
+        fallback = food("usda_2", "Yogurt, uncommon variant, NS as to type of milk", "Sữa chua nguyên vị", "dictionary_complete")
+        for row in (omitted, fallback):
+            self.assertEqual(self.translations.translate(row)[1], ["ns as to type of milk"])
+        self.assertEqual(self.translations.translate(food("usda_3", source))[1], [])
+
     def test_uses_distinguishing_qualifier_before_dataset(self) -> None:
         original_ids = [food(food_id, row["nameEn"]) for food_id, row in self.translations.overrides.items()]
         rows = [
