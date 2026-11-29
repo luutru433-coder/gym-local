@@ -240,7 +240,7 @@ describe("live workout editing", () => {
     expect(setActiveSession).toHaveBeenCalledExactlyOnceWith({
       ...base,
       exercises: [base.exercises[1], base.exercises[0]]
-    });
+    }, base);
   });
 
   it("groups two exercises into a superset and alternates sets before resting", async () => {

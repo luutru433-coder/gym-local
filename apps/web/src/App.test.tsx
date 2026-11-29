@@ -354,6 +354,56 @@ describe("workout autosave state", () => {
       updatingHook.unsubscribe(failUpdate);
     }
   });
+
+  it("refreshes the current workout after another tab logs sets or finishes it", async () => {
+    const variant = getVariant("chest_press__dumbbell")!;
+    const base = addExerciseBlock(createFreestyleSession(), variant, { setCount: 3 });
+    const [exercise] = base.exercises;
+    const log = (index: number, reps: number): WorkoutSession => ({
+      ...base,
+      exercises: [{ ...exercise, sets: exercise.sets.map((set, i) => i === index ? { ...set, reps, completedAt: base.startedAt } : set) }]
+    });
+    const profile: Profile = {
+      id: "profile", displayName: "Minh", locale: "en", units: "metric", goal: "general",
+      experience: "beginner", daysPerWeek: 3, locations: [], onboardingComplete: true,
+      createdAt: base.startedAt, updatedAt: base.startedAt
+    };
+    const otherTab = new GymDatabase(gymDb.name);
+    const previousHash = window.location.hash;
+    await saveProfile(profile);
+    await saveStartedSession(base);
+    window.location.hash = "#/workout";
+
+    try {
+      render(<App />);
+      expect(await screen.findByRole("button", { name: "Finish" })).toBeInTheDocument();
+
+      await act(async () => {
+        const remote = saveSession(log(0, 8), otherTab, base);
+        const local = useGymStore.getState().setActiveSession(log(1, 9), base);
+        expect(useGymStore.getState().activeSession?.exercises[0].sets[1].reps).toBe(9);
+        await Promise.all([remote, local]);
+      });
+      expect(useGymStore.getState().activeSession?.exercises[0].sets).toMatchObject([{ reps: 8 }, { reps: 9 }, {}]);
+
+      await saveSession(log(2, 10), otherTab, base);
+      await waitFor(() => expect(useGymStore.getState().activeSession?.exercises[0].sets[2].reps).toBe(10));
+
+      const finishedAt = new Date().toISOString();
+      await saveCompletedSessionAndAdvanceProgram({ ...base, finishedAt }, otherTab, base);
+      expect(await screen.findByText("No active workout")).toBeInTheDocument();
+      expect(screen.getByText("Workout finished in another tab.")).toBeInTheDocument();
+      expect(useGymStore.getState().activeSession).toBeUndefined();
+      expect(useGymStore.getState().sessions[0]).toMatchObject({
+        finishedAt,
+        exercises: [{ sets: [{ reps: 8 }, { reps: 9 }, { reps: 10 }] }]
+      });
+    } finally {
+      cleanup();
+      otherTab.close();
+      window.location.hash = previousHash;
+    }
+  });
 });
 
 describe("restore recovery state", () => {

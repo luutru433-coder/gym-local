@@ -2,7 +2,7 @@
 
 ## Unreleased — Workouts and updates across tabs
 
-- Starting a workout in another tab resumes the workout already in progress instead of creating a duplicate. App updates wait until the workout is finished, even when requested from a different tab.
+- Starting a workout in another tab resumes the workout already in progress instead of creating a duplicate. Sets logged in either tab are saved together, and finishing the workout closes it in the other tab. App updates wait until the workout is finished, even when requested from a different tab.
 
 ## Unreleased — Food barcode camera startup
 

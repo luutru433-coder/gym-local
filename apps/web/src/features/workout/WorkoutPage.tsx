@@ -123,7 +123,7 @@ export function WorkoutPage() {
   const [exercisePicker, setExercisePicker] = useState<ExercisePickerState>();
   const [exerciseQuery, setExerciseQuery] = useState("");
   const [guideVariant, setGuideVariant] = useState<ExerciseVariant>();
-  const [failedSession, setFailedSession] = useState<WorkoutSession>();
+  const [failedSession, setFailedSession] = useState<{ session: WorkoutSession; base: WorkoutSession | undefined }>();
   const [actionError, setActionError] = useState<string>();
   const [barWeights, setBarWeights] = useState<Record<string, number>>({});
   const [summary, setSummary] = useState<{ session: WorkoutSession; records: SessionRecordSet[] }>();
@@ -198,14 +198,14 @@ export function WorkoutPage() {
     setRestAlertMutedState(muted);
   };
 
-  const persist = async (session: WorkoutSession) => {
+  const persist = async (session: WorkoutSession, base = activeSession) => {
     setFailedSession(undefined);
     setActionError(undefined);
     try {
-      await setActiveSession(session);
+      await setActiveSession(session, base);
     } catch (error) {
       if (useGymStore.getState().sessionSaveStatus === "error") {
-        setFailedSession(session);
+        setFailedSession({ session, base });
         setActionError(error instanceof Error ? error.message : String(error));
       }
     }
@@ -216,8 +216,7 @@ export function WorkoutPage() {
   };
 
   const retrySave = () => {
-    const retry = failedSession ?? activeSession;
-    if (retry) void persist(retry);
+    if (failedSession) void persist(failedSession.session, failedSession.base);
   };
 
   const patchSet = (exerciseId: string, setId: string, values: Partial<Pick<SetLog, "weightKg" | "reps" | "rir" | "rpe" | "durationSeconds" | "distanceMeters" | "type">>) => {
@@ -375,10 +374,12 @@ export function WorkoutPage() {
       ? (locale === "vi" ? `Còn ${incomplete} set chưa hoàn tất. Kết thúc và lưu buổi tập?` : `${incomplete} sets are incomplete. Finish and save anyway?`)
       : (locale === "vi" ? "Hoàn tất và lưu buổi tập?" : "Finish and save this workout?");
     if (!window.confirm(message)) return;
-    const records = liveRecords;
-    const finished = await completeWorkout();
-    if (finished) setSummary({ session: finished, records });
-    else navigate("/progress");
+    try {
+      const finished = await completeWorkout();
+      if (finished) setSummary({ session: finished, records: sessionRecordSets(useGymStore.getState().sessions, finished) });
+    } catch (error) {
+      setActionError(error instanceof Error ? error.message : String(error));
+    }
   };
 
   if (!activeSession) {
@@ -519,7 +520,7 @@ export function WorkoutPage() {
         <button className="icon-button icon-button--dark" type="button" onClick={() => navigate("/")} aria-label={locale === "vi" ? "Quay lại trang chủ" : "Back to home"}><ArrowLeft size={21} /></button>
         <div className="workout-header__title"><span className={sessionSaveStatus === "error" ? "live-dot live-dot--error" : "live-dot"} /> <div><small role="status" aria-live="polite">{saveStatusLabel}</small><strong>{activeSession.routineNameSnapshot ? localize(activeSession.routineNameSnapshot, locale) : (locale === "vi" ? "Buổi tập tự do" : "Freestyle workout")}</strong></div></div>
         <div className="workout-header__timer" role="timer" aria-label={`${locale === "vi" ? "Thời gian buổi tập" : "Workout duration"}: ${durationLabel(activeSession.startedAt, now)}`}><Clock3 size={17} aria-hidden="true" /><span>{durationLabel(activeSession.startedAt, now)}</span></div>
-        <Button variant="secondary" size="sm" onClick={() => void finish()}>{locale === "vi" ? "Kết thúc" : "Finish"}<Check size={16} /></Button>
+        <Button variant="secondary" size="sm" disabled={sessionSaveStatus === "saving"} onClick={() => void finish()}>{locale === "vi" ? "Kết thúc" : "Finish"}<Check size={16} /></Button>
       </header>
 
       <div className="workout-progress">
