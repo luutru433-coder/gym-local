@@ -65,6 +65,7 @@ function validIngredientCatalog() {
       const valid = /^[a-z][a-z0-9_]*$/.test(item.key)
         && item.query && /^usda_\d+$/.test(item.sourceFoodId)
         && item.nameVi && item.nameEn
+        && (item.reviewedAt === undefined || /^\d{4}-\d{2}-\d{2}$/.test(item.reviewedAt))
         && foodGroupIds.has(item.groupId)
         && typeof item.vegetarian === "boolean"
         && typeof item.vegan === "boolean"

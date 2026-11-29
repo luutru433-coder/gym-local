@@ -173,12 +173,14 @@ assert vegan_count == manifest["veganRecipeCount"]
 catalog_by_id = {item["sourceFoodId"]: item for item in catalog["ingredients"]}
 for source_food_id, item in catalog_by_id.items():
     row = connection.execute(
-        "SELECT name_vi, name_en, translation_status, source_license_id FROM foods WHERE id=?",
+        "SELECT name_vi, name_en, translation_status, translation_reviewed_at, source_license_id FROM foods WHERE id=?",
         (source_food_id,),
     ).fetchone()
     assert row is not None, f"reviewed catalog ingredient is missing: {source_food_id}"
     assert row["name_vi"] == item["nameVi"] and row["name_en"] == item["nameEn"]
     assert row["translation_status"] == "reviewed" and row["source_license_id"] == "CC0-1.0"
+    if "reviewedAt" in item:
+        assert row["translation_reviewed_at"] == item["reviewedAt"], f"review date differs for {source_food_id}"
 
 invalid_ingredient_names = connection.execute(
     """
