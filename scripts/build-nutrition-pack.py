@@ -13,6 +13,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterator
 
+from nutrition_pack_translation import VietnameseFoodTranslations
+
 
 PACK_VERSION = "2026.11.1"
 PACK_SCHEMA_VERSION = 3
@@ -53,6 +55,8 @@ def arguments() -> argparse.Namespace:
     parser.add_argument("--sr-legacy", type=Path, required=True)
     parser.add_argument("--fndds", type=Path, required=True)
     parser.add_argument("--dictionary", type=Path, default=Path("content/vietnamese-food-dictionary.json"))
+    parser.add_argument("--audit-vietnamese", type=Path, metavar="TRANSLATIONS",
+                        help="Audit complete Vietnamese USDA labels without writing a pack")
     parser.add_argument("--recipes", type=Path, default=Path("content/nutrition-recipes"))
     parser.add_argument("--ingredient-catalog", type=Path, default=Path("content/recipe-ingredient-catalog.json"))
     parser.add_argument("--legacy-redirects", type=Path, default=Path("content/legacy-recipe-redirects.json"))
@@ -896,10 +900,6 @@ def sha256_file(path: Path) -> str:
 def main() -> None:
     args = arguments()
     repository_url = args.repository_url.rstrip("/")
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.manifest.parent.mkdir(parents=True, exist_ok=True)
-    if args.output.exists():
-        args.output.unlink()
     dictionary_values = json.loads(args.dictionary.read_text(encoding="utf-8"))
     dictionary = compile_dictionary(dictionary_values)
     recipe_paths = sorted(args.recipes.glob("*.json")) if args.recipes.is_dir() else [args.recipes]
@@ -915,9 +915,6 @@ def main() -> None:
     if len(legacy_redirects) != 300:
         raise ValueError(f"Expected exactly 300 legacy recipe redirects, got {len(legacy_redirects)}")
 
-    connection = sqlite3.connect(args.output)
-    create_schema(connection, args.schema)
-    group_ids = add_food_groups(connection, groups)
     catalog_by_source_id = {str(item["sourceFoodId"]): item for item in ingredient_catalog["ingredients"]}
     datasets = [
         (args.foundation, "usda-foundation", "2026-04"),
@@ -939,7 +936,17 @@ def main() -> None:
                 break
         print(f"{path.name}: {dataset_count} foods")
     records, removed_duplicates = deduplicate_usda_foods(records)
+    if args.audit_vietnamese:
+        VietnameseFoodTranslations(args.audit_vietnamese).audit(records)
+        return
     disambiguate_display_names(records)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.manifest.parent.mkdir(parents=True, exist_ok=True)
+    if args.output.exists():
+        args.output.unlink()
+    connection = sqlite3.connect(args.output)
+    create_schema(connection, args.schema)
+    group_ids = add_food_groups(connection, groups)
     for record in records:
         insert_usda_food(connection, record)
     connection.commit()

@@ -1,0 +1,30 @@
+# Vietnamese USDA pack translation audit
+
+The translation corpus is in progress. This audit works against the same USDA records, stable IDs, and duplicate selection as the pack builder. It does not change or replace the released pack.
+
+The current catalog has 299 term translations and seven FDC overrides. The pinned inputs yield 1,099 of 12,532 USDA labels without an unresolved term or collision; 11,433 rows still need work. The [50-row spot check](vietnamese-pack-translation-sample.tsv) samples 25 previously English-only and 25 previously bilingual rows from the covered subset (FDC ID order, seed `20261129`). It does not measure quality on unresolved rows.
+
+The term dictionary in `content/vietnamese-food-translations.json` uses case-folded English source phrases, including comma-separated qualifiers. The longest matching phrase wins. Food-specific overrides are keyed by stable FDC ID and require the exact English description so that upstream edits cannot silently reuse a stale translation. Proper names and accepted loanwords must be explicitly listed; an unresolved segment, unexpected vocabulary, or ambiguous label fails the audit. The vocabulary check detects unapproved words, not mistranslations: check the full label against the description before adding an entry.
+
+Inputs are the public USDA FoodData Central downloads (CC0-1.0). The following ZIP files reproduced the released `2026.11.1` pack byte for byte:
+
+| USDA archive from `https://fdc.nal.usda.gov/fdc-datasets/` | SHA-256 |
+| --- | --- |
+| `FoodData_Central_foundation_food_json_2026-04-30.zip` | `186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a` |
+| `FoodData_Central_sr_legacy_food_json_2018-04.zip` | `0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef` |
+| `FoodData_Central_survey_food_json_2024-10-31.zip` | `dfb06ae7ddc397ccd570b91c14b75438ab2ba39f64f22d321f61d4a52a77f3eb` |
+
+After extracting them, run from the repository root:
+
+```sh
+python scripts/build-nutrition-pack.py \
+  --foundation /path/to/FoodData_Central_foundation_food_json_2026-04-30.json \
+  --sr-legacy /path/to/FoodData_Central_sr_legacy_food_json_2018-04.json \
+  --fndds /path/to/surveyDownload.json \
+  --repository-url https://github.com/luutru433-coder/gym-local \
+  --audit-vietnamese content/vietnamese-food-translations.json
+```
+
+The audit lists unresolved IDs and phrases, then exits nonzero if anything is unresolved. When all labels are ready, use them in the versioned build and check that the same IDs, nutrient data, and English search aliases are preserved. Bump the manifest and Pages asset together and verify the rebuilt artifact before publishing.
+
+Run the resolver tests with `python -m unittest discover -s scripts -p test_nutrition_pack_translation.py`.
