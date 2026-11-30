@@ -103,7 +103,8 @@ describe("Vietnamese names on the released pack", () => {
       db.exec(readFileSync(new URL("../../../content/nutrition-pack-schema-v3.sql", import.meta.url), "utf8"));
       db.exec(`
         INSERT INTO foods (id, name_vi, name_en, source, translation_status, calories, protein, carbs, fat, data_quality)
-        VALUES ('usda_2707124', 'Súp (Soup, pho, with meat)', 'Soup, pho, with meat', 'usda_fdc', 'reviewed', 0, 0, 0, 0, 'partial');
+        VALUES ('usda_2707124', 'Súp (Soup, pho, with meat)', 'Soup, pho, with meat', 'usda_fdc', 'reviewed', 0, 0, 0, 0, 'partial'),
+          ('usda_168914', 'Bún gạo', 'Cooked rice noodles', 'usda_fdc', 'reviewed', 0, 0, 0, 0, 'partial');
         CREATE VIRTUAL TABLE food_fts USING fts5(name_vi, name_en, aliases, tokenize='unicode61 remove_diacritics 2');
         INSERT INTO food_fts (rowid, name_vi, name_en, aliases) SELECT rowid, name_vi, name_en, '' FROM foods;
       `);
@@ -114,6 +115,10 @@ describe("Vietnamese names on the released pack", () => {
         expect(results, query).toEqual([expect.objectContaining({
           id: "usda_2707124", name_vi: "Phở có thịt", search_aliases: ["pho with meat"]
         })]);
+      }
+      for (const [version, nameVi] of [["2026.11.1", "Bún gạo đã nấu"], ["2026.11.2", "Bún gạo"]]) {
+        const results = searchNutritionPackFoods((sql, bind) => db.prepare(sql).all(bind), 3, "bún gạo", 30, version);
+        expect(results, version).toContainEqual(expect.objectContaining({ id: "usda_168914", name_vi: nameVi }));
       }
     } finally {
       db.close();

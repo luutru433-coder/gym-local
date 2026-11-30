@@ -417,7 +417,7 @@ const searchRankingDatabases = new WeakSet<Database>();
 async function search(query: string, limit: number) {
   const db = await openDatabase();
   if (!db) throw new Error("Offline nutrition pack is not installed");
-  const schemaVersion = Number(readMetadata(db).schema_version);
+  const metadata = readMetadata(db);
   if (!searchRankingDatabases.has(db)) {
     db.createFunction("gym_food_name_rank", { deterministic: true, xFunc: (_ctx, name, input) =>
       exactFoodNameRank(String(name), String(input))
@@ -429,7 +429,7 @@ async function search(query: string, limit: number) {
   }
   return searchNutritionPackFoods((sql, bind) => db.exec({
     sql, bind, rowMode: "object", returnValue: "resultRows"
-  }), schemaVersion, query, limit);
+  }), Number(metadata.schema_version), query, limit, metadata.version);
 }
 
 async function recipes() {
@@ -478,7 +478,7 @@ async function recipes() {
     sourcePackVersion: metadata.version,
     recipes: recipeRows,
     ingredients: ingredientRows.map(({ translation_status, ...row }) => {
-      const name = fallbackVietnameseFoodName(String(row.food_id), translation_status, row);
+      const name = fallbackVietnameseFoodName(String(row.food_id), translation_status, row, metadata.version);
       return name ? { ...row, name_vi: name } : row;
     }),
     tags: tagRows,
