@@ -4,6 +4,10 @@
 
 - Settings lets you pick and save any weekly workout target from 1 to 7 without the field jumping back to 7 when you edit it.
 
+## Unreleased — Settings on iPhone
+
+- The installed app keeps the Settings button below the iPhone status bar so it can be tapped.
+
 ## Unreleased — Simpler nutrition search
 
 - Offline search shows one entry per food and everyday cooking method, such as ức gà nướng or trứng gà chiên. The default averages entries within ±30 kcal per 100 g of the group's median, or all entries if none fall in that range. Search with more detail to find outliers. Breaded dishes, barcode products, and foods you already saved stay separate.
