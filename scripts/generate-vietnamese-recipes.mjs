@@ -1,7 +1,6 @@
 import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 
-const REVIEWED_AT = "2026-08-14";
 const SOURCE_ID = "gym-local-project-authored-asian-recipes";
 const LICENSE_ID = "project-content";
 
@@ -364,7 +363,8 @@ function buildRecipe(plan, localIndex, globalIndex, usedSignatures, usedNamesVi,
     sourceKind: source.kind,
     licenseId: LICENSE_ID,
     reviewStatus: "reviewed",
-    reviewedAt: REVIEWED_AT
+    reviewedAt: ingredientItems.reduce((date, { reviewedAt }) =>
+      reviewedAt && reviewedAt > date ? reviewedAt : date, catalogDocument.reviewedAt)
   };
 }
 
@@ -385,13 +385,13 @@ const legacyRedirects = Array.from({ length: 300 }, (_, index) => ({
   id: `vi_recipe_${String(index + 1).padStart(3, "0")}`,
   status: "deprecated",
   supersededBy: recipes[index].id,
-  deprecatedAt: REVIEWED_AT,
+  deprecatedAt: catalogDocument.reviewedAt,
   reasonVi: "ID công thức schema 2 được giữ lại để tương thích; dùng công thức Việt–Á schema 3 thay thế.",
   reasonEn: "The schema-2 recipe ID is retained for compatibility; use its schema-3 Việt–Á replacement.",
   sourceId: SOURCE_ID,
   licenseId: LICENSE_ID,
   reviewStatus: "reviewed",
-  reviewedAt: REVIEWED_AT
+  reviewedAt: catalogDocument.reviewedAt
 }));
 
 const expectedCuisineCounts = new Map([

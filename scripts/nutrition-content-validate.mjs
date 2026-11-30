@@ -100,6 +100,7 @@ function validRecipe(recipe) {
     && recipe.licenseId === "project-content"
     && recipe.reviewStatus === "reviewed"
     && /^\d{4}-\d{2}-\d{2}$/.test(recipe.reviewedAt)
+    && catalogItems.every(({ reviewedAt }) => recipe.reviewedAt >= (reviewedAt ?? catalogDocument.reviewedAt))
     && recipe.region && recipe.dishType
     && Number.isInteger(recipe.prepMinutes) && recipe.prepMinutes >= 0
     && Number.isInteger(recipe.cookMinutes) && recipe.cookMinutes >= 0
