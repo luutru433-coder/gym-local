@@ -10,7 +10,7 @@ import {
   type Recipe,
   type WaterEntry
 } from "@gym/contracts";
-import { lookupFoodByBarcode } from "./providers/open-food-facts";
+import { barcodeMatchKey, normalizeBarcode } from "./barcode";
 import { goalDailyCalorieChange, goalMacros, minimumCalories } from "./goal-targets";
 
 export * from "./offline-pack";
@@ -18,7 +18,16 @@ export * from "./menu-suggestions";
 export * from "./meal-plans";
 export * from "./target-adjustment";
 export * from "./goal-targets";
-export { lookupFoodByBarcode };
+export { normalizeBarcode };
+
+export async function lookupFoodByBarcode(
+  barcode: string,
+  signalOrOptions?: AbortSignal | { signal?: AbortSignal; usdaApiKey?: string }
+): Promise<FoodLookupCandidate | undefined> {
+  const options = signalOrOptions && "aborted" in signalOrOptions ? { signal: signalOrOptions } : signalOrOptions;
+  const { lookupFoodByBarcode } = await import("./providers/barcode-lookup");
+  return lookupFoodByBarcode(barcode, options);
+}
 
 export const NUTRITION_FORMULA_VERSION = 2;
 
@@ -52,7 +61,7 @@ export interface FoodLookupCandidate {
   servingGrams?: number;
   per100g: Partial<NutrientProfile>;
   missingCoreNutrients: Array<"calories" | "protein" | "carbs" | "fat">;
-  source: "open_food_facts";
+  source: "open_food_facts" | "usda_fdc";
   sourceUrl: string;
   updatedAt: string;
 }
@@ -613,15 +622,10 @@ export function rankFoodsByPreference(
   });
 }
 
-export function normalizeBarcode(value: string): string {
-  const barcode = value.replace(/\D/g, "");
-  if (barcode.length < 8 || barcode.length > 14) throw new Error("Invalid barcode");
-  return barcode;
-}
-
 export function findFoodByBarcode(foods: FoodItem[], value: string): FoodItem | undefined {
   const barcode = normalizeBarcode(value);
-  return foods.find((food) => food.barcode === barcode);
+  return foods.find((food) => food.barcode === barcode)
+    ?? foods.find((food) => food.barcode && barcodeMatchKey(food.barcode) === barcodeMatchKey(barcode));
 }
 
 export function createCustomFood(name: string, per100g: FoodItem["per100g"]): FoodItem {

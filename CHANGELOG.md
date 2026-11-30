@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — Vietnam barcode lookup
+
+- Barcode scans check saved foods and a preloaded Vietnam-market catalog first, then look online for misses. Both app languages show the source's product name without translation.
+- Open Food Facts online lookup needs no setup. FoodData Central is an optional fallback for misses or incomplete online data with a free USDA API key that is not saved. Missing calories and macros still need to be filled from the product label.
+
 ## Unreleased — Calorie and macro targets follow your goal and weight
 
 - Nutrition formula v2: fat loss plans about −0.5 % of body weight a week, muscle gain about +0.25 %, maintenance keeps weight. Protein is 2.0 g/kg when losing fat, 1.8 g/kg when gaining and 1.6 g/kg at maintenance; fat stays at 25 % of calories (at least 15 %). Calories never go below 1200 kcal for women or 1500 kcal for men. Your saved target asks for confirmation once.
