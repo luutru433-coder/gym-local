@@ -105,8 +105,9 @@ function queryKey(value: string) {
 }
 
 function matchesAllWords(name: string, query: string) {
-  const words = new Set(queryKey(name).split(" "));
-  return query.split(" ").every((word) => words.has(word));
+  const words = foodSearchWords(name).map((word) => word.toLowerCase());
+  return foodSearchWords(query.toLowerCase()).every((word) =>
+    word === foldFoodSearchWord(word) ? words.some((candidate) => foldFoodSearchWord(candidate) === word) : words.includes(word));
 }
 
 function namesFor({ base, method, fat }: Variant): Names {
@@ -210,8 +211,11 @@ export class NutritionPackFoodVariantIndex {
     const focused = base ? [...new Set(index.values())]
       .filter(({ variant }) => variant.base === base && (!methodFocus || variant.method === methodFocus.method))
       .sort((a, b) => methodOrder.indexOf(a.variant.method) - methodOrder.indexOf(b.variant.method)) : [];
+    const methodWords = methodFocus ? foodSearchWords(namesFor(methodFocus).vi) : [];
+    const matchQuery = foodSearchWords(query).map((word) =>
+      methodWords.find((canonical) => foldFoodSearchWord(canonical) === foldFoodSearchWord(word)) ?? word).join(" ");
     const matchingRows = methodFocus ? rows.filter((row) =>
-      [String(row.name_vi), String(row.name_en)].some((name) => matchesAllWords(name, foldedQuery))) : rows;
+      [String(row.name_vi), String(row.name_en)].some((name) => matchesAllWords(name, matchQuery))) : rows;
     const matchedItems = matchingRows.map((row) => index.get(String(row.id)) ?? row);
     const items = focused.length ? [...focused, ...(methodFocus ? matchedItems : [])] : matchedItems;
     const groups = new Set(items.filter((item): item is Group => "members" in item));
