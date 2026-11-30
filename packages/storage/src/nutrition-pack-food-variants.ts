@@ -62,6 +62,9 @@ function classify(row: Row): Variant | undefined {
   let fat: Variant["fat"];
   if (head === "chicken breast") {
     base = chickenBreast;
+  } else if (head === "roasted skinless chicken breast") {
+    base = chickenBreast;
+    method = "roasted";
   } else if (head === "chicken" && parts.includes("breast")
     && parts.every((part) => !/^(?:back|drumstick|leg|thigh|wing)s?$/.test(part))) {
     base = chickenBreast;

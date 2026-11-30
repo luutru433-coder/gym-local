@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { searchNutritionPackFoods } from "./nutrition-pack-foods";
 import { NutritionPackFoodVariantIndex } from "./nutrition-pack-food-variants";
+import { nutritionPackMemberIds } from "./nutrition-pack-variant-id";
 import { exactFoodNameRank, nutritionPackSearchQueries, wholeFoodNameRank } from "./nutrition-pack-search";
 import { estimateVietnameseDish, fallbackVietnameseFoodName, vietnameseDishEstimates, vietnameseFoodName, vietnameseFoodsMatching } from "./vietnamese-food-names";
 
@@ -63,6 +64,8 @@ describe("offline food variant groups", () => {
       const chicken = search("ức gà");
       expect(chicken.length).toBeLessThan(30);
       for (const query of ["uc ga", "chicken breast"]) expect(search(query).map(({ id }) => id), query).toEqual(chicken.map(({ id }) => id));
+      const recipeRoast = search("roasted chicken breast").find(({ id }) => nutritionPackMemberIds(`pack_${id}`).includes("usda_171477"));
+      expect(recipeRoast).toMatchObject({ name_vi: expect.stringMatching(/^Ức gà nướng /), id: expect.stringMatching(/^variant_v1_/) });
       const eggs = search("trứng");
       expect(eggs.length).toBeLessThan(30);
       for (const query of ["trung", "egg"]) expect(search(query).map(({ id }) => id), query).toEqual(eggs.map(({ id }) => id));
