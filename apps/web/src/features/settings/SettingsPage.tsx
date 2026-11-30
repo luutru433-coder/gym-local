@@ -206,7 +206,16 @@ export function SettingsPage() {
             <SectionTitle eyebrow={locale === "vi" ? "Cá nhân hóa" : "Personalize"} title={locale === "vi" ? "Hồ sơ" : "Profile"} />
             <Card className="settings-card">
               <div className="settings-card__heading"><span><UserRound size={20} /></span><div><h3>{locale === "vi" ? "Thông tin cơ bản" : "Basic details"}</h3><p>{locale === "vi" ? "Dùng để hiển thị và tính mục tiêu khởi đầu." : "Used for display and starting estimates."}</p></div></div>
-              <div className="form-grid"><Field label={locale === "vi" ? "Tên hiển thị" : "Display name"}><input value={profile.displayName} onChange={(event) => setProfile((value) => ({ ...value, displayName: event.target.value }))} /></Field><Field label={locale === "vi" ? "Mục tiêu" : "Goal"}><select value={profile.goal} onChange={(event) => setProfile((value) => ({ ...value, goal: event.target.value as Goal }))}>{Object.entries(goalLabels).map(([id, label]) => <option value={id} key={id}>{label[locale]}</option>)}</select></Field><Field label={locale === "vi" ? "Số buổi / tuần" : "Days / week"}><input type="number" min="1" max="7" value={profile.daysPerWeek} onChange={(event) => setProfile((value) => ({ ...value, daysPerWeek: Math.min(7, Math.max(1, Number(event.target.value) || 1)) }))} /></Field><Field label={locale === "vi" ? "Đơn vị" : "Units"}><input value="kg · cm" disabled aria-describedby="metric-note" /><small id="metric-note">{locale === "vi" ? "Phiên bản này lưu dữ liệu theo hệ mét để lịch sử luôn nhất quán." : "This version stores metric values so history stays consistent."}</small></Field></div>
+              <div className="form-grid">
+                <Field label={locale === "vi" ? "Tên hiển thị" : "Display name"}><input value={profile.displayName} onChange={(event) => setProfile((value) => ({ ...value, displayName: event.target.value }))} /></Field>
+                <Field label={locale === "vi" ? "Mục tiêu" : "Goal"}><select value={profile.goal} onChange={(event) => setProfile((value) => ({ ...value, goal: event.target.value as Goal }))}>{Object.entries(goalLabels).map(([id, label]) => <option value={id} key={id}>{label[locale]}</option>)}</select></Field>
+                <Field label={locale === "vi" ? "Số buổi / tuần" : "Days / week"}>
+                  <select value={profile.daysPerWeek} onChange={(event) => setProfile((value) => ({ ...value, daysPerWeek: Number(event.target.value) }))}>
+                    {[1, 2, 3, 4, 5, 6, 7].map((days) => <option value={days} key={days}>{days}</option>)}
+                  </select>
+                </Field>
+                <Field label={locale === "vi" ? "Đơn vị" : "Units"}><input value="kg · cm" disabled aria-describedby="metric-note" /><small id="metric-note">{locale === "vi" ? "Phiên bản này lưu dữ liệu theo hệ mét để lịch sử luôn nhất quán." : "This version stores metric values so history stays consistent."}</small></Field>
+              </div>
               <div className="language-row"><span><Languages size={18} />{locale === "vi" ? "Ngôn ngữ giao diện" : "App language"}</span><div><button type="button" className={profile.locale === "vi" ? "active" : ""} onClick={() => setProfile((value) => ({ ...value, locale: "vi" }))}>Tiếng Việt</button><button type="button" className={profile.locale === "en" ? "active" : ""} onClick={() => setProfile((value) => ({ ...value, locale: "en" }))}>English</button></div></div>
             </Card>
           </section>

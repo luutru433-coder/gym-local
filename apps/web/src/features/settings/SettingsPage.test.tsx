@@ -1,10 +1,10 @@
 import "fake-indexeddb/auto";
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Profile } from "@gym/contracts";
-import { estimateNutritionTarget } from "@gym/nutrition";
-import { defaultSettings, exportAllData, gymDb, replaceAllData, saveProfile } from "@gym/storage";
+import { confirmNutritionTarget, estimateNutritionTarget } from "@gym/nutrition";
+import { defaultSettings, exportAllData, getProfile, gymDb, replaceAllData, saveProfile } from "@gym/storage";
 import { useGymStore } from "../../store/useGymStore";
 import { SettingsPage } from "./SettingsPage";
 
@@ -39,6 +39,32 @@ afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
   useGymStore.setState(useGymStore.getInitialState());
+});
+
+describe("weekly session target", () => {
+  afterEach(async () => {
+    await gymDb.delete();
+  });
+
+  it("saves a weekly session target lower than seven", async () => {
+    const storedProfile = profile();
+    await saveProfile({ ...storedProfile, daysPerWeek: 7, nutritionTarget: confirmNutritionTarget(storedProfile.nutritionTarget!) });
+    await useGymStore.getState().hydrate();
+    const user = userEvent.setup();
+    render(<SettingsPage />);
+
+    const weeklyTarget = screen.getByRole("combobox", { name: "Số buổi / tuần" });
+    expect(weeklyTarget).toHaveValue("7");
+    expect(within(weeklyTarget).getAllByRole("option").map((option) => option.textContent)).toEqual(["1", "2", "3", "4", "5", "6", "7"]);
+    await user.selectOptions(weeklyTarget, "3");
+    expect(weeklyTarget).toHaveValue("3");
+
+    await user.click(screen.getByRole("button", { name: "Lưu thay đổi" }));
+
+    expect(await screen.findByRole("button", { name: "Đã lưu" })).toBeInTheDocument();
+    expect(useGymStore.getState().profile?.daysPerWeek).toBe(3);
+    expect((await getProfile())?.daysPerWeek).toBe(3);
+  });
 });
 
 describe("undo restore after startup", () => {
