@@ -10,7 +10,11 @@ type ReadRows = (sql: string, bind: Record<string, string | number>) => Row[];
 
 const methods = {
   boiled: { vi: "luộc", en: "boiled" },
-  grilled: { vi: "nướng", en: "grilled or roasted" },
+  grilled: { vi: "nướng vỉ", en: "grilled" },
+  roasted: { vi: "nướng", en: "roasted" },
+  broiled: { vi: "nướng lửa trên", en: "broiled" },
+  bakedOrBroiled: { vi: "nướng lò hoặc nướng lửa trên", en: "baked or broiled" },
+  bakedBroiledOrRoasted: { vi: "nướng (không rõ kiểu)", en: "baked, broiled, or roasted" },
   fried: { vi: "chiên", en: "fried" },
   braised: { vi: "om", en: "braised" },
   kho: { vi: "kho", en: "simmered in sauce" },
@@ -38,8 +42,8 @@ const focusNames = new Map([
 
 const prepMethod = new Map<string, Method>([
   ["boiled", "boiled"], ["hard-boiled", "boiled"], ["soft-boiled", "boiled"], ["boiled or poached", "boiled"],
-  ["grilled", "grilled"], ["grilled without sauce", "grilled"], ["roasted", "grilled"], ["rotisserie", "grilled"],
-  ["baked or broiled", "grilled"],
+  ["grilled", "grilled"], ["grilled without sauce", "grilled"], ["roasted", "roasted"], ["rotisserie", "roasted"],
+  ["broiled", "broiled"], ["baked or broiled", "bakedOrBroiled"], ["baked/broiled/roasted", "bakedBroiledOrRoasted"],
   ["fried", "fried"], ["braised", "braised"], ["simmered in sauce", "kho"], ["steamed", "steamed"], ["raw", "raw"],
   ["stewed", "stewed"], ["poached", "poached"], ["baked", "baked"], ["sauteed", "sauteed"],
   ["omelet", "omelet"], ["scrambled", "scrambled"], ["ns as to cooking method", "cooked"], ["pickled", "pickled"]
@@ -50,7 +54,7 @@ const minorQualifier = /^(?:cooked|fresh|whole|frozen|pasteurized|boneless|skinl
 function classify(row: Row): Variant | undefined {
   if (row.source !== "usda_fdc" || row.barcode || row.brand) return undefined;
   const english = String(row.name_en).toLowerCase()
-    .replace("baked, broiled, or roasted", "baked or broiled")
+    .replace("baked, broiled, or roasted", "baked/broiled/roasted")
     .replace(/,? \(includes foods for usda's food distribution program\)$/, "");
   const [head, ...parts] = english.split(",").map((part) => part.trim());
   let base: Names;
@@ -116,7 +120,7 @@ for (const [query, variant] of [
   ["boiled egg", { base: chickenEgg, method: "boiled" }],
   ["hard boiled egg", { base: chickenEgg, method: "boiled" }],
   ["grilled chicken breast", { base: chickenBreast, method: "grilled" }],
-  ["roasted chicken breast", { base: chickenBreast, method: "grilled" }]
+  ["roasted chicken breast", { base: chickenBreast, method: "roasted" }]
 ] as const) primaryMethods.set(query, variant);
 
 const nutrientFields = [
