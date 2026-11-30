@@ -76,7 +76,9 @@ export function NutritionPage() {
   const [editingMealId, setEditingMealId] = useState<string>();
   const [grams, setGrams] = useState("100");
   const [barcode, setBarcode] = useState("");
+  const [usdaApiKey, setUsdaApiKey] = useState("");
   const [lookupBusy, setLookupBusy] = useState(false);
+  const barcodeRequest = useRef<AbortController>(undefined);
   const [lookupError, setLookupError] = useState<string>();
   const [lookupCandidate, setLookupCandidate] = useState<FoodLookupCandidate>();
   const [lookupValues, setLookupValues] = useState({ calories: "", protein: "", carbs: "", fat: "" });
@@ -147,7 +149,13 @@ export function NutritionPage() {
     void refreshNutritionPack().catch(() => undefined);
   }, [refreshNutritionPack]);
 
+  useEffect(() => {
+    if (addOpen) return () => barcodeRequest.current?.abort();
+  }, [addOpen]);
+
   const openAdd = (meal: MealEntry["meal"]) => {
+    barcodeRequest.current?.abort();
+    setLookupBusy(false);
     setMealType(meal);
     setEditingMealId(undefined);
     setSelectedFood(undefined);
@@ -161,12 +169,22 @@ export function NutritionPage() {
   };
 
   const lookup = async (value = barcode) => {
+    barcodeRequest.current?.abort();
+    const request = new AbortController();
+    barcodeRequest.current = request;
     setLookupBusy(true);
     setLookupError(undefined);
+    setLookupCandidate(undefined);
+    setSelectedFood(undefined);
+    setFormErrors([]);
     try {
-      const food = await lookupBarcodeFood(value);
+      const food = await lookupBarcodeFood(value, { signal: request.signal, usdaApiKey: usdaApiKey.trim() || undefined });
+      if (request.signal.aborted) return;
       if (!food) {
         setLookupError(locale === "vi" ? "Không tìm thấy sản phẩm. Bạn có thể tạo thực phẩm thủ công." : "Product not found. You can create it manually.");
+      } else if (!("missingCoreNutrients" in food)) {
+        setSelectedFood(food);
+        setGrams(String(preferenceByFoodId.get(food.id)?.defaultServingGrams ?? food.servingGrams ?? 100));
       } else {
         setBarcode(food.barcode);
         const values = {
@@ -178,7 +196,6 @@ export function NutritionPage() {
         setLookupValues(values);
         if (food.missingCoreNutrients.length) {
           setLookupCandidate(food);
-          setSelectedFood(undefined);
           setLookupError(locale === "vi" ? "Nguồn còn thiếu calories hoặc macro. Hãy nhập các giá trị còn thiếu theo nhãn sản phẩm." : "The source is missing calories or macros. Fill the missing values from the product label.");
         } else {
           const completed = completeFoodLookupCandidate(food, values, locale);
@@ -187,15 +204,26 @@ export function NutritionPage() {
             return;
           }
           await addFood(completed.value);
+          if (request.signal.aborted) return;
           setSelectedFood(completed.value);
-          setLookupCandidate(undefined);
+          setGrams(String(completed.value.servingGrams ?? 100));
         }
       }
     } catch {
-      setLookupError(locale === "vi" ? "Không thể tra cứu mã vạch. Hãy thử lại hoặc nhập thực phẩm thủ công." : "Barcode lookup failed. Try again or enter the food manually.");
+      if (!request.signal.aborted) setLookupError(locale === "vi" ? "Không thể tra cứu mã vạch. Hãy thử lại hoặc nhập thực phẩm thủ công." : "Barcode lookup failed. Try again or enter the food manually.");
     } finally {
-      setLookupBusy(false);
+      if (barcodeRequest.current === request) {
+        barcodeRequest.current = undefined;
+        if (!request.signal.aborted) setLookupBusy(false);
+      }
     }
+  };
+
+  const closeAdd = () => {
+    barcodeRequest.current?.abort();
+    setLookupBusy(false);
+    setAddOpen(false);
+    setEditingMealId(undefined);
   };
 
   const submitMeal = async () => {
@@ -216,6 +244,7 @@ export function NutritionPage() {
         await addMeal(created);
       }
       setAddOpen(false);
+      setLookupBusy(false);
       setSelectedFood(undefined);
       setEditingMealId(undefined);
     } catch (error) {
@@ -274,6 +303,7 @@ export function NutritionPage() {
       if (!foods.some((saved) => saved.id === food.id)) await addFood(food);
       await addMeal(entry);
       setAddOpen(false);
+      setLookupBusy(false);
       setSelectedFood(undefined);
     } catch (error) {
       setLookupError(error instanceof Error ? error.message : "Không thể lưu món ăn.");
@@ -375,6 +405,7 @@ export function NutritionPage() {
     try {
       await addFood(completed.value);
       setSelectedFood(completed.value);
+      setGrams(String(completed.value.servingGrams ?? 100));
       setLookupCandidate(undefined);
       setLookupError(undefined);
     } catch (error) {
@@ -524,11 +555,11 @@ export function NutritionPage() {
 
         <aside className="nutrition-aside">
           <Card className="water-card water-card--interactive"><span className="water-card__icon"><Droplets size={26} /></span><div><span>{locale === "vi" ? "Nước hôm nay" : "Water today"}</span><strong>{formatNumber(dayWaterMl / 1000, locale)} L {target ? <small>/ {formatNumber(target.waterMl / 1000, locale)} L</small> : null}</strong><p>{locale === "vi" ? "Mục tiêu chỉ là ước tính khởi đầu." : "The target is only a starting estimate."}</p></div><div className="water-controls"><input aria-label={locale === "vi" ? "Lượng nước ml" : "Water amount in ml"} inputMode="numeric" value={waterAmount} onChange={(event) => setWaterAmount(event.target.value.replace(/\D/g, ""))} /><Button size="sm" onClick={() => void logWater()}><Plus size={15} />ml</Button></div>{dayWaterEntries.length ? <ul aria-label={locale === "vi" ? "Nước đã ghi" : "Logged water"}>{dayWaterEntries.map((entry) => <li key={entry.id}><span>{entry.amountMl} ml</span><button type="button" onClick={() => void removeWater(entry.id)} aria-label={locale === "vi" ? `Xóa ${entry.amountMl} ml nước` : `Delete ${entry.amountMl} ml water`}><Trash2 size={14} /></button></li>)}</ul> : null}</Card>
-          <Card className="barcode-card"><div className="barcode-art"><Barcode size={56} /></div><span className="eyebrow">Open Food Facts</span><h3>{locale === "vi" ? "Quét mã, nhập nhanh" : "Scan it, log it"}</h3><p>{locale === "vi" ? "Tra cứu miễn phí. Thông tin cộng đồng có thể chưa đầy đủ — hãy kiểm tra nhãn sản phẩm." : "Free lookup. Community data can be incomplete—check the product label."}</p><Button full variant="secondary" onClick={() => { setAddOpen(true); setScannerOpen(true); }}><ScanLine size={18} />{locale === "vi" ? "Quét mã vạch" : "Scan barcode"}</Button></Card>
+          <Card className="barcode-card"><div className="barcode-art"><Barcode size={56} /></div><span className="eyebrow"><a href="https://world.openfoodfacts.org/" target="_blank" rel="noreferrer">Open Food Facts</a> · <a href="https://opendatacommons.org/licenses/odbl/1.0/" target="_blank" rel="noreferrer">ODbL</a></span><h3>{locale === "vi" ? "Quét mã, nhập nhanh" : "Scan it, log it"}</h3><p>{locale === "vi" ? "Tra cứu ngoại tuyến cho sản phẩm bán tại Việt Nam; nếu không có kết quả, ứng dụng sẽ tra cứu trực tuyến. Hãy đối chiếu với nhãn sản phẩm." : "Look up products sold in Vietnam offline. If there is no local match, the app looks online. Check values against the package label."}</p><Button full variant="secondary" onClick={() => { if (!addOpen) openAdd(mealType); setScannerOpen(true); }}><ScanLine size={18} />{locale === "vi" ? "Quét mã vạch" : "Scan barcode"}</Button></Card>
         </aside>
       </div>
 
-      <Modal open={addOpen && !scannerOpen} title={`${editingMealId ? (locale === "vi" ? "Sửa món trong" : "Edit food in") : (locale === "vi" ? "Thêm vào" : "Add to")} ${mealLabels[mealType][locale].toLocaleLowerCase(locale)}`} onClose={() => { setAddOpen(false); setEditingMealId(undefined); }} className="modal--wide">
+      <Modal open={addOpen && !scannerOpen} title={`${editingMealId ? (locale === "vi" ? "Sửa món trong" : "Edit food in") : (locale === "vi" ? "Thêm vào" : "Add to")} ${mealLabels[mealType][locale].toLocaleLowerCase(locale)}`} onClose={closeAdd} className="modal--wide">
         <div className="food-picker">
           <div className="food-picker__tabs">
             <div className="search-box"><Search size={18} /><input value={foodQuery} type="search" enterKeyHint="search" autoComplete="off" aria-label="Tìm thực phẩm" onChange={(event) => { setFoodQuery(event.target.value); if (normalizeFoodSearchText(event.target.value).length < OFFLINE_SEARCH_MIN_LENGTH) setOfflineResults([]); }} placeholder={packReady ? "Gõ tên món, có dấu hoặc không dấu…" : "Tìm thực phẩm đã lưu…"} />{offlineSearchBusy ? <span className="search-box__status" role="status">Đang tìm…</span> : null}</div>
@@ -537,8 +568,13 @@ export function NutritionPage() {
           </div>
 
           <div className="barcode-manual"><Field label={locale === "vi" ? "Hoặc nhập mã vạch" : "Or enter a barcode"}><div className="input-action"><input inputMode="numeric" value={barcode} onChange={(event) => setBarcode(event.target.value.replace(/\D/g, ""))} placeholder="893…" /><Button size="sm" disabled={lookupBusy || barcode.length < 8} onClick={() => void lookup()}>{lookupBusy ? "…" : (locale === "vi" ? "Tra cứu" : "Look up")}</Button></div></Field>{lookupError ? <Notice tone="warning">{lookupError}</Notice> : null}</div>
+          <details className="barcode-provider">
+            <summary>{locale === "vi" ? "Thêm nguồn USDA FoodData Central (không bắt buộc)" : "Add USDA FoodData Central (optional)"}</summary>
+            <p>{locale === "vi" ? "Tra cứu thêm khi Open Food Facts trực tuyến không có kết quả hoặc thiếu dữ liệu. Khóa chỉ gửi đến USDA và không được lưu." : "Try USDA when an online Open Food Facts lookup has no match or incomplete data. The key is only sent to USDA and is not saved."}{" "}<a href="https://fdc.nal.usda.gov/api-key-signup" target="_blank" rel="noreferrer">{locale === "vi" ? "Lấy khóa miễn phí" : "Get a free key"}</a></p>
+            <Field label={locale === "vi" ? "Khóa API USDA" : "USDA API key"}><input type="password" autoComplete="off" value={usdaApiKey} onChange={(event) => setUsdaApiKey(event.target.value)} /></Field>
+          </details>
 
-          {lookupCandidate ? <div className="custom-food-form"><strong>{localize(lookupCandidate.name, locale)}</strong><Notice tone="warning">{locale === "vi" ? "Chỉ lưu được sau khi tất cả calories và macro trên 100g đã có giá trị." : "This food can only be saved after all per-100g calories and macros have values."}</Notice><div className="form-grid form-grid--4">{(["calories", "protein", "carbs", "fat"] as const).map((field) => <Field key={field} label={field === "calories" ? "kcal" : `${field} (g)`}><input inputMode="decimal" value={lookupValues[field]} onChange={(event) => setLookupValues((current) => ({ ...current, [field]: event.target.value }))} aria-invalid={formErrors.some((error) => error.field === field)} /></Field>)}</div><Button size="sm" onClick={() => void completeLookup()}>{locale === "vi" ? "Xác nhận dữ liệu" : "Confirm nutrition"}</Button></div> : null}
+          {lookupCandidate ? <div className="custom-food-form"><strong>{localize(lookupCandidate.name, locale)}</strong><BarcodeProductDetails food={lookupCandidate} /><Notice tone="warning">{locale === "vi" ? "Chỉ lưu được sau khi tất cả calories và macro trên 100g đã có giá trị." : "This food can only be saved after all per-100g calories and macros have values."}</Notice><div className="form-grid form-grid--4">{(["calories", "protein", "carbs", "fat"] as const).map((field) => <Field key={field} label={field === "calories" ? "kcal" : `${field} (g)`}><input inputMode="decimal" value={lookupValues[field]} onChange={(event) => setLookupValues((current) => ({ ...current, [field]: event.target.value }))} aria-invalid={formErrors.some((error) => error.field === field)} /></Field>)}</div><Button size="sm" onClick={() => void completeLookup()}>{locale === "vi" ? "Xác nhận dữ liệu" : "Confirm nutrition"}</Button></div> : null}
 
           {formErrors.length ? <Notice tone="warning"><ul>{formErrors.map((error, index) => <li key={`${error.field}-${error.code}-${index}`}>{error.message}</li>)}</ul></Notice> : null}
 
@@ -565,8 +601,8 @@ export function NutritionPage() {
             }) : <EmptyState title={offlineSearchBusy ? "Đang tìm…" : "Chưa có kết quả"} body={packReady ? "Gõ ít nhất 2 ký tự để tìm trong kho offline, hoặc quét mã vạch." : "Cài kho offline, quét mã vạch hoặc tạo thực phẩm thủ công."} />}
           </div>
 
-          {selectedFood ? <><div className="food-selection"><div><span>{locale === "vi" ? "Đã chọn" : "Selected"}</span><strong>{localize(selectedFood.name, locale)}</strong></div><Field label={locale === "vi" ? "Khối lượng (g)" : "Amount (g)"}><input inputMode="decimal" value={grams} onChange={(event) => { setGrams(event.target.value); setFormErrors([]); }} aria-invalid={formErrors.some((error) => error.field === "grams")} /></Field><div className="food-selection__calories"><strong>{gramsPreview.ok ? Math.round(selectedFood.per100g.calories * gramsPreview.value / 100) : "—"}</strong><span>kcal</span></div></div><NutrientDetails food={selectedFood} locale={locale} /></> : null}
-          <div className="modal-actions"><Button variant="ghost" onClick={() => { setAddOpen(false); setEditingMealId(undefined); }}>{locale === "vi" ? "Hủy" : "Cancel"}</Button><Button disabled={!selectedFood || !gramsPreview.ok} onClick={() => void submitMeal()}>{editingMealId ? (locale === "vi" ? "Lưu thay đổi" : "Save changes") : (locale === "vi" ? "Thêm vào nhật ký" : "Add to diary")}</Button></div>
+          {selectedFood ? <><div className="food-selection"><div><span>{locale === "vi" ? "Đã chọn" : "Selected"}</span><strong>{localize(selectedFood.name, locale)}</strong></div><Field label={locale === "vi" ? "Khối lượng (g)" : "Amount (g)"}><input inputMode="decimal" value={grams} onChange={(event) => { setGrams(event.target.value); setFormErrors([]); }} aria-invalid={formErrors.some((error) => error.field === "grams")} /></Field><div className="food-selection__calories"><strong>{gramsPreview.ok ? Math.round(selectedFood.per100g.calories * gramsPreview.value / 100) : "—"}</strong><span>kcal</span></div></div><BarcodeProductDetails food={selectedFood} /><NutrientDetails food={selectedFood} locale={locale} /></> : null}
+          <div className="modal-actions"><Button variant="ghost" onClick={closeAdd}>{locale === "vi" ? "Hủy" : "Cancel"}</Button><Button disabled={!selectedFood || !gramsPreview.ok} onClick={() => void submitMeal()}>{editingMealId ? (locale === "vi" ? "Lưu thay đổi" : "Save changes") : (locale === "vi" ? "Thêm vào nhật ký" : "Add to diary")}</Button></div>
         </div>
       </Modal>
 
@@ -620,6 +656,19 @@ export function NutritionPage() {
       {scannerOpen ? <BarcodeScanner locale={locale} onClose={() => setScannerOpen(false)} onResult={(value) => { setBarcode(value); setScannerOpen(false); void lookup(value); }} /> : null}
     </div>
   );
+}
+
+function BarcodeProductDetails({ food }: { food: FoodItem | FoodLookupCandidate }) {
+  if (!food.barcode) return null;
+  const url = food.sourceUrl;
+  const source = url && (
+    food.source === "open_food_facts" && /^https:\/\/world\.openfoodfacts\.org\/product\/\d+$/.test(url) ? "Open Food Facts"
+      : food.source === "usda_fdc" && /^https:\/\/fdc\.nal\.usda\.gov\/food-details\/\d+\/nutrients$/.test(url) ? "USDA FoodData Central"
+        : undefined
+  );
+  const details = [food.brand, food.servingLabel].filter(Boolean).join(" · ");
+  if (!source && !details) return null;
+  return <small className="barcode-product-details">{details}{details && source ? " · " : null}{source ? <a href={url} target="_blank" rel="noreferrer">{source}</a> : null}</small>;
 }
 
 function NutrientDetails({ food, locale }: { food: FoodItem; locale: "vi" | "en" }) {
