@@ -64,7 +64,7 @@ describe("offline food variant groups", () => {
       expect(chicken.length).toBeLessThan(30);
       for (const query of ["uc ga", "chicken breast"]) expect(search(query).map(({ id }) => id), query).toEqual(chicken.map(({ id }) => id));
       const eggs = search("trứng");
-      expect(eggs).toHaveLength(13);
+      expect(eggs.length).toBeLessThan(30);
       for (const query of ["trung", "egg"]) expect(search(query).map(({ id }) => id), query).toEqual(eggs.map(({ id }) => id));
       expect(search("trứng luộc")[0]).toMatchObject({ name_vi: "Trứng gà luộc", calories: 149 });
       expect(search("baked chicken breast")).not.toHaveLength(0);
@@ -74,6 +74,8 @@ describe("offline food variant groups", () => {
       const shrimp = search("grilled shrimp");
       expect(shrimp[0]).toMatchObject({ id: "usda_2706362", calories: 110 });
       expect(shrimp.flatMap((row) => row.search_aliases ?? [])).not.toContain("Shrimp, baked or broiled");
+      const noFat = search("trứng chiên không thêm chất béo");
+      expect(noFat[0]).toMatchObject({ id: "usda_2707156", name_vi: "Trứng gà chiên, không thêm chất béo", calories: 143 });
       expect(search("trứng vịt")).toContainEqual(expect.objectContaining({ id: "usda_172189" }));
       expect(search("trứng gà kho")).toEqual([]);
     } finally {

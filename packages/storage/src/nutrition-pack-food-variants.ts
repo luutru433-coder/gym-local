@@ -3,7 +3,7 @@ import { nutritionPackVariantId } from "./nutrition-pack-variant-id";
 
 type Row = Record<string, unknown>;
 type Names = { vi: string; en: string };
-type Variant = { base: Names; method: Method };
+type Variant = { base: Names; method: Method; fat?: "added" | "none" };
 type Member = { id: string; calories: number };
 type Group = { variant: Variant; members: Member[]; split: boolean };
 type ReadRows = (sql: string, bind: Record<string, string | number>) => Row[];
@@ -59,6 +59,7 @@ function classify(row: Row): Variant | undefined {
   const [head, ...parts] = english.split(",").map((part) => part.trim());
   let base: Names;
   let method: Method | undefined;
+  let fat: Variant["fat"];
   if (head === "chicken breast") {
     base = chickenBreast;
   } else if (head === "chicken" && parts.includes("breast")
@@ -82,8 +83,13 @@ function classify(row: Row): Variant | undefined {
   }
 
   for (const part of parts) {
-    const friedWithFat = part.startsWith("fried ") && addedFat.test(part.slice(6));
+    const qualifier = part.startsWith("fried ") ? part.slice(6) : part;
+    const hasFatQualifier = addedFat.test(qualifier);
+    const friedWithFat = part !== qualifier && hasFatQualifier;
     const prep = friedWithFat ? "fried" : prepMethod.get(part);
+    if (hasFatQualifier && !qualifier.startsWith("ns ")) {
+      fat = qualifier.startsWith("no ") ? "none" : "added";
+    }
     if (prep) {
       if (method && method !== prep) return undefined;
       method = prep;
@@ -91,7 +97,7 @@ function classify(row: Row): Variant | undefined {
       return undefined;
     }
   }
-  return method ? { base, method } : undefined;
+  return method ? { base, method, fat: method === "fried" && base === chickenEgg ? fat : undefined } : undefined;
 }
 
 function queryKey(value: string) {
@@ -103,9 +109,11 @@ function matchesAllWords(name: string, query: string) {
   return query.split(" ").every((word) => words.has(word));
 }
 
-function namesFor({ base, method }: Variant): Names {
+function namesFor({ base, method, fat }: Variant): Names {
   const prep = methods[method];
-  return { vi: `${base.vi} ${prep.vi}`, en: `${base.en}, ${prep.en}` };
+  const viFat = fat === "none" ? ", không thêm chất béo" : fat === "added" ? ", có thêm chất béo" : "";
+  const enFat = fat === "none" ? ", no added fat" : fat === "added" ? ", with added fat" : "";
+  return { vi: `${base.vi} ${prep.vi}${viFat}`, en: `${base.en}, ${prep.en}${enFat}` };
 }
 
 const primaryMethods = new Map<string, Variant>();
@@ -169,7 +177,7 @@ export class NutritionPackFoodVariantIndex {
       WHERE source='usda_fdc' ${schemaVersion >= 3 ? "AND translation_status='reviewed'" : ""}`, {})) {
       const variant = classify(row);
       if (!variant || typeof row.calories !== "number" || !Number.isFinite(row.calories)) continue;
-      const key = `${queryKey(variant.base.en)}:${variant.method}`;
+      const key = `${queryKey(variant.base.en)}:${variant.method}:${variant.fat ?? ""}`;
       const family = families.get(key) ?? { variant, members: [] };
       family.members.push({ id: String(row.id), calories: row.calories });
       families.set(key, family);
