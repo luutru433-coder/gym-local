@@ -132,6 +132,15 @@ describe("offline menu suggestions", () => {
     expect(chicken?.ingredients[0]).toMatchObject({ matchedBy: "exact", availabilityRatio: 1 / 3 });
   });
 
+  it("matches a grouped pantry food against a member catalog ID", () => {
+    const suggestions = rankOfflineMenuSuggestions(dataset, [
+      exact("chicken", "variant_v1_usda_chicken+usda_other", 55)
+    ], { mealSlot: "lunch" });
+    const chicken = suggestions.find((suggestion) => suggestion.recipeId === "recipe_chicken");
+    expect(chicken?.ingredients.find(({ foodId }) => foodId === "usda_chicken"))
+      .toMatchObject({ matchedBy: "exact", availabilityRatio: 0.5, pantryItemId: "chicken" });
+  });
+
   it("filters by meal slot, dietary preference, and excluded allergens", () => {
     const pantry = [group("starch", "starch"), group("protein", "plant_protein"), group("veg", "vegetables")];
 

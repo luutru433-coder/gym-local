@@ -198,6 +198,21 @@ describe("offline seven-day meal plans", () => {
     expect(plan.shoppingListSnapshot.find((item) => item.foodId === "food_rice")?.missingGrams).toBe(150);
   });
 
+  it("uses a single pantry quantity across member IDs in a meal plan", () => {
+    const dataset = datasetForSlots(["breakfast", "lunch", "dinner"], { sharedRice: true });
+    const rice = dataset.ingredients.filter(({ food_id }) => food_id === "food_rice");
+    rice[0].food_id = "food_other_rice";
+    const plan = generateOfflineMealPlan(dataset, [{
+      id: "pantry_rice", kind: "food", foodId: "pack_variant_v1_food_other_rice+food_rice", availableGrams: 150,
+      foodNameSnapshot: { vi: "Gạo", en: "Rice" },
+      createdAt: "2026-08-14T00:00:00.000Z", updatedAt: "2026-08-14T00:00:00.000Z"
+    }], request({ durationDays: 1 }), "2026.08.1");
+    const ingredients = plan.days[0].meals.flatMap(({ ingredientSnapshots }) => ingredientSnapshots);
+    expect(ingredients.find(({ foodId }) => foodId === "food_other_rice")?.availableGrams).toBeGreaterThan(0);
+    expect(ingredients.filter(({ foodId }) => ["food_rice", "food_other_rice"].includes(foodId))
+      .reduce((grams, item) => grams + (item.availableGrams ?? 0), 0)).toBe(150);
+  });
+
   it("keeps unknown vitamins unknown instead of converting them to zero", () => {
     const plan = generateOfflineMealPlan(
       datasetForSlots(["breakfast", "lunch", "dinner"], { missingVitaminC: true }),

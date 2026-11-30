@@ -9,6 +9,7 @@ import {
 } from "@gym/contracts";
 import {
   loadNutritionPackRecipeDataset,
+  nutritionPackMemberIds,
   type NutritionPackRecipeDataset,
   type NutritionPackRecipeIngredientRow
 } from "@gym/storage";
@@ -77,10 +78,6 @@ function nutrientForServing(food: FoodItem, servingGrams: number): NutrientProfi
   return result;
 }
 
-function normalizedFoodId(value: string): string {
-  return value.startsWith("pack_") ? value.slice(5) : value;
-}
-
 function availabilityRatio(item: PantryItem, requiredGrams: number): number {
   if (item.availableGrams === undefined) return 1;
   return Math.min(1, item.availableGrams / requiredGrams);
@@ -93,7 +90,7 @@ function foodGroupId(value: string): FoodGroupId {
 
 function matchIngredient(ingredient: NutritionPackRecipeIngredientRow, pantryItems: PantryItem[]): MenuIngredientMatch {
   const exact = pantryItems
-    .filter((item) => item.kind === "food" && normalizedFoodId(item.foodId) === ingredient.food_id)
+    .filter((item) => item.kind === "food" && nutritionPackMemberIds(item.foodId).includes(ingredient.food_id))
     .sort((left, right) => availabilityRatio(right, ingredient.grams) - availabilityRatio(left, ingredient.grams))[0];
   const groupId = foodGroupId(ingredient.group_id);
   const group = pantryItems

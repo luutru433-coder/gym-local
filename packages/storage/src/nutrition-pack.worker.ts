@@ -5,6 +5,7 @@ import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
 import { APP_VERSIONS, type NutritionPackManifest } from "@gym/contracts";
 import { searchNutritionPackFoods } from "./nutrition-pack-foods";
+import { NutritionPackFoodVariantIndex } from "./nutrition-pack-food-variants";
 import { exactFoodNameRank, nutritionPackSearchQueries, wholeFoodNameRank } from "./nutrition-pack-search";
 import { fallbackVietnameseFoodName } from "./vietnamese-food-names";
 import { commitStagedNutritionPack, downloadNutritionPack, nutritionPackTransferSizeMatches, obsoletePackFileAfterActivation } from "./providers/nutrition-pack";
@@ -412,24 +413,26 @@ async function install(id: string, manifest: NutritionPackManifest) {
   }
 }
 
-const searchRankingDatabases = new WeakSet<Database>();
+const searchRankingDatabases = new WeakMap<Database, NutritionPackFoodVariantIndex>();
 
 async function search(query: string, limit: number) {
   const db = await openDatabase();
   if (!db) throw new Error("Offline nutrition pack is not installed");
   const metadata = readMetadata(db);
-  if (!searchRankingDatabases.has(db)) {
+  let variants = searchRankingDatabases.get(db);
+  if (!variants) {
     db.createFunction("gym_food_name_rank", { deterministic: true, xFunc: (_ctx, name, input) =>
       exactFoodNameRank(String(name), String(input))
     });
     db.createFunction("gym_food_whole_name_rank", { deterministic: true, xFunc: (_ctx, name, input) =>
       wholeFoodNameRank(String(name), String(input))
     });
-    searchRankingDatabases.add(db);
+    variants = new NutritionPackFoodVariantIndex();
+    searchRankingDatabases.set(db, variants);
   }
   return searchNutritionPackFoods((sql, bind) => db.exec({
     sql, bind, rowMode: "object", returnValue: "resultRows"
-  }), Number(metadata.schema_version), query, limit, metadata.version);
+  }), Number(metadata.schema_version), query, limit, metadata.version, variants);
 }
 
 async function recipes() {
