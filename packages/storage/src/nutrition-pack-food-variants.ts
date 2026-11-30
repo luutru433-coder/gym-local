@@ -198,9 +198,10 @@ export class NutritionPackFoodVariantIndex {
     const focused = base ? [...new Set(index.values())]
       .filter(({ variant }) => variant.base === base && (!methodFocus || variant.method === methodFocus.method))
       .sort((a, b) => methodOrder.indexOf(a.variant.method) - methodOrder.indexOf(b.variant.method)) : [];
-    const matchingRows = methodFocus && !focused.length ? rows.filter((row) =>
+    const matchingRows = methodFocus ? rows.filter((row) =>
       [String(row.name_vi), String(row.name_en)].some((name) => matchesAllWords(name, foldedQuery))) : rows;
-    const items = focused.length ? focused : matchingRows.map((row) => index.get(String(row.id)) ?? row);
+    const matchedItems = matchingRows.map((row) => index.get(String(row.id)) ?? row);
+    const items = focused.length ? [...focused, ...(methodFocus ? matchedItems : [])] : matchedItems;
     const groups = new Set(items.filter((item): item is Group => "members" in item));
     if (!groups.size) return matchingRows;
     const ids = [...groups].flatMap(({ members }) => members.map(({ id }) => id));
