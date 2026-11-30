@@ -4,6 +4,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./trends": "./src/trends.ts"
+    "./trends": "./src/trends.ts",
+    "./food-search": "./src/food-search.ts"
   }
 }

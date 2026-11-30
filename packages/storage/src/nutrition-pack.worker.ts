@@ -4,7 +4,9 @@ import sqlite3InitModule, { type Database, type SAHPoolUtil } from "@sqlite.org/
 import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
 import { APP_VERSIONS, type NutritionPackManifest } from "@gym/contracts";
-import { nutritionPackSearchQueries } from "./nutrition-pack-search";
+import { searchNutritionPackFoods } from "./nutrition-pack-foods";
+import { exactFoodNameRank, nutritionPackSearchQueries, wholeFoodNameRank } from "./nutrition-pack-search";
+import { vietnameseFoodName } from "./vietnamese-food-names";
 import { commitStagedNutritionPack, downloadNutritionPack, nutritionPackTransferSizeMatches, obsoletePackFileAfterActivation } from "./providers/nutrition-pack";
 
 const LEGACY_PACK_FILENAME = "/gym-local-nutrition.sqlite3";
@@ -410,44 +412,24 @@ async function install(id: string, manifest: NutritionPackManifest) {
   }
 }
 
+const searchRankingDatabases = new WeakSet<Database>();
+
 async function search(query: string, limit: number) {
   const db = await openDatabase();
   if (!db) throw new Error("Offline nutrition pack is not installed");
   const schemaVersion = Number(readMetadata(db).schema_version);
-  const queries = nutritionPackSearchQueries(String(query));
-  if (!queries) return [];
-  const schema3Columns = schemaVersion >= 3
-    ? `, f.source_dataset_id, f.source_dataset_version, f.source_license_id,
-      f.translation_status, f.translation_reviewed_at`
-    : `, NULL AS source_dataset_id, NULL AS source_dataset_version, NULL AS source_license_id,
-      NULL AS translation_status, NULL AS translation_reviewed_at`;
-  const visibilityFilter = schemaVersion >= 3 ? "AND f.translation_status='reviewed'" : "";
-  return db.exec({
-    sql: `SELECT f.id, f.name_vi, f.name_en, f.source, f.source_food_id, f.source_url,
-      f.serving_label, f.serving_grams, f.calories, f.protein, f.carbs, f.fat,
-      f.fiber, f.sugar, f.sodium_mg, f.calcium_mg, f.iron_mg, f.potassium_mg,
-      f.magnesium_mg, f.zinc_mg, f.vitamin_a_mcg, f.vitamin_c_mg, f.vitamin_d_mcg,
-      f.vitamin_e_mg, f.vitamin_k_mcg, f.vitamin_b6_mg, f.vitamin_b12_mcg,
-      f.folate_mcg, f.data_quality ${schema3Columns}
-      FROM food_fts JOIN foods f ON f.rowid = food_fts.rowid
-      WHERE food_fts MATCH $match ${visibilityFilter}
-      ORDER BY CASE
-          WHEN f.rowid IN (SELECT rowid FROM food_fts WHERE food_fts MATCH $nameStart) THEN 0
-          WHEN f.rowid IN (SELECT rowid FROM food_fts WHERE food_fts MATCH $namePhrase) THEN 1
-          ELSE 2
-        END,
-        f.source <> 'usda_fdc',
-        bm25(food_fts)
-      LIMIT $limit`,
-    bind: {
-      $match: queries.match,
-      $nameStart: queries.nameStart,
-      $namePhrase: queries.namePhrase,
-      $limit: Math.min(50, Math.max(1, Number(limit) || 30))
-    },
-    rowMode: "object",
-    returnValue: "resultRows"
-  });
+  if (!searchRankingDatabases.has(db)) {
+    db.createFunction("gym_food_name_rank", { deterministic: true, xFunc: (_ctx, name, input) =>
+      exactFoodNameRank(String(name), String(input))
+    });
+    db.createFunction("gym_food_whole_name_rank", { deterministic: true, xFunc: (_ctx, name, input) =>
+      wholeFoodNameRank(String(name), String(input))
+    });
+    searchRankingDatabases.add(db);
+  }
+  return searchNutritionPackFoods((sql, bind) => db.exec({
+    sql, bind, rowMode: "object", returnValue: "resultRows"
+  }), schemaVersion, query, limit);
 }
 
 async function recipes() {
@@ -494,7 +476,10 @@ async function recipes() {
     schemaVersion,
     sourcePackVersion: metadata.version,
     recipes: recipeRows,
-    ingredients: ingredientRows,
+    ingredients: ingredientRows.map((row) => {
+      const name = vietnameseFoodName(String(row.food_id))?.[0];
+      return name ? { ...row, name_vi: name } : row;
+    }),
     tags: tagRows,
     steps: stepRows
   };

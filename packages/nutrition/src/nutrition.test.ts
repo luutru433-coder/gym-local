@@ -16,13 +16,13 @@ import {
   findFoodByBarcode,
   nutritionTargetNeedsConfirmation,
   parseNutritionNumber,
-  rankFoodsByPreference,
   recipeNutrition,
   recordFoodUse,
   validateCustomFoodDraft,
   validateMealInput,
   type FoodLookupCandidate
 } from "./index";
+import { mergeFoodSearchResults, rankFoodsByPreference } from "./food-search";
 import { lookupOpenFoodFactsBarcode } from "./providers/open-food-facts";
 
 afterEach(() => vi.restoreAllMocks());
@@ -235,6 +235,52 @@ describe("nutrition", () => {
     expect(rankFoodsByPreference([pho, tofu], [], "vi", "pho bo").map((food) => food.id)).toEqual([pho.id]);
     expect(rankFoodsByPreference([pho, tofu], [], "vi", " dau ").map((food) => food.id)).toEqual([tofu.id]);
     expect(rankFoodsByPreference([pho, tofu], [], "vi", "PHỞ").map((food) => food.id)).toEqual([pho.id]);
+  });
+
+  it("finds a saved food when the query is part of a word", () => {
+    const berries = createCustomFood("Strawberries, raw", { calories: 32, protein: 0.7, carbs: 7.7, fat: 0.3 });
+    expect(rankFoodsByPreference([berries], [], "en", "berries").map((food) => food.id)).toEqual([berries.id]);
+  });
+
+  it("merges duplicate labels across sources without conflating preparations, accents, or barcodes", () => {
+    const fresh = createCustomFood("Đậu đỏ", { calories: 90, protein: 6, carbs: 10, fat: 2 });
+    const duplicate = { ...fresh, id: "pack-duplicate", source: "usda_fdc" as const, name: { vi: "dau do", en: "Red beans" } };
+    const dried = { ...fresh, id: "dried", per100g: { calories: 330, protein: 16, carbs: 60, fat: 2 } };
+    const other = { ...fresh, id: "different-tones", name: { vi: "Dầu đỏ", en: "Red oil" } };
+    const wrapped = { ...fresh, id: "product", barcode: "0123456789012" };
+    const otherProduct = { ...wrapped, id: "product-2", barcode: "9987654321098" };
+    expect(mergeFoodSearchResults([fresh, duplicate, dried, other, wrapped, otherProduct]).map(({ id }) => id))
+      .toEqual([fresh.id, dried.id, other.id, wrapped.id, otherProduct.id]);
+  });
+
+  it("merges equivalent USDA texture labels while keeping different formulations", () => {
+    const generic = {
+      ...createCustomFood("Bơ đậu phộng", { calories: 598, protein: 22.2, carbs: 22.3, fat: 51.4 }),
+      source: "usda_fdc" as const,
+      name: { vi: "Bơ đậu phộng", en: "Peanut butter" }
+    };
+    const variant = (id: string, name: string, sodiumMg: number, fat = 51.4) => ({
+      ...generic,
+      id,
+      name: { vi: `Bơ đậu phộng (${name})`, en: name },
+      per100g: { ...generic.per100g, sodiumMg, fat }
+    });
+    const foods = [
+      { ...generic, per100g: { ...generic.per100g, sodiumMg: 426 } },
+      variant("chunk", "Peanut butter, chunk style, with salt", 486),
+      variant("creamy", "Peanut butter, creamy", 221),
+      variant("reduced-sodium", "Peanut butter, reduced sodium", 203),
+      {
+        ...variant("different-sugar", "Peanut butter, creamy", 221),
+        per100g: { ...generic.per100g, sodiumMg: 221, sugar: 9.29 }
+      },
+      variant("low-sodium", "Peanut butter, lower sodium", 17),
+      variant("no-salt", "Peanut butter, smooth style, without salt", 17),
+      variant("low-fat", "Peanut butter, reduced fat", 540, 34)
+    ];
+    expect(mergeFoodSearchResults(foods).map((food) => food.id)).toEqual([
+      generic.id, "chunk", "creamy", "reduced-sodium", "different-sugar", "low-sodium", "low-fat"
+    ]);
   });
 });
 

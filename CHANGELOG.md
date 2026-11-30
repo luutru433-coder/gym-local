@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — Vietnamese food search
+
+- Search the offline food catalog and saved foods with or without Vietnamese accents, including đ/Đ, or use the original English names. Search hides matching duplicate entries without merging distinct barcode products or editing saved foods.
+- Common dishes and ingredients have reviewed Vietnamese names, including gỏi cuốn and bánh tráng, and the catalog includes USDA ingredient-based estimates for phở bò and cơm tấm sườn trứng. No new nutrition-pack download is required.
+
 ## Unreleased — Vietnam barcode lookup
 
 - Barcode scans check saved foods and a preloaded Vietnam-market catalog first, then look online for misses. Both app languages show the source's product name without translation.

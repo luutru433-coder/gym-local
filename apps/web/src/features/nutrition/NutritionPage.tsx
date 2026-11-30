@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Barcode, Camera, Check, ChevronRight, CookingPot, Copy, Database, Download, Droplets, Flame, Heart, Pencil, Plus, Salad, ScanLine, Search, ShieldCheck, Trash2, Utensils } from "lucide-react";
 import { Button, Card, EmptyState, Field, MetricRing, Modal, Notice, ProgressBar, SectionTitle } from "@gym/ui";
 import type { FoodItem, MealEntry, Recipe } from "@gym/contracts";
-import { assessNutrientCompleteness, completeFoodLookupCandidate, copyMealEntries, createMealEntry, createMealEntryFromRecipe, createRecipe, createWaterEntry, dailyNutrition, dailyNutritionWithMicronutrients, estimateNutritionTarget, latestDiaryDateBefore, nutritionTargetNeedsConfirmation, parseNutritionNumber, normalizeFoodSearchText, rankFoodsByPreference, recipeNutrition, upsertFoodPreference, validateCustomFoodDraft, validateMealInput, type FoodLookupCandidate, type NutritionEstimateInput, type NutritionValidationError } from "@gym/nutrition";
+import { assessNutrientCompleteness, completeFoodLookupCandidate, copyMealEntries, createMealEntry, createMealEntryFromRecipe, createRecipe, createWaterEntry, dailyNutrition, dailyNutritionWithMicronutrients, estimateNutritionTarget, latestDiaryDateBefore, nutritionTargetNeedsConfirmation, parseNutritionNumber, recipeNutrition, upsertFoodPreference, validateCustomFoodDraft, validateMealInput, type FoodLookupCandidate, type NutritionEstimateInput, type NutritionValidationError } from "@gym/nutrition";
+import { mergeFoodSearchResults, normalizeFoodSearchText, rankFoodsByPreference } from "@gym/nutrition/food-search";
 import { formatNumber, localize } from "../../lib/i18n";
 import { useGymStore } from "../../store/useGymStore";
 import { PantryMenuSection } from "./PantryMenuSection";
@@ -130,7 +131,16 @@ export function NutritionPage() {
   const searchRequestRef = useRef(0);
   const offlineSearchQuery = addOpen && packReady && normalizeFoodSearchText(foodQuery).length >= OFFLINE_SEARCH_MIN_LENGTH ? foodQuery.trim() : "";
   const offlineSearchBusy = Boolean(offlineSearchQuery) && settledSearchQuery !== offlineSearchQuery;
-  const visibleFoods = [...filteredFoods, ...offlineResults.filter((candidate) => !filteredFoods.some((saved) => saved.id === candidate.id))];
+  const visibleFoods = useMemo(() => {
+    if (!foodQuery.trim()) return filteredFoods;
+    const currentResults = offlineSearchQuery && !offlineSearchBusy ? offlineResults : [];
+    const byId = new Map(currentResults.map((food) => [food.id, food]));
+    const saved = filteredFoods.map((food) => {
+      const current = byId.get(food.id);
+      return current ? { ...food, name: current.name, aliases: current.aliases ?? food.aliases } : food;
+    });
+    return mergeFoodSearchResults(currentResults, saved);
+  }, [filteredFoods, foodQuery, offlineResults, offlineSearchBusy, offlineSearchQuery]);
   const packUpdateAvailable = packRecord.status === "ready"
     && Boolean(packManifest)
     && (packRecord.version !== packManifest?.version || packRecord.checksum !== packManifest?.sha256);
@@ -277,6 +287,7 @@ export function NutritionPage() {
         })
         .catch((error: unknown) => {
           if (searchRequestRef.current !== request) return;
+          setOfflineResults([]);
           setLookupError(error instanceof Error ? error.message : "Offline search failed");
         })
         .finally(() => {

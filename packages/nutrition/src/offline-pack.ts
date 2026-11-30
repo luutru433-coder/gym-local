@@ -194,6 +194,7 @@ export function mapNutritionPackRow(row: Record<string, unknown>): FoodItem {
   return {
     id: `pack_${String(row.id)}`,
     name: { vi: String(row.name_vi || row.name_en), en: String(row.name_en || row.name_vi) },
+    ...(Array.isArray(row.search_aliases) ? { aliases: row.search_aliases.filter((alias): alias is string => typeof alias === "string") } : {}),
     servingLabel: row.serving_label ? String(row.serving_label) : undefined,
     servingGrams: numberOrNull(row.serving_grams) ?? undefined,
     per100g: {
@@ -284,8 +285,12 @@ export function installNutritionPack(
 }
 
 export async function searchOfflineFoods(query: string, limit = 30): Promise<FoodItem[]> {
-  const rows = await searchNutritionPackRows(query, limit);
-  return rows.map(mapNutritionPackRow);
+  const maxResults = Math.min(50, Math.max(1, Math.floor(limit) || 30));
+  const [{ mergeFoodSearchResults }, rows] = await Promise.all([
+    import("./food-search"),
+    searchNutritionPackRows(query, Math.min(50, maxResults * 2))
+  ]);
+  return mergeFoodSearchResults(rows.map(mapNutritionPackRow)).slice(0, maxResults);
 }
 
 export function removeNutritionPack(): Promise<{ removed: boolean }> {

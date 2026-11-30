@@ -1,5 +1,15 @@
+// @vitest-environment node
+
+import { existsSync } from "node:fs";
+import { DatabaseSync } from "node:sqlite";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { nutritionPackSearchQueries } from "./nutrition-pack-search";
+import { searchNutritionPackFoods } from "./nutrition-pack-foods";
+import { exactFoodNameRank, nutritionPackSearchQueries, wholeFoodNameRank } from "./nutrition-pack-search";
+import { estimateVietnameseDish, vietnameseDishEstimates, vietnameseFoodName, vietnameseFoodsMatching } from "./vietnamese-food-names";
+
+const releasedPackPath = process.env.GYM_NUTRITION_PACK_DB
+  ?? fileURLToPath(new URL("../../../public/gym-local-nutrition-2026.11.1.sqlite3", import.meta.url));
 
 describe("nutritionPackSearchQueries", () => {
   it("returns nothing to search for an empty or punctuation-only query", () => {
@@ -29,6 +39,91 @@ describe("nutritionPackSearchQueries", () => {
   });
 
   it("uses at most eight words", () => {
-    expect(nutritionPackSearchQueries("a b c d e f g h i j")?.match.split(" ")).toHaveLength(8);
+    expect(nutritionPackSearchQueries("a b c d e f g h i j")?.match.split(" AND ")).toHaveLength(8);
+  });
+
+  it("runs against Unicode FTS5 and matches both spellings without relying on stored aliases", () => {
+    const db = new DatabaseSync(":memory:");
+    try {
+      db.exec(`
+        CREATE VIRTUAL TABLE food_fts USING fts5(name_vi, name_en, aliases, tokenize='unicode61 remove_diacritics 2');
+        INSERT INTO food_fts VALUES ('Phở bò', 'Beef pho', ''), ('Cơm tấm', 'Broken rice', ''),
+          ('Đậu đỏ', 'Red bean', ''), ('Da gà', 'Chicken skin', '');
+      `);
+      const search = db.prepare("SELECT name_vi FROM food_fts WHERE food_fts MATCH ? AND rowid IN (SELECT rowid FROM food_fts WHERE food_fts MATCH ?)");
+      for (const [query, name] of [
+        ["pho bo", "Phở bò"], ["phở bò", "Phở bò"], ["beef pho", "Phở bò"],
+        ["com tam", "Cơm tấm"], ["cơm-tấm", "Cơm tấm"],
+        ["dau do", "Đậu đỏ"], ["ĐẬU ĐỎ", "Đậu đỏ"], ["đa ga", "Da gà"]
+      ]) {
+        const built = nutritionPackSearchQueries(query)!;
+        expect(search.get(built.match, built.nameStart)?.name_vi).toBe(name);
+      }
+    } finally {
+      db.close();
+    }
+  });
+
+  it("ranks the typed Vietnamese tone ahead of alternate folded names", () => {
+    expect(exactFoodNameRank("Dầu ô liu", "dầu")).toBe(0);
+    expect(exactFoodNameRank("Đậu que, đã nấu với dầu", "dầu")).toBe(1);
+    expect(exactFoodNameRank("Đậu đỏ", "dầu")).toBe(3);
+    expect(exactFoodNameRank("Đậu hũ mềm", "ĐẬU hu")).toBe(0);
+  });
+
+  it("prefers whole-word phrases to folded prefixes", () => {
+    expect(wholeFoodNameRank("Phở bò", "pho bo")).toBe(0);
+    expect(wholeFoodNameRank("Phở bò tái", "pho bo")).toBe(1);
+    expect(wholeFoodNameRank("Bơ đậu phộng", "pho bo")).toBe(3);
+  });
+});
+
+describe("Vietnamese names on the released pack", () => {
+  it("matches Vietnamese and English names for common dishes and reviewed ingredients", () => {
+    for (const query of ["phở bò", "pho bo", "beef pho"]) {
+      expect(vietnameseFoodsMatching(query).dishes.map(({ id }) => id)).toEqual(["vi_search_pho_bo"]);
+    }
+    for (const query of ["cơm tấm", "com tam", "broken rice"]) {
+      expect(vietnameseFoodsMatching(query).dishes.map(({ id }) => id)).toEqual(["vi_search_com_tam_suon_trung"]);
+    }
+    expect(vietnameseFoodsMatching("dau phu").ingredients).toContain("usda_172448");
+    expect(vietnameseFoodsMatching("rice paper").ingredients).toContain("usda_2708166");
+    expect(vietnameseFoodName("usda_2708166")?.[0]).toBe("Bánh tráng");
+  });
+
+  it("estimates per 100g from all ingredients and keeps missing micronutrients unknown", () => {
+    const dish = vietnameseDishEstimates[0];
+    const rows = new Map(Object.keys(dish.ingredients).map((id) => [id, { calories: 100, protein: 10, carbs: 15, fat: 0 }]));
+    expect(estimateVietnameseDish(dish, rows)).toMatchObject({
+      serving_grams: 475, calories: 100, protein: 10, carbs: 15, fat: 0, sodium_mg: null, data_quality: "estimated_recipe"
+    });
+    rows.delete("usda_168914");
+    expect(estimateVietnameseDish(dish, rows)).toBeUndefined();
+  });
+
+  it.skipIf(!process.env.GYM_NUTRITION_PACK_DB && !existsSync(releasedPackPath))("resolves both dish estimates from the released SQLite pack", () => {
+    const db = new DatabaseSync(releasedPackPath, { readOnly: true });
+    try {
+      db.function("gym_food_name_rank", (name, query) => exactFoodNameRank(String(name), String(query)));
+      db.function("gym_food_whole_name_rank", (name, query) => wholeFoodNameRank(String(name), String(query)));
+      const search = (query: string, limit = 30) => searchNutritionPackFoods(
+        (sql, bind) => db.prepare(sql).all(bind), 3, query, limit
+      );
+      for (const query of ["pho bo", "phở bò", "beef pho"]) {
+        const results = search(query);
+        expect(results.map((food) => food.name_vi), query).toEqual(["Phở bò"]);
+        expect(results[0]).toMatchObject({ id: "vi_search_pho_bo", serving_grams: 475, data_quality: "estimated_recipe" });
+        expect(results[0]?.calories).toBeCloseTo(72.431579, 5);
+      }
+      const [comTam] = search("com tam");
+      expect(comTam).toMatchObject({ id: "vi_search_com_tam_suon_trung", serving_grams: 340, data_quality: "estimated_recipe" });
+      expect(comTam?.calories).toBeCloseTo(144.544118, 5);
+      const oilResults = search("dầu");
+      const oliveOilIndex = oilResults.findIndex((food) => food.name_en === "Olive oil");
+      expect(oliveOilIndex).toBeGreaterThanOrEqual(0);
+      expect(oilResults.slice(0, oliveOilIndex).every((food) => exactFoodNameRank(String(food.name_vi), "dầu") === 0)).toBe(true);
+    } finally {
+      db.close();
+    }
   });
 });
