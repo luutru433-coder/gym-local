@@ -155,6 +155,15 @@ class VietnameseFoodTranslationsTest(unittest.TestCase):
         self.assertIn("dữ liệu phân tích nền tảng của USDA", labels["usda_1"])
         self.assertIn("dữ liệu tham chiếu lưu trữ của USDA", labels["usda_2"])
 
+    def test_translates_egg_white_as_an_ingredient_not_a_color(self) -> None:
+        for description, expected in (
+            ("Egg, white, raw, fresh", "Lòng trắng trứng, sống, tươi"),
+            ("Egg, white, dried, powder, stabilized, glucose reduced",
+             "Bột lòng trắng trứng sấy khô, đã ổn định kết cấu, giảm đường glucose"),
+        ):
+            with self.subTest(description=description):
+                self.assertEqual(self.translations.translate(food("usda_1", description)), (expected, []))
+
     def test_requires_unspecified_qualifiers_even_for_legacy_labels(self) -> None:
         source = "Yogurt, NS as to type of milk, plain"
         omitted = food("usda_1", source, "Sữa chua nguyên vị", "curated")
