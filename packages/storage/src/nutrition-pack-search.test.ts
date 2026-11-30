@@ -67,6 +67,7 @@ describe("offline food variant groups", () => {
       expect(eggs).toHaveLength(13);
       for (const query of ["trung", "egg"]) expect(search(query).map(({ id }) => id), query).toEqual(eggs.map(({ id }) => id));
       expect(search("trứng luộc")).toEqual([expect.objectContaining({ name_vi: "Trứng gà luộc", calories: 149 })]);
+      expect(search("baked chicken breast")).not.toHaveLength(0);
       expect(search("trứng vịt")).toContainEqual(expect.objectContaining({ id: "usda_172189" }));
       expect(search("trứng gà kho")).toEqual([]);
     } finally {
