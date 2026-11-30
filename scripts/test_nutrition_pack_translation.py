@@ -164,6 +164,16 @@ class VietnameseFoodTranslationsTest(unittest.TestCase):
             with self.subTest(description=description):
                 self.assertEqual(self.translations.translate(food("usda_1", description)), (expected, []))
 
+    def test_labels_meatless_chicken_and_bacon_as_substitutes(self) -> None:
+        for description, expected in (
+            ("Chicken, meatless", "Gà chay"),
+            ("Chicken, meatless, breaded, fried", "Gà chay, tẩm vụn bánh mì, chiên"),
+            ("Bacon, meatless", "Thịt xông khói chay"),
+            ("Bacon bits, meatless", "Vụn thịt xông khói chay"),
+        ):
+            with self.subTest(description=description):
+                self.assertEqual(self.translations.translate(food("usda_1", description)), (expected, []))
+
     def test_requires_unspecified_qualifiers_even_for_legacy_labels(self) -> None:
         source = "Yogurt, NS as to type of milk, plain"
         omitted = food("usda_1", source, "Sữa chua nguyên vị", "curated")
