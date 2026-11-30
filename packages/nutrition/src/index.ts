@@ -589,12 +589,6 @@ export function recordFoodUse(
   });
 }
 
-export function normalizeBarcode(value: string): string {
-  const barcode = value.replace(/\D/g, "");
-  if (barcode.length < 8 || barcode.length > 14) throw new Error("Invalid barcode");
-  return barcode;
-}
-
 export function findFoodByBarcode(foods: FoodItem[], value: string): FoodItem | undefined {
   const barcode = normalizeBarcode(value);
   return foods.find((food) => food.barcode === barcode)
