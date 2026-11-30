@@ -43,6 +43,20 @@ export function vietnameseFoodName(id: string) {
   return (ingredientNames as Record<string, [name: string, ...aliases: string[]]>)[id];
 }
 
+export function fallbackVietnameseFoodName(
+  id: string,
+  translationStatus: unknown,
+  packNames?: { name_vi?: unknown; name_en?: unknown },
+  packVersion?: string
+): string | undefined {
+  const nameVi = packNames?.name_vi;
+  const nameEn = packNames?.name_en;
+  const isBilingual = typeof nameVi === "string" && typeof nameEn === "string" && nameEn.length > 0
+    && nameVi.endsWith(` (${nameEn})`);
+  const isLegacyRiceNoodles = packVersion === "2026.11.1" && id === "usda_168914" && nameVi === "Bún gạo";
+  return translationStatus === "reviewed" && !isBilingual && !isLegacyRiceNoodles ? undefined : vietnameseFoodName(id)?.[0];
+}
+
 function matchesName(query: string[], name: string) {
   const words = foodSearchWords(name).map(foldFoodSearchWord);
   return query.every((token) => words.some((word) => word.startsWith(token)));

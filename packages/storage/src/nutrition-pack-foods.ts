@@ -1,15 +1,18 @@
 import { exactFoodNameRank, foldFoodSearchWord, foodSearchWords, nutritionPackSearchQueries, wholeFoodNameRank } from "./nutrition-pack-search";
-import { estimateVietnameseDish, vietnameseFoodName, vietnameseFoodsMatching } from "./vietnamese-food-names";
+import { estimateVietnameseDish, fallbackVietnameseFoodName, vietnameseFoodName, vietnameseFoodsMatching } from "./vietnamese-food-names";
 
 export function searchNutritionPackFoods(
   readRows: (sql: string, bind: Record<string, string | number>) => Record<string, unknown>[],
   schemaVersion: number,
   query: string,
-  limit: number
+  limit: number,
+  packVersion?: string
 ): Record<string, unknown>[] {
   const queries = nutritionPackSearchQueries(String(query));
   if (!queries) return [];
-  const hasAccents = foodSearchWords(query).some((word) => word.toLowerCase() !== foldFoodSearchWord(word));
+  const queryWords = foodSearchWords(query);
+  const hasAccents = queryWords.some((word) => word.toLowerCase() !== foldFoodSearchWord(word));
+  const preferShortLabels = hasAccents && queryWords.length === 1;
   const schema3Columns = schemaVersion >= 3
     ? `, f.source_dataset_id, f.source_dataset_version, f.source_license_id,
       f.translation_status, f.translation_reviewed_at`
@@ -34,12 +37,12 @@ export function searchNutritionPackFoods(
     const estimated = estimateVietnameseDish(dish, overlayById);
     return estimated ? [estimated] : [];
   });
-  const exactDish = dishRows.length > 0 && foodSearchWords(query).length > 1
+  const exactDish = dishRows.length > 0 && queryWords.length > 1
     && overlay.dishes.some((dish) => dishRows.some((row) => row.id === dish.id)
       && dish.names.some((name) => wholeFoodNameRank(name, query) === 0));
   const ingredientRows = overlay.ingredients.flatMap((id) => {
     const row = overlayById.get(id);
-    return row && (!exactDish || [String(row.name_en), ...(vietnameseFoodName(id) ?? [])]
+    return row && (!exactDish || [String(row.name_vi), String(row.name_en), ...(vietnameseFoodName(id) ?? [])]
       .some((name) => wholeFoodNameRank(name, query) < 3)) ? [row] : [];
   });
   const wholeRank = "min(gym_food_whole_name_rank(f.name_vi, $query), gym_food_whole_name_rank(f.name_en, $query))";
@@ -53,6 +56,7 @@ export function searchNutritionPackFoods(
           ELSE 2
         END,
         f.source <> 'usda_fdc',
+        ${preferShortLabels ? "length(f.name_vi)," : ""}
         bm25(food_fts)
       LIMIT $limit`,
     {
@@ -63,23 +67,37 @@ export function searchNutritionPackFoods(
       $limit: maxResults
     }
   );
-  const uniqueRows = new Map([...dishRows, ...ingredientRows, ...indexedRows]
+  const uniqueRows = new Map<string, Record<string, unknown>>([...dishRows, ...ingredientRows, ...indexedRows]
     .map((row) => [String(row.id), row]));
   const results = [...uniqueRows.values()].map((row) => {
     const names = row.source === "usda_fdc" && vietnameseFoodName(String(row.id));
-    return names ? {
+    if (!names) return row;
+    const fallbackName = fallbackVietnameseFoodName(String(row.id), row.translation_status, row, packVersion);
+    if (!fallbackName) return { ...row, search_aliases: names.filter((name) => name !== row.name_vi) };
+    return {
       ...row,
-      name_vi: names[0],
+      name_vi: fallbackName,
       search_aliases: names.slice(1),
       translation_status: "reviewed",
       translation_reviewed_at: "2026-11-29"
-    } : row;
+    };
   });
+  const aliasesFor = (row: Record<string, unknown>) => Array.isArray(row.search_aliases) ? row.search_aliases.map(String) : [];
+  const matchesEntireName = (name: string) => wholeFoodNameRank(name, query) === 0
+    && (!hasAccents || exactFoodNameRank(name, query) === 0);
+  const entireNameRankFor = (row: Record<string, unknown>) => {
+    if ([String(row.name_vi), String(row.name_en)].some(matchesEntireName)) return 0;
+    return aliasesFor(row).some(matchesEntireName) ? 1 : 2;
+  };
+  const exactRankFor = (row: Record<string, unknown>) => Math.min(
+    exactFoodNameRank(String(row.name_vi), query), ...aliasesFor(row).map((alias) => exactFoodNameRank(alias, query))
+  );
   const wholeRankFor = (row: Record<string, unknown>) => Math.min(
     wholeFoodNameRank(String(row.name_vi), query), wholeFoodNameRank(String(row.name_en), query),
-    ...(Array.isArray(row.search_aliases) ? row.search_aliases.map((alias) => wholeFoodNameRank(String(alias), query)) : [])
+    ...aliasesFor(row).map((alias) => wholeFoodNameRank(alias, query))
   );
-  results.sort((a, b) => (hasAccents ? exactFoodNameRank(String(a.name_vi), query) - exactFoodNameRank(String(b.name_vi), query) : 0)
+  results.sort((a, b) => entireNameRankFor(a) - entireNameRankFor(b)
+    || (hasAccents ? exactRankFor(a) - exactRankFor(b) : 0)
     || wholeRankFor(a) - wholeRankFor(b));
   return results.slice(0, maxResults);
 }

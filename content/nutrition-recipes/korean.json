@@ -2,7 +2,7 @@
   {
     "id": "asia_kr_001",
     "status": "active",
-    "nameVi": "Đùi gà với cơm trắng và bắp cải và hành lá – Hàn Quốc",
+    "nameVi": "Đùi gà với cơm trắng (không rõ có thêm chất béo hay không) và bắp cải và hành lá – Hàn Quốc",
     "nameEn": "Korean-inspired chicken thigh with white rice with cabbage and spring onion",
     "cuisine": "korean",
     "region": "national",
@@ -30,7 +30,7 @@
         "key": "white_rice",
         "query": "rice, white, cooked",
         "sourceFoodId": "usda_2708403",
-        "nameVi": "Cơm trắng",
+        "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked white rice",
         "grams": 180,
         "role": "base",
@@ -107,12 +107,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm trắng, đùi gà quay bỏ da và bắp cải sống; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm trắng (không rõ có thêm chất béo hay không), đùi gà quay bỏ da và bắp cải sống; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked white rice, roasted skinless chicken thigh, and raw cabbage; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm trắng và đùi gà quay bỏ da đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm trắng (không rõ có thêm chất béo hay không) và đùi gà quay bỏ da đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked white rice and roasted skinless chicken thigh evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -132,7 +132,7 @@
     "sourceKind": "project_authored",
     "licenseId": "project-content",
     "reviewStatus": "reviewed",
-    "reviewedAt": "2026-08-14"
+    "reviewedAt": "2026-11-29"
   },
   {
     "id": "asia_kr_002",
@@ -640,7 +640,7 @@
   {
     "id": "asia_kr_006",
     "status": "active",
-    "nameVi": "Thịt vịt với cơm trắng và rau bina – Hàn Quốc",
+    "nameVi": "Thịt vịt với cơm trắng (không rõ có thêm chất béo hay không) và rau bina – Hàn Quốc",
     "nameEn": "Korean-inspired duck with white rice with unsalted spinach",
     "cuisine": "korean",
     "region": "national",
@@ -668,7 +668,7 @@
         "key": "white_rice",
         "query": "rice, white, cooked",
         "sourceFoodId": "usda_2708403",
-        "nameVi": "Cơm trắng",
+        "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked white rice",
         "grams": 150,
         "role": "base",
@@ -745,12 +745,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm trắng, thịt vịt quay bỏ da và rau bina luộc; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm trắng (không rõ có thêm chất béo hay không), thịt vịt quay bỏ da và rau bina luộc; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked white rice, roasted skinless duck, and unsalted boiled spinach; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm trắng và thịt vịt quay bỏ da đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm trắng (không rõ có thêm chất béo hay không) và thịt vịt quay bỏ da đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked white rice and roasted skinless duck evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -770,7 +770,7 @@
     "sourceKind": "project_authored",
     "licenseId": "project-content",
     "reviewStatus": "reviewed",
-    "reviewedAt": "2026-08-14"
+    "reviewedAt": "2026-11-29"
   },
   {
     "id": "asia_kr_007",
@@ -911,7 +911,7 @@
   {
     "id": "asia_kr_008",
     "status": "active",
-    "nameVi": "Cơm gạo lứt trứng và bắp cải – Hàn Quốc",
+    "nameVi": "Cơm gạo lứt (không rõ có thêm chất béo hay không) trứng và bắp cải – Hàn Quốc",
     "nameEn": "Korean-inspired brown rice hard- egg with cabbage",
     "cuisine": "korean",
     "region": "national",
@@ -942,7 +942,7 @@
         "key": "brown_rice",
         "query": "rice, brown, cooked",
         "sourceFoodId": "usda_2708409",
-        "nameVi": "Cơm gạo lứt",
+        "nameVi": "Cơm gạo lứt (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked brown rice",
         "grams": 180,
         "role": "base",
@@ -1008,12 +1008,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm gạo lứt, trứng luộc chín và bắp cải sống; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm gạo lứt (không rõ có thêm chất béo hay không), trứng luộc chín và bắp cải sống; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked brown rice, hard-boiled egg, and raw cabbage; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm gạo lứt và trứng luộc chín đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm gạo lứt (không rõ có thêm chất béo hay không) và trứng luộc chín đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked brown rice and hard-boiled egg evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -1033,7 +1033,7 @@
     "sourceKind": "project_authored",
     "licenseId": "project-content",
     "reviewStatus": "reviewed",
-    "reviewedAt": "2026-08-14"
+    "reviewedAt": "2026-11-29"
   },
   {
     "id": "asia_kr_009",
@@ -1314,7 +1314,7 @@
   {
     "id": "asia_kr_011",
     "status": "active",
-    "nameVi": "Cơm trắng thịt bò xay và dưa leo và cà chua – Hàn Quốc",
+    "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không) thịt bò xay và dưa leo và cà chua – Hàn Quốc",
     "nameEn": "Korean-inspired white rice ground beef with cucumber with peel and ripe tomato",
     "cuisine": "korean",
     "region": "national",
@@ -1342,7 +1342,7 @@
         "key": "white_rice",
         "query": "rice, white, cooked",
         "sourceFoodId": "usda_2708403",
-        "nameVi": "Cơm trắng",
+        "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked white rice",
         "grams": 120,
         "role": "base",
@@ -1419,12 +1419,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm trắng, thịt bò xay chín và dưa leo tươi; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm trắng (không rõ có thêm chất béo hay không), thịt bò xay chín và dưa leo tươi; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked white rice, cooked ground beef, and raw cucumber with peel; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm trắng và thịt bò xay chín đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm trắng (không rõ có thêm chất béo hay không) và thịt bò xay chín đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked white rice and cooked ground beef evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -1444,7 +1444,7 @@
     "sourceKind": "project_authored",
     "licenseId": "project-content",
     "reviewStatus": "reviewed",
-    "reviewedAt": "2026-08-14"
+    "reviewedAt": "2026-11-29"
   },
   {
     "id": "asia_kr_012",
@@ -1963,7 +1963,7 @@
   {
     "id": "asia_kr_016",
     "status": "active",
-    "nameVi": "Thăn heo quay với cơm trắng và giá đỗ – Hàn Quốc",
+    "nameVi": "Thăn heo quay với cơm trắng (không rõ có thêm chất béo hay không) và giá đỗ – Hàn Quốc",
     "nameEn": "Korean-inspired roasted pork tenderloin with white rice with mung bean sprouts",
     "cuisine": "korean",
     "region": "national",
@@ -1991,7 +1991,7 @@
         "key": "white_rice",
         "query": "rice, white, cooked",
         "sourceFoodId": "usda_2708403",
-        "nameVi": "Cơm trắng",
+        "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked white rice",
         "grams": 90,
         "role": "base",
@@ -2057,12 +2057,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm trắng, thăn heo quay và giá đỗ sống; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm trắng (không rõ có thêm chất béo hay không), thăn heo quay và giá đỗ sống; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked white rice, roasted pork tenderloin, and raw mung bean sprouts; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm trắng và thăn heo quay đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm trắng (không rõ có thêm chất béo hay không) và thăn heo quay đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked white rice and roasted pork tenderloin evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -2082,7 +2082,7 @@
     "sourceKind": "project_authored",
     "licenseId": "project-content",
     "reviewStatus": "reviewed",
-    "reviewedAt": "2026-08-14"
+    "reviewedAt": "2026-11-29"
   },
   {
     "id": "asia_kr_017",
@@ -2223,7 +2223,7 @@
   {
     "id": "asia_kr_018",
     "status": "active",
-    "nameVi": "Trứng với cơm gạo lứt và dưa leo – Hàn Quốc",
+    "nameVi": "Trứng với cơm gạo lứt (không rõ có thêm chất béo hay không) và dưa leo – Hàn Quốc",
     "nameEn": "Korean-inspired hard- egg with brown rice with cucumber with peel",
     "cuisine": "korean",
     "region": "national",
@@ -2254,7 +2254,7 @@
         "key": "brown_rice",
         "query": "rice, brown, cooked",
         "sourceFoodId": "usda_2708409",
-        "nameVi": "Cơm gạo lứt",
+        "nameVi": "Cơm gạo lứt (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked brown rice",
         "grams": 120,
         "role": "base",
@@ -2331,12 +2331,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm gạo lứt, trứng luộc chín và dưa leo tươi; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm gạo lứt (không rõ có thêm chất béo hay không), trứng luộc chín và dưa leo tươi; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked brown rice, hard-boiled egg, and raw cucumber with peel; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm gạo lứt và trứng luộc chín đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm gạo lứt (không rõ có thêm chất béo hay không) và trứng luộc chín đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked brown rice and hard-boiled egg evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -2356,7 +2356,7 @@
     "sourceKind": "project_authored",
     "licenseId": "project-content",
     "reviewStatus": "reviewed",
-    "reviewedAt": "2026-08-14"
+    "reviewedAt": "2026-11-29"
   },
   {
     "id": "asia_kr_019",
@@ -2626,7 +2626,7 @@
   {
     "id": "asia_kr_021",
     "status": "active",
-    "nameVi": "Ức gà với cơm trắng và đậu hà lan và cà rốt – Hàn Quốc",
+    "nameVi": "Ức gà với cơm trắng (không rõ có thêm chất béo hay không) và đậu hà lan và cà rốt – Hàn Quốc",
     "nameEn": "Korean-inspired chicken breast with white rice with unsalted green peas and unsalted carrots",
     "cuisine": "korean",
     "region": "national",
@@ -2654,7 +2654,7 @@
         "key": "white_rice",
         "query": "rice, white, cooked",
         "sourceFoodId": "usda_2708403",
-        "nameVi": "Cơm trắng",
+        "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked white rice",
         "grams": 165,
         "role": "base",
@@ -2742,12 +2742,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm trắng, ức gà quay bỏ da và đậu hà lan luộc; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm trắng (không rõ có thêm chất béo hay không), ức gà quay bỏ da và đậu hà lan luộc; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked white rice, roasted skinless chicken breast, and unsalted cooked green peas; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm trắng và ức gà quay bỏ da đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm trắng (không rõ có thêm chất béo hay không) và ức gà quay bỏ da đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked white rice and roasted skinless chicken breast evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -2767,7 +2767,7 @@
     "sourceKind": "project_authored",
     "licenseId": "project-content",
     "reviewStatus": "reviewed",
-    "reviewedAt": "2026-08-14"
+    "reviewedAt": "2026-11-29"
   },
   {
     "id": "asia_kr_022",
@@ -3276,7 +3276,7 @@
   {
     "id": "asia_kr_026",
     "status": "active",
-    "nameVi": "Cơm trắng đùi gà và hành tây – Hàn Quốc",
+    "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không) đùi gà và hành tây – Hàn Quốc",
     "nameEn": "Korean-inspired white rice chicken thigh with onion",
     "cuisine": "korean",
     "region": "national",
@@ -3304,7 +3304,7 @@
         "key": "white_rice",
         "query": "rice, white, cooked",
         "sourceFoodId": "usda_2708403",
-        "nameVi": "Cơm trắng",
+        "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked white rice",
         "grams": 135,
         "role": "base",
@@ -3370,12 +3370,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm trắng, đùi gà quay bỏ da và hành tây sống; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm trắng (không rõ có thêm chất béo hay không), đùi gà quay bỏ da và hành tây sống; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked white rice, roasted skinless chicken thigh, and raw onion; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm trắng và đùi gà quay bỏ da đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm trắng (không rõ có thêm chất béo hay không) và đùi gà quay bỏ da đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked white rice and roasted skinless chicken thigh evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -3395,7 +3395,7 @@
     "sourceKind": "project_authored",
     "licenseId": "project-content",
     "reviewStatus": "reviewed",
-    "reviewedAt": "2026-08-14"
+    "reviewedAt": "2026-11-29"
   },
   {
     "id": "asia_kr_027",
@@ -3547,7 +3547,7 @@
   {
     "id": "asia_kr_028",
     "status": "active",
-    "nameVi": "Trứng với cơm gạo lứt và đậu hà lan – Hàn Quốc",
+    "nameVi": "Trứng với cơm gạo lứt (không rõ có thêm chất béo hay không) và đậu hà lan – Hàn Quốc",
     "nameEn": "Korean-inspired hard- egg with brown rice with unsalted green peas",
     "cuisine": "korean",
     "region": "national",
@@ -3578,7 +3578,7 @@
         "key": "brown_rice",
         "query": "rice, brown, cooked",
         "sourceFoodId": "usda_2708409",
-        "nameVi": "Cơm gạo lứt",
+        "nameVi": "Cơm gạo lứt (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked brown rice",
         "grams": 165,
         "role": "base",
@@ -3644,12 +3644,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm gạo lứt, trứng luộc chín và đậu hà lan luộc; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm gạo lứt (không rõ có thêm chất béo hay không), trứng luộc chín và đậu hà lan luộc; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked brown rice, hard-boiled egg, and unsalted cooked green peas; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm gạo lứt và trứng luộc chín đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm gạo lứt (không rõ có thêm chất béo hay không) và trứng luộc chín đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked brown rice and hard-boiled egg evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -3669,7 +3669,7 @@
     "sourceKind": "project_authored",
     "licenseId": "project-content",
     "reviewStatus": "reviewed",
-    "reviewedAt": "2026-08-14"
+    "reviewedAt": "2026-11-29"
   },
   {
     "id": "asia_kr_029",
@@ -3950,7 +3950,7 @@
   {
     "id": "asia_kr_031",
     "status": "active",
-    "nameVi": "Thịt vịt với cơm trắng và bông cải xanh và đậu que – Hàn Quốc",
+    "nameVi": "Thịt vịt với cơm trắng (không rõ có thêm chất béo hay không) và bông cải xanh và đậu que – Hàn Quốc",
     "nameEn": "Korean-inspired duck with white rice with unsalted broccoli and unsalted green beans",
     "cuisine": "korean",
     "region": "national",
@@ -3978,7 +3978,7 @@
         "key": "white_rice",
         "query": "rice, white, cooked",
         "sourceFoodId": "usda_2708403",
-        "nameVi": "Cơm trắng",
+        "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked white rice",
         "grams": 105,
         "role": "base",
@@ -4055,12 +4055,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm trắng, thịt vịt quay bỏ da và bông cải xanh luộc; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm trắng (không rõ có thêm chất béo hay không), thịt vịt quay bỏ da và bông cải xanh luộc; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked white rice, roasted skinless duck, and unsalted boiled broccoli; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm trắng và thịt vịt quay bỏ da đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm trắng (không rõ có thêm chất béo hay không) và thịt vịt quay bỏ da đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked white rice and roasted skinless duck evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -4080,7 +4080,7 @@
     "sourceKind": "project_authored",
     "licenseId": "project-content",
     "reviewStatus": "reviewed",
-    "reviewedAt": "2026-08-14"
+    "reviewedAt": "2026-11-29"
   },
   {
     "id": "asia_kr_032",
@@ -4588,7 +4588,7 @@
   {
     "id": "asia_kr_036",
     "status": "active",
-    "nameVi": "Thịt bò xay với cơm trắng và bắp cải – Hàn Quốc",
+    "nameVi": "Thịt bò xay với cơm trắng (không rõ có thêm chất béo hay không) và bắp cải – Hàn Quốc",
     "nameEn": "Korean-inspired ground beef with white rice with cabbage",
     "cuisine": "korean",
     "region": "national",
@@ -4616,7 +4616,7 @@
         "key": "white_rice",
         "query": "rice, white, cooked",
         "sourceFoodId": "usda_2708403",
-        "nameVi": "Cơm trắng",
+        "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked white rice",
         "grams": 180,
         "role": "base",
@@ -4693,12 +4693,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm trắng, thịt bò xay chín và bắp cải sống; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm trắng (không rõ có thêm chất béo hay không), thịt bò xay chín và bắp cải sống; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked white rice, cooked ground beef, and raw cabbage; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm trắng và thịt bò xay chín đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm trắng (không rõ có thêm chất béo hay không) và thịt bò xay chín đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked white rice and cooked ground beef evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -4718,7 +4718,7 @@
     "sourceKind": "project_authored",
     "licenseId": "project-content",
     "reviewStatus": "reviewed",
-    "reviewedAt": "2026-08-14"
+    "reviewedAt": "2026-11-29"
   },
   {
     "id": "asia_kr_037",
@@ -4859,7 +4859,7 @@
   {
     "id": "asia_kr_038",
     "status": "active",
-    "nameVi": "Cơm gạo lứt trứng và bông cải xanh – Hàn Quốc",
+    "nameVi": "Cơm gạo lứt (không rõ có thêm chất béo hay không) trứng và bông cải xanh – Hàn Quốc",
     "nameEn": "Korean-inspired brown rice hard- egg with unsalted broccoli",
     "cuisine": "korean",
     "region": "national",
@@ -4890,7 +4890,7 @@
         "key": "brown_rice",
         "query": "rice, brown, cooked",
         "sourceFoodId": "usda_2708409",
-        "nameVi": "Cơm gạo lứt",
+        "nameVi": "Cơm gạo lứt (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked brown rice",
         "grams": 105,
         "role": "base",
@@ -4956,12 +4956,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm gạo lứt, trứng luộc chín và bông cải xanh luộc; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm gạo lứt (không rõ có thêm chất béo hay không), trứng luộc chín và bông cải xanh luộc; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked brown rice, hard-boiled egg, and unsalted boiled broccoli; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm gạo lứt và trứng luộc chín đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm gạo lứt (không rõ có thêm chất béo hay không) và trứng luộc chín đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked brown rice and hard-boiled egg evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -4981,7 +4981,7 @@
     "sourceKind": "project_authored",
     "licenseId": "project-content",
     "reviewStatus": "reviewed",
-    "reviewedAt": "2026-08-14"
+    "reviewedAt": "2026-11-29"
   },
   {
     "id": "asia_kr_039",
@@ -5262,7 +5262,7 @@
   {
     "id": "asia_kr_041",
     "status": "active",
-    "nameVi": "Cơm trắng thăn heo quay và rau bina và cải thảo – Hàn Quốc",
+    "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không) thăn heo quay và rau bina và cải thảo – Hàn Quốc",
     "nameEn": "Korean-inspired white rice roasted pork tenderloin with unsalted spinach and chinese cabbage",
     "cuisine": "korean",
     "region": "national",
@@ -5290,7 +5290,7 @@
         "key": "white_rice",
         "query": "rice, white, cooked",
         "sourceFoodId": "usda_2708403",
-        "nameVi": "Cơm trắng",
+        "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked white rice",
         "grams": 150,
         "role": "base",
@@ -5367,12 +5367,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm trắng, thăn heo quay và rau bina luộc; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm trắng (không rõ có thêm chất béo hay không), thăn heo quay và rau bina luộc; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked white rice, roasted pork tenderloin, and unsalted boiled spinach; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm trắng và thăn heo quay đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm trắng (không rõ có thêm chất béo hay không) và thăn heo quay đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked white rice and roasted pork tenderloin evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -5392,7 +5392,7 @@
     "sourceKind": "project_authored",
     "licenseId": "project-content",
     "reviewStatus": "reviewed",
-    "reviewedAt": "2026-08-14"
+    "reviewedAt": "2026-11-29"
   },
   {
     "id": "asia_kr_042",
@@ -5922,7 +5922,7 @@
   {
     "id": "asia_kr_046",
     "status": "active",
-    "nameVi": "Ức gà với cơm trắng và dưa leo – Hàn Quốc",
+    "nameVi": "Ức gà với cơm trắng (không rõ có thêm chất béo hay không) và dưa leo – Hàn Quốc",
     "nameEn": "Korean-inspired chicken breast with white rice with cucumber with peel",
     "cuisine": "korean",
     "region": "national",
@@ -5950,7 +5950,7 @@
         "key": "white_rice",
         "query": "rice, white, cooked",
         "sourceFoodId": "usda_2708403",
-        "nameVi": "Cơm trắng",
+        "nameVi": "Cơm trắng (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked white rice",
         "grams": 120,
         "role": "base",
@@ -6016,12 +6016,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm trắng, ức gà quay bỏ da và dưa leo tươi; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm trắng (không rõ có thêm chất béo hay không), ức gà quay bỏ da và dưa leo tươi; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked white rice, roasted skinless chicken breast, and raw cucumber with peel; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm trắng và ức gà quay bỏ da đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm trắng (không rõ có thêm chất béo hay không) và ức gà quay bỏ da đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked white rice and roasted skinless chicken breast evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -6041,7 +6041,7 @@
     "sourceKind": "project_authored",
     "licenseId": "project-content",
     "reviewStatus": "reviewed",
-    "reviewedAt": "2026-08-14"
+    "reviewedAt": "2026-11-29"
   },
   {
     "id": "asia_kr_047",
@@ -6182,7 +6182,7 @@
   {
     "id": "asia_kr_048",
     "status": "active",
-    "nameVi": "Trứng với cơm gạo lứt và rau bina – Hàn Quốc",
+    "nameVi": "Trứng với cơm gạo lứt (không rõ có thêm chất béo hay không) và rau bina – Hàn Quốc",
     "nameEn": "Korean-inspired hard- egg with brown rice with unsalted spinach",
     "cuisine": "korean",
     "region": "national",
@@ -6213,7 +6213,7 @@
         "key": "brown_rice",
         "query": "rice, brown, cooked",
         "sourceFoodId": "usda_2708409",
-        "nameVi": "Cơm gạo lứt",
+        "nameVi": "Cơm gạo lứt (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked brown rice",
         "grams": 150,
         "role": "base",
@@ -6290,12 +6290,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm gạo lứt, trứng luộc chín và rau bina luộc; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm gạo lứt (không rõ có thêm chất béo hay không), trứng luộc chín và rau bina luộc; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked brown rice, hard-boiled egg, and unsalted boiled spinach; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm gạo lứt và trứng luộc chín đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm gạo lứt (không rõ có thêm chất béo hay không) và trứng luộc chín đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked brown rice and hard-boiled egg evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -6315,7 +6315,7 @@
     "sourceKind": "project_authored",
     "licenseId": "project-content",
     "reviewStatus": "reviewed",
-    "reviewedAt": "2026-08-14"
+    "reviewedAt": "2026-11-29"
   },
   {
     "id": "asia_kr_049",

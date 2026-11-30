@@ -656,7 +656,7 @@
   {
     "id": "asia_in_006",
     "status": "active",
-    "nameVi": "Cơm gạo lứt thịt bò xay và đậu hà lan – Ấn Độ",
+    "nameVi": "Cơm gạo lứt (không rõ có thêm chất béo hay không) thịt bò xay và đậu hà lan – Ấn Độ",
     "nameEn": "Indian-inspired brown rice ground beef with unsalted green peas",
     "cuisine": "indian",
     "region": "national",
@@ -683,7 +683,7 @@
         "key": "brown_rice",
         "query": "rice, brown, cooked",
         "sourceFoodId": "usda_2708409",
-        "nameVi": "Cơm gạo lứt",
+        "nameVi": "Cơm gạo lứt (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked brown rice",
         "grams": 105,
         "role": "base",
@@ -749,12 +749,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm gạo lứt, thịt bò xay chín và đậu hà lan luộc; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm gạo lứt (không rõ có thêm chất béo hay không), thịt bò xay chín và đậu hà lan luộc; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked brown rice, cooked ground beef, and unsalted cooked green peas; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm gạo lứt và thịt bò xay chín đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm gạo lứt (không rõ có thêm chất béo hay không) và thịt bò xay chín đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked brown rice and cooked ground beef evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -774,7 +774,7 @@
     "sourceKind": "project_authored",
     "licenseId": "project-content",
     "reviewStatus": "reviewed",
-    "reviewedAt": "2026-08-14"
+    "reviewedAt": "2026-11-29"
   },
   {
     "id": "asia_in_007",
@@ -1039,7 +1039,7 @@
   {
     "id": "asia_in_009",
     "status": "active",
-    "nameVi": "Cơm gạo lứt đậu nành xanh và bông cải xanh và hành lá – Ấn Độ",
+    "nameVi": "Cơm gạo lứt (không rõ có thêm chất béo hay không) đậu nành xanh và bông cải xanh và hành lá – Ấn Độ",
     "nameEn": "Indian-inspired brown rice unsalted green soybeans with unsalted broccoli and spring onion",
     "cuisine": "indian",
     "region": "national",
@@ -1070,7 +1070,7 @@
         "key": "brown_rice",
         "query": "rice, brown, cooked",
         "sourceFoodId": "usda_2708409",
-        "nameVi": "Cơm gạo lứt",
+        "nameVi": "Cơm gạo lứt (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked brown rice",
         "grams": 150,
         "role": "base",
@@ -1147,12 +1147,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm gạo lứt, đậu nành xanh luộc và bông cải xanh luộc; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm gạo lứt (không rõ có thêm chất béo hay không), đậu nành xanh luộc và bông cải xanh luộc; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked brown rice, unsalted cooked green soybeans, and unsalted boiled broccoli; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm gạo lứt và đậu nành xanh luộc đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm gạo lứt (không rõ có thêm chất béo hay không) và đậu nành xanh luộc đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked brown rice and unsalted cooked green soybeans evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -1172,7 +1172,7 @@
     "sourceKind": "project_authored",
     "licenseId": "project-content",
     "reviewStatus": "reviewed",
-    "reviewedAt": "2026-08-14"
+    "reviewedAt": "2026-11-29"
   },
   {
     "id": "asia_in_010",
@@ -1446,7 +1446,7 @@
   {
     "id": "asia_in_012",
     "status": "active",
-    "nameVi": "Cơm gạo lứt cá tuyết và rau bina – Ấn Độ",
+    "nameVi": "Cơm gạo lứt (không rõ có thêm chất béo hay không) cá tuyết và rau bina – Ấn Độ",
     "nameEn": "Indian-inspired brown rice atlantic cod with unsalted spinach",
     "cuisine": "indian",
     "region": "national",
@@ -1474,7 +1474,7 @@
         "key": "brown_rice",
         "query": "rice, brown, cooked",
         "sourceFoodId": "usda_2708409",
-        "nameVi": "Cơm gạo lứt",
+        "nameVi": "Cơm gạo lứt (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked brown rice",
         "grams": 90,
         "role": "base",
@@ -1540,12 +1540,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm gạo lứt, cá tuyết chín và rau bina luộc; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm gạo lứt (không rõ có thêm chất béo hay không), cá tuyết chín và rau bina luộc; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked brown rice, cooked atlantic cod, and unsalted boiled spinach; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm gạo lứt và cá tuyết chín đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm gạo lứt (không rõ có thêm chất béo hay không) và cá tuyết chín đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked brown rice and cooked atlantic cod evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -1565,7 +1565,7 @@
     "sourceKind": "project_authored",
     "licenseId": "project-content",
     "reviewStatus": "reviewed",
-    "reviewedAt": "2026-08-14"
+    "reviewedAt": "2026-11-29"
   },
   {
     "id": "asia_in_013",
@@ -1811,7 +1811,7 @@
   {
     "id": "asia_in_015",
     "status": "active",
-    "nameVi": "Cơm gạo lứt đậu gà và giá đỗ và cà rốt – Ấn Độ",
+    "nameVi": "Cơm gạo lứt (không rõ có thêm chất béo hay không) đậu gà và giá đỗ và cà rốt – Ấn Độ",
     "nameEn": "Indian-inspired brown rice unsalted chickpeas with mung bean sprouts and unsalted carrots",
     "cuisine": "indian",
     "region": "national",
@@ -1841,7 +1841,7 @@
         "key": "brown_rice",
         "query": "rice, brown, cooked",
         "sourceFoodId": "usda_2708409",
-        "nameVi": "Cơm gạo lứt",
+        "nameVi": "Cơm gạo lứt (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked brown rice",
         "grams": 135,
         "role": "base",
@@ -1918,12 +1918,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm gạo lứt, đậu gà luộc và giá đỗ sống; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm gạo lứt (không rõ có thêm chất béo hay không), đậu gà luộc và giá đỗ sống; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked brown rice, unsalted cooked chickpeas, and raw mung bean sprouts; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm gạo lứt và đậu gà luộc đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm gạo lứt (không rõ có thêm chất béo hay không) và đậu gà luộc đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked brown rice and unsalted cooked chickpeas evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -1943,7 +1943,7 @@
     "sourceKind": "project_authored",
     "licenseId": "project-content",
     "reviewStatus": "reviewed",
-    "reviewedAt": "2026-08-14"
+    "reviewedAt": "2026-11-29"
   },
   {
     "id": "asia_in_016",
@@ -2215,7 +2215,7 @@
   {
     "id": "asia_in_018",
     "status": "active",
-    "nameVi": "Cơm gạo lứt trứng và hành tây – Ấn Độ",
+    "nameVi": "Cơm gạo lứt (không rõ có thêm chất béo hay không) trứng và hành tây – Ấn Độ",
     "nameEn": "Indian-inspired brown rice hard- egg with onion",
     "cuisine": "indian",
     "region": "national",
@@ -2245,7 +2245,7 @@
         "key": "brown_rice",
         "query": "rice, brown, cooked",
         "sourceFoodId": "usda_2708409",
-        "nameVi": "Cơm gạo lứt",
+        "nameVi": "Cơm gạo lứt (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked brown rice",
         "grams": 180,
         "role": "base",
@@ -2300,12 +2300,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm gạo lứt, trứng luộc chín và hành tây sống; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm gạo lứt (không rõ có thêm chất béo hay không), trứng luộc chín và hành tây sống; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked brown rice, hard-boiled egg, and raw onion; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm gạo lứt và trứng luộc chín đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm gạo lứt (không rõ có thêm chất béo hay không) và trứng luộc chín đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked brown rice and hard-boiled egg evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -2325,7 +2325,7 @@
     "sourceKind": "project_authored",
     "licenseId": "project-content",
     "reviewStatus": "reviewed",
-    "reviewedAt": "2026-08-14"
+    "reviewedAt": "2026-11-29"
   },
   {
     "id": "asia_in_019",
@@ -2604,7 +2604,7 @@
   {
     "id": "asia_in_021",
     "status": "active",
-    "nameVi": "Cơm gạo lứt đùi gà và bắp cải và cải thảo – Ấn Độ",
+    "nameVi": "Cơm gạo lứt (không rõ có thêm chất béo hay không) đùi gà và bắp cải và cải thảo – Ấn Độ",
     "nameEn": "Indian-inspired brown rice chicken thigh with cabbage and chinese cabbage",
     "cuisine": "indian",
     "region": "national",
@@ -2631,7 +2631,7 @@
         "key": "brown_rice",
         "query": "rice, brown, cooked",
         "sourceFoodId": "usda_2708409",
-        "nameVi": "Cơm gạo lứt",
+        "nameVi": "Cơm gạo lứt (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked brown rice",
         "grams": 120,
         "role": "base",
@@ -2708,12 +2708,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm gạo lứt, đùi gà quay bỏ da và bắp cải sống; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm gạo lứt (không rõ có thêm chất béo hay không), đùi gà quay bỏ da và bắp cải sống; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked brown rice, roasted skinless chicken thigh, and raw cabbage; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm gạo lứt và đùi gà quay bỏ da đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm gạo lứt (không rõ có thêm chất béo hay không) và đùi gà quay bỏ da đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked brown rice and roasted skinless chicken thigh evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -2733,7 +2733,7 @@
     "sourceKind": "project_authored",
     "licenseId": "project-content",
     "reviewStatus": "reviewed",
-    "reviewedAt": "2026-08-14"
+    "reviewedAt": "2026-11-29"
   },
   {
     "id": "asia_in_022",
@@ -3370,7 +3370,7 @@
   {
     "id": "asia_in_027",
     "status": "active",
-    "nameVi": "Cơm gạo lứt cá ngừ và đậu hà lan và nấm hương – Ấn Độ",
+    "nameVi": "Cơm gạo lứt (không rõ có thêm chất béo hay không) cá ngừ và đậu hà lan và nấm hương – Ấn Độ",
     "nameEn": "Indian-inspired brown rice yellowfin tuna with unsalted green peas and unsalted shiitake mushrooms",
     "cuisine": "indian",
     "region": "national",
@@ -3398,7 +3398,7 @@
         "key": "brown_rice",
         "query": "rice, brown, cooked",
         "sourceFoodId": "usda_2708409",
-        "nameVi": "Cơm gạo lứt",
+        "nameVi": "Cơm gạo lứt (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked brown rice",
         "grams": 105,
         "role": "base",
@@ -3475,12 +3475,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm gạo lứt, cá ngừ chín và đậu hà lan luộc; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm gạo lứt (không rõ có thêm chất béo hay không), cá ngừ chín và đậu hà lan luộc; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked brown rice, cooked yellowfin tuna, and unsalted cooked green peas; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm gạo lứt và cá ngừ chín đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm gạo lứt (không rõ có thêm chất béo hay không) và cá ngừ chín đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked brown rice and cooked yellowfin tuna evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -3500,7 +3500,7 @@
     "sourceKind": "project_authored",
     "licenseId": "project-content",
     "reviewStatus": "reviewed",
-    "reviewedAt": "2026-08-14"
+    "reviewedAt": "2026-11-29"
   },
   {
     "id": "asia_in_028",
@@ -3757,7 +3757,7 @@
   {
     "id": "asia_in_030",
     "status": "active",
-    "nameVi": "Cơm gạo lứt đậu gà và bông cải xanh – Ấn Độ",
+    "nameVi": "Cơm gạo lứt (không rõ có thêm chất béo hay không) đậu gà và bông cải xanh – Ấn Độ",
     "nameEn": "Indian-inspired brown rice unsalted chickpeas with unsalted broccoli",
     "cuisine": "indian",
     "region": "national",
@@ -3787,7 +3787,7 @@
         "key": "brown_rice",
         "query": "rice, brown, cooked",
         "sourceFoodId": "usda_2708409",
-        "nameVi": "Cơm gạo lứt",
+        "nameVi": "Cơm gạo lứt (không rõ có thêm chất béo hay không)",
         "nameEn": "Cooked brown rice",
         "grams": 150,
         "role": "base",
@@ -3853,12 +3853,12 @@
     "steps": [
       {
         "position": 1,
-        "vi": "Chuẩn bị cơm gạo lứt, đậu gà luộc và bông cải xanh luộc; cân đúng khối lượng trong công thức.",
+        "vi": "Chuẩn bị cơm gạo lứt (không rõ có thêm chất béo hay không), đậu gà luộc và bông cải xanh luộc; cân đúng khối lượng trong công thức.",
         "en": "Prepare the listed cooked brown rice, unsalted cooked chickpeas, and unsalted boiled broccoli; weigh each amount."
       },
       {
         "position": 2,
-        "vi": "Làm nóng cơm gạo lứt và đậu gà luộc đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
+        "vi": "Làm nóng cơm gạo lứt (không rõ có thêm chất béo hay không) và đậu gà luộc đến nóng đều; giữ riêng rau ăn sống và thực phẩm đã chín.",
         "en": "Heat the cooked brown rice and unsalted cooked chickpeas evenly; keep raw vegetables separate from cooked foods."
       },
       {
@@ -3878,6 +3878,6 @@
     "sourceKind": "project_authored",
     "licenseId": "project-content",
     "reviewStatus": "reviewed",
-    "reviewedAt": "2026-08-14"
+    "reviewedAt": "2026-11-29"
   }
 ]
