@@ -1,5 +1,5 @@
 import { Bell, BellOff, Check, Minus, Play, Plus, Square, TimerReset } from "lucide-react";
-import { useState, type CSSProperties } from "react";
+import { useId, type CSSProperties } from "react";
 import { clock } from "./clock";
 import "./SetFocus.css";
 
@@ -15,7 +15,7 @@ export interface FocusNumber {
 }
 
 export interface FocusSet {
-  id: string;
+  weightKey: string;
   exerciseName: string;
   exercisePosition: string;
   setNumber: number;
@@ -35,12 +35,24 @@ export type FocusState =
   | { phase: "rest"; remaining: number; total: number; overtime: number; done?: FocusSet & { workSeconds?: number; rir: FocusNumber }; next?: FocusSet }
   | { phase: "finished" };
 
+export interface WeightDraft {
+  text: string;
+  status: "valid" | "pending" | "invalid";
+}
+
+interface WeightDraftControl {
+  draft?: WeightDraft;
+  onChange: (key: string, draft?: WeightDraft) => void;
+}
+
 interface Props {
   locale: "vi" | "en";
   state: FocusState;
   alertMuted: boolean;
   wakeLockSupported: boolean;
   lockScreenTimerEnabled: boolean;
+  weightDraft: WeightDraftControl;
+  startBlocked?: boolean;
   onStart: () => void;
   onEnd: () => void;
   onCancelSet: () => void;
@@ -50,56 +62,100 @@ interface Props {
   onToggleAlert: () => void;
 }
 
-function Stepper({ number, locale }: { number: FocusNumber; locale: "vi" | "en" }) {
+function stepButton(number: FocusNumber, vi: boolean, decrease: boolean, disabled?: boolean, compact?: boolean) {
   if (!number.onStep || !number.step) return null;
   const step = number.step;
-  const amount = `${step} ${number.unit}`;
+  const delta = decrease ? -step : step;
+  const Icon = decrease ? Minus : Plus;
+  const action = vi ? (decrease ? "Giảm" : "Tăng") : (decrease ? "Decrease" : "Increase");
+  const amount = compact ? number.label : `${vi ? "" : "by "}${step} ${number.unit}`;
+  return <button type="button" disabled={disabled} aria-label={`${action} ${amount}`} onClick={() => number.onStep?.(delta)}>{compact ? <Icon size={15} /> : `${decrease ? "−" : "+"}${step}`}</button>;
+}
+
+function Stepper({ number, locale, disabled }: { number: FocusNumber; locale: "vi" | "en"; disabled?: boolean }) {
+  if (!number.onStep || !number.step) return null;
+  const vi = locale === "vi";
   return (
     <div className="focus-stepper">
-      <button type="button" aria-label={locale === "vi" ? `Giảm ${amount}` : `Decrease by ${amount}`} onClick={() => number.onStep?.(-step)}>−{step}</button>
-      <button type="button" aria-label={locale === "vi" ? `Tăng ${amount}` : `Increase by ${amount}`} onClick={() => number.onStep?.(step)}>+{step}</button>
+      {stepButton(number, vi, true, disabled)}
+      {stepButton(number, vi, false, disabled)}
     </div>
   );
 }
 
 const maxTypedWeightKg = 1000;
 
-function WeightInput({ number, locale }: { number: FocusNumber; locale: "vi" | "en" }) {
-  const [draft, setDraft] = useState<string>();
-  const value = String(draft ?? number.value);
+function parseWeight(text: string): number | undefined {
+  const trimmed = text.trim();
+  if (!/^(?:\d+(?:[.,]\d*)?|[.,]\d+)$/.test(trimmed)) return undefined;
+  const weight = Number(trimmed.replace(",", "."));
+  return weight <= maxTypedWeightKg ? weight : undefined;
+}
+
+function DiscardWeight({ vi, onClick }: { vi: boolean; onClick: () => void }) {
+  return <button type="button" className="focus-link" onClick={onClick}>{vi ? "Hủy sửa mức tạ" : "Discard weight edit"}</button>;
+}
+
+function WeightInput({ weightKey, number, locale, weightDraft: { draft, onChange } }: { weightKey: string; number: FocusNumber; locale: "vi" | "en"; weightDraft: WeightDraftControl }) {
+  const errorId = useId();
+  const invalid = draft?.status === "invalid";
+  const value = String(draft?.text ?? number.value);
+  const vi = locale === "vi";
+
+  const discard = () => onChange(weightKey);
 
   return (
-    <input
-      className="focus-weight-input"
-      aria-label={locale === "vi" ? `Khối lượng (${number.label})` : `Weight (${number.label})`}
-      inputMode="decimal"
-      enterKeyHint="done"
-      style={{ "--weight-chars": Math.max(2, value.length) } as CSSProperties}
-      value={value}
-      onChange={(event) => setDraft(event.currentTarget.value)}
-      onBlur={(event) => {
-        setDraft(undefined);
-        if (draft === undefined) return;
-        const text = event.currentTarget.value.trim();
-        if (!/^(?:\d+(?:[.,]\d*)?|[.,]\d+)$/.test(text)) return;
-        const weight = Number(text.replace(",", "."));
-        if (weight <= maxTypedWeightKg) number.onValueChange?.(weight);
-      }}
-      onKeyDown={(event) => {
-        if (event.key !== "Enter" || event.nativeEvent.isComposing) return;
-        event.preventDefault();
-        event.currentTarget.blur();
-      }}
-    />
+    <>
+      <input
+        className="focus-weight-input"
+        aria-label={vi ? `Khối lượng (${number.label})` : `Weight (${number.label})`}
+        aria-invalid={invalid || undefined}
+        aria-describedby={invalid ? errorId : undefined}
+        inputMode="decimal"
+        enterKeyHint="done"
+        style={{ "--weight-chars": Math.max(2, value.length) } as CSSProperties}
+        value={value}
+        onChange={(event) => {
+          const text = event.currentTarget.value;
+          onChange(weightKey, { text, status: parseWeight(text) !== undefined ? "valid" : invalid ? "invalid" : "pending" });
+        }}
+        onBlur={() => {
+          if (draft === undefined) return;
+          const weight = parseWeight(draft.text);
+          if (weight === undefined) {
+            onChange(weightKey, { text: draft.text, status: "invalid" });
+          } else {
+            discard();
+            number.onValueChange?.(weight);
+          }
+        }}
+        onKeyDown={(event) => {
+          if (event.nativeEvent.isComposing) return;
+          if (event.key === "Escape" && draft !== undefined) {
+            event.preventDefault();
+            discard();
+          } else if (event.key === "Enter") {
+            event.preventDefault();
+            event.currentTarget.blur();
+          }
+        }}
+      />
+      {invalid ? (
+        <span className="focus-weight-feedback">
+          <span role="alert" id={errorId}>{vi ? "Nhập số từ 0 đến 1.000, không kèm đơn vị." : "Enter 0 to 1,000 without units."}</span>
+          <DiscardWeight vi={vi} onClick={discard} />
+        </span>
+      ) : null}
+    </>
   );
 }
 
-function Numbers({ set, locale, small }: { set: FocusSet; locale: "vi" | "en"; small?: boolean }) {
+function Numbers({ set, locale, small, weightDraft }: { set: FocusSet; locale: "vi" | "en"; small?: boolean; weightDraft: WeightDraftControl }) {
   return (
     <div className={small ? "focus-numbers focus-numbers--small" : "focus-numbers"}>
       {set.load ? (
         <>
-          <div className="focus-number focus-number--load"><WeightInput key={set.id} number={set.load} locale={locale} /><small>{set.load.label}</small><Stepper number={set.load} locale={locale} /></div>
+          <div className="focus-number focus-number--load"><WeightInput key={set.weightKey} weightKey={set.weightKey} number={set.load} locale={locale} weightDraft={weightDraft} /><small>{set.load.label}</small><Stepper number={set.load} locale={locale} disabled={weightDraft.draft?.status === "invalid"} /></div>
           <span className="focus-numbers__times" aria-hidden="true">×</span>
         </>
       ) : null}
@@ -122,23 +178,27 @@ function Heading({ set }: { set: FocusSet }) {
   );
 }
 
-export function SetFocus({ locale, state, alertMuted, wakeLockSupported, lockScreenTimerEnabled, onStart, onEnd, onCancelSet, onFinish, onRest, onRestartRest, onToggleAlert }: Props) {
+export function SetFocus({ locale, state, alertMuted, wakeLockSupported, lockScreenTimerEnabled, weightDraft, startBlocked, onStart, onEnd, onCancelSet, onFinish, onRest, onRestartRest, onToggleAlert }: Props) {
   const vi = locale === "vi";
+  const invalidWeight = weightDraft.draft?.status === "invalid";
   const restDone = state.phase === "rest" && state.remaining === 0;
+  const doneWeightKey = state.phase === "rest" ? state.done?.weightKey : undefined;
+  const blockedWeightKey = startBlocked && state.phase === "rest" ? state.next?.weightKey : undefined;
+  const blockedReasonId = useId();
   const headingSet = state.phase === "rest" ? (state.done ?? state.next) : state.phase === "finished" ? undefined : state.set;
+  const startSet = state.phase === "ready" ? state.set : state.phase === "rest" ? state.next : undefined;
 
   let action: { label: string; detail?: string; onClick: () => void; tone: "start" | "end" | "ghost"; icon: "play" | "stop" | "check"; disabled?: boolean };
   if (state.phase === "running") {
     action = { label: vi ? "Kết thúc set" : "End set", onClick: onEnd, tone: "end", icon: "stop", disabled: !state.canEnd };
-  } else if (state.phase === "ready") {
-    action = { label: vi ? `Bắt đầu set ${state.set.setNumber}` : `Start set ${state.set.setNumber}`, onClick: onStart, tone: "start", icon: "play" };
-  } else if (state.phase === "rest" && state.next) {
+  } else if (startSet) {
     action = {
-      label: vi ? `Bắt đầu set ${state.next.setNumber}` : `Start set ${state.next.setNumber}`,
-      detail: state.next.exerciseName === state.done?.exerciseName ? undefined : state.next.exerciseName,
+      label: `${vi ? "Bắt đầu set" : "Start set"} ${startSet.setNumber}`,
+      detail: state.phase === "rest" && startSet.exerciseName !== state.done?.exerciseName ? startSet.exerciseName : undefined,
       onClick: onStart,
-      tone: restDone ? "start" : "ghost",
-      icon: "play"
+      tone: state.phase === "rest" && !restDone ? "ghost" : "start",
+      icon: "play",
+      disabled: startBlocked
     };
   } else {
     action = { label: vi ? "Kết thúc buổi tập" : "Finish workout", onClick: onFinish, tone: "start", icon: "check" };
@@ -158,22 +218,26 @@ export function SetFocus({ locale, state, alertMuted, wakeLockSupported, lockScr
       <section className={`set-focus set-focus--${state.phase}${restDone ? " set-focus--rest-done" : ""}`} aria-label={vi ? "Set hiện tại" : "Current set"}>
         {headingSet ? <Heading set={headingSet} /> : null}
 
-        {state.phase === "ready" ? (
+        {state.phase === "ready" || state.phase === "running" ? (
           <>
-            <p className="focus-eyebrow">{vi ? `Set ${state.set.setNumber}` : `Set ${state.set.setNumber}`}{state.set.targetLabel ? ` · ${vi ? "mục tiêu" : "target"} ${state.set.targetLabel}` : ""}</p>
-            <Numbers set={state.set} locale={locale} />
-            {state.set.previousLabel ? <p className="focus-hint">{vi ? "Lần trước" : "Last time"} <b>{state.set.previousLabel}</b></p> : null}
-            {state.set.adviceLabel ? <p className="focus-hint">{vi ? "Gợi ý hôm nay" : "Today's suggestion"} <b>{state.set.adviceLabel}</b></p> : null}
-          </>
-        ) : null}
-
-        {state.phase === "running" ? (
-          <>
-            <p className="focus-eyebrow focus-eyebrow--live"><span aria-hidden="true">●</span> {vi ? `Đang tập set ${state.set.setNumber}` : `Set ${state.set.setNumber} in progress`}</p>
-            <div className="focus-stopwatch" role="timer" aria-label={`${vi ? "Thời gian set" : "Set time"}: ${state.elapsed} ${vi ? "giây" : "seconds"}`}>{clock(state.elapsed)}</div>
-            <Numbers set={state.set} locale={locale} small />
-            {!state.canEnd ? <p className="focus-hint focus-hint--warn">{vi ? "Nhập số lần trước khi kết thúc set." : "Enter the reps before ending the set."}</p> : null}
-            <button type="button" className="focus-link" onClick={onCancelSet}>{vi ? "Chưa tập, huỷ bấm giờ" : "Not started yet, cancel timing"}</button>
+            {state.phase === "running" ? (
+              <>
+                <p className="focus-eyebrow focus-eyebrow--live"><span aria-hidden="true">●</span> {vi ? `Đang tập set ${state.set.setNumber}` : `Set ${state.set.setNumber} in progress`}</p>
+                <div className="focus-stopwatch" role="timer" aria-label={`${vi ? "Thời gian set" : "Set time"}: ${state.elapsed} ${vi ? "giây" : "seconds"}`}>{clock(state.elapsed)}</div>
+              </>
+            ) : <p className="focus-eyebrow">Set {state.set.setNumber}{state.set.targetLabel ? ` · ${vi ? "mục tiêu" : "target"} ${state.set.targetLabel}` : ""}</p>}
+            <Numbers set={state.set} locale={locale} weightDraft={weightDraft} small={state.phase === "running"} />
+            {state.phase === "running" ? (
+              <>
+                {!state.canEnd ? <p className="focus-hint focus-hint--warn">{vi ? "Nhập số lần trước khi kết thúc set." : "Enter the reps before ending the set."}</p> : null}
+                <button type="button" className="focus-link" disabled={invalidWeight} onClick={onCancelSet}>{vi ? "Chưa tập, huỷ bấm giờ" : "Not started yet, cancel timing"}</button>
+              </>
+            ) : (
+              <>
+                {state.set.previousLabel ? <p className="focus-hint">{vi ? "Lần trước" : "Last time"} <b>{state.set.previousLabel}</b></p> : null}
+                {state.set.adviceLabel ? <p className="focus-hint">{vi ? "Gợi ý hôm nay" : "Today's suggestion"} <b>{state.set.adviceLabel}</b></p> : null}
+              </>
+            )}
           </>
         ) : null}
 
@@ -197,7 +261,7 @@ export function SetFocus({ locale, state, alertMuted, wakeLockSupported, lockScr
               <button type="button" aria-label={vi ? "Thêm 15 giây nghỉ" : "Add 15 seconds of rest"} onClick={() => onRest(15)}><Plus size={14} />15s</button>
               <button type="button" aria-label={vi ? "Bắt đầu lại giờ nghỉ" : "Restart rest timer"} onClick={onRestartRest}><TimerReset size={16} /></button>
               <button type="button" aria-pressed={!alertMuted} aria-label={vi ? "Âm báo và rung khi hết giờ nghỉ" : "Sound and vibration when rest ends"} title={alertMuted ? (vi ? "Đang tắt âm báo" : "Alert is off") : (vi ? "Đang bật âm báo" : "Alert is on")} onClick={onToggleAlert}>{alertMuted ? <BellOff size={16} /> : <Bell size={16} />}</button>
-              <button type="button" onClick={() => onRest(undefined)}>{vi ? "Bỏ qua" : "Skip"}</button>
+              <button type="button" disabled={invalidWeight} onClick={() => onRest(undefined)}>{vi ? "Bỏ qua" : "Skip"}</button>
             </div>
             {state.next?.adviceLabel ? <p className="focus-hint">{vi ? `Gợi ý set ${state.next.setNumber}` : `Suggestion for set ${state.next.setNumber}`} <b>{state.next.adviceLabel}</b></p> : null}
             <p className="focus-note">{lockScreenTimerEnabled ? (vi
@@ -209,13 +273,17 @@ export function SetFocus({ locale, state, alertMuted, wakeLockSupported, lockScr
               <div className="focus-just-done" role="group" aria-label={vi ? `Sửa set ${state.done.setNumber} vừa tập` : `Correct set ${state.done.setNumber} just done`}>
                 <small>{vi ? "Vừa tập, sửa nếu khác" : "Just done, correct if different"}</small>
                 <div>
-                  {[state.done.load, state.done.effort, state.done.rir].map((number) => number ? (
-                    <span className="focus-edit" key={number.label}>
-                      {number.onStep && number.step ? <button type="button" aria-label={vi ? `Giảm ${number.label}` : `Decrease ${number.label}`} onClick={() => number.onStep?.(-number.step!)}><Minus size={15} /></button> : null}
-                      <b>{number.onValueChange ? <WeightInput key={state.done?.id} number={number} locale={locale} /> : number.value}<i>{number.label}</i></b>
-                      {number.onStep && number.step ? <button type="button" aria-label={vi ? `Tăng ${number.label}` : `Increase ${number.label}`} onClick={() => number.onStep?.(number.step!)}><Plus size={15} /></button> : null}
-                    </span>
-                  ) : null)}
+                  {[state.done.load, state.done.effort, state.done.rir].map((number) => {
+                    if (!number) return null;
+                    const disabled = invalidWeight && Boolean(number.onValueChange);
+                    return (
+                      <span className="focus-edit" key={number.label}>
+                        {stepButton(number, vi, true, disabled, true)}
+                        <b>{number.onValueChange && doneWeightKey ? <WeightInput key={doneWeightKey} weightKey={doneWeightKey} number={number} locale={locale} weightDraft={weightDraft} /> : number.value}<i>{number.label}</i></b>
+                        {stepButton(number, vi, false, disabled, true)}
+                      </span>
+                    );
+                  })}
                 </div>
               </div>
             ) : null}
@@ -234,9 +302,15 @@ export function SetFocus({ locale, state, alertMuted, wakeLockSupported, lockScr
 
       {restDone ? <div className="rest-flash" aria-hidden="true" /> : null}
 
-      <div className={`set-dock set-dock--${action.tone}`}>
+      <div className={`set-dock set-dock--${action.tone}${blockedWeightKey ? " set-dock--blocked" : ""}`}>
+        {blockedWeightKey ? (
+          <div className="set-dock__draft">
+            <span id={blockedReasonId}>{vi ? "Mức tạ của set tiếp theo chưa được lưu." : "The next set has an unsaved weight edit."}</span>
+            <DiscardWeight vi={vi} onClick={() => weightDraft.onChange(blockedWeightKey)} />
+          </div>
+        ) : null}
         {dockReadout ? <div className={`set-dock__readout set-dock__readout--${dockReadout.tone}`} aria-hidden="true"><small>{dockReadout.label}</small><strong>{dockReadout.value}</strong></div> : null}
-        <button type="button" className="set-dock__action" disabled={action.disabled} onClick={action.onClick}>
+        <button type="button" className="set-dock__action" disabled={action.disabled || invalidWeight} aria-describedby={blockedWeightKey ? blockedReasonId : undefined} onClick={action.onClick}>
           {action.icon === "play" ? <Play size={18} fill="currentColor" aria-hidden="true" /> : action.icon === "stop" ? <Square size={16} fill="currentColor" aria-hidden="true" /> : <Check size={19} aria-hidden="true" />}
           <span>{action.label}{action.detail ? <small>{action.detail}</small> : null}</span>
         </button>
