@@ -80,8 +80,9 @@ function classify(row: Row): Variant | undefined {
     base = { vi, en: String(row.name_en).split(",")[0].trim() };
   }
 
-  const breaded = base === chickenBreast && parts.includes("fried")
+  const friedWithCoating = base === chickenBreast && parts.includes("fried")
     && parts.some((part) => /^(?:coated|batter|flour)$/.test(part));
+  const coatingNotEaten = parts.some((part) => /\bcoating not eaten$/.test(part));
   for (const part of parts) {
     const qualifier = part.startsWith("fried ") ? part.slice(6) : part;
     const hasFatQualifier = addedFat.test(qualifier);
@@ -90,12 +91,12 @@ function classify(row: Row): Variant | undefined {
     if (prep) {
       if (method && method !== prep) return undefined;
       method = prep;
-    } else if (!minorQualifier.test(part) && !hasFatQualifier && !(breaded
-      && /^(?:coated|batter|flour|skin \/ coating (?:not )?eaten|prepared skinless|coating eaten)$/.test(part))) {
+    } else if (!minorQualifier.test(part) && !hasFatQualifier && !(friedWithCoating
+      && /^(?:coated|batter|flour|prepared skinless|(?:skin (?:\/|and) )?coating (?:not )?eaten)$/.test(part))) {
       return undefined;
     }
   }
-  return method ? { base, method: breaded ? "breaded" : method } : undefined;
+  return method ? { base, method: friedWithCoating && !coatingNotEaten ? "breaded" : method } : undefined;
 }
 
 function queryKey(value: string) {

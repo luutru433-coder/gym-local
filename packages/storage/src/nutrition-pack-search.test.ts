@@ -97,6 +97,12 @@ describe("offline food variant groups", () => {
       expect(friedChicken[0]?.name_vi).toBe("Ức gà chiên");
       const breadedChicken = friedChicken.find(({ name_vi }) => name_vi === "Ức gà chiên xù");
       expect(nutritionPackMemberIds(`pack_${breadedChicken?.id}`)).toContain("usda_2705975");
+      const plainIds = nutritionPackMemberIds(`pack_${friedChicken[0]?.id}`);
+      const breadedIds = nutritionPackMemberIds(`pack_${breadedChicken?.id}`);
+      for (const id of ["usda_2705974", "usda_2705977", "usda_2705979"]) {
+        expect(plainIds).toContain(id);
+        expect(breadedIds).not.toContain(id);
+      }
       const shrimp = search("grilled shrimp");
       expect(shrimp[0]).toMatchObject({ id: "usda_2706362", calories: 110 });
       expect(shrimp.flatMap((row) => row.search_aliases ?? [])).not.toContain("Shrimp, baked or broiled");
