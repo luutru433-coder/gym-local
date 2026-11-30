@@ -28,6 +28,9 @@
   background: var(--surface); color: inherit; text-align: center; font: inherit; font-variant-numeric: tabular-nums;
 }
 .focus-weight-input:focus { outline: 2px solid var(--lime); outline-offset: 1px; }
+.focus-weight-input[aria-invalid="true"] { border-color: var(--danger); }
+.focus-weight-feedback { display: block; color: var(--danger); margin-top: 6px; font-size: 12px; font-weight: 600; white-space: normal; }
+.focus-weight-feedback .focus-link { display: block; margin: 0 auto; padding: 0 4px; }
 .focus-number .focus-weight-input {
   width: min(100%, calc(var(--weight-chars) * 1ch + 10px)); min-height: 44px;
   --weight-fit: calc((100cqi - 10px) / (var(--weight-chars) * .7));
@@ -83,7 +86,8 @@
 .focus-edit b { flex: 1; padding: 0 8px; font-size: 18px; font-weight: 900; text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .focus-edit .focus-weight-input { width: 7ch; min-height: 44px; }
 .focus-edit b i { margin-left: 4px; color: var(--muted); font-size: 10px; font-style: normal; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-.focus-edit button { width: 44px; height: 46px; display: grid; place-items: center; color: var(--ink); background: transparent; border: 0; border-radius: 10px; cursor: pointer; }
+.focus-edit > button { width: 44px; height: 46px; display: grid; place-items: center; color: var(--ink); background: transparent; border: 0; border-radius: 10px; cursor: pointer; }
+.focus-stepper button:disabled, .focus-edit > button:disabled, .focus-rest__controls button:disabled, .focus-link:disabled { opacity: .5; cursor: not-allowed; }
 
 .focus-finished { padding: 26px 0 10px; color: var(--ink); }
 .focus-finished svg { color: var(--lime); }
@@ -98,6 +102,13 @@
   display: flex; align-items: center; gap: 12px;
   background: linear-gradient(to top, var(--paper) 72%, transparent);
 }
+.set-dock--blocked { flex-wrap: wrap; }
+.set-dock--blocked .set-dock__action, .set-dock--blocked .set-dock__action span { min-width: 0; }
+.set-dock__draft {
+  flex: 0 0 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  padding: 0 10px; color: var(--ink); background: var(--surface); border-radius: 10px; font-size: 13px;
+}
+.set-dock__draft .focus-link { margin: 0; }
 .set-dock__readout { min-width: 78px; text-align: left; }
 .set-dock__readout small { display: block; color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
 .set-dock__readout strong { display: block; font-size: 26px; line-height: 1.05; font-weight: 900; letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: var(--ink); }

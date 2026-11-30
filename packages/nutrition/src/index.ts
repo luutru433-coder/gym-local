@@ -11,11 +11,13 @@ import {
   type WaterEntry
 } from "@gym/contracts";
 import { barcodeMatchKey, normalizeBarcode } from "./barcode";
+import { goalDailyCalorieChange, goalMacros, minimumCalories } from "./goal-targets";
 
 export * from "./offline-pack";
 export * from "./menu-suggestions";
 export * from "./meal-plans";
 export * from "./target-adjustment";
+export * from "./goal-targets";
 export { normalizeBarcode };
 
 export async function lookupFoodByBarcode(
@@ -27,7 +29,7 @@ export async function lookupFoodByBarcode(
   return lookupFoodByBarcode(barcode, options);
 }
 
-export const NUTRITION_FORMULA_VERSION = 1;
+export const NUTRITION_FORMULA_VERSION = 2;
 
 export interface NutritionEstimateInput {
   biologicalSex: "female" | "male";
@@ -221,17 +223,9 @@ export function estimateNutritionTarget(input: NutritionEstimateInput): Nutritio
   }
   const sexConstant = input.biologicalSex === "male" ? 5 : -161;
   const restingEnergy = 10 * input.weightKg + 6.25 * input.heightCm - 5 * input.age + sexConstant;
-  const goalFactor: Record<Goal, number> = {
-    fat_loss: 0.9,
-    general: 1,
-    strength: 1.05,
-    hypertrophy: 1.05
-  };
-  const calories = Math.round(restingEnergy * input.activityFactor * goalFactor[input.goal]);
-  const proteinPerKg = input.goal === "general" ? 1.4 : 1.6;
-  const protein = Math.round(input.weightKg * proteinPerKg);
-  const fat = Math.round((calories * 0.25) / 9);
-  const carbs = Math.max(0, Math.round((calories - protein * 4 - fat * 9) / 4));
+  const maintenance = restingEnergy * input.activityFactor;
+  const calories = Math.round(Math.max(minimumCalories(input.biologicalSex), maintenance + goalDailyCalorieChange(input.goal, input.weightKg)));
+  const { protein, carbs, fat } = goalMacros(calories, input.goal, input.weightKg);
   return {
     calories,
     protein,

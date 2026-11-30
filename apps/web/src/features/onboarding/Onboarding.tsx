@@ -12,7 +12,7 @@ const goalOptions: Array<{ id: Goal; vi: string; en: string }> = [
   { id: "hypertrophy", vi: "Tăng cơ", en: "Build muscle" },
   { id: "strength", vi: "Tăng sức mạnh", en: "Get stronger" },
   { id: "fat_loss", vi: "Giảm mỡ", en: "Lose fat" },
-  { id: "general", vi: "Sức khỏe chung", en: "General fitness" }
+  { id: "general", vi: "Giữ cân · sức khỏe chung", en: "Maintain · general fitness" }
 ];
 
 const experienceOptions: Array<{ id: Difficulty; vi: string; en: string }> = [

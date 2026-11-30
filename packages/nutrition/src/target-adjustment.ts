@@ -1,7 +1,6 @@
-import type { Goal, MealEntry, NutritionTarget } from "@gym/contracts";
+import { APP_VERSIONS, type Goal, type MealEntry, type NutritionTarget } from "@gym/contracts";
+import { KCAL_PER_KG_BODY_WEIGHT, goalDailyCalorieChange, goalMacros, goalWeeklyChangeKg, minimumCalories } from "./goal-targets";
 
-/** Energy stored in or released from one kilogram of body weight change. */
-export const KCAL_PER_KG_BODY_WEIGHT = 7700;
 export const TARGET_ADJUSTMENT_WINDOW_DAYS = 21;
 export const TARGET_ADJUSTMENT_MIN_SPAN_DAYS = 14;
 export const TARGET_ADJUSTMENT_MIN_WEIGH_INS = 3;
@@ -9,15 +8,8 @@ export const TARGET_ADJUSTMENT_MIN_LOGGED_DAYS = 10;
 /** Largest change one suggestion makes, so a noisy fortnight cannot swing the target. */
 export const TARGET_ADJUSTMENT_MAX_STEP_KCAL = 300;
 export const TARGET_ADJUSTMENT_MIN_STEP_KCAL = 50;
-export const TARGET_ADJUSTMENT_MIN_CALORIES = 1200;
-
-/** Same goal factors as the formula estimate, applied to measured expenditure instead. */
-export const GOAL_CALORIE_FACTOR: Record<Goal, number> = {
-  fat_loss: 0.9,
-  general: 1,
-  strength: 1.05,
-  hypertrophy: 1.05
-};
+/** A protein change this large is worth saving even when calories barely move. */
+export const TARGET_ADJUSTMENT_MIN_PROTEIN_STEP_G = 10;
 
 export interface TargetAdjustmentTrendPoint {
   date: string;
@@ -30,6 +22,8 @@ export interface TargetAdjustmentInput {
   meals: MealEntry[];
   target: NutritionTarget | undefined;
   goal: Goal;
+  /** Sets the calorie floor: 1500 kcal for men, 1200 kcal otherwise. */
+  biologicalSex?: "female" | "male";
   /** Local calendar day, YYYY-MM-DD. Today itself is ignored because its diary is still open. */
   today: string;
 }
@@ -49,6 +43,8 @@ export type TargetAdjustment =
     averageIntake: number;
     trendChangeKg: number;
     weeklyChangeKg: number;
+    /** Weekly change the goal aims for at the current trend weight. */
+    goalWeeklyChangeKg: number;
     estimatedExpenditure: number;
     currentCalories: number;
     suggestedCalories: number;
@@ -65,7 +61,8 @@ function dayNumber(date: string): number {
 
 /**
  * Compares logged intake with the smoothed weight change over the last three weeks
- * to estimate real expenditure, then suggests a calorie target for the profile goal.
+ * to estimate real expenditure, then adds the goal's planned weekly change (deficit, surplus or none)
+ * and re-splits macros from the latest trend weight.
  * It never changes anything by itself: the caller saves `suggestedTarget` only when the user accepts.
  */
 export function suggestCalorieTarget(input: TargetAdjustmentInput): TargetAdjustment {
@@ -100,29 +97,27 @@ export function suggestCalorieTarget(input: TargetAdjustmentInput): TargetAdjust
   if (estimatedExpenditure < 1000 || estimatedExpenditure > 6000) return { status: "insufficient", reason: "implausible", ...evidence };
 
   const currentCalories = input.target.calories;
-  const ideal = Math.round((estimatedExpenditure * GOAL_CALORIE_FACTOR[input.goal]) / 10) * 10;
+  const weightKg = last.trend;
+  const ideal = Math.round((estimatedExpenditure + goalDailyCalorieChange(input.goal, weightKg)) / 10) * 10;
   const stepped = Math.min(currentCalories + TARGET_ADJUSTMENT_MAX_STEP_KCAL, Math.max(currentCalories - TARGET_ADJUSTMENT_MAX_STEP_KCAL, ideal));
-  // The floor never pushes a target that is already lower back up.
-  const suggestedCalories = stepped < currentCalories ? Math.max(stepped, Math.min(currentCalories, TARGET_ADJUSTMENT_MIN_CALORIES)) : stepped;
-  // Protein is kept; fat, then protein, gives way when the kept protein no longer fits the calories.
-  const protein = Math.min(input.target.protein, Math.floor(suggestedCalories / 4));
-  const fat = Math.min(Math.round((suggestedCalories * 0.25) / 9), Math.floor((suggestedCalories - protein * 4) / 9));
+  const floor = minimumCalories(input.biologicalSex);
+  // The floor never pushes a target the user already set lower back up.
+  const suggestedCalories = stepped < currentCalories ? Math.max(stepped, Math.min(currentCalories, floor)) : stepped;
   const suggestedTarget: NutritionTarget = {
-    calories: suggestedCalories,
-    protein,
-    carbs: Math.max(0, Math.round((suggestedCalories - protein * 4 - fat * 9) / 4)),
-    fat,
-    waterMl: input.target.waterMl,
-    formulaVersion: input.target.formulaVersion,
+    ...goalMacros(suggestedCalories, input.goal, weightKg),
+    waterMl: Math.round(weightKg * 35),
+    formulaVersion: APP_VERSIONS.nutritionFormula,
     source: "manual"
   };
   return {
-    status: Math.abs(suggestedCalories - currentCalories) < TARGET_ADJUSTMENT_MIN_STEP_KCAL ? "on_track" : "adjust",
+    status: Math.abs(suggestedCalories - currentCalories) < TARGET_ADJUSTMENT_MIN_STEP_KCAL
+      && Math.abs(suggestedTarget.protein - input.target.protein) < TARGET_ADJUSTMENT_MIN_PROTEIN_STEP_G ? "on_track" : "adjust",
     fromDate: first.date.slice(0, 10),
     toDate: last.date.slice(0, 10),
     averageIntake: Math.round(averageIntake),
     trendChangeKg: Math.round(trendChangeKg * 100) / 100,
     weeklyChangeKg: Math.round((trendChangeKg / spanDays) * 7 * 100) / 100,
+    goalWeeklyChangeKg: goalWeeklyChangeKg(input.goal, weightKg),
     estimatedExpenditure: Math.round(estimatedExpenditure),
     currentCalories,
     suggestedCalories,
