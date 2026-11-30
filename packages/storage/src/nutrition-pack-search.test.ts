@@ -28,6 +28,8 @@ describe("offline food variant groups", () => {
           ('boiled', 'Ức gà luộc', 'Chicken breast, boiled, skinless', 'usda_fdc', 'reviewed', 145, 21, 0, 3, 1, 'complete'),
           ('steamed', 'Ức gà hấp', 'Chicken breast, steamed, skinless', 'usda_fdc', 'reviewed', 145, 21, 0, 3, 1, 'complete'),
           ('kho', 'Trứng gà kho', 'Egg, whole, simmered in sauce', 'usda_fdc', 'reviewed', 150, 12, 2, 8, 1, 'complete'),
+          ('duck_skinless', 'Vịt, nướng, không ăn da', 'Duck, roasted, skin not eaten', 'usda_fdc', 'reviewed', 200, 24, 0, 11, 3, 'complete'),
+          ('duck_with_skin', 'Vịt, nướng, ăn cả da', 'Duck, roasted, skin eaten', 'usda_fdc', 'reviewed', 336, 19, 0, 28, 1, 'complete'),
           ('custom', 'Ức gà nướng riêng', 'Chicken breast, grilled, skinless', 'custom', 'reviewed', 150, 99, 0, 0, 1, 'complete');
         CREATE VIRTUAL TABLE food_fts USING fts5(name_vi, name_en, aliases, tokenize='unicode61 remove_diacritics 2');
         INSERT INTO food_fts (rowid, name_vi, name_en, aliases) SELECT rowid, name_vi, name_en, '' FROM foods;
@@ -54,6 +56,9 @@ describe("offline food variant groups", () => {
       }
       expect(search("uc ga").map(({ id }) => id)).toEqual(["boiled", average.id, "steamed", "raw"]);
       expect(search("trứng gà kho")).toEqual([expect.objectContaining({ id: "kho", name_vi: "Trứng gà kho" })]);
+      expect(search("vịt nướng")).toEqual([
+        expect.objectContaining({ name_vi: "Vịt nướng", calories: 268, protein: 21.5, fat: 19.5, iron_mg: 2 })
+      ]);
       expect(search("ức gà nướng riêng")).toContainEqual(expect.objectContaining({ id: "custom", protein: 99 }));
     } finally {
       db.close();

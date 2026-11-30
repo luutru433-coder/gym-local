@@ -2,7 +2,7 @@
 
 ## Unreleased — Simpler nutrition search
 
-- Offline search shows one entry per food and everyday cooking method, such as ức gà nướng or trứng gà chiên. The default averages entries within 30 kcal per 100 g of the group's median. Specific variants are still searchable, and breaded dishes, barcode products, and foods you already saved stay separate.
+- Offline search shows one entry per food and everyday cooking method, such as ức gà nướng or trứng gà chiên. The default averages entries within ±30 kcal per 100 g of the group's median, or all entries if none fall in that range. Search with more detail to find outliers. Breaded dishes, barcode products, and foods you already saved stay separate.
 
 ## Unreleased — Vietnamese nutrition pack 2026.11.2
 

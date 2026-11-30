@@ -203,7 +203,7 @@ export class NutritionPackFoodVariantIndex {
       const middle = (members.length - 1) / 2;
       const median = (members[Math.floor(middle)].calories + members[Math.ceil(middle)].calories) / 2;
       const averageMembers = members.filter(({ calories }) => Math.abs(calories - median) <= 30);
-      const group = { variant, members, averageMembers: averageMembers.length ? averageMembers : [members[Math.floor(middle)]] };
+      const group = { variant, members, averageMembers: averageMembers.length ? averageMembers : members };
       for (const { id } of members) this.groupsById.set(id, group);
     }
     return this.groupsById;
