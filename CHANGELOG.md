@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Simpler nutrition search
+
+- Offline search groups equivalent foods by cooking method when every entry is within 30 kcal per 100 g of the others. Each group shows the average nutrition, while different preparations, barcode products, and foods you already saved stay separate.
+
 ## Unreleased — Vietnamese nutrition pack 2026.11.2
 
 - All 12,532 USDA foods now have Vietnamese display names and are searchable offline. Original English names remain searchable, and barcode product names are unchanged.

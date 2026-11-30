@@ -1,4 +1,5 @@
 import { exactFoodNameRank, foldFoodSearchWord, foodSearchWords, nutritionPackSearchQueries, wholeFoodNameRank } from "./nutrition-pack-search";
+import { NutritionPackFoodVariantIndex } from "./nutrition-pack-food-variants";
 import { estimateVietnameseDish, fallbackVietnameseFoodName, vietnameseFoodName, vietnameseFoodsMatching } from "./vietnamese-food-names";
 
 export function searchNutritionPackFoods(
@@ -6,7 +7,8 @@ export function searchNutritionPackFoods(
   schemaVersion: number,
   query: string,
   limit: number,
-  packVersion?: string
+  packVersion?: string,
+  variants = new NutritionPackFoodVariantIndex()
 ): Record<string, unknown>[] {
   const queries = nutritionPackSearchQueries(String(query));
   if (!queries) return [];
@@ -99,5 +101,5 @@ export function searchNutritionPackFoods(
   results.sort((a, b) => entireNameRankFor(a) - entireNameRankFor(b)
     || (hasAccents ? exactRankFor(a) - exactRankFor(b) : 0)
     || wholeRankFor(a) - wholeRankFor(b));
-  return results.slice(0, maxResults);
+  return variants.group(readRows, schemaVersion, results, query, columns).slice(0, maxResults);
 }

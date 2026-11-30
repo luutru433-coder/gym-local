@@ -5,6 +5,7 @@ import {
   commitStagedNutritionPack,
   obsoletePackFileAfterActivation
 } from "@gym/storage";
+import { createMealEntry } from "./index";
 import {
   NutritionPackCompatibilityError,
   loadNutritionPackManifest,
@@ -52,6 +53,28 @@ describe("offline nutrition pack contracts", () => {
     });
     expect(food.per100g).toMatchObject({ calories: 165, protein: 31, ironMg: 1.04, vitaminCMg: null });
     expect(food.source).toBe("usda_fdc");
+  });
+
+  it("snapshots the averaged nutrients under the offline variant ID", () => {
+    const food = mapNutritionPackRow({
+      id: "variant_v1_abc",
+      name_vi: "Trứng gà luộc",
+      name_en: "Chicken egg, boiled",
+      source: "usda_fdc",
+      serving_grams: 100,
+      calories: 149,
+      protein: 12.5,
+      carbs: 1,
+      fat: 10,
+      iron_mg: 1.5,
+      vitamin_c_mg: null
+    });
+    const entry = createMealEntry(food, 200, "2026-08-10", "lunch");
+    expect(entry).toMatchObject({
+      foodId: "pack_variant_v1_abc",
+      foodNameSnapshot: { vi: "Trứng gà luộc" },
+      nutrientsSnapshot: { calories: 298, protein: 25, carbs: 2, fat: 20, ironMg: 3, vitaminCMg: null }
+    });
   });
 
   it("validates the pack manifest and resolves a relative release asset", async () => {
