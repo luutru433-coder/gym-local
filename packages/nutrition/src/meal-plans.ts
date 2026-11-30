@@ -16,9 +16,10 @@ import {
   type PlannedMeal,
   type PlannedMealIngredient
 } from "@gym/contracts";
-import type {
-  NutritionPackRecipeDataset,
-  NutritionPackRecipeIngredientRow
+import {
+  nutritionPackMemberIds,
+  type NutritionPackRecipeDataset,
+  type NutritionPackRecipeIngredientRow
 } from "@gym/storage";
 import { mapNutritionPackRow } from "./offline-pack";
 
@@ -94,7 +95,7 @@ interface MealPlanRecipeCandidate {
 interface PantryBucket {
   id: string;
   kind: PantryItem["kind"];
-  foodId?: string;
+  foodIds?: string[];
   groupId?: FoodGroupId;
   remainingGrams?: number;
 }
@@ -311,7 +312,7 @@ function pantryBuckets(pantryItems: PantryItem[]): PantryBucket[] {
   return [...pantryItems].sort((left, right) => left.id.localeCompare(right.id)).map((item) => ({
     id: item.id,
     kind: item.kind,
-    foodId: item.kind === "food" ? normalizedFoodId(item.foodId) : undefined,
+    foodIds: item.kind === "food" ? nutritionPackMemberIds(item.foodId) : undefined,
     groupId: item.groupId,
     remainingGrams: item.availableGrams
   }));
@@ -333,7 +334,7 @@ function allocateCandidate(
     let missingGrams = portionGrams;
     let availableGrams = 0;
     const groupId = requiredFoodGroup(ingredient.group_id);
-    const exactBuckets = buckets.filter((bucket) => bucket.kind === "food" && bucket.foodId === normalizedFoodId(ingredient.food_id));
+    const exactBuckets = buckets.filter((bucket) => bucket.foodIds?.includes(normalizedFoodId(ingredient.food_id)));
     const groupBuckets = buckets.filter((bucket) => bucket.kind === "group" && bucket.groupId === groupId);
     for (const bucket of [...exactBuckets, ...groupBuckets]) {
       if (missingGrams <= 0) break;

@@ -1,4 +1,5 @@
 import { foldFoodSearchWord, foodSearchWords } from "./nutrition-pack-search";
+import { nutritionPackVariantId } from "./nutrition-pack-variant-id";
 
 type Row = Record<string, unknown>;
 type Names = { vi: string; en: string };
@@ -119,14 +120,6 @@ const nutrientFields = [
   "vitamin_d_mcg", "vitamin_e_mg", "vitamin_k_mcg", "vitamin_b6_mg", "vitamin_b12_mcg", "folate_mcg"
 ];
 
-function aggregateId(ids: string[]) {
-  let hash = 0xcbf29ce484222325n;
-  for (const character of [...ids].sort().join("|")) {
-    hash = BigInt.asUintN(64, (hash ^ BigInt(character.charCodeAt(0))) * 0x100000001b3n);
-  }
-  return `variant_v1_${hash.toString(16)}`;
-}
-
 function average(rows: Row[], field: string) {
   const values = rows.map((row) => row[field]).filter((value): value is number => typeof value === "number" && Number.isFinite(value));
   return values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
@@ -148,7 +141,7 @@ function displayGroup(group: Group, rows: Row[]): Row {
   if (rows.length === 1) return { ...rows[0], ...labels };
   return {
     ...labels,
-    id: aggregateId(rows.map((row) => String(row.id))),
+    id: nutritionPackVariantId(rows.map((row) => String(row.id))),
     source: "usda_fdc",
     source_license_id: rows[0].source_license_id,
     serving_grams: 100,

@@ -24,6 +24,7 @@ import {
 import { mergeWorkoutSession } from "./workout-merge";
 
 export * from "./nutrition-pack-client";
+export { nutritionPackMemberIds } from "./nutrition-pack-variant-id";
 export { mergeWorkoutSession } from "./workout-merge";
 
 export function assertFiniteRecord(value: unknown, path = "record"): void {
