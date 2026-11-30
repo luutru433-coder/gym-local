@@ -3,6 +3,7 @@
 ## Unreleased — Vietnamese nutrition pack 2026.11.2
 
 - All 12,532 USDA foods now have Vietnamese display names and are searchable offline. Original English names remain searchable, and barcode product names are unchanged.
+- Previous Vietnamese food names remain searchable after the update, including kim chi, rau bina sống, and tôm sấy khô. Egg whites and meatless substitutes have clearer labels.
 
 ## Unreleased — Vietnamese food search
 
