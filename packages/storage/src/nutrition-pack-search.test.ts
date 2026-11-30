@@ -167,6 +167,11 @@ describe("Vietnamese names on the released pack", () => {
       const oliveOilIndex = oilResults.findIndex((food) => food.name_en === "Olive oil");
       expect(oliveOilIndex).toBeGreaterThanOrEqual(0);
       expect(oilResults.slice(0, oliveOilIndex).every((food) => exactFoodNameRank(String(food.name_vi), "dầu") === 0)).toBe(true);
+      for (const [query, id] of [
+        ["kim chi", "usda_2710077"], ["rau bina sống", "usda_168462"], ["tôm sấy khô", "usda_2706366"]
+      ]) {
+        expect(search(query).map((row) => row.id), query).toContain(id);
+      }
       for (const query of ["tóp mỡ heo", "top mo heo", "pork cracklings"]) {
         expect(search(query), query).toContainEqual(expect.objectContaining({
           id: "usda_2705895", name_vi: "Tóp mỡ heo", name_en: "Pork, cracklings", translation_status: "reviewed"

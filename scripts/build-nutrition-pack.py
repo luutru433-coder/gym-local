@@ -20,6 +20,7 @@ PACK_VERSION = "2026.11.2"
 PACK_SCHEMA_VERSION = 3
 PACK_CREATED_AT = "2026-11-29T00:00:00Z"
 PACK_FILENAME = f"gym-local-nutrition-{PACK_VERSION}.sqlite3"
+PREVIOUS_PACK_SHA256 = "04247b6e55f714d0429e67cbd322c5e3f72ae118800cf906be7c2cb61f9ba9c9"
 VIETNAMESE_TRANSLATIONS_PATH = Path("content/vietnamese-food-translations.json")
 NUTRIENT_COLUMNS = (
     "calories", "protein", "carbs", "fat", "fiber", "sugar", "sodium_mg",
@@ -59,6 +60,7 @@ def arguments() -> argparse.Namespace:
     parser.add_argument("--dictionary", type=Path, default=Path("content/vietnamese-food-dictionary.json"))
     parser.add_argument("--audit-vietnamese", type=Path, metavar="TRANSLATIONS",
                         help="Audit complete Vietnamese USDA labels without writing a pack")
+    parser.add_argument("--previous-pack", type=Path, help="Released 2026.11.1 SQLite pack for preserving Vietnamese search aliases")
     parser.add_argument("--translation-report-dir", type=Path, metavar="DIRECTORY",
                         help="Write audited labels and unresolved phrase and token frequencies")
     parser.add_argument("--recipes", type=Path, default=Path("content/nutrition-recipes"))
@@ -78,6 +80,8 @@ def arguments() -> argparse.Namespace:
     args = parser.parse_args()
     if args.translation_report_dir and not args.audit_vietnamese:
         parser.error("--translation-report-dir requires --audit-vietnamese")
+    if not args.audit_vietnamese and not args.previous_pack:
+        parser.error("--previous-pack is required when building the pack")
     return args
 
 
@@ -472,7 +476,32 @@ def deduplicate_usda_foods(records: list[dict[str, Any]]) -> tuple[list[dict[str
     return kept, removed
 
 
-def insert_usda_food(connection: sqlite3.Connection, record: dict[str, Any], name_vi: str) -> None:
+def previous_vietnamese_aliases(path: Path, labels: dict[str, str]) -> dict[str, list[tuple[str, str]]]:
+    if sha256_file(path) != PREVIOUS_PACK_SHA256:
+        raise ValueError("Previous pack must match the checksum of the released nutrition pack 2026.11.1")
+    connection = sqlite3.connect(f"{path.resolve().as_uri()}?mode=ro", uri=True)
+    try:
+        aliases = {
+            food_id: [(name_vi, "vi")] if name_vi != name_en else []
+            for food_id, name_vi, name_en in connection.execute(
+                "SELECT id, name_vi, name_en FROM foods WHERE source='usda_fdc'"
+            )
+            if food_id in labels and name_vi != labels[food_id]
+        }
+        for food_id, alias in connection.execute("SELECT food_id, alias FROM aliases WHERE language='vi' ORDER BY food_id, alias"):
+            if food_id in aliases:
+                aliases[food_id].append((alias, "vi"))
+        return aliases
+    finally:
+        connection.close()
+
+
+def insert_usda_food(
+    connection: sqlite3.Connection,
+    record: dict[str, Any],
+    name_vi: str,
+    previous_aliases: list[tuple[str, str]],
+) -> None:
     values = [
         record["id"],
         name_vi,
@@ -493,7 +522,7 @@ def insert_usda_food(connection: sqlite3.Connection, record: dict[str, Any], nam
     connection.execute(f"INSERT INTO foods VALUES ({','.join('?' for _ in values)})", values)
     connection.executemany(
         "INSERT OR IGNORE INTO aliases(id, food_id, alias, language) VALUES (?, ?, ?, ?)",
-        alias_rows(record["id"], aliases_for(record["description"], name_vi, record["name_en"])),
+        alias_rows(record["id"], aliases_for(record["description"], name_vi, record["name_en"]) + previous_aliases),
     )
 
 
@@ -932,6 +961,7 @@ def main() -> None:
     vietnamese_labels = translations.audit(records, args.translation_report_dir)
     if args.audit_vietnamese:
         return
+    previous_aliases = previous_vietnamese_aliases(args.previous_pack, vietnamese_labels)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.manifest.parent.mkdir(parents=True, exist_ok=True)
     if args.output.exists():
@@ -940,7 +970,7 @@ def main() -> None:
     create_schema(connection, args.schema)
     group_ids = add_food_groups(connection, groups)
     for record in records:
-        insert_usda_food(connection, record, vietnamese_labels[record["id"]])
+        insert_usda_food(connection, record, vietnamese_labels[record["id"]], previous_aliases.get(record["id"], []))
     connection.commit()
     duplicate_display_names = connection.execute(
         """SELECT name_vi FROM foods WHERE translation_status='reviewed'
