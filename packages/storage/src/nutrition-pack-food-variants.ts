@@ -3,26 +3,22 @@ import { nutritionPackVariantId } from "./nutrition-pack-variant-id";
 
 type Row = Record<string, unknown>;
 type Names = { vi: string; en: string };
-type Variant = { base: Names; method: Method; fat?: "added" | "none" };
-type Member = { id: string; calories: number };
-type Group = { variant: Variant; members: Member[]; split: boolean };
+type Variant = { base: Names; method: Method };
+type Member = { id: string; calories: number; nameEn: string };
+type Group = { variant: Variant; members: Member[]; averageMembers: Member[] };
 type ReadRows = (sql: string, bind: Record<string, string | number>) => Row[];
 
 const methods = {
   boiled: { vi: "luộc", en: "boiled" },
-  grilled: { vi: "nướng vỉ", en: "grilled" },
   roasted: { vi: "nướng", en: "roasted" },
-  broiled: { vi: "nướng lửa trên", en: "broiled" },
-  bakedOrBroiled: { vi: "nướng lò hoặc nướng lửa trên", en: "baked or broiled" },
-  bakedBroiledOrRoasted: { vi: "nướng (không rõ kiểu)", en: "baked, broiled, or roasted" },
   fried: { vi: "chiên", en: "fried" },
+  breaded: { vi: "chiên xù", en: "breaded and fried" },
   braised: { vi: "om", en: "braised" },
   kho: { vi: "kho", en: "simmered in sauce" },
   steamed: { vi: "hấp", en: "steamed" },
   raw: { vi: "sống", en: "raw" },
   stewed: { vi: "hầm", en: "stewed" },
   poached: { vi: "chần", en: "poached" },
-  baked: { vi: "nướng lò", en: "baked" },
   sauteed: { vi: "xào", en: "sautéed" },
   omelet: { vi: "tráng", en: "omelet" },
   scrambled: { vi: "khuấy", en: "scrambled" },
@@ -42,10 +38,10 @@ const focusNames = new Map([
 
 const prepMethod = new Map<string, Method>([
   ["boiled", "boiled"], ["hard-boiled", "boiled"], ["soft-boiled", "boiled"], ["boiled or poached", "boiled"],
-  ["grilled", "grilled"], ["grilled without sauce", "grilled"], ["roasted", "roasted"], ["rotisserie", "roasted"],
-  ["broiled", "broiled"], ["baked or broiled", "bakedOrBroiled"], ["baked/broiled/roasted", "bakedBroiledOrRoasted"],
+  ["grilled", "roasted"], ["grilled without sauce", "roasted"], ["roasted", "roasted"], ["rotisserie", "roasted"],
+  ["baked", "roasted"], ["broiled", "roasted"], ["baked or broiled", "roasted"], ["baked/broiled/roasted", "roasted"],
   ["fried", "fried"], ["braised", "braised"], ["simmered in sauce", "kho"], ["steamed", "steamed"], ["raw", "raw"],
-  ["stewed", "stewed"], ["poached", "poached"], ["baked", "baked"], ["sauteed", "sauteed"],
+  ["stewed", "stewed"], ["poached", "poached"], ["sauteed", "sauteed"],
   ["omelet", "omelet"], ["scrambled", "scrambled"], ["ns as to cooking method", "cooked"], ["pickled", "pickled"]
 ]);
 const addedFat = /^(?:no (?:added fat|fat added)|fat added|ns as to (?:added )?fat|(?:made )?with (?:added fat|oil|butter|margarine|animal fat or meat drippings|cooking spray))$/;
@@ -59,7 +55,6 @@ function classify(row: Row): Variant | undefined {
   const [head, ...parts] = english.split(",").map((part) => part.trim());
   let base: Names;
   let method: Method | undefined;
-  let fat: Variant["fat"];
   if (head === "chicken breast") {
     base = chickenBreast;
   } else if (head === "roasted skinless chicken breast") {
@@ -85,22 +80,22 @@ function classify(row: Row): Variant | undefined {
     base = { vi, en: String(row.name_en).split(",")[0].trim() };
   }
 
+  const breaded = base === chickenBreast && parts.includes("fried")
+    && parts.some((part) => /^(?:coated|batter|flour)$/.test(part));
   for (const part of parts) {
     const qualifier = part.startsWith("fried ") ? part.slice(6) : part;
     const hasFatQualifier = addedFat.test(qualifier);
     const friedWithFat = part !== qualifier && hasFatQualifier;
     const prep = friedWithFat ? "fried" : prepMethod.get(part);
-    if (hasFatQualifier && !qualifier.startsWith("ns ")) {
-      fat = qualifier.startsWith("no ") ? "none" : "added";
-    }
     if (prep) {
       if (method && method !== prep) return undefined;
       method = prep;
-    } else if (!minorQualifier.test(part) && !addedFat.test(part)) {
+    } else if (!minorQualifier.test(part) && !hasFatQualifier && !(breaded
+      && /^(?:coated|batter|flour|skin \/ coating (?:not )?eaten|prepared skinless|coating eaten)$/.test(part))) {
       return undefined;
     }
   }
-  return method ? { base, method, fat: method === "fried" && base === chickenEgg ? fat : undefined } : undefined;
+  return method ? { base, method: breaded ? "breaded" : method } : undefined;
 }
 
 function queryKey(value: string) {
@@ -113,27 +108,44 @@ function matchesAllWords(name: string, query: string) {
     word === foldFoodSearchWord(word) ? words.some((candidate) => foldFoodSearchWord(candidate) === word) : words.includes(word));
 }
 
-function namesFor({ base, method, fat }: Variant): Names {
+function namesFor({ base, method }: Variant): Names {
   const prep = methods[method];
-  const viFat = fat === "none" ? ", không thêm chất béo" : fat === "added" ? ", có thêm chất béo" : "";
-  const enFat = fat === "none" ? ", no added fat" : fat === "added" ? ", with added fat" : "";
-  return { vi: `${base.vi} ${prep.vi}${viFat}`, en: `${base.en}, ${prep.en}${enFat}` };
+  return { vi: `${base.vi} ${prep.vi}`, en: `${base.en}, ${prep.en}` };
 }
+
+const methodAliases = new Map<Method, string[]>([
+  ["roasted", ["grilled", "baked", "broiled", "rotisserie", "baked or broiled", "nướng vỉ", "nướng lò", "nướng lửa trên"]],
+  ["boiled", ["hard boiled", "soft boiled"]]
+]);
 
 const primaryMethods = new Map<string, Variant>();
 for (const [alias, base] of focusNames) {
   for (const [method, names] of Object.entries(methods) as [Method, Names][]) {
-    const suffix = queryKey(alias.includes("chicken") || /^eggs?$/.test(alias) ? names.en : names.vi);
-    primaryMethods.set(`${alias} ${suffix}`, { base, method });
-    primaryMethods.set(`${suffix} ${alias}`, { base, method });
+    for (const label of [names.vi, names.en, ...(methodAliases.get(method) ?? [])]) {
+      const suffix = queryKey(label);
+      primaryMethods.set(`${alias} ${suffix}`, { base, method });
+      primaryMethods.set(`${suffix} ${alias}`, { base, method });
+    }
   }
 }
-for (const [query, variant] of [
-  ["boiled egg", { base: chickenEgg, method: "boiled" }],
-  ["hard boiled egg", { base: chickenEgg, method: "boiled" }],
-  ["grilled chicken breast", { base: chickenBreast, method: "grilled" }],
-  ["roasted chicken breast", { base: chickenBreast, method: "roasted" }]
-] as const) primaryMethods.set(query, variant);
+
+function isDefaultQuery({ base, method }: Variant, query: string) {
+  const prep = methods[method];
+  return [base.vi, base.en].some((baseName) => query === queryKey(baseName)
+    || [prep.vi, prep.en].some((label) =>
+      query === queryKey(`${baseName} ${label}`) || query === queryKey(`${label} ${baseName}`)));
+}
+
+function skinQualifier(query: string) {
+  const match = /^(.*) (co da|an ca da|with skin|skin on|bo da|khong an da|khong da|without skin|skin off)$/.exec(query);
+  if (!match) return undefined;
+  const method = primaryMethods.get(match[1]);
+  if (method?.base !== chickenBreast) return undefined;
+  const skinOn = /^(?:co da|an ca da|with skin|skin on)$/.test(match[2]);
+  const sourceWords = skinOn ? /\b(?:skin eaten|skin on|with skin|meat and skin)\b/i
+    : /\b(?:skin not eaten|skin off|without skin|skinless|meat only)\b/i;
+  return { method: method.method, sourceWords };
+}
 
 const nutrientFields = [
   "calories", "protein", "carbs", "fat", "fiber", "sugar", "sodium_mg", "calcium_mg",
@@ -146,23 +158,21 @@ function average(rows: Row[], field: string) {
   return values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
 }
 
-function displayGroup(group: Group, rows: Row[]): Row {
+function displayGroup(group: Group, byId: Map<string, Row>): Row {
   const names = namesFor(group.variant);
-  const rangeStart = group.members[0].calories;
-  const rangeEnd = group.members[group.members.length - 1].calories;
-  const range = rangeStart === rangeEnd ? String(Math.round(rangeStart)) : `${Math.round(rangeStart)}–${Math.round(rangeEnd)}`;
-  const suffix = group.split ? ` (${range} kcal/100 g)` : "";
+  const members = group.members.map(({ id }) => byId.get(id)!);
+  const rows = group.averageMembers.map(({ id }) => byId.get(id)!);
   const labels = {
-    name_vi: names.vi + suffix,
-    name_en: names.en + suffix,
-    search_aliases: [...new Set([names.vi, names.en, ...rows.flatMap((row) => [
+    name_vi: names.vi,
+    name_en: names.en,
+    search_aliases: [...new Set([names.vi, names.en, ...members.flatMap((row) => [
       String(row.name_vi), String(row.name_en), ...(Array.isArray(row.search_aliases) ? row.search_aliases.map(String) : [])
     ])])]
   };
-  if (rows.length === 1) return { ...rows[0], ...labels };
+  if (members.length === 1) return { ...members[0], ...labels };
   return {
     ...labels,
-    id: nutritionPackVariantId(rows.map((row) => String(row.id))),
+    id: nutritionPackVariantId(group.members.map(({ id }) => id)),
     source: "usda_fdc",
     source_license_id: rows[0].source_license_id,
     serving_grams: 100,
@@ -181,24 +191,20 @@ export class NutritionPackFoodVariantIndex {
       WHERE source='usda_fdc' ${schemaVersion >= 3 ? "AND translation_status='reviewed'" : ""}`, {})) {
       const variant = classify(row);
       if (!variant || typeof row.calories !== "number" || !Number.isFinite(row.calories)) continue;
-      const key = `${queryKey(variant.base.en)}:${variant.method}:${variant.fat ?? ""}`;
+      const key = `${queryKey(variant.base.en)}:${variant.method}`;
       const family = families.get(key) ?? { variant, members: [] };
-      family.members.push({ id: String(row.id), calories: row.calories });
+      family.members.push({ id: String(row.id), calories: row.calories, nameEn: String(row.name_en) });
       families.set(key, family);
     }
     this.groupsById = new Map();
     for (const { variant, members } of families.values()) {
-      const clusters: Member[][] = [];
-      for (const member of members.sort((a, b) => a.calories - b.calories || a.id.localeCompare(b.id))) {
-        const last = clusters.at(-1);
-        if (last && member.calories - last[0].calories <= 30) last.push(member);
-        else clusters.push([member]);
-      }
-      for (const cluster of clusters) {
-        if (cluster.length === 1 && variant.base !== chickenBreast && variant.base !== chickenEgg && clusters.length === 1) continue;
-        const group = { variant, members: cluster, split: clusters.length > 1 };
-        for (const { id } of cluster) this.groupsById.set(id, group);
-      }
+      if (members.length === 1 && variant.base !== chickenBreast && variant.base !== chickenEgg) continue;
+      members.sort((a, b) => a.calories - b.calories || a.id.localeCompare(b.id));
+      const middle = (members.length - 1) / 2;
+      const median = (members[Math.floor(middle)].calories + members[Math.ceil(middle)].calories) / 2;
+      const averageMembers = members.filter(({ calories }) => Math.abs(calories - median) <= 30);
+      const group = { variant, members, averageMembers: averageMembers.length ? averageMembers : [members[Math.floor(middle)]] };
+      for (const { id } of members) this.groupsById.set(id, group);
     }
     return this.groupsById;
   }
@@ -207,28 +213,46 @@ export class NutritionPackFoodVariantIndex {
     const foldedQuery = queryKey(query);
     const focus = focusNames.get(foldedQuery);
     const methodFocus = primaryMethods.get(foldedQuery);
-    if (!focus && !methodFocus && !rows.some(classify)) return rows;
+    const skin = skinQualifier(foldedQuery);
+    if (!focus && !methodFocus && !skin && !rows.some(classify)) return rows;
     const index = this.index(readRows, schemaVersion);
+    const hydrate = (ids: string[]) => readRows(`SELECT ${columns} FROM foods f WHERE f.id IN (SELECT value FROM json_each($ids))`,
+      { $ids: JSON.stringify(ids) });
+    const allGroups = [...new Set(index.values())];
+    if (skin) {
+      const group = allGroups.find(({ variant }) => variant.base === chickenBreast && variant.method === skin.method);
+      const matches = group?.members.filter(({ nameEn }) => skin.sourceWords.test(nameEn)) ?? [];
+      if (matches.length) {
+        const byId = new Map(hydrate(matches.map(({ id }) => id)).map((row) => [String(row.id), row]));
+        return matches.map(({ id }) => byId.get(id)!);
+      }
+    }
     const methodOrder = Object.keys(methods);
     const base = focus ?? methodFocus?.base;
-    const focused = base ? [...new Set(index.values())]
+    const focused = base ? allGroups
       .filter(({ variant }) => variant.base === base && (!methodFocus || variant.method === methodFocus.method))
+      .filter(({ variant }) => !focus || (variant.method !== "cooked" && variant.method !== "omeletOrScrambled"))
       .sort((a, b) => methodOrder.indexOf(a.variant.method) - methodOrder.indexOf(b.variant.method)) : [];
     const methodWords = methodFocus ? foodSearchWords(namesFor(methodFocus).vi) : [];
     const matchQuery = foodSearchWords(query).map((word) =>
       methodWords.find((canonical) => foldFoodSearchWord(canonical) === foldFoodSearchWord(word)) ?? word).join(" ");
     const matchingRows = methodFocus ? rows.filter((row) =>
       [String(row.name_vi), String(row.name_en)].some((name) => matchesAllWords(name, matchQuery))) : rows;
-    const matchedItems = matchingRows.map((row) => index.get(String(row.id)) ?? row);
+    const matchedItems = matchingRows.map((row) => {
+      const group = index.get(String(row.id));
+      if (!group) return row;
+      const specific = !focus && !methodFocus && !isDefaultQuery(group.variant, foldedQuery)
+        && [String(row.name_vi), String(row.name_en)].some((name) => matchesAllWords(name, query));
+      return specific ? row : group;
+    });
     const items = focused.length ? [...focused, ...(methodFocus ? matchedItems : [])] : matchedItems;
     const groups = new Set(items.filter((item): item is Group => "members" in item));
     if (!groups.size) return matchingRows;
     const ids = [...groups].flatMap(({ members }) => members.map(({ id }) => id));
-    const byId = new Map(readRows(`SELECT ${columns} FROM foods f WHERE f.id IN (SELECT value FROM json_each($ids))`,
-      { $ids: JSON.stringify(ids) }).map((row) => [String(row.id), row]));
+    const byId = new Map(hydrate(ids).map((row) => [String(row.id), row]));
     for (const row of rows) byId.set(String(row.id), row);
     const displayed = new Map([...groups].map((group) => [
-      group, displayGroup(group, group.members.map(({ id }) => byId.get(id)!))
+      group, displayGroup(group, byId)
     ]));
     return [...new Set(items)].map((item) => "members" in item ? displayed.get(item as Group)! : item);
   }

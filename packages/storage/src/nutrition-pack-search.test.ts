@@ -14,7 +14,7 @@ const releasedPackPath = process.env.GYM_NUTRITION_PACK_DB
   ?? fileURLToPath(new URL("../../../outputs/gym-local-nutrition-2026.11.2.sqlite3", import.meta.url));
 
 describe("offline food variant groups", () => {
-  it("averages a full group before limiting results, with a pairwise 30 kcal cutoff", () => {
+  it("averages one everyday method within 30 kcal of the median and retains every member ID", () => {
     const db = new DatabaseSync(":memory:");
     try {
       db.exec(readFileSync(new URL("../../../content/nutrition-pack-schema-v3.sql", import.meta.url), "utf8"));
@@ -22,8 +22,8 @@ describe("offline food variant groups", () => {
         INSERT INTO foods (id, name_vi, name_en, source, translation_status, calories, protein, carbs, fat, iron_mg, data_quality)
         VALUES
           ('low', 'Ức gà nướng bỏ da', 'Chicken breast, grilled, skin not eaten', 'usda_fdc', 'reviewed', 140, 20, 0, 4, NULL, 'partial'),
-          ('edge', 'Ức gà nướng có da', 'Chicken breast, grilled, skin eaten', 'usda_fdc', 'reviewed', 170, 24, 2, 6, 2, 'complete'),
-          ('high', 'Ức gà nướng vỉ ở nhà hàng', 'Chicken breast, grilled, skin eaten, from fast food / restaurant', 'usda_fdc', 'reviewed', 171, 32, 1, 8, 3, 'complete'),
+          ('edge', 'Ức gà nướng có da', 'Chicken breast, roasted, skin eaten', 'usda_fdc', 'reviewed', 170, 24, 2, 6, 2, 'complete'),
+          ('high', 'Ức gà nướng vỉ ở nhà hàng', 'Chicken breast, grilled, skin eaten, from fast food / restaurant', 'usda_fdc', 'reviewed', 230, 32, 1, 8, 3, 'complete'),
           ('raw', 'Ức gà sống', 'Chicken breast, raw, skin eaten', 'usda_fdc', 'reviewed', 145, 21, 0, 3, 1, 'complete'),
           ('boiled', 'Ức gà luộc', 'Chicken breast, boiled, skinless', 'usda_fdc', 'reviewed', 145, 21, 0, 3, 1, 'complete'),
           ('steamed', 'Ức gà hấp', 'Chicken breast, steamed, skinless', 'usda_fdc', 'reviewed', 145, 21, 0, 3, 1, 'complete'),
@@ -38,15 +38,21 @@ describe("offline food variant groups", () => {
       const search = (query: string, limit = 30) => searchNutritionPackFoods(
         (sql, bind) => db.prepare(sql).all(bind), 3, query, limit, "2026.11.2", variants
       );
-      const [average, higher] = search("ức gà nướng vỉ");
+      const [average] = search("ức gà nướng vỉ");
+      expect(search("ức gà nướng vỉ")).toEqual([average]);
       expect(search("grilled chicken breast", 1)).toEqual([average]);
       expect(average).toMatchObject({
-        id: expect.stringMatching(/^variant_v1_/), name_vi: "Ức gà nướng vỉ (140–170 kcal/100 g)",
+        id: expect.stringMatching(/^variant_v1_/), name_vi: "Ức gà nướng",
         calories: 155, protein: 22, carbs: 1, fat: 5, iron_mg: 2, vitamin_c_mg: null, serving_grams: 100
       });
       expect(average.source_food_id).toBeUndefined();
-      expect(higher).toMatchObject({ id: "high", calories: 171 });
-      expect(search("uc ga").map(({ id }) => id)).toEqual(["boiled", average.id, "high", "steamed", "raw"]);
+      expect(nutritionPackMemberIds(`pack_${average.id}`)).toEqual(["edge", "high", "low"]);
+      for (const query of ["ức gà nướng có da", "grilled chicken breast with skin"]) {
+        const withSkin = search(query);
+        expect(withSkin.map(({ id }) => id), query).toEqual(["edge", "high"]);
+        expect(withSkin[1]).toMatchObject({ id: "high", calories: 230 });
+      }
+      expect(search("uc ga").map(({ id }) => id)).toEqual(["boiled", average.id, "steamed", "raw"]);
       expect(search("trứng gà kho")).toEqual([expect.objectContaining({ id: "kho", name_vi: "Trứng gà kho" })]);
       expect(search("ức gà nướng riêng")).toContainEqual(expect.objectContaining({ id: "custom", protein: 99 }));
     } finally {
@@ -62,24 +68,35 @@ describe("offline food variant groups", () => {
       const variants = new NutritionPackFoodVariantIndex();
       const search = (query: string) => searchNutritionPackFoods((sql, bind) => db.prepare(sql).all(bind), 3, query, 50, "2026.11.2", variants);
       const chicken = search("ức gà");
-      expect(chicken.length).toBeLessThan(30);
+      expect(chicken.map(({ name_vi }) => name_vi)).toEqual([
+        "Ức gà nướng", "Ức gà chiên", "Ức gà chiên xù", "Ức gà om", "Ức gà sống", "Ức gà hầm", "Ức gà xào"
+      ]);
       for (const query of ["uc ga", "chicken breast"]) expect(search(query).map(({ id }) => id), query).toEqual(chicken.map(({ id }) => id));
       const recipeRoast = search("roasted chicken breast").find(({ id }) => nutritionPackMemberIds(`pack_${id}`).includes("usda_171477"));
-      expect(recipeRoast).toMatchObject({ name_vi: expect.stringMatching(/^Ức gà nướng /), id: expect.stringMatching(/^variant_v1_/) });
+      expect(recipeRoast).toMatchObject({ name_vi: "Ức gà nướng", id: expect.stringMatching(/^variant_v1_/) });
+      expect(recipeRoast?.calories).toBeCloseTo(172.92);
+      for (const query of ["ức gà nướng có da", "roasted chicken breast with skin"]) {
+        expect(search(query), query).toContainEqual(expect.objectContaining({ id: "usda_2705967", calories: 206 }));
+      }
       const eggs = search("trứng");
-      expect(eggs.length).toBeLessThan(30);
+      expect(eggs.map(({ name_vi }) => name_vi)).toEqual([
+        "Trứng gà luộc", "Trứng gà nướng", "Trứng gà chiên", "Trứng gà sống", "Trứng gà chần",
+        "Trứng gà tráng", "Trứng gà khuấy", "Trứng gà ngâm chua"
+      ]);
+      expect(eggs.find(({ name_vi }) => name_vi === "Trứng gà chiên")?.calories).toBeCloseTo(186.57);
       for (const query of ["trung", "egg"]) expect(search(query).map(({ id }) => id), query).toEqual(eggs.map(({ id }) => id));
       expect(search("trứng luộc")[0]).toMatchObject({ name_vi: "Trứng gà luộc", calories: 149 });
       expect(search("trung luoc").map(({ id }) => id)).not.toContain("usda_170166");
       expect(search("baked chicken breast")).not.toHaveLength(0);
       const friedChicken = search("ức gà chiên");
       expect(friedChicken[0]?.name_vi).toBe("Ức gà chiên");
-      expect(friedChicken).toContainEqual(expect.objectContaining({ id: "usda_2705975" }));
+      const breadedChicken = friedChicken.find(({ name_vi }) => name_vi === "Ức gà chiên xù");
+      expect(nutritionPackMemberIds(`pack_${breadedChicken?.id}`)).toContain("usda_2705975");
       const shrimp = search("grilled shrimp");
       expect(shrimp[0]).toMatchObject({ id: "usda_2706362", calories: 110 });
       expect(shrimp.flatMap((row) => row.search_aliases ?? [])).not.toContain("Shrimp, baked or broiled");
       const noFat = search("trứng chiên không thêm chất béo");
-      expect(noFat[0]).toMatchObject({ id: "usda_2707156", name_vi: "Trứng gà chiên, không thêm chất béo", calories: 143 });
+      expect(noFat[0]).toMatchObject({ id: "usda_2707156", name_vi: "Trứng nguyên quả chiên không thêm chất béo", calories: 143 });
       expect(search("trứng vịt")).toContainEqual(expect.objectContaining({ id: "usda_172189" }));
       expect(search("trứng gà kho")).toEqual([]);
     } finally {
