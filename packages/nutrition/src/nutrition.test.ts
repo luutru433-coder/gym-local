@@ -34,12 +34,12 @@ describe("nutrition", () => {
     try {
       const basis = { biologicalSex: "male" as const, age: 30, heightCm: 175, weightKg: 70, activityFactor: 1.55 as const, goal: "hypertrophy" as const };
       expect(estimateNutritionTarget(basis)).toEqual({
-        calories: 2683,
-        protein: 112,
+        calories: 2748,
+        protein: 126,
         carbs: 390,
-        fat: 75,
+        fat: 76,
         waterMl: 2450,
-        formulaVersion: 1,
+        formulaVersion: 2,
         source: "estimated",
         basis,
         calculatedAt: "2026-08-13T08:00:00.000Z"
@@ -47,6 +47,24 @@ describe("nutrition", () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  it.each([
+    ["male", "hypertrophy", { calories: 2748, protein: 126, carbs: 390, fat: 76 }],
+    ["male", "fat_loss", { calories: 2171, protein: 140, carbs: 268, fat: 60 }],
+    ["male", "general", { calories: 2556, protein: 112, carbs: 367, fat: 71 }],
+    ["female", "hypertrophy", { calories: 2072, protein: 99, carbs: 289, fat: 58 }],
+    ["female", "fat_loss", { calories: 1618, protein: 110, carbs: 193, fat: 45 }],
+    ["female", "general", { calories: 1920, protein: 88, carbs: 273, fat: 53 }]
+  ] as const)("golden v2 target for a %s %s goal", (biologicalSex, goal, expected) => {
+    const male = biologicalSex === "male";
+    const target = estimateNutritionTarget({ biologicalSex, age: 30, heightCm: male ? 175 : 160, weightKg: male ? 70 : 55, activityFactor: 1.55, goal });
+    expect(target).toMatchObject({ ...expected, formulaVersion: 2, source: "estimated" });
+  });
+
+  it("never estimates below the calorie floor and keeps fat at 15 % or more", () => {
+    const target = estimateNutritionTarget({ biologicalSex: "female", age: 70, heightCm: 150, weightKg: 42, activityFactor: 1.2, goal: "fat_loss" });
+    expect(target).toMatchObject({ calories: 1200, protein: 84, carbs: 142, fat: 33 });
   });
 
   it("stores nutrient snapshots instead of recomputing diary history", () => {

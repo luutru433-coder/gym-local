@@ -13,7 +13,7 @@ import { PwaInstallCard } from "./PwaInstallCard";
 import { ExerciseImagePackCard } from "./ExerciseImagePackCard";
 
 const goalLabels: Record<Goal, { vi: string; en: string }> = {
-  hypertrophy: { vi: "Tăng cơ", en: "Build muscle" }, strength: { vi: "Sức mạnh", en: "Strength" }, fat_loss: { vi: "Giảm mỡ", en: "Fat loss" }, general: { vi: "Sức khỏe chung", en: "General fitness" }
+  hypertrophy: { vi: "Tăng cơ", en: "Build muscle" }, strength: { vi: "Sức mạnh", en: "Strength" }, fat_loss: { vi: "Giảm mỡ", en: "Fat loss" }, general: { vi: "Giữ cân · sức khỏe chung", en: "Maintain · general fitness" }
 };
 
 function optionalPositiveValue(raw: string, integer = false): number | undefined {
