@@ -10,10 +10,13 @@ Gym Local là ứng dụng PWA theo dõi tập luyện và dinh dưỡng dành c
 
 - 50 nhóm động tác với 199 biến thể thiết bị đã review: máy, cable, tạ đơn, tạ đòn, Smith, dây kháng lực và bodyweight.
 - Mỗi biến thể đã review có đúng một video hướng dẫn trực tiếp. Video chỉ được tải sau khi người dùng bấm phát, dùng YouTube privacy-enhanced embed và luôn có hướng dẫn chữ dự phòng.
+- Hình động minh họa bài tập có sẵn để xem offline. GIF từ ExerciseDB (AscendAPI) chỉ được tải trực tiếp về thiết bị khi người dùng chọn tải; không được đóng gói trong app, kho mã nguồn, GitHub Releases hay bản GitHub Pages.
 - Lịch Full Body, Upper/Lower, Strength và Push/Pull/Legs; hỗ trợ tự tạo lịch, ghi set/tạ/reps/RIR, autosave, rest timer và đổi thiết bị giữa buổi mà không trộn lịch sử.
-- Gói dinh dưỡng SQLite tùy chọn gồm 13.835 thực phẩm, 24.907 bí danh tiếng Việt và 300 món Việt ước tính từ nguyên liệu USDA.
-- Tìm thực phẩm offline theo tên tiếng Việt/không dấu; hiển thị kcal, macro và các vitamin/khoáng chất có dữ liệu. Giá trị bị thiếu không bị tự gán bằng 0.
-- Thực phẩm tự tạo, tra cứu Open Food Facts và quét mã vạch chỉ xin quyền camera sau thao tác rõ ràng của người dùng.
+- Gợi ý mức tạ và số reps theo lịch sử của đúng biến thể, phản hồi trước buổi tập và cảm giác khi khởi động. Bản đồ hồi phục theo nhóm cơ và phản hồi về độ đau mỏi giúp điều chỉnh số set và lên lịch tuần giảm tải (deload).
+- Gói dinh dưỡng SQLite tùy chọn gồm 13.332 thực phẩm, 46.989 bí danh và 800 công thức đang dùng, trong đó có 480 món Việt ước tính từ nguyên liệu USDA.
+- Tìm thực phẩm offline theo tên tiếng Việt có dấu hoặc không dấu, gộp các mục tương đương theo cách chế biến; hiển thị kcal, macro và các vitamin/khoáng chất có dữ liệu. Giá trị bị thiếu không bị tự gán bằng 0.
+- Hỗ trợ thực phẩm tự tạo và quét mã vạch; app chỉ xin quyền camera khi người dùng bấm quét. Tra cứu mã vạch ưu tiên danh mục tại Việt Nam có sẵn trên thiết bị, sau đó tra Open Food Facts; có thể dùng USDA FoodData Central làm nguồn dự phòng với khóa API riêng.
+- Mục tiêu kcal và macro dựa trên mục tiêu cân nặng; gợi ý được tính lại khi ghi số cân mới. Có thể sao chép một bữa hoặc cả ngày từ nhật ký dinh dưỡng trước đó.
 - Tiến độ e1RM, volume, số set theo nhóm cơ, số đo cơ thể, backup ZIP có checksum và xuất CSV.
 - PWA dùng được offline sau lần tải đầu; bản cập nhật chờ nếu đang có buổi tập.
 - Song ngữ Việt/Anh.

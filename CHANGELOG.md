@@ -224,6 +224,10 @@
 - Added a muscle recovery map to the home screen: the front/back body diagram colours each muscle group as fatigued, recovering, or ready, with the estimated time left and this week's working sets per muscle. It works offline from finished sessions only.
 - Recovery estimate: each finished session gives a muscle a window of 36 h + 4 h per completed working set (secondary muscles and full-body movements count half a set), capped at 96 h. Under half the window is fatigued, under the full window recovering. Warm-ups and unfinished sessions are ignored; it is a guide, not programming advice.
 
+## Unreleased — Copy meals from an earlier diary day
+
+- The Nutrition diary can copy one meal or a whole day from an earlier date into the day you are viewing ([#13](https://github.com/luutru433-coder/gym-local/pull/13)). Copies keep their portions and nutrient values without changing the original entries or replacing meals already logged. If a save fails, retrying copies only the remaining entries.
+
 ## Unreleased — Self-adjusting training plan
 
 - Added an offline self-adjusting training plan on the home screen: the week's remaining sessions reflow around missed days, and the next session shows per-exercise adjustments with a bilingual reason.
