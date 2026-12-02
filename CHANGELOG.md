@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Workout controls on iPhone
+
+- The installed app keeps the workout header and its Finish button below the iPhone status bar, even while scrolling.
+
 ## Unreleased — Weekly workout target
 
 - Settings lets you pick and save any weekly workout target from 1 to 7 without the field jumping back to 7 when you edit it.
