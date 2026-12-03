@@ -3,7 +3,7 @@
   "packet_id": "EXERCISE-REFERENCE-PHOTOS",
   "status": "in_progress",
   "base_commit": "24b5330085b6755f45517b301769c3a67b6ec812",
-  "candidate_commit": "e3991546eba0d19978f5f0ea5ddd4938dbcd2644",
+  "candidate_commit": "44aaa7b8bf9906c047c3ab18de569dbe59b79e98",
   "branch": "codex/exercise-reference-photos",
   "changed_paths": [
     "CHANGELOG.md",
@@ -15,6 +15,8 @@
     "packages/catalog/src/index.ts",
     "public/exercise-reference-photos/biceps_curl__dumbbell/0.avif",
     "public/exercise-reference-photos/biceps_curl__dumbbell/1.avif",
+    "public/exercise-reference-photos/biceps_curl__machine/0.avif",
+    "public/exercise-reference-photos/biceps_curl__machine/1.avif",
     "public/exercise-reference-photos/chest_fly__resistance_band/0.avif",
     "public/exercise-reference-photos/chest_fly__resistance_band/1.avif",
     "public/exercise-reference-photos/chest_press__barbell/0.avif",
@@ -22,6 +24,8 @@
     "public/exercise-reference-photos/chest_press__cable/poses.avif",
     "public/exercise-reference-photos/chest_press__dumbbell/0.avif",
     "public/exercise-reference-photos/chest_press__dumbbell/1.avif",
+    "public/exercise-reference-photos/chest_press__resistance_band/0.avif",
+    "public/exercise-reference-photos/chest_press__resistance_band/1.avif",
     "public/exercise-reference-photos/crunch__bodyweight/0.avif",
     "public/exercise-reference-photos/crunch__bodyweight/1.avif",
     "public/exercise-reference-photos/crunch__machine/0.avif",
@@ -127,14 +131,15 @@
     "vite.config.ts"
   ],
   "acceptance_evidence": [
-    "59 variants have 110 offline assets; 52 remaining variants have only a closest-match animation.",
-    "110/110 images decoded offline in Chromium Edge. In a fresh profile at 390 x 844, completed onboarding, went offline, reloaded the catalog and selected the dumbbell seated calf raise. Both correct frames decoded and the Vietnamese single-leg caption was visible.",
-    "Added licensed image pairs for band chest fly, two overhead triceps extensions and seated dumbbell calf raise. Added generated diptychs for kettlebell farmer carry, barbell front raise and dumbbell reverse curl."
+    "61 variants have 114 offline assets; 50 remaining variants have only a closest-match animation.",
+    "In a fresh Edge profile at 390 x 844 with the network disabled, all 199 equipment variants were individually selected in the catalog. The exact ordered photo paths matched for each selection, including variants with no reference photos. All 114 reference frames decoded.",
+    "Completed onboarding and selected the machine curl offline in both the catalog and an active freestyle workout. Both photos and the revised machine pivot cue were visible in both contexts.",
+    "The licensed band bench press matches the bench requirement. Standing band fly no longer requires a bench."
   ],
   "automated_verification": {
     "packet_id": "EXERCISE-REFERENCE-PHOTOS",
     "optional_manual_evidence": [],
-    "candidate_commit": "e3991546eba0d19978f5f0ea5ddd4938dbcd2644",
+    "candidate_commit": "44aaa7b8bf9906c047c3ab18de569dbe59b79e98",
     "merge_authorized": false,
     "checks": [
       {
@@ -145,7 +150,7 @@
       {
         "command": "pnpm content:validate",
         "result": "pass",
-        "evidence": "15 passed (15)"
+        "evidence": "16 passed (16)"
       },
       {
         "command": "pnpm content:audit",
@@ -155,7 +160,7 @@
       {
         "command": "pnpm run verify",
         "result": "pass",
-        "evidence": "473 passed | 2 skipped (475); PASS performance: entry 218.9 KiB, initial graph 628.3 KiB, precache 3726.3 KiB"
+        "evidence": "474 passed | 2 skipped (476); PASS performance: entry 219.9 KiB, initial graph 629.2 KiB, precache 3729.7 KiB"
       }
     ],
     "schema_version": 1,
@@ -167,8 +172,6 @@
     "MIT (Gym Local illustrations)"
   ],
   "known_risks": [
-    "Variant coverage is incomplete. No physical iPhone check.",
-    "The machine curl source shows high elbow supports while the current guide specifies elbows at the torso. Its images were withheld.",
-    "The trial band chest press was excluded because the band-to-hand connection is unclear."
+    "Variant coverage is incomplete. No physical iPhone check."
   ]
 }
