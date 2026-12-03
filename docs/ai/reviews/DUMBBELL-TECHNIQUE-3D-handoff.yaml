@@ -1,0 +1,39 @@
+{
+  "packet_id": "DUMBBELL-TECHNIQUE-3D",
+  "base_commit": "c71c4b564d0b26ce1df1433f15727a7668a3b1a3",
+  "candidate_commit": "314b8d96172ff20c0fd89a49e3e929f2029d03e5",
+  "changed_paths": [
+    "CHANGELOG.md",
+    "apps/web/src/components/DumbbellPressGuide.tsx",
+    "apps/web/src/components/ExerciseAnimation.tsx",
+    "apps/web/src/components/ExerciseTechnique.tsx",
+    "apps/web/src/components/TechniqueBody3D.tsx",
+    "apps/web/src/components/TechniqueFigure.tsx",
+    "apps/web/src/features/catalog/CatalogPage.tsx",
+    "apps/web/src/styles.css",
+    "docs/ai/packets/DUMBBELL-TECHNIQUE-3D.yaml"
+  ],
+  "automated_verification": {
+    "schema_version": 1,
+    "packet_id": "DUMBBELL-TECHNIQUE-3D",
+    "candidate_commit": "314b8d96172ff20c0fd89a49e3e929f2029d03e5",
+    "status": "PASS",
+    "checks": [
+      {
+        "command": "pnpm run verify:affected",
+        "result": "pass",
+        "evidence": "Architecture boundaries verified."
+      },
+      {
+        "command": "pnpm run verify",
+        "result": "pass",
+        "evidence": "PASS performance: entry 142.6 KiB, initial graph 630.5 KiB, precache 3778.3 KiB"
+      }
+    ],
+    "optional_manual_evidence": [],
+    "merge_authorized": true
+  },
+  "acceptance_evidence": [
+    "Vietnamese and offline English at 408x490: four canonical steps, 13 individually selected cues, six nonempty rendered wrong/right canvases, diagram toggle. Rendered geometry uses the same interpolated joints as the SVG angle measures and marks."
+  ]
+}
