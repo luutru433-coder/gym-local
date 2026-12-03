@@ -340,7 +340,8 @@ function variantEquipment(seed: MovementSeed, equipment: EquipmentType): Equipme
   const result: EquipmentType[] = [equipment];
   const standingVariant = (seed.id === "chest_press" && equipment === "cable") || (seed.id === "chest_fly" && equipment === "resistance_band");
   const usesSeparateBench = equipment !== "machine" && (equipment !== "bodyweight" || seed.id === "hip_thrust");
-  if (seed.needsBench && usesSeparateBench && !standingVariant) result.push("bench");
+  const seatedBandExtension = seed.id === "leg_extension" && equipment === "resistance_band";
+  if ((seed.needsBench && usesSeparateBench && !standingVariant) || seatedBandExtension) result.push("bench");
   if (seed.id === "pull_up" && equipment !== "machine") result.push("pullup_bar");
   return [...new Set(result)];
 }
@@ -374,6 +375,8 @@ export const MOVEMENTS: Movement[] = movementSeeds.map((seed) => ({
 }));
 
 const variantCues: Partial<Record<string, LocalizedText>> = {
+  leg_extension__resistance_band: { vi: "Ngồi trên ghế vững, neo dây thấp phía sau và đeo vòng vào cổ chân. Giữ đùi trên ghế, duỗi gối rồi hạ chân chậm.", en: "Sit on a stable bench with the band anchored low behind you and the cuff around your ankle. Keep your thigh supported, straighten your knee, then lower slowly." },
+  leg_extension__cable: { vi: "Gắn vòng cổ chân vào ròng rọc thấp phía sau. Giữ đùi ổn định và duỗi gối có kiểm soát.", en: "Attach the ankle cuff to a low pulley behind you. Hold your thigh steady and straighten your knee with control." },
   chest_press__cable: { vi: "Đặt ròng rọc ngang ngực, đứng chân trước chân sau và đẩy hai tay về phía trước.", en: "Set the pulleys at chest height, take a staggered stance and press the handles forward." },
   chest_press__resistance_band: { vi: "Nằm trên ghế phẳng, đặt hai tay cầm ngang ngực. Đẩy hai tay lên rồi hạ chậm về vị trí đầu.", en: "Lie on the flat bench with the handles beside your chest. Press upward and return slowly." },
   biceps_curl__machine: { vi: "Chỉnh ghế để khuỷu tay ngang trục xoay của máy. Tựa cánh tay trên vào đệm, gập khuỷu để cuốn tay cầm rồi hạ chậm.", en: "Adjust the seat so your elbows line up with the machine pivot. Rest your upper arms on the pads, bend your elbows to curl the handles, then lower slowly." }

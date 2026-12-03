@@ -1629,6 +1629,27 @@
           "sourceFile": "exec-35411517-c5ce-4c4a-a787-c542f685d200.png"
         }
       ]
+    },
+    {
+      "variantId": "leg_extension__resistance_band",
+      "sourceId": "gym-local-illustrations",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press",
+      "generatedAt": "2026-12-03",
+      "styleReference": {
+        "sourceId": "free-exercise-db",
+        "sourceUrl": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press/0.jpg",
+        "sha256": "06494fc5d679283ad7de10fd60149e543396bbd9ba65b0821937de317ce9e001"
+      },
+      "assets": [
+        {
+          "path": "exercise-reference-photos/leg_extension__resistance_band/poses.webp",
+          "mediaType": "image/webp",
+          "sha256": "ae36203603155c5e8d0cddae087f27f7e6f9b9da57d5879f4e0610ed4324e5b2",
+          "sourceSha256": "8eded2170d9d8673b3dad6f3b15ca440f00ca4f6b6ee806d537c245345b098bb",
+          "encoding": "FFmpeg -vf scale=600:-2 -pix_fmt yuv420p -c:v libwebp -quality 82 -compression_level 6 -threads 1",
+          "sourceFile": "exec-02d2ce62-953b-4c75-959d-64113fa64d3e.png"
+        }
+      ]
     }
   ]
 }
