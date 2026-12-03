@@ -1,0 +1,16 @@
+packet_id: ORIGINAL-PRESS-ART-CUES
+base_commit: df8e4344f7b6b65c4e0a4ccb3305e9c01d6878dc
+objective: Restore original four rendered dumbbell frames, preserve detailed diagrams and overlay canonical phase cues on the original artwork.
+allowed_paths:
+  - apps/web/src/components/TechniqueBody3D.tsx
+  - apps/web/src/components/TechniqueFigure.tsx
+  - apps/web/src/components/ExerciseTechnique.tsx
+  - apps/web/src/components/ExerciseAnimation.tsx
+  - apps/web/src/components/DumbbellPressGuide.tsx
+  - apps/web/src/features/catalog/CatalogPage.tsx
+  - apps/web/src/styles.css
+  - docs/ai/packets/ORIGINAL-PRESS-ART-CUES.yaml
+  - docs/ai/reviews/ORIGINAL-PRESS-ART-CUES-handoff.yaml
+  - CHANGELOG.md
+required_checks: [pnpm run verify:affected, pnpm run verify]
+stop_gates: [incorrect joint mapping, incorrect equipment, loss of technique cues]

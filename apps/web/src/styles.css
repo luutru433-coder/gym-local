@@ -922,8 +922,3 @@ a { color: inherit; text-decoration: none; }
 .exercisedb-picker__list span { font-size: 0.85rem; opacity: 0.75; }
 .exercisedb-picker__confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .exercisedb-picker__more { font-size: 0.85rem; opacity: 0.75; }
-
-.technique-focus { margin: 0; padding: .6rem .75rem; font-size: .92rem; color: var(--ink); background: var(--surface-3); }
-.technique-focus b { color: var(--coral); }
-.technique-cue-choice { display: flex; align-items: baseline; gap: .6rem; text-align: left; width: 100%; padding: .55rem; background: transparent; color: inherit; border: 1px solid transparent; border-radius: .6rem; min-height: 44px; }
-.technique-cue-choice[aria-pressed="true"], .technique-step[aria-pressed="true"] { border-color: var(--coral); }

@@ -1,12 +1,10 @@
 import { DumbbellPressGuide } from "./DumbbellPressGuide";
-import { lazy, Suspense, useEffect, useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { getExerciseReferencePhotos } from "@gym/catalog";
 import { Pause, Play } from "lucide-react";
 import type { ExerciseAnimation as ExerciseAnimationContent, MuscleGroup } from "@gym/contracts";
 import { BackArtwork, FrontArtwork } from "./BodyArtwork";
 import { frameUrl, muscleLabels } from "../lib/exercise-visuals";
-
-const ExerciseTechnique = lazy(() => import("./ExerciseTechnique"));
 
 const bodyRegions: Record<MuscleGroup, string[]> = {
   chest: ["chest"],
@@ -113,8 +111,7 @@ export function ExerciseAnimation({ animation, primaryMuscles, secondaryMuscles,
   return (
     <figure className={compact ? "exercise-animation exercise-animation--compact" : "exercise-animation"}>
       {modelPreview && overhead && <ChestPressOverhead path={overhead.path} band={variantId === "chest_press__resistance_band"} locale={locale} />}
-      {dumbbellGuide && <Suspense fallback={null}><ExerciseTechnique variantId="chest_press__dumbbell" locale={locale} /></Suspense>}
-      {dumbbellGuide && photos && <details><summary>{locale === "vi" ? "Cách đưa tạ từ đùi vào vị trí" : "Getting the weights into position"}</summary><DumbbellPressGuide assets={photos.assets} locale={locale} /></details>}
+      {dumbbellGuide && photos && <DumbbellPressGuide assets={photos.assets} locale={locale} />}
       {photos && !dumbbellGuide && !modelPreview && (
         <figure className="exercise-reference-photos" style={{ margin: 0 }}>
           <div style={{ display: "flex", gap: 4 }}>
@@ -154,7 +151,7 @@ export function ExerciseAnimation({ animation, primaryMuscles, secondaryMuscles,
           </ul>
         </div>
       </div>
-      {modelPreview && photos && <figcaption>
+      {(modelPreview || dumbbellGuide) && photos && <figcaption>
         <strong>{locale === "vi" ? "Mô hình 3D · Đẩy ngực ngang" : "3D guide · Flat chest press"}</strong>
         <span>{photos.caption?.[locale]}</span>
         <small>{photos.source.attribution} · <a href={photos.source.licenseUrl} target="_blank" rel="noreferrer">{photos.source.licenseId}</a></small>

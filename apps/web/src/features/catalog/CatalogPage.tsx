@@ -191,7 +191,7 @@ export function CatalogPage() {
 
             <Suspense fallback={null}><ExercisePackImage key={`pack-${activeVariant.id}`} variantId={activeVariant.id} exerciseName={localize(selectedMovement.name, locale)} locale={locale} /></Suspense>
             <ExerciseAnimation key={activeVariant.id} animation={getExerciseAnimation(activeVariant.id)} primaryMuscles={selectedMovement.primaryMuscles} secondaryMuscles={selectedMovement.secondaryMuscles} locale={locale} />
-            {activeVariant.id !== "chest_press__dumbbell" && <Suspense fallback={null}><ExerciseTechnique key={activeVariant.id} variantId={activeVariant.id} locale={locale} /></Suspense>}
+            <Suspense fallback={null}><ExerciseTechnique key={activeVariant.id} variantId={activeVariant.id} locale={locale} /></Suspense>
 
 
             <div className="instruction-layout">
