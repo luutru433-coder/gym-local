@@ -73,7 +73,14 @@ function makeRenderer() {
     };
     const top=figure.view==="top";
     for(const [x,y,w,h] of figure.pads ?? []) part([x+w/2,y+h/2,-26],[0,1,0],[w/2,h/2,5],iron,true);
-    limb(pt(j.hip,0),pt(j.shoulder,0),top?14:7.6,top?8:15,ivory);
+    const bodyPoint=(fraction:number, offset:number, depth:number):V => {
+      const dx=j.shoulder[0]-j.hip[0], dy=j.shoulder[1]-j.hip[1], len=Math.hypot(dx,dy);
+      return [j.hip[0]+dx*fraction-dy/len*offset,j.hip[1]+dy*fraction+dx/len*offset,depth];
+    };
+    const torsoAxis:V=[j.shoulder[0]-j.hip[0],j.shoulder[1]-j.hip[1],0];
+    part(bodyPoint(.39,0,0),torsoAxis,top?[10.5,19,6.6]:[7.1,19,10.5],ivory);
+    part(bodyPoint(.72,0,0),torsoAxis,top?[16,16,8.2]:[8.5,17,16],ivory);
+    if(!top && figure.floor) part([112,figure.floor+2,-32],[0,1,0],[85,1.3,10],[.26,.28,.28]);
     part(pt(j.hip,1),[0,1,0],top?[11,10,8]:[10,8,14],shorts);
     for(const sign of [-1,1]) {
       const suffix=top && sign<0?"2":"";
@@ -86,8 +93,17 @@ function makeRenderer() {
       limb(pt(hip,top?0:sign*7),pt(knee,depth),6.1,5.9,ivory);
       limb(pt(knee,depth),pt(ankle,depth),4.1,4.2,ivory);
       limb(pt(ankle,depth),pt(j["toe"+suffix],depth),2.5,3.4,ivory);
+      // A second surface describes the upper-arm muscle and quadriceps along the same bone.
+      const upperMid:Point=[(shoulder[0]+elbow[0])/2,(shoulder[1]+elbow[1])/2];
+      limb(pt(shoulder,depth+1.5),pt(upperMid,depth+3.5),5.0,4.8,ivory);
+      const thighMid:Point=[(hip[0]+knee[0])/2,(hip[1]+knee[1])/2];
+      limb(pt(hip,top?1:sign*7),pt(thighMid,depth),6.8,6.1,shorts);
       const pec:V=top?[j.shoulder[0]+sign*7,j.shoulder[1]+6,7]:[j.shoulder[0]+7,j.shoulder[1]-5,sign*6];
-      part(pec,[0,1,0],top?[7.4,8,3.8]:[11,6.1,7.8],chest);
+      part(pec,torsoAxis,top?[8.3,10,3.9]:[5.1,11,7.8],chest);
+      for(const fraction of [.32,.46,.59]){
+        const abs=bodyPoint(fraction,top?sign*3.1:6.3,top?6:sign*3.3);
+        part(abs,torsoAxis,[3.3,3.8,2.4],ivory);
+      }
       const handZ=top?23:depth+5;
       part(pt(wrist,handZ),[0,1,0],[3.7,4.6,3.7],ivory);
       const axis:V=top?[1,0,.12]:[.22,-.08,1];
@@ -96,7 +112,11 @@ function makeRenderer() {
       for(const end of [-1,1]) part([wrist[0]+dir[0]*7*end,wrist[1]+dir[1]*7*end,handZ+dir[2]*7*end],axis,[5.6,2.5,5.6],iron,true);
     }
     limb(pt(j.shoulder,0),pt(j.head,0),4.4,4.6,ivory);
-    part(pt(j.head,1),top?[0,1,0]:[1,0,0],[7.5,10,7.5],ivory);
+    part(pt(j.head,1),torsoAxis,[7.2,9.3,7.4],ivory);
+    const face=bodyPoint(1.39,top?0:3.7,top?5.1:1);
+    part(face,torsoAxis,[5.9,6.7,5.8],ivory);
+    const nose=bodyPoint(1.44,top?0:8.6,top?10.7:1);
+    part(nose,torsoAxis,[1.9,2.9,2.1],ivory);
     const ctx=target.getContext("2d"); if(!ctx)return false;
     if(target.width!==width || target.height!==height){target.width=width;target.height=height;}
     ctx.clearRect(0,0,width,height);ctx.drawImage(canvas,0,0);return true;
