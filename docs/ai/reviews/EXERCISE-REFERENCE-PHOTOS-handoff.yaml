@@ -3,7 +3,7 @@
   "packet_id": "EXERCISE-REFERENCE-PHOTOS",
   "status": "in_progress",
   "base_commit": "24b5330085b6755f45517b301769c3a67b6ec812",
-  "candidate_commit": "15ef64f56bb10da92372f5792dc6ad73437ead59",
+  "candidate_commit": "e1f11167d10cff47529a415b7d72ec7ab9b5be21",
   "branch": "codex/exercise-reference-photos",
   "changed_paths": [
     "CHANGELOG.md",
@@ -69,6 +69,7 @@
     "public/exercise-reference-photos/leg_curl__machine/1.webp",
     "public/exercise-reference-photos/leg_curl__resistance_band/0.webp",
     "public/exercise-reference-photos/leg_curl__resistance_band/1.webp",
+    "public/exercise-reference-photos/leg_extension__cable/poses.webp",
     "public/exercise-reference-photos/leg_extension__resistance_band/poses.webp",
     "public/exercise-reference-photos/lunge__barbell/0.webp",
     "public/exercise-reference-photos/lunge__barbell/1.webp",
@@ -104,6 +105,7 @@
     "public/exercise-reference-photos/reverse_curl__dumbbell/poses.webp",
     "public/exercise-reference-photos/romanian_deadlift__barbell/0.webp",
     "public/exercise-reference-photos/romanian_deadlift__barbell/1.webp",
+    "public/exercise-reference-photos/romanian_deadlift__cable/poses.webp",
     "public/exercise-reference-photos/romanian_deadlift__resistance_band/poses.webp",
     "public/exercise-reference-photos/seated_calf_raise__barbell/0.webp",
     "public/exercise-reference-photos/seated_calf_raise__barbell/1.webp",
@@ -133,6 +135,7 @@
     "public/exercise-reference-photos/step_up__barbell/1.webp",
     "public/exercise-reference-photos/step_up__bodyweight/0.webp",
     "public/exercise-reference-photos/step_up__bodyweight/1.webp",
+    "public/exercise-reference-photos/triceps_kickback__cable/poses.webp",
     "public/exercise-reference-photos/triceps_press__machine/0.webp",
     "public/exercise-reference-photos/triceps_press__machine/1.webp",
     "public/exercise-reference-photos/triceps_press__smith/0.webp",
@@ -152,14 +155,14 @@
     "vite.config.ts"
   ],
   "acceptance_evidence": [
-    "79 variants have 135 offline WebP assets. 32 variants still have only closest-match animations.",
+    "82 variants have 138 offline WebP assets. 29 variants still have only closest-match animations.",
     "199 offline catalog selections in each of four independent Edge and iPhone-13-profile WebKit sessions (Vietnamese and English) resolved the expected paths and decoded every frame. WebKit Vietnamese additionally checked the generated illustration attribution, separate style-reference link, and reverse lunge caption.",
-    "Added high-anchor band crunches and straight-arm pulldowns, neutral-grip band curls and reverse band lunges, with bilingual instructions. Four new source digests and byte-identical WebP conversions verified. UTF-8 write failure in an intermediate local candidate corrected; all 77 previously present records verified identical after recovery. Current image payload is 1612368 bytes."
+    "All 138 packaged image hashes match the catalog. The three new illustrated variants cover seated cable leg extensions, cable Romanian deadlifts, and cable triceps kickbacks. Seated cable extensions now require a bench in the equipment filter. Total packaged reference image size is 1677630 bytes."
   ],
   "automated_verification": {
     "packet_id": "EXERCISE-REFERENCE-PHOTOS",
     "optional_manual_evidence": [],
-    "candidate_commit": "15ef64f56bb10da92372f5792dc6ad73437ead59",
+    "candidate_commit": "e1f11167d10cff47529a415b7d72ec7ab9b5be21",
     "merge_authorized": false,
     "checks": [
       {
@@ -180,7 +183,7 @@
       {
         "command": "pnpm run verify",
         "result": "pass",
-        "evidence": "474 passed | 2 skipped (476); PASS performance: entry 142.6 KiB, initial graph 630.5 KiB, precache 3757.0 KiB"
+        "evidence": "474 passed | 2 skipped (476); PASS performance: entry 142.6 KiB, initial graph 630.5 KiB, precache 3760.5 KiB"
       }
     ],
     "schema_version": 1,
@@ -192,7 +195,7 @@
     "MIT (Gym Local illustrations)"
   ],
   "known_risks": [
-    "32 variants lack an exact visual. Physical iPhone testing has not been performed. Excluded machine trial frames with inconsistent pivot geometry and band trial frames with unclear anchoring.",
+    "29 variants lack an exact visual. Physical iPhone testing has not been performed. Excluded machine trial frames with inconsistent pivot geometry and band trial frames with unclear anchoring.",
     "Hip adduction is incorrectly categorized under quadriceps; the MuscleGroup contract has no adductor group. Track a contract-compatible correction in a separate packet with its ADR and compatibility checks. Reference: https://www.orthoinfo.org/bodypart/hip-thigh/hip-conditioning-program/ (exercise 6)."
   ]
 }
