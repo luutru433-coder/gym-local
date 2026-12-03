@@ -2,7 +2,7 @@
 
 ## Unreleased — Offline reference poses
 
-- Added attributed offline reference poses for 52 exercise variants in the library and workout guide.
+- Added attributed offline reference poses for 59 exercise variants in the library and workout guide.
 
 ## Unreleased — Exercise guidance
 

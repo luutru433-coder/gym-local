@@ -342,7 +342,11 @@
           "encoding": "AVIF, resized from source"
         }
       ],
-      "note": "This reference includes a knee raise at the top. Use only as an illustrative step-up variation, not an exact GLB motion input."
+      "note": "This reference includes a knee raise at the top. Use only as an illustrative step-up variation, not an exact GLB motion input.",
+      "caption": {
+        "vi": "Minh họa bước lên bục có nâng gối.",
+        "en": "Shows a step-up with knee raise."
+      }
     },
     {
       "variantId": "romanian_deadlift__barbell",
@@ -1257,6 +1261,169 @@
           "sourceSha256": "a42c409f029424203d75e182bd0adc080a46922abe5506ec51a62a2c5f24ca9d",
           "encoding": "FFmpeg -vf scale=600:-2 -pix_fmt yuv420p -c:v libaom-av1 -still-picture 1 -cpu-used 8 -crf 36 -threads 1",
           "sourceFile": "exec-0bb8eba3-2f2a-40b9-a5b3-346c7fdce771.png"
+        }
+      ]
+    },
+    {
+      "variantId": "chest_fly__resistance_band",
+      "sourceId": "free-exercise-db",
+      "sourceExerciseId": "Cross_Over_-_With_Bands",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Cross_Over_-_With_Bands",
+      "assets": [
+        {
+          "path": "exercise-reference-photos/chest_fly__resistance_band/0.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Cross_Over_-_With_Bands/0.jpg",
+          "mediaType": "image/avif",
+          "sha256": "10823771665e20d5c01b3b9d13c63b41b5c587e8e550d72217b86c1cb63fab18",
+          "sourceSha256": "ec8a37b4286962c922d8a15ddd758f3d21e382bcb7f97c7deaf75bbe08443716",
+          "encoding": "FFmpeg -vf scale=300:-2 -pix_fmt yuv420p -c:v libaom-av1 -still-picture 1 -cpu-used 8 -crf 39 -threads 1"
+        },
+        {
+          "path": "exercise-reference-photos/chest_fly__resistance_band/1.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Cross_Over_-_With_Bands/1.jpg",
+          "mediaType": "image/avif",
+          "sha256": "64d81eaf474be5734250f60021c273ff6bfcb092d8e70558c578c75978e4a3d1",
+          "sourceSha256": "85e2c3bb4d7a04484ed38b36a32a2992a9cf9f99ff6b784dc9302a5289b72604",
+          "encoding": "FFmpeg -vf scale=300:-2 -pix_fmt yuv420p -c:v libaom-av1 -still-picture 1 -cpu-used 8 -crf 39 -threads 1"
+        }
+      ]
+    },
+    {
+      "variantId": "overhead_triceps_extension__barbell",
+      "sourceId": "free-exercise-db",
+      "sourceExerciseId": "Standing_Overhead_Barbell_Triceps_Extension",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Standing_Overhead_Barbell_Triceps_Extension",
+      "assets": [
+        {
+          "path": "exercise-reference-photos/overhead_triceps_extension__barbell/0.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Standing_Overhead_Barbell_Triceps_Extension/0.jpg",
+          "mediaType": "image/avif",
+          "sha256": "d2e2ec99b041ea161abb1a84ece389659cf6b8a3a55c64666eb20b7311195990",
+          "sourceSha256": "b79a7ef7c40ce842e700ba0433ec9d068531ee36fcb8bb2603c980947082a173",
+          "encoding": "FFmpeg -vf scale=300:-2 -pix_fmt yuv420p -c:v libaom-av1 -still-picture 1 -cpu-used 8 -crf 39 -threads 1"
+        },
+        {
+          "path": "exercise-reference-photos/overhead_triceps_extension__barbell/1.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Standing_Overhead_Barbell_Triceps_Extension/1.jpg",
+          "mediaType": "image/avif",
+          "sha256": "bde7425845de2874b9498a793bc64f85bad35648a9813ce06d5b48bfb32414be",
+          "sourceSha256": "a3c2c7182bb59ae1908bbc49d51157693353d410926da3d6f401994729253193",
+          "encoding": "FFmpeg -vf scale=300:-2 -pix_fmt yuv420p -c:v libaom-av1 -still-picture 1 -cpu-used 8 -crf 39 -threads 1"
+        }
+      ]
+    },
+    {
+      "variantId": "overhead_triceps_extension__resistance_band",
+      "sourceId": "free-exercise-db",
+      "sourceExerciseId": "Speed_Band_Overhead_Triceps",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Speed_Band_Overhead_Triceps",
+      "assets": [
+        {
+          "path": "exercise-reference-photos/overhead_triceps_extension__resistance_band/0.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Speed_Band_Overhead_Triceps/0.jpg",
+          "mediaType": "image/avif",
+          "sha256": "9cbbbba5d32473f489a259a16e2472109b191b0e5197d796f99117e527323638",
+          "sourceSha256": "d7a39a23e183a223c7ba0e903882462b255e1ba6737150666522f1864809cf15",
+          "encoding": "FFmpeg -vf scale=300:-2 -pix_fmt yuv420p -c:v libaom-av1 -still-picture 1 -cpu-used 8 -crf 39 -threads 1"
+        },
+        {
+          "path": "exercise-reference-photos/overhead_triceps_extension__resistance_band/1.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Speed_Band_Overhead_Triceps/1.jpg",
+          "mediaType": "image/avif",
+          "sha256": "7a40eec9c7fb28af2f9f26297ae6ed107b5719558266e292f8dc6637bfa0239a",
+          "sourceSha256": "1a175e225973238cb71cb2093a397e3f2e802cb17377865909b215f657a41607",
+          "encoding": "FFmpeg -vf scale=300:-2 -pix_fmt yuv420p -c:v libaom-av1 -still-picture 1 -cpu-used 8 -crf 39 -threads 1"
+        }
+      ]
+    },
+    {
+      "variantId": "seated_calf_raise__dumbbell",
+      "sourceId": "free-exercise-db",
+      "sourceExerciseId": "Dumbbell_Seated_One-Leg_Calf_Raise",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Seated_One-Leg_Calf_Raise",
+      "assets": [
+        {
+          "path": "exercise-reference-photos/seated_calf_raise__dumbbell/0.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Seated_One-Leg_Calf_Raise/0.jpg",
+          "mediaType": "image/avif",
+          "sha256": "5e228901ed5e07858c4e7b8d11cef7125e09f2d40e9cc4aad38447bbd703d3a2",
+          "sourceSha256": "8a1d0067293d2c96e7a5b20c2ab8bcdaec77648154a744871ae666193e79ab6b",
+          "encoding": "FFmpeg -vf scale=300:-2 -pix_fmt yuv420p -c:v libaom-av1 -still-picture 1 -cpu-used 8 -crf 39 -threads 1"
+        },
+        {
+          "path": "exercise-reference-photos/seated_calf_raise__dumbbell/1.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Seated_One-Leg_Calf_Raise/1.jpg",
+          "mediaType": "image/avif",
+          "sha256": "c124a76e41409e540560bcb2bccd6093a071aff930fb67ffa84f09e05298550f",
+          "sourceSha256": "678fcfa770ac3adc959fec45e3c26d44aecf98ab40ac77e664e57e6d009974d3",
+          "encoding": "FFmpeg -vf scale=300:-2 -pix_fmt yuv420p -c:v libaom-av1 -still-picture 1 -cpu-used 8 -crf 39 -threads 1"
+        }
+      ],
+      "caption": {
+        "vi": "Ảnh minh họa cách tập từng chân, với tạ đơn đặt trên đùi bên đang tập.",
+        "en": "Single-leg version with the dumbbell resting on the working thigh."
+      }
+    },
+    {
+      "variantId": "farmer_carry__kettlebell",
+      "sourceId": "gym-local-illustrations",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press",
+      "generatedAt": "2026-12-03",
+      "styleReference": {
+        "sourceId": "free-exercise-db",
+        "sourceUrl": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press/0.jpg",
+        "sha256": "06494fc5d679283ad7de10fd60149e543396bbd9ba65b0821937de317ce9e001"
+      },
+      "assets": [
+        {
+          "path": "exercise-reference-photos/farmer_carry__kettlebell/poses.avif",
+          "mediaType": "image/avif",
+          "sha256": "84f0b7e8958cd55dd032167705fc1c3e047ebb9ef308ce6e9cfe4b1db7edc5d8",
+          "sourceSha256": "d1980b6bd91d693745bea96d0132f341e5b644c3d7716e14654e003bcd2f6a13",
+          "encoding": "FFmpeg -vf scale=600:-2 -pix_fmt yuv420p -c:v libaom-av1 -still-picture 1 -cpu-used 8 -crf 36 -threads 1",
+          "sourceFile": "exec-aa3e60da-076b-499c-8850-4853764acffe.png"
+        }
+      ]
+    },
+    {
+      "variantId": "front_raise__barbell",
+      "sourceId": "gym-local-illustrations",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press",
+      "generatedAt": "2026-12-03",
+      "styleReference": {
+        "sourceId": "free-exercise-db",
+        "sourceUrl": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press/0.jpg",
+        "sha256": "06494fc5d679283ad7de10fd60149e543396bbd9ba65b0821937de317ce9e001"
+      },
+      "assets": [
+        {
+          "path": "exercise-reference-photos/front_raise__barbell/poses.avif",
+          "mediaType": "image/avif",
+          "sha256": "9272e2938f14aa9e987a8c562b283a007d898b142642846fe5f6c08711d586ea",
+          "sourceSha256": "6c7aa37016fb77555cc262a204383ff92c7c10bf7509676793fd81fc572ab651",
+          "encoding": "FFmpeg -vf scale=600:-2 -pix_fmt yuv420p -c:v libaom-av1 -still-picture 1 -cpu-used 8 -crf 36 -threads 1",
+          "sourceFile": "exec-81b8e05c-de3f-4985-9770-92749eb09763.png"
+        }
+      ]
+    },
+    {
+      "variantId": "reverse_curl__dumbbell",
+      "sourceId": "gym-local-illustrations",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press",
+      "generatedAt": "2026-12-03",
+      "styleReference": {
+        "sourceId": "free-exercise-db",
+        "sourceUrl": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press/0.jpg",
+        "sha256": "06494fc5d679283ad7de10fd60149e543396bbd9ba65b0821937de317ce9e001"
+      },
+      "assets": [
+        {
+          "path": "exercise-reference-photos/reverse_curl__dumbbell/poses.avif",
+          "mediaType": "image/avif",
+          "sha256": "58f6a9a4109c1a5fd2c5608f627eb12584a954c7d7d5b5efd50c26dabc1e596d",
+          "sourceSha256": "3613f6de5d6a66ec497c6e01155b409c333770f204d97e61441cbccb369b610d",
+          "encoding": "FFmpeg -vf scale=600:-2 -pix_fmt yuv420p -c:v libaom-av1 -still-picture 1 -cpu-used 8 -crf 36 -threads 1",
+          "sourceFile": "exec-8a9fb2a8-fec0-4402-b503-f05b9f3c6400.png"
         }
       ]
     }

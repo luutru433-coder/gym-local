@@ -86,7 +86,7 @@ export function ExerciseAnimation({ animation, primaryMuscles, secondaryMuscles,
             ))}
           </div>
           <figcaption>
-            {photos.variantId === "step_up__bodyweight" && <small>{locale === "vi" ? "Minh hoạ bước lên bục có nâng gối." : "Shows a step-up with knee raise."}</small>}
+            {photos.caption && <small>{photos.caption[locale]}</small>}
             <small><a href={photos.referencePage} target="_blank" rel="noreferrer">{photos.source.attribution}</a> · <a href={photos.source.licenseUrl} target="_blank" rel="noreferrer">{photos.source.licenseId}</a></small>
           </figcaption>
         </figure>
