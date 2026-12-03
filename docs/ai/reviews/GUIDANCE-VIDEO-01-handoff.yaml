@@ -1,0 +1,74 @@
+schema_version: 3
+packet_id: GUIDANCE-VIDEO-01
+status: automated_pass
+producer_model: user-selected
+subagents_used: false
+base_commit: e988a19b459630b416e2d59277f282846b8c4059
+producer_start_commit: 88e0ce147c74df607ab7bf1d929d57759b5c1230
+candidate_commit: b04d479ad342c349df161f8bccf13fa7ab9fd582
+branch: codex/guidance-video-01
+changed_paths:
+  candidate:
+    - CHANGELOG.md
+    - README.md
+    - apps/web/src/features/catalog/CatalogPage.tsx
+    - apps/web/src/features/home/TrainingPlanCard.tsx
+    - content/exercise-video-guides.json
+    - docs/ai/evidence/GUIDANCE-VIDEO-01/youtube-metadata.json
+    - docs/ai/packets/GUIDANCE-VIDEO-01.yaml
+    - packages/catalog/src/catalog.test.ts
+    - packages/catalog/src/index.ts
+    - packages/media/src/index.ts
+    - packages/media/src/media.test.ts
+    - scripts/build-video-manifest.mjs
+    - scripts/content-audit.mjs
+  post_candidate_metadata:
+    - docs/ai/reviews/GUIDANCE-VIDEO-01-handoff.yaml
+acceptance_evidence:
+  - id: media
+    evidence:
+      - >-
+        199 source/variant decisions, 198 published embeds advanced after Play in desktop Edge. One uncertain equipment
+        mapping withheld. See docs/ai/evidence/GUIDANCE-VIDEO-01/youtube-metadata.json.
+  - id: ui
+    evidence:
+      - >-
+        390 px Edge development build: catalog selections for cable pulldown, band pullover, unloaded hip abduction,
+        machine squat and cable chest press displayed intended embed IDs. Machine side bend had no Play control. Fresh
+        routine displayed the shared start guidance once.
+automated_verification:
+  schema_version: 1
+  packet_id: GUIDANCE-VIDEO-01
+  candidate_commit: b04d479ad342c349df161f8bccf13fa7ab9fd582
+  status: PASS
+  checks:
+    - command: pnpm run verify:affected
+      result: pass
+      evidence: >-
+        Architecture boundaries verified. No code or catalog changes detected; documentation-only verification complete.
+        Clean candidate checkout, so full verification below supplies code coverage.
+    - command: pnpm content:validate
+      result: pass
+      evidence: Test Files  1 passed (1); Tests  14 passed (14)
+    - command: pnpm content:audit
+      result: pass
+      evidence: PASS  Direct video coverage; PASS  Declared source licenses; PASS  No unresolved placeholders
+    - command: pnpm run verify
+      result: pass
+      evidence: >-
+        Test Files  45 passed (45); Tests  472 passed | 2 skipped (474); PASS performance: entry 218.6 KiB, initial
+        graph 628.0 KiB, precache 3660.8 KiB
+  optional_manual_evidence: []
+  merge_authorized: true
+licenses:
+  - source_id: youtube-video-guides
+    license_id: provider-terms
+    usage: Linked privacy-enhanced players, titles and attribution. No video or screenshots bundled.
+known_risks:
+  - >-
+    Playback can vary by network, device, region and date. Metadata comparison does not establish every frame or the
+    clinical suitability of the technique. Physical iPhone playback not tested.
+review_target:
+  packet_path: docs/ai/packets/GUIDANCE-VIDEO-01.yaml
+  candidate_range: e988a19b459630b416e2d59277f282846b8c4059..b04d479ad342c349df161f8bccf13fa7ab9fd582
+  report_path: docs/ai/reviews/GUIDANCE-VIDEO-01-handoff.yaml
