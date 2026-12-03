@@ -383,6 +383,7 @@ const variantCues: Partial<Record<string, LocalizedText>> = {
 };
 
 const variantSafety: Partial<Record<string, LocalizedText>> = {
+  leg_curl__cable: { vi: "Bám nhẹ vào khung máy để giữ thăng bằng. Giữ đùi yên khi gập gối và từ từ đưa chân về.", en: "Hold the frame lightly for balance. Keep your thigh still as you bend the knee and return the foot slowly." },
   chest_press__cable: { vi: "Giữ chân vững và đưa tay cầm về từ từ, tránh để cáp kéo vai giật ra sau.", en: "Keep your footing steady and return the handles slowly so the cables do not jerk your shoulders back." },
   chest_press__resistance_band: { vi: "Kiểm tra dây và điểm neo trước khi nằm xuống. Giữ chắc tay cầm khi đưa tay về ngang ngực.", en: "Check the band and anchor before lying down. Keep hold of both handles as you return them to chest level." }
 };

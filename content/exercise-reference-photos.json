@@ -1678,6 +1678,69 @@
         "vi": "Ảnh minh họa cách dùng ròng rọc cao. Giữ tay cầm cạnh vai và nghiêng thân sang bên với biên độ ngắn.",
         "en": "High-pulley variation. Hold the handle beside your shoulder and bend sideways through a short range."
       }
+    },
+    {
+      "variantId": "one_arm_row__resistance_band",
+      "sourceId": "gym-local-illustrations",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press",
+      "generatedAt": "2026-12-03",
+      "styleReference": {
+        "sourceId": "free-exercise-db",
+        "sourceUrl": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press/0.jpg",
+        "sha256": "06494fc5d679283ad7de10fd60149e543396bbd9ba65b0821937de317ce9e001"
+      },
+      "assets": [
+        {
+          "path": "exercise-reference-photos/one_arm_row__resistance_band/poses.webp",
+          "mediaType": "image/webp",
+          "sha256": "e27eb528d0a1385a7577ca5ce744df4c007d33e7167e8c7d6cb9daf6d1ef7252",
+          "sourceSha256": "2c7723ed555fbe28b820e921ea7ed26332d3a3707da20c559f40fca07caa1385",
+          "encoding": "FFmpeg -vf scale=600:-2 -pix_fmt yuv420p -c:v libwebp -quality 82 -compression_level 6 -threads 1",
+          "sourceFile": "exec-373556bb-1125-446a-a8a8-d40072f404d3.png"
+        }
+      ]
+    },
+    {
+      "variantId": "leg_curl__cable",
+      "sourceId": "gym-local-illustrations",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press",
+      "generatedAt": "2026-12-03",
+      "styleReference": {
+        "sourceId": "free-exercise-db",
+        "sourceUrl": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press/0.jpg",
+        "sha256": "06494fc5d679283ad7de10fd60149e543396bbd9ba65b0821937de317ce9e001"
+      },
+      "assets": [
+        {
+          "path": "exercise-reference-photos/leg_curl__cable/poses.webp",
+          "mediaType": "image/webp",
+          "sha256": "505754e90c1ff8763c6e64c5114913e4917de0eabd7d31fa6283f754c16f0f3f",
+          "sourceSha256": "570022916dfe5a458b152e88c21b08eef4d09917353ebd994fac86b78ac724b0",
+          "encoding": "FFmpeg -vf scale=600:-2 -pix_fmt yuv420p -c:v libwebp -quality 82 -compression_level 6 -threads 1",
+          "sourceFile": "exec-c9b3e442-33f8-4f61-ac05-58b3d4152cee.png"
+        }
+      ]
+    },
+    {
+      "variantId": "split_squat__resistance_band",
+      "sourceId": "gym-local-illustrations",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press",
+      "generatedAt": "2026-12-03",
+      "styleReference": {
+        "sourceId": "free-exercise-db",
+        "sourceUrl": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press/0.jpg",
+        "sha256": "06494fc5d679283ad7de10fd60149e543396bbd9ba65b0821937de317ce9e001"
+      },
+      "assets": [
+        {
+          "path": "exercise-reference-photos/split_squat__resistance_band/poses.webp",
+          "mediaType": "image/webp",
+          "sha256": "862b012be50ad92aabef6f98466833b602272cb323f677f9b3d04aefcb10fa2b",
+          "sourceSha256": "20bc024c31d1f0fdd7ccde2a6afffc1eea0efe82ecd0ebf42eca0c8149e51f73",
+          "encoding": "FFmpeg -vf scale=600:-2 -pix_fmt yuv420p -c:v libwebp -quality 82 -compression_level 6 -threads 1",
+          "sourceFile": "exec-9f8efd0b-7ae6-4b60-998e-ea75eb9b7f72.png"
+        }
+      ]
     }
   ]
 }
