@@ -1972,6 +1972,56 @@
         "vi": "Tựa tay còn lại lên ghế. Giữ cánh tay trên sát thân và duỗi khuỷu để đưa tay cầm ra sau.",
         "en": "Support your free hand on the bench. Keep the upper arm alongside your torso and straighten your elbow to move the handle back."
       }
+    },
+    {
+      "variantId": "front_raise__resistance_band",
+      "sourceId": "gym-local-illustrations",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press",
+      "generatedAt": "2026-12-03",
+      "styleReference": {
+        "sourceId": "free-exercise-db",
+        "sourceUrl": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press/0.jpg",
+        "sha256": "06494fc5d679283ad7de10fd60149e543396bbd9ba65b0821937de317ce9e001"
+      },
+      "assets": [
+        {
+          "path": "exercise-reference-photos/front_raise__resistance_band/poses.webp",
+          "mediaType": "image/webp",
+          "sha256": "129b2baf36d83a620c93d7dc5ffe212f4cfa985802f521fc7f4bafdf5ab09eec",
+          "sourceSha256": "1e0f4e1cfccf672959103e23bdd20554ca7596b30be7221755bf2d91c62c6286",
+          "encoding": "FFmpeg -vf scale=600:-2 -pix_fmt yuv420p -c:v libwebp -quality 82 -compression_level 6 -threads 1",
+          "sourceFile": "exec-2fd40459-3884-4f0d-a407-80f2217197f9.png"
+        }
+      ],
+      "caption": {
+        "vi": "Giẫm lên giữa dây bằng hai chân. Nâng tay về trước đến ngang vai, giữ khuỷu hơi chùng rồi hạ chậm.",
+        "en": "Stand on the middle of the band with both feet. Raise your arms forward to shoulder height with soft elbows, then lower slowly."
+      }
+    },
+    {
+      "variantId": "reverse_curl__resistance_band",
+      "sourceId": "gym-local-illustrations",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press",
+      "generatedAt": "2026-12-03",
+      "styleReference": {
+        "sourceId": "free-exercise-db",
+        "sourceUrl": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press/0.jpg",
+        "sha256": "06494fc5d679283ad7de10fd60149e543396bbd9ba65b0821937de317ce9e001"
+      },
+      "assets": [
+        {
+          "path": "exercise-reference-photos/reverse_curl__resistance_band/poses.webp",
+          "mediaType": "image/webp",
+          "sha256": "3ecacdbafd0301c0ed79b95e4ebc9166cf2d60d1eb651acde7200b1e38c23c9c",
+          "sourceSha256": "13ea3aa1e2534bb24dc0630a3c811cdb1137a40dce566d3f57d50fc0e77adebb",
+          "encoding": "FFmpeg -vf scale=600:-2 -pix_fmt yuv420p -c:v libwebp -quality 82 -compression_level 6 -threads 1",
+          "sourceFile": "exec-d12e6381-fabe-4135-ad5e-1e087bfb180d.png"
+        }
+      ],
+      "caption": {
+        "vi": "Giẫm lên giữa dây, cầm hai tay nắm bằng cách úp tay. Giữ khuỷu sát sườn và cổ tay thẳng khi gập tay.",
+        "en": "Stand on the middle of the band and take an overhand grip. Keep your elbows by your sides and wrists straight as you curl."
+      }
     }
   ]
 }
