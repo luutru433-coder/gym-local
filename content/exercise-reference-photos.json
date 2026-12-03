@@ -1741,6 +1741,62 @@
           "sourceFile": "exec-9f8efd0b-7ae6-4b60-998e-ea75eb9b7f72.png"
         }
       ]
+    },
+    {
+      "variantId": "shrug__smith",
+      "sourceId": "free-exercise-db",
+      "sourceExerciseId": "Smith_Machine_Behind_the_Back_Shrug",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Smith_Machine_Behind_the_Back_Shrug",
+      "assets": [
+        {
+          "path": "exercise-reference-photos/shrug__smith/0.webp",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Smith_Machine_Behind_the_Back_Shrug/0.jpg",
+          "mediaType": "image/webp",
+          "sha256": "d54dfc80a708f81456ee49ec503063f80f4ff7607b16e78fcc4c777402d6083e",
+          "sourceSha256": "a67305675e2f73fc6c708344fd55e18549f848699122cb96793328b3a260f77f",
+          "encoding": "FFmpeg -vf scale=300:-2 -pix_fmt yuv420p -c:v libwebp -quality 82 -compression_level 6 -threads 1"
+        },
+        {
+          "path": "exercise-reference-photos/shrug__smith/1.webp",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Smith_Machine_Behind_the_Back_Shrug/1.jpg",
+          "mediaType": "image/webp",
+          "sha256": "06b377f78c0749421dc96fca1f58285212b2b4baaf51a22c2f2356eaef3a75c2",
+          "sourceSha256": "88e9ad8f55d40487a4bb987a594c2791613aaefaaabc83e1bf1f3441a65da651",
+          "encoding": "FFmpeg -vf scale=300:-2 -pix_fmt yuv420p -c:v libwebp -quality 82 -compression_level 6 -threads 1"
+        }
+      ],
+      "caption": {
+        "vi": "Ảnh minh họa cách nhún vai với thanh Smith ở sau đùi.",
+        "en": "Shows the behind-the-back Smith shrug."
+      }
+    },
+    {
+      "variantId": "triceps_press__machine",
+      "sourceId": "free-exercise-db",
+      "sourceExerciseId": "Dip_Machine",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dip_Machine",
+      "assets": [
+        {
+          "path": "exercise-reference-photos/triceps_press__machine/0.webp",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dip_Machine/0.jpg",
+          "mediaType": "image/webp",
+          "sha256": "5d8247282ba8cead3d4e87df07a8c493a18e679d7d34262cd9ec7d8af4d5e943",
+          "sourceSha256": "99e9aa29576ab01b528bcdfc1f3f2b88937e44f46a3616cc9454b05b6e510e41",
+          "encoding": "FFmpeg -vf scale=300:-2 -pix_fmt yuv420p -c:v libwebp -quality 82 -compression_level 6 -threads 1"
+        },
+        {
+          "path": "exercise-reference-photos/triceps_press__machine/1.webp",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dip_Machine/1.jpg",
+          "mediaType": "image/webp",
+          "sha256": "94a731cdeebd7c044051fdad6a93290985b33fd62e480beea5c73b475c0f6e93",
+          "sourceSha256": "07b6b394bcb6e5cdd1f17ff10c4b9a8bc8e4815f54274a9297cad525bd4d3cdf",
+          "encoding": "FFmpeg -vf scale=300:-2 -pix_fmt yuv420p -c:v libwebp -quality 82 -compression_level 6 -threads 1"
+        }
+      ],
+      "caption": {
+        "vi": "Ngồi trên máy, giữ khuỷu gần sườn và đẩy hai tay cầm xuống hai bên ghế.",
+        "en": "Seated triceps press. Keep your elbows near your ribs and press the handles down alongside the seat."
+      }
     }
   ]
 }
