@@ -2,6 +2,8 @@
 
 ## Unreleased — Chest press model preview
 
+- Added overhead form cues directly on both chest press models for elbow direction and equipment position.
+
 - Added equipment-specific rendered guides with movement arrows for the band and barbell flat press. Removed the seated-machine fallback from the cable press guide.
 
 ## Unreleased — Offline reference poses

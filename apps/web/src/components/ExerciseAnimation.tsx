@@ -38,6 +38,34 @@ function prefersReducedMotion() {
   return typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
+function ChestPressOverhead({ path, band, locale }: { path: string; band: boolean; locale: "vi" | "en" }) {
+  const vi = locale === "vi";
+  const title = vi ? "Nhìn từ trên · Khi hạ tay" : "Overhead view · Lowered position";
+  const elbow = vi ? "Khuỷu chếch về hông" : "Angle elbows toward hips";
+  const target = band
+    ? (vi ? "Tay cầm hai bên ngực" : "Handles beside chest")
+    : (vi ? "Hạ thanh về giữa ngực" : "Lower bar to mid-chest");
+  return (
+    <svg viewBox="0 0 400 300" role="img" aria-label={`${title}. ${elbow}. ${target}.`} style={{ display: "block", width: "100%", maxWidth: 680, margin: "0 auto" }}>
+      <image href={frameUrl(path)} width="400" height="300" />
+      <g fill="none" stroke="#08705a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M135 107 L84 197 M135 107 L135 199" strokeDasharray="4 4" />
+        <path d="M135 142 Q124 142 118 137 M84 197 L61 226 L61 243" />
+        <path d={band ? "M316 154 L344 111 L344 56" : "M206 161 L243 161 L306 77 L306 56"} />
+      </g>
+      <circle cx={band ? 316 : 206} cy={band ? 154 : 161} r="4" fill="#08705a" stroke="white" strokeWidth="1.4" />
+      <g fill="#123c35">
+        <rect x="6" y="243" width="198" height="31" rx="7" />
+        <rect x="211" y="25" width="183" height="31" rx="7" />
+      </g>
+      <g fill="white" fontFamily="system-ui, sans-serif" fontSize="14" fontWeight="650" textAnchor="middle">
+        <text x="105" y="263">{elbow}</text>
+        <text x="302" y="45">{target}</text>
+      </g>
+    </svg>
+  );
+}
+
 export function ExerciseAnimation({ animation, primaryMuscles, secondaryMuscles, locale, compact = false }: {
   animation?: ExerciseAnimationContent;
   primaryMuscles: MuscleGroup[];
@@ -62,7 +90,8 @@ export function ExerciseAnimation({ animation, primaryMuscles, secondaryMuscles,
   }, [variantId]);
   const modelPreview = variantId === "chest_press__barbell" || variantId === "chest_press__resistance_band";
   const showLegacy = !modelPreview && !(variantId === "chest_press__cable" && animation?.match === "closest");
-  const frames = modelPreview ? photos?.assets.map((asset) => asset.path) ?? [] : showLegacy ? animation?.frames ?? [] : [];
+  const overhead = photos?.assets.find((asset) => "role" in asset && asset.role === "technique-overhead");
+  const frames = modelPreview ? photos?.assets.filter((asset) => asset !== overhead).map((asset) => asset.path) ?? [] : showLegacy ? animation?.frames ?? [] : [];
   const frameDuration = modelPreview ? 1800 : animation?.frameDurationMs;
   // Start -> end -> back to start, so the loop reads as one repetition.
   const sequence = frames.length > 2 ? [...frames.keys(), ...[...frames.keys()].slice(1, -1).reverse()] : [...frames.keys()];
@@ -79,6 +108,7 @@ export function ExerciseAnimation({ animation, primaryMuscles, secondaryMuscles,
 
   return (
     <figure className={compact ? "exercise-animation exercise-animation--compact" : "exercise-animation"}>
+      {modelPreview && overhead && <ChestPressOverhead path={overhead.path} band={variantId === "chest_press__resistance_band"} locale={locale} />}
       {photos && !modelPreview && (
         <figure className="exercise-reference-photos" style={{ margin: 0 }}>
           <div style={{ display: "flex", gap: 4 }}>
