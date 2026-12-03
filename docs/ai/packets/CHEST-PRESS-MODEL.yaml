@@ -1,0 +1,14 @@
+packet_id: CHEST-PRESS-MODEL
+base_commit: d05051dbe3f0e51be1fdee4cc2f56110126e04c4
+model: user-selected
+objective: Publish an equipment-correct 3D illustrated sample with movement arrows for flat chest press, including the marked band setup and barbell alternative.
+allowed_paths:
+  - docs/ai/packets/CHEST-PRESS-MODEL.yaml
+  - docs/ai/reviews/CHEST-PRESS-MODEL-handoff.yaml
+  - apps/web/src/components/ExerciseAnimation.tsx
+  - content/exercise-reference-photos.json
+  - public/exercise-reference-photos/chest_press__barbell/**
+  - public/exercise-reference-photos/chest_press__resistance_band/**
+  - CHANGELOG.md
+required_checks: [pnpm run verify:affected, pnpm content:validate, pnpm content:audit, pnpm run verify]
+stop_gates: [untraceable rights, incorrect movement or equipment displayed as exact]

@@ -57,27 +57,31 @@
     },
     {
       "variantId": "chest_press__barbell",
-      "sourceId": "free-exercise-db",
-      "sourceExerciseId": "Barbell_Bench_Press_-_Medium_Grip",
-      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Barbell_Bench_Press_-_Medium_Grip",
+      "sourceId": "gym-local-illustrations",
+      "referencePage": "https://github.com/luutru433-coder/gym-local/blob/main/LICENSE",
+      "generatedAt": "2026-12-03",
       "assets": [
         {
           "path": "exercise-reference-photos/chest_press__barbell/0.webp",
-          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Barbell_Bench_Press_-_Medium_Grip/0.jpg",
           "mediaType": "image/webp",
-          "sha256": "a780ef0e8ecd4b6679f31b03a8b30b86548eee84b5aaf00beff291053e6bb2b7",
-          "sourceSha256": "44ba81b3ea124f625c555ae812b37263f82ae460749bbc9ebbeb55a6309f6663",
-          "encoding": "FFmpeg -vf scale=300:-2 -pix_fmt yuv420p -c:v libwebp -quality 82 -compression_level 6 -threads 1"
+          "sourceFile": "exec-67bc39f9-a8af-421a-ae0a-4c651e971b58.png",
+          "sourceSha256": "aa2e89abe10ea80830e1f2b3435a2ca8070bdbf3b1356d87ec82539e2bf7ad2f",
+          "sha256": "162e35297ed00e0f37a0c5dbe46bc1c44b35fb23d07b47faf3d54ad544453a3b",
+          "encoding": "FFmpeg -vf crop=1024:760:0:0,scale=800:-2 -pix_fmt yuv420p -c:v libwebp -quality 86"
         },
         {
           "path": "exercise-reference-photos/chest_press__barbell/1.webp",
-          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Barbell_Bench_Press_-_Medium_Grip/1.jpg",
           "mediaType": "image/webp",
-          "sha256": "967f7212dfbdc3128e93c7104f2986c3e5ec568a0c97140a6774322d1c9608b2",
-          "sourceSha256": "5056475ae5def865dbe52882d30d2730142de2b03231bda304f82fd0b088f608",
-          "encoding": "FFmpeg -vf scale=300:-2 -pix_fmt yuv420p -c:v libwebp -quality 82 -compression_level 6 -threads 1"
+          "sourceFile": "exec-67bc39f9-a8af-421a-ae0a-4c651e971b58.png",
+          "sourceSha256": "aa2e89abe10ea80830e1f2b3435a2ca8070bdbf3b1356d87ec82539e2bf7ad2f",
+          "sha256": "8ed44f0c07d882e637ae8eb65ae3a7aaccea94a63f55c5eb25acb1dd7b0ac3d6",
+          "encoding": "FFmpeg -vf crop=1024:760:0:776,scale=800:-2 -pix_fmt yuv420p -c:v libwebp -quality 86"
         }
-      ]
+      ],
+      "caption": {
+        "vi": "Hạ thanh tạ về giữa ngực theo mũi tên xuống. Đẩy thanh lên trên vai theo mũi tên lên.",
+        "en": "Lower the bar toward mid-chest along the down arrow. Press it back up over your shoulders along the up arrow."
+      }
     },
     {
       "variantId": "incline_chest_press__dumbbell",
@@ -1453,27 +1457,32 @@
     },
     {
       "variantId": "chest_press__resistance_band",
-      "sourceId": "free-exercise-db",
-      "sourceExerciseId": "Bench_Press_-_With_Bands",
-      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Bench_Press_-_With_Bands",
+      "sourceId": "gym-local-illustrations",
+      "referencePage": "https://github.com/luutru433-coder/gym-local/blob/main/LICENSE",
+      "generatedAt": "2026-12-03",
       "assets": [
         {
           "path": "exercise-reference-photos/chest_press__resistance_band/0.webp",
-          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Bench_Press_-_With_Bands/0.jpg",
           "mediaType": "image/webp",
-          "sha256": "7721cc729e949b918209011c8d5f93190b74d06e470feb44143fd280ec06792f",
-          "sourceSha256": "c0bf8ecd36c6b905110af289dcc2d5901eecb1899a3a7be6039431cc5616513a",
-          "encoding": "FFmpeg -vf scale=300:-2 -pix_fmt yuv420p -c:v libwebp -quality 82 -compression_level 6 -threads 1"
+          "sourceFile": "exec-e3818079-a90c-41e2-8b46-c3e143f4faf5.png",
+          "sourceSha256": "900c4cc550e8c41a4984a481e85fbf263184f09bc705db3e28f7ccaf8ec61a63",
+          "sha256": "ed7018cc93cd932c3a8802e58ecdf94a1e26a719fafb87fd275af3d3ef67c515",
+          "encoding": "FFmpeg -vf crop=1024:760:0:0,scale=800:-2 -pix_fmt yuv420p -c:v libwebp -quality 86"
         },
         {
           "path": "exercise-reference-photos/chest_press__resistance_band/1.webp",
-          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Bench_Press_-_With_Bands/1.jpg",
           "mediaType": "image/webp",
-          "sha256": "5b409999d48346603cd63b3bbdf9ef70762f525c5dfa4d0bcee9da0b63406ab4",
-          "sourceSha256": "a69322ee5fd3802555cf5df85391ad5eac25c2b81108bfd644f4027314151c12",
-          "encoding": "FFmpeg -vf scale=300:-2 -pix_fmt yuv420p -c:v libwebp -quality 82 -compression_level 6 -threads 1"
+          "sourceFile": "exec-e3818079-a90c-41e2-8b46-c3e143f4faf5.png",
+          "sourceSha256": "900c4cc550e8c41a4984a481e85fbf263184f09bc705db3e28f7ccaf8ec61a63",
+          "sha256": "7f96a81a671c04fb98e46f3f13d1441720cb1a3c34bb4f5769b88ed27d9f1ada",
+          "encoding": "FFmpeg -vf crop=1024:760:0:776,scale=800:-2 -pix_fmt yuv420p -c:v libwebp -quality 86"
         }
-      ]
+      ],
+      "caption": {
+        "vi": "Dùng hai tay cầm nối với dây neo thấp hai bên ghế. Hạ tay cầm về hai bên ngực rồi đẩy lên theo mũi tên.",
+        "en": "Use the handles attached to low band anchors on each side of the bench. Lower the handles beside your chest, then press up along the arrow."
+      },
+      "derivedFromSourceSha256": "aa2e89abe10ea80830e1f2b3435a2ca8070bdbf3b1356d87ec82539e2bf7ad2f"
     },
     {
       "variantId": "split_squat__barbell",

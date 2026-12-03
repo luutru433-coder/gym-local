@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Chest press model preview
+
+- Added equipment-specific rendered guides with movement arrows for the band and barbell flat press. Removed the seated-machine fallback from the cable press guide.
+
 ## Unreleased — Offline reference poses
 
 - Added attributed offline reference poses for 86 exercise variants in the library and workout guide.

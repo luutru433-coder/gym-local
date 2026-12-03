@@ -60,23 +60,26 @@ export function ExerciseAnimation({ animation, primaryMuscles, secondaryMuscles,
     });
     return () => { current = false; };
   }, [variantId]);
-  const frames = animation?.frames ?? [];
+  const modelPreview = variantId === "chest_press__barbell" || variantId === "chest_press__resistance_band";
+  const showLegacy = !modelPreview && !(variantId === "chest_press__cable" && animation?.match === "closest");
+  const frames = modelPreview ? photos?.assets.map((asset) => asset.path) ?? [] : showLegacy ? animation?.frames ?? [] : [];
+  const frameDuration = modelPreview ? 1800 : animation?.frameDurationMs;
   // Start -> end -> back to start, so the loop reads as one repetition.
   const sequence = frames.length > 2 ? [...frames.keys(), ...[...frames.keys()].slice(1, -1).reverse()] : [...frames.keys()];
   const activeFrame = sequence.length ? sequence[step % sequence.length] : 0;
 
   useEffect(() => {
-    if (!playing || sequence.length < 2 || !animation) return undefined;
-    const timer = window.setInterval(() => setStep((current) => current + 1), animation.frameDurationMs);
+    if (!playing || sequence.length < 2 || !frameDuration) return undefined;
+    const timer = window.setInterval(() => setStep((current) => current + 1), frameDuration);
     return () => window.clearInterval(timer);
-  }, [animation, playing, sequence.length]);
+  }, [frameDuration, playing, sequence.length]);
 
   const names = (muscles: MuscleGroup[]) => muscles.map((muscle) => muscleLabels[muscle][locale]).join(", ");
   const muscleTitle = `${locale === "vi" ? "Cơ chính" : "Primary"}: ${names(primaryMuscles)}${secondaryMuscles.length ? `; ${locale === "vi" ? "cơ phụ" : "secondary"}: ${names(secondaryMuscles)}` : ""}`;
 
   return (
     <figure className={compact ? "exercise-animation exercise-animation--compact" : "exercise-animation"}>
-      {photos && (
+      {photos && !modelPreview && (
         <figure className="exercise-reference-photos" style={{ margin: 0 }}>
           <div style={{ display: "flex", gap: 4 }}>
             {photos.assets.map((asset, index) => (
@@ -96,10 +99,10 @@ export function ExerciseAnimation({ animation, primaryMuscles, secondaryMuscles,
         </figure>
       )}
       <div className="exercise-animation__stage">
-        {animation ? (
-          <div className="exercise-animation__figure" data-testid="exercise-animation" data-frame={activeFrame + 1} data-playing={playing}>
+        {animation && frames.length > 0 ? (
+          <div className="exercise-animation__figure" data-testid="exercise-animation" style={modelPreview ? { aspectRatio: "800 / 594" } : undefined} data-frame={activeFrame + 1} data-playing={playing}>
             {frames.map((frame, index) => (
-              <img key={frame} src={frameUrl(frame)} alt={index === 0 ? `${locale === "vi" ? "Hoạt ảnh" : "Animation"}: ${animation.shownExercise[locale]}` : ""} className={index === activeFrame ? "is-active" : ""} draggable={false} />
+              <img key={frame} src={frameUrl(frame)} style={modelPreview ? { filter: "none", padding: 0 } : undefined} alt={modelPreview ? (index === activeFrame ? photos?.caption?.[locale] : "") : index === 0 ? `${locale === "vi" ? "Hoạt ảnh" : "Animation"}: ${animation.shownExercise[locale]}` : ""} className={index === activeFrame ? "is-active" : ""} draggable={false} />
             ))}
             <button type="button" className="exercise-animation__toggle" onClick={() => setPlaying((current) => !current)} aria-label={playing ? (locale === "vi" ? "Tạm dừng hoạt ảnh" : "Pause animation") : (locale === "vi" ? "Phát hoạt ảnh" : "Play animation")}>
               {playing ? <Pause size={16} /> : <Play size={16} />}
@@ -115,7 +118,12 @@ export function ExerciseAnimation({ animation, primaryMuscles, secondaryMuscles,
           </ul>
         </div>
       </div>
-      {animation ? (
+      {modelPreview && photos && <figcaption>
+        <strong>{locale === "vi" ? "Mô hình 3D · Đẩy ngực ngang" : "3D guide · Flat chest press"}</strong>
+        <span>{photos.caption?.[locale]}</span>
+        <small>{photos.source.attribution} · <a href={photos.source.licenseUrl} target="_blank" rel="noreferrer">{photos.source.licenseId}</a></small>
+      </figcaption>}
+      {animation && showLegacy ? (
         <figcaption>
           <span>{locale === "vi" ? "Hoạt ảnh offline · có sẵn trong app" : "Offline animation · bundled in the app"}</span>
           {animation.match === "closest" ? <strong>{locale === "vi" ? `Minh hoạ gần nhất: ${animation.shownExercise[locale]}` : `Closest illustration: ${animation.shownExercise[locale]}`}</strong> : null}
