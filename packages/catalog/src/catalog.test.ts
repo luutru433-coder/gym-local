@@ -134,6 +134,17 @@ describe("exercise catalog", () => {
     expect(new Set(EXERCISE_VARIANTS.map((variant) => variant.difficulty))).toEqual(new Set(["beginner", "intermediate", "advanced"]));
   });
 
+  it("matches photographed setups to equipment and coaching cues", () => {
+    const byId = (id: string) => EXERCISE_VARIANTS.find((variant) => variant.id === id)!;
+    expect(byId("chest_fly__resistance_band").equipment).toEqual(["resistance_band"]);
+    expect(byId("chest_press__resistance_band").equipment).toContain("bench");
+    const machine = byId("biceps_curl__machine");
+    expect(machine.instructions).toContainEqual(machine.cues[0]);
+    expect(machine.cues[0].vi).toContain("trục xoay");
+    expect(machine.cues[0].en).toContain("machine pivot");
+    expect(byId("biceps_curl__dumbbell").cues[0].en).toContain("near the torso");
+  });
+
   it("defines exactly one immutable tracking profile for every variant", () => {
     expect(EXERCISE_TRACKING_PROFILES).toHaveLength(EXERCISE_VARIANTS.length);
     expect(new Set(EXERCISE_TRACKING_PROFILES.map((profile) => profile.variantId)).size).toBe(EXERCISE_VARIANTS.length);

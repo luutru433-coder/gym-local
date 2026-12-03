@@ -336,8 +336,8 @@ function variantName(seed: MovementSeed, equipment: EquipmentType): LocalizedTex
 
 function variantEquipment(seed: MovementSeed, equipment: EquipmentType): EquipmentType[] {
   const result: EquipmentType[] = [equipment];
-  const standingCableVariant = seed.id === "chest_press" && equipment === "cable";
-  if (seed.needsBench && !["machine", "bodyweight"].includes(equipment) && !standingCableVariant) result.push("bench");
+  const standingVariant = (seed.id === "chest_press" && equipment === "cable") || (seed.id === "chest_fly" && equipment === "resistance_band");
+  if (seed.needsBench && !["machine", "bodyweight"].includes(equipment) && !standingVariant) result.push("bench");
   if (seed.id === "pull_up" && equipment !== "machine") result.push("pullup_bar");
   return [...new Set(result)];
 }
@@ -370,18 +370,24 @@ export const MOVEMENTS: Movement[] = movementSeeds.map((seed) => ({
   contentVersion: 1
 }));
 
+const variantCues: Partial<Record<string, LocalizedText>> = {
+  chest_press__cable: { vi: "Đặt ròng rọc ngang ngực, đứng chân trước chân sau và đẩy hai tay về phía trước.", en: "Set the pulleys at chest height, take a staggered stance and press the handles forward." },
+  chest_press__resistance_band: { vi: "Nằm trên ghế phẳng, đặt hai tay cầm ngang ngực. Đẩy hai tay lên rồi hạ chậm về vị trí đầu.", en: "Lie on the flat bench with the handles beside your chest. Press upward and return slowly." },
+  biceps_curl__machine: { vi: "Chỉnh ghế để khuỷu tay ngang trục xoay của máy. Tựa cánh tay trên vào đệm, gập khuỷu để cuốn tay cầm rồi hạ chậm.", en: "Adjust the seat so your elbows line up with the machine pivot. Rest your upper arms on the pads, bend your elbows to curl the handles, then lower slowly." }
+};
+
+const variantSafety: Partial<Record<string, LocalizedText>> = {
+  chest_press__cable: { vi: "Giữ chân vững và đưa tay cầm về từ từ, tránh để cáp kéo vai giật ra sau.", en: "Keep your footing steady and return the handles slowly so the cables do not jerk your shoulders back." },
+  chest_press__resistance_band: { vi: "Kiểm tra dây và điểm neo trước khi nằm xuống. Giữ chắc tay cầm khi đưa tay về ngang ngực.", en: "Check the band and anchor before lying down. Keep hold of both handles as you return them to chest level." }
+};
+
 export const EXERCISE_VARIANTS: ExerciseVariant[] = movementSeeds.flatMap((seed) =>
   seed.equipment.map((equipment) => {
     const name = variantName(seed, equipment);
     const variantId = `${seed.id}__${equipment}`;
     const videoGuides = videoGuidesForVariant(variantId, name);
-    const standingCablePress = variantId === "chest_press__cable";
-    const cue = standingCablePress
-      ? { vi: "Đặt ròng rọc ngang ngực, đứng chân trước chân sau và đẩy hai tay về phía trước.", en: "Set the pulleys at chest height, take a staggered stance and press the handles forward." }
-      : { vi: seed.cueVi, en: seed.cueEn };
-    const safety = standingCablePress
-      ? { vi: "Giữ chân vững và đưa tay cầm về từ từ, tránh để cáp kéo vai giật ra sau.", en: "Keep your footing steady and return the handles slowly so the cables do not jerk your shoulders back." }
-      : { vi: seed.safetyVi, en: seed.safetyEn };
+    const cue = variantCues[variantId] ?? { vi: seed.cueVi, en: seed.cueEn };
+    const safety = variantSafety[variantId] ?? { vi: seed.safetyVi, en: seed.safetyEn };
     return {
       id: variantId,
       movementId: seed.id,

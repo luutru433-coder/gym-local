@@ -1426,6 +1426,54 @@
           "sourceFile": "exec-8a9fb2a8-fec0-4402-b503-f05b9f3c6400.png"
         }
       ]
+    },
+    {
+      "variantId": "biceps_curl__machine",
+      "sourceId": "free-exercise-db",
+      "sourceExerciseId": "Machine_Bicep_Curl",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Machine_Bicep_Curl",
+      "assets": [
+        {
+          "path": "exercise-reference-photos/biceps_curl__machine/0.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Machine_Bicep_Curl/0.jpg",
+          "mediaType": "image/avif",
+          "sha256": "d57b5aa1aa99a377ba60c26e7f7e3ce2054ee1b68446ccd5abdc4381174e51f5",
+          "sourceSha256": "f935ac45fd9fe5076297c37d693e145a7c2f5fc5ed32641b795e5af26ceb5cdb",
+          "encoding": "FFmpeg -vf scale=300:-2 -pix_fmt yuv420p -c:v libaom-av1 -still-picture 1 -cpu-used 8 -crf 39 -threads 1"
+        },
+        {
+          "path": "exercise-reference-photos/biceps_curl__machine/1.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Machine_Bicep_Curl/1.jpg",
+          "mediaType": "image/avif",
+          "sha256": "b9f889043742f8d905572a7cacb349efa0f3aa138bfbc01172fd9dff2692af83",
+          "sourceSha256": "512ba7b5df835dd90b758e6eea55a12c13cce86b182ab329f607076198f418b9",
+          "encoding": "FFmpeg -vf scale=300:-2 -pix_fmt yuv420p -c:v libaom-av1 -still-picture 1 -cpu-used 8 -crf 39 -threads 1"
+        }
+      ]
+    },
+    {
+      "variantId": "chest_press__resistance_band",
+      "sourceId": "free-exercise-db",
+      "sourceExerciseId": "Bench_Press_-_With_Bands",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Bench_Press_-_With_Bands",
+      "assets": [
+        {
+          "path": "exercise-reference-photos/chest_press__resistance_band/0.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Bench_Press_-_With_Bands/0.jpg",
+          "mediaType": "image/avif",
+          "sha256": "2643d83d11d12524dd72b46b7abf4e1b9b9fda8645e04fe082d16b7c468c513e",
+          "sourceSha256": "c0bf8ecd36c6b905110af289dcc2d5901eecb1899a3a7be6039431cc5616513a",
+          "encoding": "FFmpeg -vf scale=300:-2 -pix_fmt yuv420p -c:v libaom-av1 -still-picture 1 -cpu-used 8 -crf 39 -threads 1"
+        },
+        {
+          "path": "exercise-reference-photos/chest_press__resistance_band/1.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Bench_Press_-_With_Bands/1.jpg",
+          "mediaType": "image/avif",
+          "sha256": "047c30ba3eec2f399bcd6adbc5b5f946a7e6bf27eff1640d8e6260c748354726",
+          "sourceSha256": "a69322ee5fd3802555cf5df85391ad5eac25c2b81108bfd644f4027314151c12",
+          "encoding": "FFmpeg -vf scale=300:-2 -pix_fmt yuv420p -c:v libaom-av1 -still-picture 1 -cpu-used 8 -crf 39 -threads 1"
+        }
+      ]
     }
   ]
 }
