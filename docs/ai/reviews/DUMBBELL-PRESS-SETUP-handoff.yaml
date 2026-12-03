@@ -1,0 +1,49 @@
+{
+  "packet_id": "DUMBBELL-PRESS-SETUP",
+  "base_commit": "a9aa00a8192a3aaccd3194acf97564c508e773db",
+  "candidate_commit": "8c3d0454bdb08d82a9cc739af08092d775588a4e",
+  "changed_paths": [
+    "CHANGELOG.md",
+    "apps/web/src/components/DumbbellPressGuide.tsx",
+    "apps/web/src/components/ExerciseAnimation.tsx",
+    "content/exercise-reference-photos.json",
+    "docs/ai/packets/DUMBBELL-PRESS-SETUP.yaml",
+    "public/exercise-reference-photos/chest_press__dumbbell/0.webp",
+    "public/exercise-reference-photos/chest_press__dumbbell/1.webp",
+    "public/exercise-reference-photos/chest_press__dumbbell/2.webp",
+    "public/exercise-reference-photos/chest_press__dumbbell/3.webp"
+  ],
+  "automated_verification": {
+    "schema_version": 1,
+    "packet_id": "DUMBBELL-PRESS-SETUP",
+    "candidate_commit": "8c3d0454bdb08d82a9cc739af08092d775588a4e",
+    "status": "PASS",
+    "checks": [
+      {
+        "command": "pnpm run verify:affected",
+        "result": "pass",
+        "evidence": "Architecture boundaries verified."
+      },
+      {
+        "command": "pnpm content:validate",
+        "result": "pass",
+        "evidence": "Tests  16 passed (16)"
+      },
+      {
+        "command": "pnpm content:audit",
+        "result": "pass",
+        "evidence": "PASS  No unresolved placeholders"
+      },
+      {
+        "command": "pnpm run verify",
+        "result": "pass",
+        "evidence": "PASS performance: entry 142.6 KiB, initial graph 630.5 KiB, precache 3771.5 KiB"
+      }
+    ],
+    "optional_manual_evidence": [],
+    "merge_authorized": true
+  },
+  "acceptance_evidence": [
+    "Public Reel reviewed at seated setup, recline, press bottom and lockout. New model assets generated independently. 408x490 app test decoded all four stages, checked displayed cues, manual controls, playback and pause."
+  ]
+}
