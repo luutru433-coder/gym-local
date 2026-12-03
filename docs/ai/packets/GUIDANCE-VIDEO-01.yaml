@@ -1,0 +1,46 @@
+schema_version: 3
+packet:
+  id: GUIDANCE-VIDEO-01
+  title: Correct exercise video mappings and equipment-specific cues
+  type: content
+  status: ready
+execution:
+  model: user-selected
+  base_commit: e988a19b459630b416e2d59277f282846b8c4059
+  target_branch: codex/guidance-video-01
+  producer_task_handles_only_this_packet: true
+authority:
+  allowed_paths:
+    - docs/ai/packets/GUIDANCE-VIDEO-01.yaml
+    - docs/ai/evidence/GUIDANCE-VIDEO-01/**
+    - docs/ai/reviews/GUIDANCE-VIDEO-01-handoff.yaml
+    - content/exercise-video-guides.json
+    - packages/catalog/src/index.ts
+    - packages/catalog/src/catalog.test.ts
+    - packages/media/src/index.ts
+    - packages/media/src/media.test.ts
+    - apps/web/src/features/home/HomePage.tsx
+    - apps/web/src/features/catalog/CatalogPage.tsx
+    - scripts/content-audit.mjs
+    - scripts/content-validate.mjs
+    - scripts/build-video-manifest.mjs
+    - README.md
+    - CHANGELOG.md
+outcome:
+  objective: Audit 199 variants, correct misleading video mappings and apparatus cues, and present first-session guidance once where repeated.
+acceptance_tests:
+  - Record availability, playback evidence and subject-match evidence separately for each variant. Mark missing observations explicitly.
+  - Correct or withhold wrong and uncertain matches. Preserve offline written guidance, immutable IDs, and variant-specific history.
+  - Validate the actual user-facing media and captions. Keep bilingual workout guidance.
+required_checks:
+  automated_commands:
+    - pnpm run verify:affected
+    - pnpm content:validate
+    - pnpm content:audit
+    - pnpm run verify
+stop_gates:
+  - No redistribution of YouTube media, unverified license claims, invented sources or fabricated observations.
+handoff:
+  report_path: docs/ai/reviews/GUIDANCE-VIDEO-01-handoff.yaml
+  candidate_commit_excludes_handoff_and_verification_metadata: true
+  merge_authorization: All required checks pass on immutable candidate, scope and schema validated, no stop gate.
