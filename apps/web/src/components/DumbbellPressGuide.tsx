@@ -32,8 +32,8 @@ export function DumbbellPressGuide({ assets, locale }: { assets: { path: string 
       <span style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "4px 8px", background: "rgba(10, 23, 18, .92)", lineHeight: 1.3 }}>{stage[locale][1]}</span>
     </div>
     <div style={{ display: "flex", flexWrap: "wrap", gap: 4, padding: 4 }}>
-      {stages.map((item, i) => <button key={item.en[0]} type="button" className="variant-tab" aria-pressed={i === index} onClick={() => { setPlaying(false); setIndex(i); }}>{item[locale][0]}</button>)}
-      <button type="button" className="variant-tab" onClick={() => { if (!playing && index === stages.length - 1) setIndex(0); setPlaying(!playing); }}>{playing ? (locale === "vi" ? "Tạm dừng" : "Pause") : (locale === "vi" ? "Phát" : "Play")}</button>
+      {stages.map((item, i) => <button key={item.en[0]} type="button" style={{ flex: "1 1 auto", minHeight: 44 }} className={i === index ? "button button--primary" : "button"} aria-pressed={i === index} onClick={() => { setPlaying(false); setIndex(i); }}>{item[locale][0]}</button>)}
+      <button type="button" style={{ minHeight: 44 }} className="button" onClick={() => { if (!playing && index === stages.length - 1) setIndex(0); setPlaying(!playing); }}>{playing ? (locale === "vi" ? "Tạm dừng" : "Pause") : (locale === "vi" ? "Phát" : "Play")}</button>
     </div>
   </section>;
 }
