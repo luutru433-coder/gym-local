@@ -340,8 +340,8 @@ function variantEquipment(seed: MovementSeed, equipment: EquipmentType): Equipme
   const result: EquipmentType[] = [equipment];
   const standingVariant = (seed.id === "chest_press" && equipment === "cable") || (seed.id === "chest_fly" && equipment === "resistance_band");
   const usesSeparateBench = equipment !== "machine" && (equipment !== "bodyweight" || seed.id === "hip_thrust");
-  const seatedBandExtension = seed.id === "leg_extension" && equipment === "resistance_band";
-  if ((seed.needsBench && usesSeparateBench && !standingVariant) || seatedBandExtension) result.push("bench");
+  const seatedExtension = seed.id === "leg_extension" && (equipment === "resistance_band" || equipment === "cable");
+  if ((seed.needsBench && usesSeparateBench && !standingVariant) || seatedExtension) result.push("bench");
   if (seed.id === "pull_up" && equipment !== "machine") result.push("pullup_bar");
   return [...new Set(result)];
 }

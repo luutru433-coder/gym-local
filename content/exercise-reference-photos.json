@@ -1897,6 +1897,81 @@
         "vi": "Chùng chân bước lùi. Giữ dây dưới bàn chân trước và bước chân còn lại ra sau.",
         "en": "Reverse lunge. Keep the band under your front foot and step back with the other leg."
       }
+    },
+    {
+      "variantId": "leg_extension__cable",
+      "sourceId": "gym-local-illustrations",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press",
+      "generatedAt": "2026-12-03",
+      "styleReference": {
+        "sourceId": "free-exercise-db",
+        "sourceUrl": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press/0.jpg",
+        "sha256": "06494fc5d679283ad7de10fd60149e543396bbd9ba65b0821937de317ce9e001"
+      },
+      "assets": [
+        {
+          "path": "exercise-reference-photos/leg_extension__cable/poses.webp",
+          "mediaType": "image/webp",
+          "sha256": "72ee4f76bc970ab3378c75f3bfb588021b8c1d480da3538902d7fe68b976b159",
+          "sourceSha256": "9b8fd536a7016d05fc6f29bb81a06b80d3147eb16e6ef8c1c7ca45ab9a4ce31b",
+          "encoding": "FFmpeg -vf scale=600:-2 -pix_fmt yuv420p -c:v libwebp -quality 82 -compression_level 6 -threads 1",
+          "sourceFile": "exec-a9b2cccf-3f84-4d3f-bf7c-930ec5a437a6.png"
+        }
+      ],
+      "caption": {
+        "vi": "Ngồi trên ghế, giữ đùi trên mặt ghế và duỗi gối. Cáp nối vòng cổ chân với ròng rọc thấp phía sau.",
+        "en": "Sit on the bench and extend your knee with your thigh supported. The ankle cuff connects to the low pulley behind you."
+      }
+    },
+    {
+      "variantId": "romanian_deadlift__cable",
+      "sourceId": "gym-local-illustrations",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press",
+      "generatedAt": "2026-12-03",
+      "styleReference": {
+        "sourceId": "free-exercise-db",
+        "sourceUrl": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press/0.jpg",
+        "sha256": "06494fc5d679283ad7de10fd60149e543396bbd9ba65b0821937de317ce9e001"
+      },
+      "assets": [
+        {
+          "path": "exercise-reference-photos/romanian_deadlift__cable/poses.webp",
+          "mediaType": "image/webp",
+          "sha256": "176337bcf11cd1d80f6138d0d663b2b0f80b74c9f445a7a6e3479bc44381899f",
+          "sourceSha256": "b92a467eacd371a2005dd2e5f48dd664591cea0b8494525a9c434f6d345f3048",
+          "encoding": "FFmpeg -vf scale=600:-2 -pix_fmt yuv420p -c:v libwebp -quality 82 -compression_level 6 -threads 1",
+          "sourceFile": "exec-969a51b7-3859-4f15-84dc-cd4654123ae7.png"
+        }
+      ],
+      "caption": {
+        "vi": "Đứng đối diện ròng rọc thấp. Đẩy hông ra sau và giữ tay cầm sát chân khi hạ xuống.",
+        "en": "Face the low pulley. Send your hips back and keep the handle close to your legs as you lower it."
+      }
+    },
+    {
+      "variantId": "triceps_kickback__cable",
+      "sourceId": "gym-local-illustrations",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press",
+      "generatedAt": "2026-12-03",
+      "styleReference": {
+        "sourceId": "free-exercise-db",
+        "sourceUrl": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press/0.jpg",
+        "sha256": "06494fc5d679283ad7de10fd60149e543396bbd9ba65b0821937de317ce9e001"
+      },
+      "assets": [
+        {
+          "path": "exercise-reference-photos/triceps_kickback__cable/poses.webp",
+          "mediaType": "image/webp",
+          "sha256": "0a8df82f51a405e97f9bf00b4809819430c4d096813c23f798857452d0733582",
+          "sourceSha256": "44b20557324d7e3a33f2776e927fd18d26ea64cd56d65d8b5a83ec9ec6358619",
+          "encoding": "FFmpeg -vf scale=600:-2 -pix_fmt yuv420p -c:v libwebp -quality 82 -compression_level 6 -threads 1",
+          "sourceFile": "exec-7c9874b1-822a-4489-8344-96a21d336235.png"
+        }
+      ],
+      "caption": {
+        "vi": "Tựa tay còn lại lên ghế. Giữ cánh tay trên sát thân và duỗi khuỷu để đưa tay cầm ra sau.",
+        "en": "Support your free hand on the bench. Keep the upper arm alongside your torso and straighten your elbow to move the handle back."
+      }
     }
   ]
 }
