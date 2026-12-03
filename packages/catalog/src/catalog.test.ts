@@ -23,14 +23,14 @@ import { EXERCISE_TECHNIQUES } from "./technique/records";
 import type { TechniqueFigure, TechniqueMark } from "@gym/contracts";
 
 describe("exercise catalog", () => {
-  it("ships traceable offline reference poses for known equipment variants", () => {
+  it("ships traceable offline reference poses for known equipment variants", async () => {
     const variants = new Set(EXERCISE_VARIANTS.map((variant) => variant.id));
     const seen = new Set<string>();
     for (const record of photoManifest.records) {
       expect(variants.has(record.variantId)).toBe(true);
       expect(seen.has(record.variantId)).toBe(false);
       seen.add(record.variantId);
-      const photos = getExerciseReferencePhotos(record.variantId)!;
+      const photos = (await getExerciseReferencePhotos(record.variantId))!;
       expect(photos.source.redistributionAllowed).toBe(true);
       expect(photos.source.attribution).toBeTruthy();
       expect(photos.source.licenseUrl).toMatch(/^https:\/\//);
@@ -41,7 +41,7 @@ describe("exercise catalog", () => {
         expect(createHash("sha256").update(bytes).digest("hex")).toBe(asset.sha256);
       }
     }
-    expect(getExerciseReferencePhotos("custom-example")).toBeUndefined();
+    expect(await getExerciseReferencePhotos("custom-example")).toBeUndefined();
   });
 
   it("ships the agreed core breadth", () => {

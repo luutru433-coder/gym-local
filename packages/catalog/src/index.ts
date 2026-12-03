@@ -16,7 +16,6 @@ import type {
   TrackingVolumeMetric
 } from "@gym/contracts";
 import videoGuideManifest from "../../../content/exercise-video-guides.json";
-import referencePhotos from "../../../content/exercise-reference-photos.json";
 import animationManifest from "../../../content/exercise-animations.json";
 
 type Pattern = Movement["pattern"];
@@ -509,10 +508,9 @@ export function rankVariantsForEquipment(movementId: string, available: Equipmen
 }
 
 
-const photosByVariant = new Map(referencePhotos.records.map((record) => [record.variantId, record]));
-
-export function getExerciseReferencePhotos(variantId: string) {
-  const record = photosByVariant.get(variantId);
+export async function getExerciseReferencePhotos(variantId: string) {
+  const { default: referencePhotos } = await import("../../../content/exercise-reference-photos.json");
+  const record = referencePhotos.records.find((entry) => entry.variantId === variantId);
   if (!record) return undefined;
   const source = referencePhotos.sources[record.sourceId as keyof typeof referencePhotos.sources];
   return { ...record, source };

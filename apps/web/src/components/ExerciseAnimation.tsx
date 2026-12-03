@@ -47,7 +47,19 @@ export function ExerciseAnimation({ animation, primaryMuscles, secondaryMuscles,
 }) {
   const [playing, setPlaying] = useState(() => !prefersReducedMotion());
   const [step, setStep] = useState(0);
-  const photos = animation && getExerciseReferencePhotos(animation.variantId);
+  const variantId = animation?.variantId;
+  const [loadedPhotos, setLoadedPhotos] = useState<Awaited<ReturnType<typeof getExerciseReferencePhotos>>>();
+  const photos = loadedPhotos?.variantId === variantId ? loadedPhotos : undefined;
+  useEffect(() => {
+    if (!variantId) return;
+    let current = true;
+    getExerciseReferencePhotos(variantId).then((result) => {
+      if (current) setLoadedPhotos(result);
+    }).catch(() => {
+      if (current) setLoadedPhotos(undefined);
+    });
+    return () => { current = false; };
+  }, [variantId]);
   const frames = animation?.frames ?? [];
   // Start -> end -> back to start, so the loop reads as one repetition.
   const sequence = frames.length > 2 ? [...frames.keys(), ...[...frames.keys()].slice(1, -1).reverse()] : [...frames.keys()];
