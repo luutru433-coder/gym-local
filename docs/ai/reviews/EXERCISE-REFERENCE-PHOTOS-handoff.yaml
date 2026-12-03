@@ -1,9 +1,9 @@
 {
   "schema_version": 3,
   "packet_id": "EXERCISE-REFERENCE-PHOTOS",
-  "status": "in_progress",
+  "status": "automated_pass",
   "base_commit": "24b5330085b6755f45517b301769c3a67b6ec812",
-  "candidate_commit": "fb988f5c4d717c4d5fa8542dfa02ed176bf098bd",
+  "candidate_commit": "95cc2919a2c920891e9ea86b3a32d6a20861ddb6",
   "branch": "codex/exercise-reference-photos",
   "changed_paths": [
     "CHANGELOG.md",
@@ -88,6 +88,7 @@
     "public/exercise-reference-photos/overhead_triceps_extension__barbell/1.webp",
     "public/exercise-reference-photos/overhead_triceps_extension__resistance_band/0.webp",
     "public/exercise-reference-photos/overhead_triceps_extension__resistance_band/1.webp",
+    "public/exercise-reference-photos/plank__resistance_band/poses.webp",
     "public/exercise-reference-photos/preacher_curl__barbell/0.webp",
     "public/exercise-reference-photos/preacher_curl__barbell/1.webp",
     "public/exercise-reference-photos/preacher_curl__cable/0.webp",
@@ -138,6 +139,7 @@
     "public/exercise-reference-photos/step_up__bodyweight/0.webp",
     "public/exercise-reference-photos/step_up__bodyweight/1.webp",
     "public/exercise-reference-photos/triceps_kickback__cable/poses.webp",
+    "public/exercise-reference-photos/triceps_press__dumbbell/poses.webp",
     "public/exercise-reference-photos/triceps_press__machine/0.webp",
     "public/exercise-reference-photos/triceps_press__machine/1.webp",
     "public/exercise-reference-photos/triceps_press__smith/0.webp",
@@ -157,15 +159,15 @@
     "vite.config.ts"
   ],
   "acceptance_evidence": [
-    "84 variants have 140 offline WebP assets. 27 variants still have only closest-match animations.",
-    "199 offline catalog selections in each of four independent Edge and iPhone-13-profile WebKit sessions (Vietnamese and English) resolved the expected paths and decoded every frame. WebKit Vietnamese additionally checked the generated illustration attribution, separate style-reference link, and reverse lunge caption. Both WebKit sessions also confirmed the localized captions on the two new band variants.",
-    "All 140 packaged WebP hashes match their records. Both new source PNG hashes were checked against their originals. New illustrated variants are resistance-band front raises and reverse curls. Total packaged image size is 1733536 bytes."
+    "Owner requested publishing the current gallery for inspection before any further image generation. 86 variants have 142 offline WebP assets. 25 variants still have closest-match animations only.",
+    "Each of four offline Edge and iPhone-13-profile WebKit sessions in Vietnamese and English opened all 199 variants and decoded the expected 142 images.",
+    "All packaged WebP SHA-256 digests matched. Source digests for the wrist-band plank and close-grip dumbbell press matched their original files. Total reference image payload is 1782802 bytes."
   ],
   "automated_verification": {
     "packet_id": "EXERCISE-REFERENCE-PHOTOS",
     "optional_manual_evidence": [],
-    "candidate_commit": "fb988f5c4d717c4d5fa8542dfa02ed176bf098bd",
-    "merge_authorized": false,
+    "candidate_commit": "95cc2919a2c920891e9ea86b3a32d6a20861ddb6",
+    "merge_authorized": true,
     "checks": [
       {
         "command": "pnpm run verify:affected",
@@ -185,11 +187,11 @@
       {
         "command": "pnpm run verify",
         "result": "pass",
-        "evidence": "474 passed | 2 skipped (476); PASS performance: entry 142.6 KiB, initial graph 630.5 KiB, precache 3762.8 KiB"
+        "evidence": "474 passed | 2 skipped (476); PASS performance: entry 142.6 KiB, initial graph 630.5 KiB, precache 3765.3 KiB"
       }
     ],
     "schema_version": 1,
-    "status": "BLOCKED"
+    "status": "PASS"
   },
   "licenses": [
     "Unlicense",
@@ -197,7 +199,7 @@
     "MIT (Gym Local illustrations)"
   ],
   "known_risks": [
-    "27 variants lack an exact visual. Physical iPhone testing has not been performed. Excluded machine trial frames with inconsistent pivot geometry and band trial frames with unclear anchoring. Additional Smith push-up and dumbbell leg curl trial frames were excluded because the support hardware and dumbbell grip were ambiguous.",
+    "25 variants lack an exact visual. Physical iPhone testing has not been performed. Excluded machine trial frames with inconsistent pivot geometry and band trial frames with unclear anchoring. Additional Smith push-up and dumbbell leg curl trial frames were excluded because the support hardware and dumbbell grip were ambiguous.",
     "Hip adduction is incorrectly categorized under quadriceps; the MuscleGroup contract has no adductor group. Track a contract-compatible correction in a separate packet with its ADR and compatibility checks. Reference: https://www.orthoinfo.org/bodypart/hip-thigh/hip-conditioning-program/ (exercise 6)."
   ]
 }
