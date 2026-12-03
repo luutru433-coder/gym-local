@@ -1583,6 +1583,52 @@
         "vi": "Ảnh minh họa cách cuốn từng tay với dây kháng lực.",
         "en": "Shows an alternating resistance-band curl."
       }
+    },
+    {
+      "variantId": "hip_adduction__bodyweight",
+      "sourceId": "gym-local-illustrations",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press",
+      "generatedAt": "2026-12-03",
+      "styleReference": {
+        "sourceId": "free-exercise-db",
+        "sourceUrl": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press/0.jpg",
+        "sha256": "06494fc5d679283ad7de10fd60149e543396bbd9ba65b0821937de317ce9e001"
+      },
+      "assets": [
+        {
+          "path": "exercise-reference-photos/hip_adduction__bodyweight/poses.webp",
+          "mediaType": "image/webp",
+          "sha256": "91a6e084d5ceaefd3297ecfb41a08446a76d46601b4fa0ecf5b6716577627cc6",
+          "sourceSha256": "e32b2273d6797872cc16cac7ca0028901ee7a73d0ed1f4767544cfa11e8e0686",
+          "encoding": "FFmpeg -vf scale=600:-2 -pix_fmt yuv420p -c:v libwebp -quality 82 -compression_level 6 -threads 1",
+          "sourceFile": "exec-e34185b6-a2f0-42e8-a5eb-d41ee38dbade.png"
+        }
+      ],
+      "caption": {
+        "vi": "Co chân trên và đặt bàn chân xuống sàn. Giữ chân dưới thẳng, nâng nhẹ rồi hạ chậm.",
+        "en": "Bend the upper leg and plant its foot. Keep the lower leg straight, lift it slightly, then lower slowly."
+      }
+    },
+    {
+      "variantId": "triceps_pushdown__resistance_band",
+      "sourceId": "gym-local-illustrations",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press",
+      "generatedAt": "2026-12-03",
+      "styleReference": {
+        "sourceId": "free-exercise-db",
+        "sourceUrl": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press/0.jpg",
+        "sha256": "06494fc5d679283ad7de10fd60149e543396bbd9ba65b0821937de317ce9e001"
+      },
+      "assets": [
+        {
+          "path": "exercise-reference-photos/triceps_pushdown__resistance_band/poses.webp",
+          "mediaType": "image/webp",
+          "sha256": "0208c83e8af7230b21ef5e581afa0abfb4265826b6e587d835bf6ac11005326f",
+          "sourceSha256": "a0e10eb9451051b4c89987fa860070c7f89a2dc3b80efb754ae3d3639f684b7e",
+          "encoding": "FFmpeg -vf scale=600:-2 -pix_fmt yuv420p -c:v libwebp -quality 82 -compression_level 6 -threads 1",
+          "sourceFile": "exec-35411517-c5ce-4c4a-a787-c542f685d200.png"
+        }
+      ]
     }
   ]
 }
