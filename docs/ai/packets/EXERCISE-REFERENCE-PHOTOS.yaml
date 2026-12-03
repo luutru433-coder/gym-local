@@ -1,7 +1,7 @@
 packet_id: EXERCISE-REFERENCE-PHOTOS
 base_commit: 24b5330085b6755f45517b301769c3a67b6ec812
 model: user-selected
-objective: Provide licensed offline reference poses per equipment variant. Verify originals and evaluate three new variant-specific pilot illustrations before expanding.
+objective: Publish the owner-requested preview with the 86 illustrated variants available at the cutoff. Verify their provenance, variant associations and offline rendering. Defer further image generation pending preview feedback.
 allowed_paths:
   - docs/ai/packets/EXERCISE-REFERENCE-PHOTOS.yaml
   - docs/ai/reviews/EXERCISE-REFERENCE-PHOTOS-handoff.yaml
