@@ -3,7 +3,7 @@
   "packet_id": "EXERCISE-REFERENCE-PHOTOS",
   "status": "in_progress",
   "base_commit": "24b5330085b6755f45517b301769c3a67b6ec812",
-  "candidate_commit": "632d79487b07eebd6fe9ea6f627c8e372be5dbea",
+  "candidate_commit": "dfd5c8dd7633fbc655795b2a183213f8b86cc566",
   "branch": "codex/exercise-reference-photos",
   "changed_paths": [
     "CHANGELOG.md",
@@ -28,6 +28,7 @@
     "public/exercise-reference-photos/deadlift__trap_bar/1.avif",
     "public/exercise-reference-photos/dip__bodyweight/0.avif",
     "public/exercise-reference-photos/dip__bodyweight/1.avif",
+    "public/exercise-reference-photos/good_morning__bodyweight/poses.avif",
     "public/exercise-reference-photos/good_morning__resistance_band/0.avif",
     "public/exercise-reference-photos/good_morning__resistance_band/1.avif",
     "public/exercise-reference-photos/hip_abduction__bodyweight/poses.avif",
@@ -85,6 +86,7 @@
     "public/exercise-reference-photos/shrug__cable/1.avif",
     "public/exercise-reference-photos/shrug__machine/0.avif",
     "public/exercise-reference-photos/shrug__machine/1.avif",
+    "public/exercise-reference-photos/split_squat__bodyweight/poses.avif",
     "public/exercise-reference-photos/squat__bodyweight/0.avif",
     "public/exercise-reference-photos/squat__bodyweight/1.avif",
     "public/exercise-reference-photos/standing_calf_raise__barbell/0.avif",
@@ -114,15 +116,14 @@
     "vite.config.ts"
   ],
   "acceptance_evidence": [
-    "50 equipment variants have 97 reference images. All 97 decoded in offline Chromium Edge with an active service worker, 390 x 844 viewport.",
-    "30 additional licensed exercise photo pairs compared visually with variant equipment and motion.",
-    "61 variants still have only closest-match animation metadata.",
-    "The new resistance-band chest press pilot was withheld because its band-to-hand path is unclear."
+    "52 variants have 99 reference images. All 99 decoded in Edge offline at 390 x 844 with an active service worker.",
+    "Four original generated PNGs verified against source digests. Re-encoding with the recorded FFmpeg options produced byte-identical AVIFs for all four.",
+    "Bodyweight good morning and stationary bodyweight split squat added. 59 variants still have only closest-match animations."
   ],
   "automated_verification": {
     "packet_id": "EXERCISE-REFERENCE-PHOTOS",
     "optional_manual_evidence": [],
-    "candidate_commit": "632d79487b07eebd6fe9ea6f627c8e372be5dbea",
+    "candidate_commit": "dfd5c8dd7633fbc655795b2a183213f8b86cc566",
     "merge_authorized": false,
     "checks": [
       {
@@ -143,7 +144,7 @@
       {
         "command": "pnpm run verify",
         "result": "pass",
-        "evidence": "473 passed | 2 skipped (475); PASS performance: entry 218.9 KiB, initial graph 628.3 KiB, precache 3716.1 KiB"
+        "evidence": "473 passed | 2 skipped (475); PASS performance: entry 218.9 KiB, initial graph 628.3 KiB, precache 3718.2 KiB"
       }
     ],
     "schema_version": 1,
@@ -155,6 +156,7 @@
     "MIT (Gym Local illustrations)"
   ],
   "known_risks": [
-    "Coverage is incomplete. The two previously packaged generated pilot records have source digests that do not match the currently saved PNG originals. Reconcile the lineage before release. No physical iPhone check."
+    "Incomplete variant coverage. No physical iPhone check.",
+    "The trial band chest press was excluded because the band-to-hand connection is unclear."
   ]
 }
