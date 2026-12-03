@@ -51,7 +51,7 @@ describe("media allowlist", () => {
     const report = auditExerciseMedia(EXERCISE_VARIANTS, CONTENT_SOURCES, { asOf: new Date("2026-08-13T00:00:00Z") });
     expect(report).toMatchObject({
       reviewedVariantCount: EXERCISE_VARIANTS.length,
-      directVideoCount: EXERCISE_VARIANTS.length,
+      directVideoCount: EXERCISE_VARIANTS.filter((variant) => variant.sourceIds.includes("youtube-video-guides")).length,
       issues: []
     });
     expect(report.oldestVerificationAgeDays).toBeLessThanOrEqual(3);

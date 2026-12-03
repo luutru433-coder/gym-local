@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — Exercise guidance
+
+- Corrected video references for cable lat pulldowns, band pullovers and bodyweight hip abduction.
+- Updated 25 guide mappings after checking equipment and playback. The machine side bend keeps its offline instructions while a matching video is unavailable.
+- Standing cable chest presses now include pulley setup and handle-return cues. First-session plans show shared guidance once.
+
 ## Unreleased — Workout controls on iPhone
 
 - The installed app keeps the workout header and its Finish button below the iPhone status bar, even while scrolling.

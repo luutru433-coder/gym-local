@@ -100,7 +100,7 @@ export function auditExerciseMedia(
       issues.push({ code: "missing_offline_fallback", variantId: variant.id, message: "Reviewed variant needs setup, cues, mistakes, and safety text offline" });
     }
 
-    if (variant.videoGuides.length === 0) {
+    if (variant.videoGuides.length === 0 && variant.sourceIds.includes("youtube-video-guides")) {
       issues.push({ code: "missing_video_guide", variantId: variant.id, message: "Reviewed variant has no direct instructional video" });
     } else if (variant.videoGuides.length > 1) {
       issues.push({ code: "multiple_video_guides", variantId: variant.id, message: "Reviewed variant must have exactly one primary video" });

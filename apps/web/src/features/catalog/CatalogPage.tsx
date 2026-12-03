@@ -207,7 +207,7 @@ export function CatalogPage() {
 
             <section className="mistakes-section"><h3><Info size={19} />{locale === "vi" ? "Lỗi thường gặp" : "Common mistakes"}</h3><div>{activeVariant.commonMistakes.map((mistake, index) => <p key={index}><span>{index + 1}</span>{localize(mistake, locale)}</p>)}</div></section>
 
-            {tutorialVideo ? <section><h3 className="video-section-title">{locale === "vi" ? "Video đúng biến thể đang chọn" : "Video for this exact variation"}</h3><ExerciseVideoPlayer guide={tutorialVideo} locale={locale} /></section> : null}
+            {tutorialVideo ? <section><h3 className="video-section-title">{locale === "vi" ? "Video hướng dẫn" : "Instruction video"}</h3><ExerciseVideoPlayer guide={tutorialVideo} locale={locale} /></section> : null}
             <Notice>{locale === "vi" ? "Hướng dẫn dùng cho mục đích tham khảo. Nếu bạn có chấn thương hoặc đau bất thường, hãy hỏi chuyên gia y tế trước khi tập." : "Guidance is informational. If you have an injury or unusual pain, consult a qualified health professional."}</Notice>
           </div>
         ) : null}

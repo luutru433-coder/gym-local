@@ -1,3 +1,4 @@
+import manifest from "../../../content/exercise-video-guides.json";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -49,11 +50,18 @@ describe("exercise catalog", () => {
     expect(CONTENT_SOURCES.every((source) => source.sourcePath || source.sourceUrl?.startsWith("https://"))).toBe(true);
   });
 
-  it("ships a direct reviewed video for every reviewed equipment variant", () => {
+  it("publishes only the approved mappings and keeps offline guidance for held videos", () => {
     const reviewed = EXERCISE_VARIANTS.filter((variant) => variant.reviewStatus === "reviewed");
     expect(reviewed).toHaveLength(EXERCISE_VARIANTS.length);
-    expect(reviewed.every((variant) => variant.videoGuides.length >= 1)).toBe(true);
-    expect(reviewed.flatMap((variant) => variant.videoGuides)).toHaveLength(reviewed.length);
+    expect(new Set(manifest.map((entry) => entry.variantId))).toEqual(new Set(reviewed.map((variant) => variant.id)));
+    for (const entry of manifest) {
+      const variant = reviewed.find((item) => item.id === entry.variantId)!;
+      expect(variant.videoGuides.map((guide) => guide.videoId)).toEqual(entry.withheldReason ? [] : [entry.videoId]);
+      expect(variant.instructions.length).toBeGreaterThan(0);
+    }
+    expect(reviewed.find((variant) => variant.id === "side_bend__machine")?.videoGuides).toEqual([]);
+    expect(reviewed.find((variant) => variant.id === "squat__machine")?.videoGuides[0].title.en).toMatch(/hack squat/i);
+    expect(reviewed.find((variant) => variant.id === "triceps_press__dumbbell")?.videoGuides[0].title.en).toMatch(/close grip/i);
     expect(reviewed.every((variant) => variant.videoGuides.every((guide) =>
       guide.variantId === variant.id
       && /^[A-Za-z0-9_-]{11}$/.test(guide.videoId)

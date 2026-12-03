@@ -1,7 +1,13 @@
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { readFile, writeFile } from "node:fs/promises";
 
 const inputPath = process.argv[2] ?? "work/sources/youtube-candidates.json";
-const outputPath = process.argv[3] ?? "content/exercise-video-guides.json";
+// Candidate ranking cannot preserve editorial holds or verify exercise technique.
+const outputPath = process.argv[3] ?? "work/sources/youtube-proposals.json";
+if (resolve(outputPath) === fileURLToPath(new URL("../content/exercise-video-guides.json", import.meta.url))) {
+  throw new Error("Write proposals to a staging file, then review equipment and playback before updating the published manifest.");
+}
 const candidatesByVariant = JSON.parse(await readFile(inputPath, "utf8"));
 
 const manualCandidateIndex = {

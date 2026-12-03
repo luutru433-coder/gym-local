@@ -94,6 +94,7 @@ interface VideoGuideManifestEntry {
   title: string;
   creator: string;
   duration: string;
+  withheldReason?: string;
   reviewMethod: "title-and-equipment-match";
   reviewedAt: string;
   lastVerifiedAt: string;
@@ -103,10 +104,11 @@ const videoGuideByVariant = new Map(
   (videoGuideManifest as VideoGuideManifestEntry[]).map((entry) => [entry.variantId, entry])
 );
 
-function videoGuide(variantId: string, variantName: LocalizedText): ExerciseVideoGuide {
+function videoGuidesForVariant(variantId: string, variantName: LocalizedText): ExerciseVideoGuide[] {
   const entry = videoGuideByVariant.get(variantId);
   if (!entry) throw new Error(`Reviewed exercise variant ${variantId} is missing a direct video guide`);
-  return {
+  if (entry.withheldReason) return [];
+  return [{
     id: `video_${variantId}`,
     variantId,
     provider: entry.provider,
@@ -125,7 +127,7 @@ function videoGuide(variantId: string, variantName: LocalizedText): ExerciseVide
     reviewMethod: entry.reviewMethod,
     reviewedAt: entry.reviewedAt,
     lastVerifiedAt: entry.lastVerifiedAt
-  };
+  }];
 }
 
 const movementSeeds: MovementSeed[] = [
@@ -305,7 +307,7 @@ function setupInstruction(equipment: EquipmentType): LocalizedText {
   };
 }
 
-function movementInstruction(seed: MovementSeed): LocalizedText[] {
+function movementInstruction(seed: MovementSeed, cue: LocalizedText): LocalizedText[] {
   const patternStep: Record<Pattern, LocalizedText> = {
     push: { vi: "Hít vào khi hạ tải; thở ra và đẩy qua biên độ kiểm soát.", en: "Inhale while lowering; exhale and press through a controlled range." },
     pull: { vi: "Giữ thân ổn định, kéo bằng khuỷu rồi trả tải chậm.", en: "Keep the torso stable, pull with the elbows, then return slowly." },
@@ -319,7 +321,7 @@ function movementInstruction(seed: MovementSeed): LocalizedText[] {
   return [
     { vi: "Thiết lập vị trí và kiểm tra không gian xung quanh trước khi bắt đầu.", en: "Set the position and check the surrounding space before starting." },
     patternStep[seed.pattern],
-    { vi: seed.cueVi, en: seed.cueEn },
+    cue,
     { vi: "Kết thúc set khi kỹ thuật bắt đầu thay đổi rõ rệt.", en: "End the set when technique begins to change noticeably." }
   ];
 }
@@ -372,6 +374,14 @@ export const EXERCISE_VARIANTS: ExerciseVariant[] = movementSeeds.flatMap((seed)
   seed.equipment.map((equipment) => {
     const name = variantName(seed, equipment);
     const variantId = `${seed.id}__${equipment}`;
+    const videoGuides = videoGuidesForVariant(variantId, name);
+    const standingCablePress = variantId === "chest_press__cable";
+    const cue = standingCablePress
+      ? { vi: "Đặt ròng rọc ngang ngực, đứng chân trước chân sau và đẩy hai tay về phía trước.", en: "Set the pulleys at chest height, take a staggered stance and press the handles forward." }
+      : { vi: seed.cueVi, en: seed.cueEn };
+    const safety = standingCablePress
+      ? { vi: "Giữ chân vững và đưa tay cầm về từ từ, tránh để cáp kéo vai giật ra sau.", en: "Keep your footing steady and return the handles slowly so the cables do not jerk your shoulders back." }
+      : { vi: seed.safetyVi, en: seed.safetyEn };
     return {
       id: variantId,
       movementId: seed.id,
@@ -379,19 +389,19 @@ export const EXERCISE_VARIANTS: ExerciseVariant[] = movementSeeds.flatMap((seed)
       equipment: variantEquipment(seed, equipment),
       difficulty: reviewedDifficulty(seed, equipment),
       loadEntryMode: loadMode(seed, equipment),
-      instructions: [setupInstruction(equipment), ...movementInstruction(seed)],
-      cues: [{ vi: seed.cueVi, en: seed.cueEn }],
+      instructions: [setupInstruction(equipment), ...movementInstruction(seed, cue)],
+      cues: [cue],
       commonMistakes: [
         { vi: "Dùng quán tính hoặc chọn tải khiến biên độ mất kiểm soát.", en: "Using momentum or a load that removes control of the range." },
         { vi: "Tiếp tục set dù kỹ thuật đã thay đổi rõ rệt.", en: "Continuing the set after technique has noticeably changed." }
       ],
       safety: [
-        { vi: seed.safetyVi, en: seed.safetyEn },
+        safety,
         { vi: "Dừng ngay nếu xuất hiện đau nhói, tê hoặc chóng mặt.", en: "Stop immediately for sharp pain, numbness, or dizziness." }
       ],
       media: [],
-      videoGuides: [videoGuide(variantId, name)],
-      sourceIds: ["gym-local-original", "workout-guide", "youtube-video-guides"],
+      videoGuides,
+      sourceIds: videoGuides.length ? ["gym-local-original", "workout-guide", "youtube-video-guides"] : ["gym-local-original", "workout-guide"],
       reviewStatus: "reviewed",
       contentVersion: 1
     } satisfies ExerciseVariant;

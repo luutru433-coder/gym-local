@@ -42,6 +42,8 @@ export function TrainingPlanCard({ locale, routines, weekPlan, sessionPlan, appl
     return routine ? localize(routine.name, locale) : undefined;
   };
   const hasPrefill = sessionPlan.items.some((item) => item.loadKg !== undefined || item.action === "progress" || item.action === "ease_back") || Boolean(sessionPlan.engine);
+  const sharedStartReason = sessionPlan.items.length > 1 && sessionPlan.items.every((item) =>
+    item.action === "start" && item.reason[locale] === sessionPlan.items[0].reason[locale]);
   const engine = sessionPlan.engine;
   const changed = engine?.muscles.filter((item) => item.action !== "hold" || (item.soreness === 4 && item.performance !== undefined)) ?? [];
   const unanswered = engine?.muscles.some((item) => item.soreness === undefined) ?? false;
@@ -74,6 +76,7 @@ export function TrainingPlanCard({ locale, routines, weekPlan, sessionPlan, appl
             <div>
               <strong>{locale === "vi" ? "Buổi tiếp theo" : "Next session"}{routineName(sessionPlan.routineId) ? `: ${routineName(sessionPlan.routineId)}` : ""}</strong>
               <p>{sessionPlan.summary[locale]}</p>
+              {sharedStartReason ? <p>{sessionPlan.items[0].reason[locale]}</p> : null}
             </div>
           </header>
           {engine ? (
@@ -101,7 +104,7 @@ export function TrainingPlanCard({ locale, routines, weekPlan, sessionPlan, appl
                   <div>
                     <strong>{variant ? localize(variant.name, locale) : item.variantId}</strong>
                     <b>{workingSets} {locale === "vi" ? "set" : "sets"}{item.loadKg !== undefined ? ` · ${item.previousLoadKg !== undefined && item.previousLoadKg !== item.loadKg ? `${item.previousLoadKg} → ` : ""}${item.loadKg} kg` : ""}</b>
-                    <small>{item.reason[locale]}</small>
+                    {sharedStartReason ? null : <small>{item.reason[locale]}</small>}
                   </div>
                 </li>
               );

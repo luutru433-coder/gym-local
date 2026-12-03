@@ -9,7 +9,7 @@ Gym Local là ứng dụng PWA theo dõi tập luyện và dinh dưỡng dành c
 ## Điểm chính
 
 - 50 nhóm động tác với 199 biến thể thiết bị đã review: máy, cable, tạ đơn, tạ đòn, Smith, dây kháng lực và bodyweight.
-- Mỗi biến thể đã review có đúng một video hướng dẫn trực tiếp. Video chỉ được tải sau khi người dùng bấm phát, dùng YouTube privacy-enhanced embed và luôn có hướng dẫn chữ dự phòng.
+- App hiển thị video theo từng biến thể. Với video sai động tác hoặc chưa rõ dụng cụ, app giữ hướng dẫn chữ và tạm ẩn video. Video chỉ được tải sau khi người dùng bấm phát, dùng YouTube privacy-enhanced embed và luôn có hướng dẫn chữ dự phòng.
 - Hình động minh họa bài tập có sẵn để xem offline. GIF từ ExerciseDB (AscendAPI) chỉ được tải trực tiếp về thiết bị khi người dùng chọn tải; không được đóng gói trong app, kho mã nguồn, GitHub Releases hay bản GitHub Pages.
 - Lịch Full Body, Upper/Lower, Strength và Push/Pull/Legs; hỗ trợ tự tạo lịch, ghi set/tạ/reps/RIR, autosave, rest timer và đổi thiết bị giữa buổi mà không trộn lịch sử.
 - Gợi ý mức tạ và số reps theo lịch sử của đúng biến thể, phản hồi trước buổi tập và cảm giác khi khởi động. Bản đồ hồi phục theo nhóm cơ và phản hồi về độ đau mỏi giúp điều chỉnh số set và lên lịch tuần giảm tải (deload).

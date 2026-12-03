@@ -18,7 +18,7 @@ const checks = [
   ["Declared source IDs", new Set(sourceIds).size >= 3],
   ["Declared licenses", licenseIds.length >= 3 && licenseIds.every(Boolean)],
   ["Valid review dates", reviewedDates.length >= 3 && invalidDates.length === 0],
-  ["Direct video coverage", videoGuides.length >= 180 && videoGuides.every((guide) => /^[A-Za-z0-9_-]{11}$/.test(guide.videoId))],
+  ["Direct video coverage", videoGuides.filter((guide) => !guide.withheldReason).length >= 180 && videoGuides.every((guide) => /^[A-Za-z0-9_-]{11}$/.test(guide.videoId))],
   ["Unique variant video IDs", new Set(videoGuides.map((guide) => guide.variantId)).size === videoGuides.length],
   ["No search-result media", !source.includes("youtube.com/results") && !JSON.stringify(videoGuides).includes("/results")],
   ["Video source attribution", videoGuides.every((guide) => guide.creator && guide.title && guide.reviewMethod === "title-and-equipment-match")]
