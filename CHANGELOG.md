@@ -1,5 +1,7 @@
 # Changelog
 
+- Dumbbell chest press now renders the detailed technique poses, joint annotations and error comparisons in 3D. The thigh-assisted setup is available separately.
+
 - Added a four-step dumbbell bench press guide with thigh-assisted setup, overhead elbow cue and selectable bilingual stages.
 
 ## Unreleased — Chest press model preview

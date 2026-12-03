@@ -1,3 +1,4 @@
+import { TechniqueBody3D } from "./TechniqueBody3D";
 import { useEffect, useState } from "react";
 import type { TechniqueFigure as Figure, TechniqueMark } from "@gym/contracts";
 import { blendPose, markPoint, measureAngle, resolvePose, shownAngle } from "@gym/catalog/technique";
@@ -118,7 +119,9 @@ function Mark({ mark, joints, locale }: { mark: FigureMark; joints: Joints; loca
   );
 }
 
-export function TechniqueFigure({ figure, marks = [], locale, tone, label }: { figure: Figure; marks?: FigureMark[]; locale: "vi" | "en"; tone?: "wrong" | "right"; label: string }) {
+export function TechniqueFigure({ figure, marks = [], locale, tone, label, model = false }: { figure: Figure; marks?: FigureMark[]; locale: "vi" | "en"; tone?: "wrong" | "right"; label: string; model?: boolean }) {
+  const [unavailable, setUnavailable] = useState(false);
+  const bounds = figure.box ?? [0, 0, 200, 170];
   const progress = useProgress(figure.poses.length > 1);
   const last = figure.poses[figure.poses.length - 1];
   const pose = figure.poses.length > 1 ? blendPose(figure.poses[0], last, progress) : last;
@@ -126,6 +129,7 @@ export function TechniqueFigure({ figure, marks = [], locale, tone, label }: { f
   const symmetric = figure.view !== "side";
   return (
     <svg className={`technique-figure${tone ? ` technique-figure--${tone}` : ""}`} viewBox={(figure.box ?? [0, 0, 200, 170]).join(" ")} role="img" aria-label={label}>
+      {model && !unavailable ? <foreignObject x={bounds[0]} y={bounds[1]} width={bounds[2]} height={bounds[3]}><TechniqueBody3D figure={figure} joints={joints} onUnavailable={() => setUnavailable(true)} /></foreignObject> : <>
       {figure.pads?.map(([x, y, width, height], index) => <rect key={index} className="tf-pad" x={x} y={y} width={width} height={height} rx={3} />)}
       {figure.floor ? line([8, figure.floor], [192, figure.floor], "tf-floor") : null}
       {figure.lines?.map(([x1, y1, x2, y2], index) => line([x1, y1], [x2, y2], "tf-prop", String(index)))}
@@ -138,6 +142,7 @@ export function TechniqueFigure({ figure, marks = [], locale, tone, label }: { f
       <Limbs joints={joints} suffix="" />
       {symmetric ? <Limbs joints={joints} suffix="2" /> : null}
       <Grip figure={figure} joints={joints} />
+      </>}
       {marks.map((mark, index) => <Mark key={index} mark={mark} joints={joints} locale={locale} />)}
     </svg>
   );

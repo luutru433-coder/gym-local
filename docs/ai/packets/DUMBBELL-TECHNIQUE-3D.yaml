@@ -1,0 +1,16 @@
+packet_id: DUMBBELL-TECHNIQUE-3D
+base_commit: c71c4b564d0b26ce1df1433f15727a7668a3b1a3
+objective: Render the dumbbell flat press phases and mistake comparisons from canonical technique poses and annotations in catalog and workout.
+allowed_paths:
+  - apps/web/src/components/TechniqueBody3D.tsx
+  - apps/web/src/components/TechniqueFigure.tsx
+  - apps/web/src/components/ExerciseTechnique.tsx
+  - apps/web/src/components/ExerciseAnimation.tsx
+  - apps/web/src/components/DumbbellPressGuide.tsx
+  - apps/web/src/features/catalog/CatalogPage.tsx
+  - apps/web/src/styles.css
+  - docs/ai/packets/DUMBBELL-TECHNIQUE-3D.yaml
+  - docs/ai/reviews/DUMBBELL-TECHNIQUE-3D-handoff.yaml
+  - CHANGELOG.md
+required_checks: [pnpm run verify:affected, pnpm run verify]
+stop_gates: [incorrect joint mapping, incorrect equipment, loss of technique cues]
