@@ -3,7 +3,7 @@
   "packet_id": "EXERCISE-REFERENCE-PHOTOS",
   "status": "in_progress",
   "base_commit": "24b5330085b6755f45517b301769c3a67b6ec812",
-  "candidate_commit": "5da0329a5e2a3f160ec9de07adce452d6d712e34",
+  "candidate_commit": "33791bf43d1f11c60e2809419f13b9f9ea4230fb",
   "branch": "codex/exercise-reference-photos",
   "changed_paths": [
     "CHANGELOG.md",
@@ -42,6 +42,7 @@
     "public/exercise-reference-photos/good_morning__resistance_band/0.webp",
     "public/exercise-reference-photos/good_morning__resistance_band/1.webp",
     "public/exercise-reference-photos/hip_abduction__bodyweight/poses.webp",
+    "public/exercise-reference-photos/hip_adduction__bodyweight/poses.webp",
     "public/exercise-reference-photos/hip_adduction__resistance_band/0.webp",
     "public/exercise-reference-photos/hip_adduction__resistance_band/1.webp",
     "public/exercise-reference-photos/hip_thrust__bodyweight/poses.webp",
@@ -65,6 +66,7 @@
     "public/exercise-reference-photos/leg_curl__machine/1.webp",
     "public/exercise-reference-photos/leg_curl__resistance_band/0.webp",
     "public/exercise-reference-photos/leg_curl__resistance_band/1.webp",
+    "public/exercise-reference-photos/leg_extension__resistance_band/poses.webp",
     "public/exercise-reference-photos/lunge__barbell/0.webp",
     "public/exercise-reference-photos/lunge__barbell/1.webp",
     "public/exercise-reference-photos/lunge__dumbbell/0.webp",
@@ -124,6 +126,7 @@
     "public/exercise-reference-photos/triceps_press__smith/1.webp",
     "public/exercise-reference-photos/triceps_pushdown__cable/0.webp",
     "public/exercise-reference-photos/triceps_pushdown__cable/1.webp",
+    "public/exercise-reference-photos/triceps_pushdown__resistance_band/poses.webp",
     "public/exercise-reference-photos/upright_row__cable/0.webp",
     "public/exercise-reference-photos/upright_row__cable/1.webp",
     "public/exercise-reference-photos/upright_row__dumbbell/0.webp",
@@ -136,15 +139,14 @@
     "vite.config.ts"
   ],
   "acceptance_evidence": [
-    "66 variants have 119 offline WebP assets, all encoded from SHA-256-verified originals. 45 variants still have only closest-match animations.",
-    "Playwright WebKit on Windows, iPhone 13 profile: one Vietnamese and one English fresh profile each selected all 199 variants with the network disabled. Each run matched all 119 reference image paths and decoded every displayed frame. The same two language sweeps passed on Edge at 390 x 844.",
-    "AVIF decoding failed in Windows WebKit before changing formats. Isolated codec check decoded the same image as WebP and JPEG. Offline WebP assets total 1326564 bytes.",
-    "Added reference frames for barbell split squat, dumbbell deadlift, bodyweight hip thrust, alternating band curl and band Romanian deadlift. Corrected equipment and removed a standing cue for the hip thrust."
+    "69 variants have 122 offline WebP assets. 42 variants still have only closest-match animations.",
+    "On WebKit with the iPhone 13 profile and on Edge at 390 x 844, fresh sessions in Vietnamese and English each selected all 199 variants offline, matched the expected photo paths, and decoded all 122 reference images. Vietnamese WebKit also verified distinct cues for band, cable and machine knee extension.",
+    "Added side-lying hip adduction, high-anchored band pushdown, and seated band leg extension. WebP assets total 1392364 bytes."
   ],
   "automated_verification": {
     "packet_id": "EXERCISE-REFERENCE-PHOTOS",
     "optional_manual_evidence": [],
-    "candidate_commit": "5da0329a5e2a3f160ec9de07adce452d6d712e34",
+    "candidate_commit": "33791bf43d1f11c60e2809419f13b9f9ea4230fb",
     "merge_authorized": false,
     "checks": [
       {
@@ -165,7 +167,7 @@
       {
         "command": "pnpm run verify",
         "result": "pass",
-        "evidence": "474 passed | 2 skipped (476); PASS performance: entry 141.7 KiB, initial graph 629.6 KiB, precache 3741.4 KiB"
+        "evidence": "474 passed | 2 skipped (476); PASS performance: entry 142.4 KiB, initial graph 630.2 KiB, precache 3745.0 KiB"
       }
     ],
     "schema_version": 1,
@@ -177,6 +179,7 @@
     "MIT (Gym Local illustrations)"
   ],
   "known_risks": [
-    "45 variants still lack an exact visual. Physical iPhone testing was not performed. Smith push-up and band front raise trial illustrations were withheld because the apparatus or band path was unclear."
+    "42 variants lack an exact visual. Physical iPhone testing has not been performed.",
+    "Hip adduction is incorrectly categorized under quadriceps; the MuscleGroup contract has no adductor group. Track a contract-compatible correction in a separate packet with its ADR and compatibility checks. Reference: https://www.orthoinfo.org/bodypart/hip-thigh/hip-conditioning-program/ (exercise 6)."
   ]
 }
