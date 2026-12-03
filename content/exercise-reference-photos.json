@@ -1537,6 +1537,52 @@
           "sourceFile": "exec-63d292eb-4280-4bf7-871c-bc5870acac9d.png"
         }
       ]
+    },
+    {
+      "variantId": "romanian_deadlift__resistance_band",
+      "sourceId": "gym-local-illustrations",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press",
+      "generatedAt": "2026-12-03",
+      "styleReference": {
+        "sourceId": "free-exercise-db",
+        "sourceUrl": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press/0.jpg",
+        "sha256": "06494fc5d679283ad7de10fd60149e543396bbd9ba65b0821937de317ce9e001"
+      },
+      "assets": [
+        {
+          "path": "exercise-reference-photos/romanian_deadlift__resistance_band/poses.avif",
+          "mediaType": "image/avif",
+          "sha256": "1bec6aa5e4a66f9ebd747182c85c5f79b370d650550f61236f04940d432a71ce",
+          "sourceSha256": "1cf6cce59947c49e6a2549b6b78b1323362037b16428def3684afca2994bd733",
+          "encoding": "FFmpeg -vf scale=600:-2 -pix_fmt yuv420p -c:v libaom-av1 -still-picture 1 -cpu-used 8 -crf 36 -threads 1",
+          "sourceFile": "exec-5bec4f13-e267-4ebd-937f-8f8b7adf13d8.png"
+        }
+      ]
+    },
+    {
+      "variantId": "biceps_curl__resistance_band",
+      "sourceId": "gym-local-illustrations",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press",
+      "generatedAt": "2026-12-03",
+      "styleReference": {
+        "sourceId": "free-exercise-db",
+        "sourceUrl": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press/0.jpg",
+        "sha256": "06494fc5d679283ad7de10fd60149e543396bbd9ba65b0821937de317ce9e001"
+      },
+      "assets": [
+        {
+          "path": "exercise-reference-photos/biceps_curl__resistance_band/poses.avif",
+          "mediaType": "image/avif",
+          "sha256": "7f5dab530ae7ea21da04cc4bd359b6378ff03a039bf410790a4a8e83daca431d",
+          "sourceSha256": "36007ea2cab4d7401ca2bcdff13fefabb191f2f0c88b4dba6e7d572990e38f62",
+          "encoding": "FFmpeg -vf scale=600:-2 -pix_fmt yuv420p -c:v libaom-av1 -still-picture 1 -cpu-used 8 -crf 36 -threads 1",
+          "sourceFile": "exec-12d7fa8f-8017-4b46-81ff-ec634b7c6c3b.png"
+        }
+      ],
+      "caption": {
+        "vi": "Ảnh minh họa cách cuốn từng tay với dây kháng lực.",
+        "en": "Shows an alternating resistance-band curl."
+      }
     }
   ]
 }

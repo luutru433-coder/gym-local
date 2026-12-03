@@ -112,6 +112,7 @@ export default defineConfig(({ mode }) => ({
             { name: "vendor-state", test: /node_modules[\\/](?:dexie|zustand)[\\/]/, priority: 70 },
             { name: "vendor-backup", test: /node_modules[\\/](?:jszip|@noble[\\/]hashes)[\\/]/, priority: 60 },
             { name: "vendor-icons", test: /node_modules[\\/]lucide-react[\\/]/, priority: 50 },
+            { name: "exercise-guide-metadata", test: /exercise-(?:video-guides|animations)\.json$/, priority: 55 },
             { name: "exercise-reference-metadata", test: /exercise-reference-photos\.json$/, priority: 55 },
             { name: "vendor-validation", test: /node_modules[\\/]zod[\\/]/, priority: 40 }
           ]

@@ -2,7 +2,7 @@
 
 ## Unreleased — Offline reference poses
 
-- Added attributed offline reference poses for 64 exercise variants in the library and workout guide.
+- Added attributed offline reference poses for 66 exercise variants in the library and workout guide.
 
 - Aligned machine curl and band bench press coaching with their illustrated setups. Standing band flyes are available without a bench.
 
