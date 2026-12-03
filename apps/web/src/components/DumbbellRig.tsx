@@ -19,7 +19,7 @@ const arms = [
     upper: "M202 252 Q194 221 201 192 L204 162 Q205 148 219 147 Q236 144 242 158 Q249 193 244 226 Q242 249 234 259 Q214 268 202 252Z",
     fore: "M203 164 Q193 141 200 108 L208 64 Q220 53 231 63 Q233 89 241 119 Q248 147 234 165 Q220 175 203 164Z",
     grip: "M161 30 L174 12 199 12 211 22 216 28 Q231 16 244 29 L247 13 258 10 272 16 273 54 262 68 239 69 232 59 Q226 72 210 70 L205 61 198 71 174 73 162 63Z",
-    projection: .55
+    projection: .74
   }
 ] satisfies { shoulder: Point; elbow: Point; wrist: Point; upper: string; fore: string; grip: string; projection: number }[];
 
@@ -64,7 +64,8 @@ export function DumbbellRig({ path, technique, locale }: { path: string; techniq
       return [to[0]+((b[0]-a[0])-bind[0])*scale*arm.projection,to[1]+((b[1]-a[1])-bind[1])*scale];
     };
     const elbow=project(joints.shoulder,joints.elbow,arm.shoulder,arm.elbow,[original.elbow[0]-original.shoulder[0],original.elbow[1]-original.shoulder[1]]);
-    const wrist:Point=[elbow[0]+arm.wrist[0]-arm.elbow[0],elbow[1]+arm.wrist[1]-arm.elbow[1]];
+    const fore=project(joints.elbow,joints.wrist,arm.elbow,arm.wrist,[original.wrist[0]-original.elbow[0],original.wrist[1]-original.elbow[1]]);
+    const wrist:Point=[fore[0]+elbow[0]-arm.elbow[0],fore[1]+elbow[1]-arm.elbow[1]];
     return {...arm,e:elbow,w:wrist};
   });
   const near=rig[1], vi=locale==="vi", cue=phase.cues[0].text[locale];
@@ -72,7 +73,11 @@ export function DumbbellRig({ path, technique, locale }: { path: string; techniq
   const ray=(a:Point,b:Point,r:number):Point=>{
     const d=Math.hypot(b[0]-a[0],b[1]-a[1]);return [a[0]+r*(b[0]-a[0])/d,a[1]+r*(b[1]-a[1])/d];
   };
-  const start=ray(near.e,near.shoulder,25),end=ray(near.e,near.w,25);
+  const reference:Point=bottom ? [near.e[0]+65,near.e[1]] : near.shoulder;
+  const start=ray(near.e,reference,25),end=ray(near.e,near.w,25);
+  const angle=bottom ? shownAngle(measureAngle(joints,["fwd","elbow","wrist"])) : flex;
+  const sweep=(start[0]-near.e[0])*(end[1]-near.e[1])-(start[1]-near.e[1])*(end[0]-near.e[0])>0?1:0;
+  const angleLabel=bottom?(vi?"Cẳng tay / sàn":"Forearm / floor"):(vi?"Góc khuỷu":"Elbow angle");
   return <section aria-label={vi?"Chuyển động với tạ đơn":"Dumbbell press motion"}>
     <svg viewBox="0 0 720 538" style={{display:"block",width:"100%"}} role="img" aria-label={phase.title[locale]} data-rig-phase={phase.title.en}>
       <defs>
@@ -87,12 +92,13 @@ export function DumbbellRig({ path, technique, locale }: { path: string; techniq
         {([["upper",skin(arm.shoulder,arm.elbow,arm.shoulder,arm.e)],["fore",skin(arm.elbow,arm.wrist,arm.e,arm.w)],["grip",translate(arm.wrist,arm.w)]] as const).map(([key,transform])=><g key={key} transform={transform}><use href={"#"+prefix+"art"} clipPath={`url(#${prefix+i+key})`}/></g>)}
       </g>)}
       <g stroke="#8afac4" fill="none" strokeWidth="3">
-        <path d={`M${near.shoulder} L${near.e} L${near.w}`} opacity=".6" strokeDasharray="5 6"/>
-        <path d={`M${start} Q${near.e} ${end}`}/>
+        <path d={`M${reference} L${near.e} L${near.w}`} opacity=".6" strokeDasharray="5 6"/>
+        <path d={`M${start} A25 25 0 0 ${sweep} ${end}`}/>
         <circle cx={near.e[0]} cy={near.e[1]} r="5" fill="#174330"/>
         <path d={`M${near.w[0]+62} ${near.w[1]+12} l${lower?8:-8} ${lower?37:-37}`} markerEnd={`url(#${prefix}arrow)`}/>
       </g>
-      <text x={near.e[0]+16} y={near.e[1]+24} fill="white" stroke="#14241b" strokeWidth="5" paintOrder="stroke" fontSize="22">{flex}°</text>
+      <text x={near.e[0]+16} y={near.e[1]+24} fill="white" stroke="#14241b" strokeWidth="5" paintOrder="stroke" fontSize="22">{angle}°</text>
+      <text x="18" y="36" fill="white" stroke="#14241b" strokeWidth="5" paintOrder="stroke" fontSize="22">{angleLabel}</text>
     </svg>
     <p style={{margin:"0",padding:8}}><b>{phase.title[locale]}</b> · {cue}</p>
     <div style={{display:"flex",alignItems:"center",gap:8,padding:6}}>
