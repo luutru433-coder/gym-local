@@ -1,5 +1,7 @@
 # Changelog
 
+- Added a four-step dumbbell bench press guide with thigh-assisted setup, overhead elbow cue and selectable bilingual stages.
+
 ## Unreleased — Chest press model preview
 
 - Added overhead form cues directly on both chest press models for elbow direction and equipment position.

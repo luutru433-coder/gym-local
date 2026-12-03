@@ -33,25 +33,42 @@
   "records": [
     {
       "variantId": "chest_press__dumbbell",
-      "sourceId": "free-exercise-db",
-      "sourceExerciseId": "Dumbbell_Bench_Press",
-      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press",
+      "sourceId": "gym-local-illustrations",
+      "referencePage": "https://github.com/luutru433-coder/gym-local/blob/main/LICENSE",
+      "techniqueReference": "https://www.facebook.com/reel/1154450577564857",
+      "generatedAt": "2026-12-04",
       "assets": [
         {
           "path": "exercise-reference-photos/chest_press__dumbbell/0.webp",
-          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press/0.jpg",
           "mediaType": "image/webp",
-          "sha256": "b5a8bf742745ad3da59a71fdd054439a0b073e1ea21e6eb58f69038075397536",
-          "sourceSha256": "06494fc5d679283ad7de10fd60149e543396bbd9ba65b0821937de317ce9e001",
-          "encoding": "FFmpeg -vf scale=300:-2 -pix_fmt yuv420p -c:v libwebp -quality 82 -compression_level 6 -threads 1"
+          "sourceFile": "exec-3bd4d53b-cb9f-4fb6-9a6c-91dd57c85d69.png",
+          "sourceSha256": "559099e3b760eec340377f81bba2b28ed35b372fb90418b3f96ff78c17660730",
+          "sha256": "fc4b928a03c44c7e6f5ba2b703c88b1ae4cb15889ffc53b947c2dd9ef637e77c",
+          "encoding": "FFmpeg -vf crop=720:538:2:2 -pix_fmt yuv420p -c:v libwebp -quality 86"
         },
         {
           "path": "exercise-reference-photos/chest_press__dumbbell/1.webp",
-          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press/1.jpg",
           "mediaType": "image/webp",
-          "sha256": "07a309f11162475018a8d57dd229d294d0a48cbeffdcb5744b004baed75c03d2",
-          "sourceSha256": "29ce1d1335b10ae5e92b208c512f4f562493379a9c49bafb249f945c5b702299",
-          "encoding": "FFmpeg -vf scale=300:-2 -pix_fmt yuv420p -c:v libwebp -quality 82 -compression_level 6 -threads 1"
+          "sourceFile": "exec-3bd4d53b-cb9f-4fb6-9a6c-91dd57c85d69.png",
+          "sourceSha256": "559099e3b760eec340377f81bba2b28ed35b372fb90418b3f96ff78c17660730",
+          "sha256": "972e7c293cb58af62da32bb8d5d9abbc8baa99798e0e3ee680196423ba93e394",
+          "encoding": "FFmpeg -vf crop=720:538:726:2 -pix_fmt yuv420p -c:v libwebp -quality 86"
+        },
+        {
+          "path": "exercise-reference-photos/chest_press__dumbbell/2.webp",
+          "mediaType": "image/webp",
+          "sourceFile": "exec-3bd4d53b-cb9f-4fb6-9a6c-91dd57c85d69.png",
+          "sourceSha256": "559099e3b760eec340377f81bba2b28ed35b372fb90418b3f96ff78c17660730",
+          "sha256": "f537664356ac9eabeaebaf9db439dff2828494bf71751dd186bf591cc06e2a45",
+          "encoding": "FFmpeg -vf crop=720:538:2:546 -pix_fmt yuv420p -c:v libwebp -quality 86"
+        },
+        {
+          "path": "exercise-reference-photos/chest_press__dumbbell/3.webp",
+          "mediaType": "image/webp",
+          "sourceFile": "exec-3bd4d53b-cb9f-4fb6-9a6c-91dd57c85d69.png",
+          "sourceSha256": "559099e3b760eec340377f81bba2b28ed35b372fb90418b3f96ff78c17660730",
+          "sha256": "6838b96583f8d96a429ad956e7b0dc90d79d4566445e5aebdac5b918117d0843",
+          "encoding": "FFmpeg -vf crop=720:538:726:546 -pix_fmt yuv420p -c:v libwebp -quality 86"
         }
       ]
     },

@@ -1,3 +1,4 @@
+import { DumbbellPressGuide } from "./DumbbellPressGuide";
 import { useEffect, useId, useState } from "react";
 import { getExerciseReferencePhotos } from "@gym/catalog";
 import { Pause, Play } from "lucide-react";
@@ -89,7 +90,8 @@ export function ExerciseAnimation({ animation, primaryMuscles, secondaryMuscles,
     return () => { current = false; };
   }, [variantId]);
   const modelPreview = variantId === "chest_press__barbell" || variantId === "chest_press__resistance_band";
-  const showLegacy = !modelPreview && !(variantId === "chest_press__cable" && animation?.match === "closest");
+  const dumbbellGuide = variantId === "chest_press__dumbbell";
+  const showLegacy = !dumbbellGuide && !modelPreview && !(variantId === "chest_press__cable" && animation?.match === "closest");
   const overhead = photos?.assets.find((asset) => "role" in asset && asset.role === "technique-overhead");
   const frames = modelPreview ? photos?.assets.filter((asset) => asset !== overhead).map((asset) => asset.path) ?? [] : showLegacy ? animation?.frames ?? [] : [];
   const frameDuration = modelPreview ? 1800 : animation?.frameDurationMs;
@@ -109,7 +111,8 @@ export function ExerciseAnimation({ animation, primaryMuscles, secondaryMuscles,
   return (
     <figure className={compact ? "exercise-animation exercise-animation--compact" : "exercise-animation"}>
       {modelPreview && overhead && <ChestPressOverhead path={overhead.path} band={variantId === "chest_press__resistance_band"} locale={locale} />}
-      {photos && !modelPreview && (
+      {dumbbellGuide && photos && <DumbbellPressGuide assets={photos.assets} locale={locale} />}
+      {photos && !dumbbellGuide && !modelPreview && (
         <figure className="exercise-reference-photos" style={{ margin: 0 }}>
           <div style={{ display: "flex", gap: 4 }}>
             {photos.assets.map((asset, index) => (
@@ -148,7 +151,7 @@ export function ExerciseAnimation({ animation, primaryMuscles, secondaryMuscles,
           </ul>
         </div>
       </div>
-      {modelPreview && photos && <figcaption>
+      {(modelPreview || dumbbellGuide) && photos && <figcaption>
         <strong>{locale === "vi" ? "Mô hình 3D · Đẩy ngực ngang" : "3D guide · Flat chest press"}</strong>
         <span>{photos.caption?.[locale]}</span>
         <small>{photos.source.attribution} · <a href={photos.source.licenseUrl} target="_blank" rel="noreferrer">{photos.source.licenseId}</a></small>

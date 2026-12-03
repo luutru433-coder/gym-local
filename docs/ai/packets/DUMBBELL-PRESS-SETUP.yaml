@@ -1,0 +1,14 @@
+packet_id: DUMBBELL-PRESS-SETUP
+base_commit: a9aa00a8192a3aaccd3194acf97564c508e773db
+model: user-selected
+objective: Publish an original four-stage flat dumbbell press sample covering seated setup, tip-back, lowering and pressing.
+allowed_paths:
+  - docs/ai/packets/DUMBBELL-PRESS-SETUP.yaml
+  - docs/ai/reviews/DUMBBELL-PRESS-SETUP-handoff.yaml
+  - apps/web/src/components/ExerciseAnimation.tsx
+  - content/exercise-reference-photos.json
+  - public/exercise-reference-photos/chest_press__dumbbell/**
+  - apps/web/src/components/DumbbellPressGuide.tsx
+  - CHANGELOG.md
+required_checks: [pnpm run verify:affected, pnpm content:validate, pnpm content:audit, pnpm run verify]
+stop_gates: [untraceable rights, incorrect movement or equipment displayed as exact]
