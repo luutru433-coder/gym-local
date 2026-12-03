@@ -470,9 +470,10 @@
         {
           "path": "exercise-reference-photos/hip_abduction__bodyweight/poses.avif",
           "mediaType": "image/avif",
-          "sha256": "3dded41016729e71e2875e32d1d3b6fc653d8a9363117afa70e629879d1ffc3e",
-          "sourceSha256": "b093197a3ec447bf4574bedb8b282a054a0b3c61c2e4691f68e6bf2f9443691e",
-          "encoding": "AVIF, resized from source"
+          "sha256": "088283fb957fd86ef24a778fd4431f9b06e4fa3fba18ccc83135dec62d7240f7",
+          "sourceSha256": "39a3ad9a82f5028356af38ed5901a93a687399c35e60340f47aa7b2182987205",
+          "encoding": "FFmpeg -vf scale=600:-2 -pix_fmt yuv420p -c:v libaom-av1 -still-picture 1 -cpu-used 8 -crf 36 -threads 1",
+          "sourceFile": "exec-f610193a-7e6b-4863-a15c-da03405530aa.png"
         }
       ]
     },
@@ -490,9 +491,10 @@
         {
           "path": "exercise-reference-photos/chest_press__cable/poses.avif",
           "mediaType": "image/avif",
-          "sha256": "4505ffee952f9836c5ea4b6d8b99feb50971b87e91d19605ff22e2ebda30d3ab",
-          "sourceSha256": "4a0c1951ef1e0589ff56d9eb07a46ccdda1c9ae1c146751bfd3ffcfb22c66db0",
-          "encoding": "AVIF, resized from source"
+          "sha256": "43e7929102a812bf5e2fac9b395c0276beb333bd7f816bddf72ef7923c3fe4b4",
+          "sourceSha256": "055037ce0645ad956e8824887da55077c852df50839199b79f22fa5cd4eb649e",
+          "encoding": "FFmpeg -vf scale=600:-2 -pix_fmt yuv420p -c:v libaom-av1 -still-picture 1 -cpu-used 8 -crf 36 -threads 1",
+          "sourceFile": "exec-0f3a040a-0441-4faa-9f9d-995dd43551d5.png"
         }
       ]
     },
@@ -1213,6 +1215,48 @@
           "sourceSha256": "fb435de8360740438f7097e29afe5329e2f5b2d3a8b73d14cea259583013fd58",
           "sha256": "679e8776142d360d78bfa430ff70c00b36819b1dceef1a7518a463a0a7de51a6",
           "encoding": "AVIF, resized from source"
+        }
+      ]
+    },
+    {
+      "variantId": "good_morning__bodyweight",
+      "sourceId": "gym-local-illustrations",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press",
+      "generatedAt": "2026-12-03",
+      "styleReference": {
+        "sourceId": "free-exercise-db",
+        "sourceUrl": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press/0.jpg",
+        "sha256": "06494fc5d679283ad7de10fd60149e543396bbd9ba65b0821937de317ce9e001"
+      },
+      "assets": [
+        {
+          "path": "exercise-reference-photos/good_morning__bodyweight/poses.avif",
+          "mediaType": "image/avif",
+          "sha256": "45b0a045af05c2215b262cc369b36379a859c0c4a655d3573f8b237e46da224b",
+          "sourceSha256": "e28c91af2720926e6ac941f2ca1689ee0fdfe7253aaf3f7b4ec550f652665694",
+          "encoding": "FFmpeg -vf scale=600:-2 -pix_fmt yuv420p -c:v libaom-av1 -still-picture 1 -cpu-used 8 -crf 36 -threads 1",
+          "sourceFile": "exec-92a3c8ca-ca8f-46fc-b058-399447412d32.png"
+        }
+      ]
+    },
+    {
+      "variantId": "split_squat__bodyweight",
+      "sourceId": "gym-local-illustrations",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press",
+      "generatedAt": "2026-12-03",
+      "styleReference": {
+        "sourceId": "free-exercise-db",
+        "sourceUrl": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press/0.jpg",
+        "sha256": "06494fc5d679283ad7de10fd60149e543396bbd9ba65b0821937de317ce9e001"
+      },
+      "assets": [
+        {
+          "path": "exercise-reference-photos/split_squat__bodyweight/poses.avif",
+          "mediaType": "image/avif",
+          "sha256": "7e870c3bde82ef772414479d910be54697233221c48126090fc227e28fe4318f",
+          "sourceSha256": "a42c409f029424203d75e182bd0adc080a46922abe5506ec51a62a2c5f24ca9d",
+          "encoding": "FFmpeg -vf scale=600:-2 -pix_fmt yuv420p -c:v libaom-av1 -still-picture 1 -cpu-used 8 -crf 36 -threads 1",
+          "sourceFile": "exec-0bb8eba3-2f2a-40b9-a5b3-346c7fdce771.png"
         }
       ]
     }
