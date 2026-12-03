@@ -1,0 +1,16 @@
+packet_id: EXERCISE-REFERENCE-PHOTOS
+base_commit: 24b5330085b6755f45517b301769c3a67b6ec812
+model: user-selected
+objective: Provide licensed offline reference poses per equipment variant. Verify originals and evaluate three new variant-specific pilot illustrations before expanding.
+allowed_paths:
+  - docs/ai/packets/EXERCISE-REFERENCE-PHOTOS.yaml
+  - docs/ai/reviews/EXERCISE-REFERENCE-PHOTOS-handoff.yaml
+  - content/exercise-reference-photos.json
+  - public/exercise-reference-photos/**
+  - packages/catalog/src/index.ts
+  - packages/catalog/src/catalog.test.ts
+  - apps/web/src/components/ExerciseAnimation.tsx
+  - vite.config.ts
+  - CHANGELOG.md
+required_checks: [pnpm run verify:affected, pnpm content:validate, pnpm content:audit, pnpm run verify]
+stop_gates: [untraceable rights, incorrect movement or equipment shown as exact, altered user history]
