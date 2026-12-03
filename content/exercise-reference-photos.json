@@ -1797,6 +1797,56 @@
         "vi": "Ngồi trên máy, giữ khuỷu gần sườn và đẩy hai tay cầm xuống hai bên ghế.",
         "en": "Seated triceps press. Keep your elbows near your ribs and press the handles down alongside the seat."
       }
+    },
+    {
+      "variantId": "crunch__resistance_band",
+      "sourceId": "gym-local-illustrations",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press",
+      "generatedAt": "2026-12-03",
+      "styleReference": {
+        "sourceId": "free-exercise-db",
+        "sourceUrl": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press/0.jpg",
+        "sha256": "06494fc5d679283ad7de10fd60149e543396bbd9ba65b0821937de317ce9e001"
+      },
+      "assets": [
+        {
+          "path": "exercise-reference-photos/crunch__resistance_band/poses.webp",
+          "mediaType": "image/webp",
+          "sha256": "d5ab82256915a646565d8b02f141e607585737152ad416de9dc964a97e47e873",
+          "sourceSha256": "6c58256fcd5bb2edebc50f273585713ec39d3009d2ce73869f5c8042defbf0f1",
+          "encoding": "FFmpeg -vf scale=600:-2 -pix_fmt yuv420p -c:v libwebp -quality 82 -compression_level 6 -threads 1",
+          "sourceFile": "exec-53e50f60-fb85-494d-997a-0a593553d350.png"
+        }
+      ],
+      "caption": {
+        "vi": "Quỳ đối diện điểm neo cao. Giữ hai tay cạnh đầu và cuộn thân để đưa xương sườn về phía hông.",
+        "en": "Kneel facing the high anchor. Keep your hands beside your head and curl your ribs toward your hips."
+      }
+    },
+    {
+      "variantId": "pullover__resistance_band",
+      "sourceId": "gym-local-illustrations",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press",
+      "generatedAt": "2026-12-03",
+      "styleReference": {
+        "sourceId": "free-exercise-db",
+        "sourceUrl": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press/0.jpg",
+        "sha256": "06494fc5d679283ad7de10fd60149e543396bbd9ba65b0821937de317ce9e001"
+      },
+      "assets": [
+        {
+          "path": "exercise-reference-photos/pullover__resistance_band/poses.webp",
+          "mediaType": "image/webp",
+          "sha256": "97d2ca094f69ab07b9cad1f0f574fa57d2c7069eaf04ae752ddbb66eb7bd9264",
+          "sourceSha256": "acba53efdcafc9a956eb25c01eb03986282aa45659586772666d4b7e06b94a1b",
+          "encoding": "FFmpeg -vf scale=600:-2 -pix_fmt yuv420p -c:v libwebp -quality 82 -compression_level 6 -threads 1",
+          "sourceFile": "exec-1d3f6c76-9af9-4cfd-bf64-33a3e88d6143.png"
+        }
+      ],
+      "caption": {
+        "vi": "Đứng đối diện điểm neo cao. Giữ khuỷu hơi cong và đưa hai tay từ phía trước xuống sát đùi.",
+        "en": "Stand facing the high anchor. Keep a slight bend in your elbows and sweep both hands down toward your thighs."
+      }
     }
   ]
 }

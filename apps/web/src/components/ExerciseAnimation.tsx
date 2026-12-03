@@ -87,7 +87,11 @@ export function ExerciseAnimation({ animation, primaryMuscles, secondaryMuscles,
           </div>
           <figcaption>
             {photos.caption && <small>{photos.caption[locale]}</small>}
-            <small><a href={photos.referencePage} target="_blank" rel="noreferrer">{photos.source.attribution}</a> · <a href={photos.source.licenseUrl} target="_blank" rel="noreferrer">{photos.source.licenseId}</a></small>
+            <small>
+              {photos.styleReference ? photos.source.attribution : <a href={photos.referencePage} target="_blank" rel="noreferrer">{photos.source.attribution}</a>}
+              {" · "}<a href={photos.source.licenseUrl} target="_blank" rel="noreferrer">{photos.source.licenseId}</a>
+              {photos.styleReference && <>{" · "}<a href={photos.referencePage} target="_blank" rel="noreferrer">{locale === "vi" ? "Ảnh mẫu phong cách" : "Style reference"}</a></>}
+            </small>
           </figcaption>
         </figure>
       )}
