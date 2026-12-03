@@ -1474,6 +1474,69 @@
           "encoding": "FFmpeg -vf scale=300:-2 -pix_fmt yuv420p -c:v libaom-av1 -still-picture 1 -cpu-used 8 -crf 39 -threads 1"
         }
       ]
+    },
+    {
+      "variantId": "split_squat__barbell",
+      "sourceId": "gym-local-illustrations",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press",
+      "generatedAt": "2026-12-03",
+      "styleReference": {
+        "sourceId": "free-exercise-db",
+        "sourceUrl": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press/0.jpg",
+        "sha256": "06494fc5d679283ad7de10fd60149e543396bbd9ba65b0821937de317ce9e001"
+      },
+      "assets": [
+        {
+          "path": "exercise-reference-photos/split_squat__barbell/poses.avif",
+          "mediaType": "image/avif",
+          "sha256": "dcf8c9f355efb826c8bf27d705bdb05ef7ddb89924cd1c5809457da7da24aa28",
+          "sourceSha256": "8243860f241ecf7a58678158b58883a1e37853f7ed0bb3f2671678863b56539c",
+          "encoding": "FFmpeg -vf scale=600:-2 -pix_fmt yuv420p -c:v libaom-av1 -still-picture 1 -cpu-used 8 -crf 36 -threads 1",
+          "sourceFile": "exec-a922d338-5a0a-4c93-b9df-bb13288e7d44.png"
+        }
+      ]
+    },
+    {
+      "variantId": "hip_thrust__bodyweight",
+      "sourceId": "gym-local-illustrations",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press",
+      "generatedAt": "2026-12-03",
+      "styleReference": {
+        "sourceId": "free-exercise-db",
+        "sourceUrl": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press/0.jpg",
+        "sha256": "06494fc5d679283ad7de10fd60149e543396bbd9ba65b0821937de317ce9e001"
+      },
+      "assets": [
+        {
+          "path": "exercise-reference-photos/hip_thrust__bodyweight/poses.avif",
+          "mediaType": "image/avif",
+          "sha256": "26227d441df15c30d081ec1b538f01b39a189ad400204a7a4f0c5dc0bfa7eaff",
+          "sourceSha256": "6192c04165aae79e51b6f51dc6688f0e634db1dc35e88354f9b43780c0d89af5",
+          "encoding": "FFmpeg -vf scale=600:-2 -pix_fmt yuv420p -c:v libaom-av1 -still-picture 1 -cpu-used 8 -crf 36 -threads 1",
+          "sourceFile": "exec-96153245-6b63-4ea9-97f6-20676526f5f7.png"
+        }
+      ]
+    },
+    {
+      "variantId": "deadlift__dumbbell",
+      "sourceId": "gym-local-illustrations",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press",
+      "generatedAt": "2026-12-03",
+      "styleReference": {
+        "sourceId": "free-exercise-db",
+        "sourceUrl": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press/0.jpg",
+        "sha256": "06494fc5d679283ad7de10fd60149e543396bbd9ba65b0821937de317ce9e001"
+      },
+      "assets": [
+        {
+          "path": "exercise-reference-photos/deadlift__dumbbell/poses.avif",
+          "mediaType": "image/avif",
+          "sha256": "d0fee4a6d01d860b801cf355f402826e211a6a547e8e8cf90b7d51a1940e773b",
+          "sourceSha256": "6ef7282eba8c251ff81b9263a4975d7646df452e8bddc7f2d07342ed3aad22d0",
+          "encoding": "FFmpeg -vf scale=600:-2 -pix_fmt yuv420p -c:v libaom-av1 -still-picture 1 -cpu-used 8 -crf 36 -threads 1",
+          "sourceFile": "exec-63d292eb-4280-4bf7-871c-bc5870acac9d.png"
+        }
+      ]
     }
   ]
 }

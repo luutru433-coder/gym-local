@@ -320,7 +320,9 @@ function movementInstruction(seed: MovementSeed, cue: LocalizedText): LocalizedT
   };
   return [
     { vi: "Thiết lập vị trí và kiểm tra không gian xung quanh trước khi bắt đầu.", en: "Set the position and check the surrounding space before starting." },
-    patternStep[seed.pattern],
+    seed.id === "hip_thrust"
+      ? { vi: "Giữ bàn chân vững, nâng hông đến khi vai, hông và gối thẳng hàng rồi hạ chậm.", en: "Plant your feet, lift your hips until shoulders, hips and knees line up, then lower slowly." }
+      : patternStep[seed.pattern],
     cue,
     { vi: "Kết thúc set khi kỹ thuật bắt đầu thay đổi rõ rệt.", en: "End the set when technique begins to change noticeably." }
   ];
@@ -337,7 +339,8 @@ function variantName(seed: MovementSeed, equipment: EquipmentType): LocalizedTex
 function variantEquipment(seed: MovementSeed, equipment: EquipmentType): EquipmentType[] {
   const result: EquipmentType[] = [equipment];
   const standingVariant = (seed.id === "chest_press" && equipment === "cable") || (seed.id === "chest_fly" && equipment === "resistance_band");
-  if (seed.needsBench && !["machine", "bodyweight"].includes(equipment) && !standingVariant) result.push("bench");
+  const usesSeparateBench = equipment !== "machine" && (equipment !== "bodyweight" || seed.id === "hip_thrust");
+  if (seed.needsBench && usesSeparateBench && !standingVariant) result.push("bench");
   if (seed.id === "pull_up" && equipment !== "machine") result.push("pullup_bar");
   return [...new Set(result)];
 }

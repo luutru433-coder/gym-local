@@ -138,6 +138,9 @@ describe("exercise catalog", () => {
     const byId = (id: string) => EXERCISE_VARIANTS.find((variant) => variant.id === id)!;
     expect(byId("chest_fly__resistance_band").equipment).toEqual(["resistance_band"]);
     expect(byId("chest_press__resistance_band").equipment).toContain("bench");
+    expect(byId("hip_thrust__bodyweight").equipment).toContain("bench");
+    expect(byId("hip_thrust__machine").equipment).not.toContain("bench");
+    expect(byId("hip_thrust__bodyweight").instructions.map((step) => step.en).join(" ")).not.toContain("to stand");
     const machine = byId("biceps_curl__machine");
     expect(machine.instructions).toContainEqual(machine.cues[0]);
     expect(machine.cues[0].vi).toContain("trục xoay");
