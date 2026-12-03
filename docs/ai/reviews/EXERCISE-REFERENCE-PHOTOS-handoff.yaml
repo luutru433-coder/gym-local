@@ -3,7 +3,7 @@
   "packet_id": "EXERCISE-REFERENCE-PHOTOS",
   "status": "in_progress",
   "base_commit": "24b5330085b6755f45517b301769c3a67b6ec812",
-  "candidate_commit": "33791bf43d1f11c60e2809419f13b9f9ea4230fb",
+  "candidate_commit": "021b3a52aa6a9e5d9a689ab4c4f7ca61cb49985a",
   "branch": "codex/exercise-reference-photos",
   "changed_paths": [
     "CHANGELOG.md",
@@ -62,6 +62,7 @@
     "public/exercise-reference-photos/lat_pulldown__cable/1.webp",
     "public/exercise-reference-photos/lateral_raise__resistance_band/0.webp",
     "public/exercise-reference-photos/lateral_raise__resistance_band/1.webp",
+    "public/exercise-reference-photos/leg_curl__cable/poses.webp",
     "public/exercise-reference-photos/leg_curl__machine/0.webp",
     "public/exercise-reference-photos/leg_curl__machine/1.webp",
     "public/exercise-reference-photos/leg_curl__resistance_band/0.webp",
@@ -71,6 +72,7 @@
     "public/exercise-reference-photos/lunge__barbell/1.webp",
     "public/exercise-reference-photos/lunge__dumbbell/0.webp",
     "public/exercise-reference-photos/lunge__dumbbell/1.webp",
+    "public/exercise-reference-photos/one_arm_row__resistance_band/poses.webp",
     "public/exercise-reference-photos/overhead_press__dumbbell/0.webp",
     "public/exercise-reference-photos/overhead_press__dumbbell/1.webp",
     "public/exercise-reference-photos/overhead_press__resistance_band/0.webp",
@@ -107,8 +109,13 @@
     "public/exercise-reference-photos/shrug__cable/1.webp",
     "public/exercise-reference-photos/shrug__machine/0.webp",
     "public/exercise-reference-photos/shrug__machine/1.webp",
+    "public/exercise-reference-photos/shrug__smith/0.webp",
+    "public/exercise-reference-photos/shrug__smith/1.webp",
+    "public/exercise-reference-photos/side_bend__cable/0.webp",
+    "public/exercise-reference-photos/side_bend__cable/1.webp",
     "public/exercise-reference-photos/split_squat__barbell/poses.webp",
     "public/exercise-reference-photos/split_squat__bodyweight/poses.webp",
+    "public/exercise-reference-photos/split_squat__resistance_band/poses.webp",
     "public/exercise-reference-photos/squat__bodyweight/0.webp",
     "public/exercise-reference-photos/squat__bodyweight/1.webp",
     "public/exercise-reference-photos/standing_calf_raise__barbell/0.webp",
@@ -122,6 +129,8 @@
     "public/exercise-reference-photos/step_up__barbell/1.webp",
     "public/exercise-reference-photos/step_up__bodyweight/0.webp",
     "public/exercise-reference-photos/step_up__bodyweight/1.webp",
+    "public/exercise-reference-photos/triceps_press__machine/0.webp",
+    "public/exercise-reference-photos/triceps_press__machine/1.webp",
     "public/exercise-reference-photos/triceps_press__smith/0.webp",
     "public/exercise-reference-photos/triceps_press__smith/1.webp",
     "public/exercise-reference-photos/triceps_pushdown__cable/0.webp",
@@ -139,14 +148,14 @@
     "vite.config.ts"
   ],
   "acceptance_evidence": [
-    "69 variants have 122 offline WebP assets. 42 variants still have only closest-match animations.",
-    "On WebKit with the iPhone 13 profile and on Edge at 390 x 844, fresh sessions in Vietnamese and English each selected all 199 variants offline, matched the expected photo paths, and decoded all 122 reference images. Vietnamese WebKit also verified distinct cues for band, cable and machine knee extension.",
-    "Added side-lying hip adduction, high-anchored band pushdown, and seated band leg extension. WebP assets total 1392364 bytes."
+    "75 variants have 131 offline WebP assets. 36 variants still have only closest-match animations. Every WebP was re-encoded from a verified original and matched its stored SHA-256 digest.",
+    "On WebKit with the iPhone 13 profile and on Edge at 390 x 844, fresh sessions in Vietnamese and English each selected all 199 variants offline, matched the expected photo paths, and decoded all 131 reference images. Vietnamese WebKit verified the high-pulley side bend, Smith shrug and seated triceps press captions and standing cable leg curl safety text.",
+    "Added three licensed photo pairs and three generated two-pose illustrations. WebP assets total 1533932 bytes."
   ],
   "automated_verification": {
     "packet_id": "EXERCISE-REFERENCE-PHOTOS",
     "optional_manual_evidence": [],
-    "candidate_commit": "33791bf43d1f11c60e2809419f13b9f9ea4230fb",
+    "candidate_commit": "021b3a52aa6a9e5d9a689ab4c4f7ca61cb49985a",
     "merge_authorized": false,
     "checks": [
       {
@@ -167,7 +176,7 @@
       {
         "command": "pnpm run verify",
         "result": "pass",
-        "evidence": "474 passed | 2 skipped (476); PASS performance: entry 142.4 KiB, initial graph 630.2 KiB, precache 3745.0 KiB"
+        "evidence": "474 passed | 2 skipped (476); PASS performance: entry 142.6 KiB, initial graph 630.5 KiB, precache 3752.2 KiB"
       }
     ],
     "schema_version": 1,
@@ -179,7 +188,7 @@
     "MIT (Gym Local illustrations)"
   ],
   "known_risks": [
-    "42 variants lack an exact visual. Physical iPhone testing has not been performed.",
+    "36 variants lack an exact visual. Physical iPhone testing has not been performed.",
     "Hip adduction is incorrectly categorized under quadriceps; the MuscleGroup contract has no adductor group. Track a contract-compatible correction in a separate packet with its ADR and compatibility checks. Reference: https://www.orthoinfo.org/bodypart/hip-thigh/hip-conditioning-program/ (exercise 6)."
   ]
 }
