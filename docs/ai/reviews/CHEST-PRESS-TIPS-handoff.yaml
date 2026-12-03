@@ -1,0 +1,46 @@
+{
+  "packet_id": "CHEST-PRESS-TIPS",
+  "base_commit": "9e3531ece91f5d0f076ecf9b26e7b889b471f6d7",
+  "candidate_commit": "cf84cc5e755ff92ef640b4ebf69b306c8ea63d7a",
+  "changed_paths": [
+    "CHANGELOG.md",
+    "apps/web/src/components/ExerciseAnimation.tsx",
+    "content/exercise-reference-photos.json",
+    "docs/ai/packets/CHEST-PRESS-TIPS.yaml",
+    "public/exercise-reference-photos/chest_press__barbell/overhead.webp",
+    "public/exercise-reference-photos/chest_press__resistance_band/overhead.webp"
+  ],
+  "automated_verification": {
+    "schema_version": 1,
+    "packet_id": "CHEST-PRESS-TIPS",
+    "candidate_commit": "cf84cc5e755ff92ef640b4ebf69b306c8ea63d7a",
+    "status": "PASS",
+    "checks": [
+      {
+        "command": "pnpm run verify:affected",
+        "result": "pass",
+        "evidence": "Architecture boundaries verified."
+      },
+      {
+        "command": "pnpm content:validate",
+        "result": "pass",
+        "evidence": "Tests  16 passed (16)"
+      },
+      {
+        "command": "pnpm content:audit",
+        "result": "pass",
+        "evidence": "PASS  No unresolved placeholders"
+      },
+      {
+        "command": "pnpm run verify",
+        "result": "pass",
+        "evidence": "PASS performance: entry 142.6 KiB, initial graph 630.5 KiB, precache 3768.4 KiB"
+      }
+    ],
+    "optional_manual_evidence": [],
+    "merge_authorized": true
+  },
+  "acceptance_evidence": [
+    "Checked rendered overhead illustrations and localized Vietnamese labels at 408x490. Both equipment variants retained two playable motion frames."
+  ]
+}
