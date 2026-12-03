@@ -1,5 +1,7 @@
 import manifest from "../../../content/exercise-video-guides.json";
-import { existsSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync } from "node:fs";
+import photoManifest from "../../../content/exercise-reference-photos.json";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -9,6 +11,7 @@ import {
   EXERCISE_VARIANTS,
   MOVEMENTS,
   getExerciseAnimation,
+  getExerciseReferencePhotos,
   getMovementAnimation,
   getTrackingProfile,
   getVariantsForMovement,
@@ -20,6 +23,27 @@ import { EXERCISE_TECHNIQUES } from "./technique/records";
 import type { TechniqueFigure, TechniqueMark } from "@gym/contracts";
 
 describe("exercise catalog", () => {
+  it("ships traceable offline reference poses for known equipment variants", () => {
+    const variants = new Set(EXERCISE_VARIANTS.map((variant) => variant.id));
+    const seen = new Set<string>();
+    for (const record of photoManifest.records) {
+      expect(variants.has(record.variantId)).toBe(true);
+      expect(seen.has(record.variantId)).toBe(false);
+      seen.add(record.variantId);
+      const photos = getExerciseReferencePhotos(record.variantId)!;
+      expect(photos.source.redistributionAllowed).toBe(true);
+      expect(photos.source.attribution).toBeTruthy();
+      expect(photos.source.licenseUrl).toMatch(/^https:\/\//);
+      for (const asset of photos.assets) {
+        expect(asset.path.startsWith(`exercise-reference-photos/${record.variantId}/`)).toBe(true);
+        const publicDir = existsSync("public/exercise-reference-photos") ? "public" : "../../public";
+        const bytes = readFileSync(resolve(publicDir, asset.path));
+        expect(createHash("sha256").update(bytes).digest("hex")).toBe(asset.sha256);
+      }
+    }
+    expect(getExerciseReferencePhotos("custom-example")).toBeUndefined();
+  });
+
   it("ships the agreed core breadth", () => {
     expect(MOVEMENTS.length).toBeGreaterThanOrEqual(50);
     expect(EXERCISE_VARIANTS.length).toBeGreaterThanOrEqual(180);

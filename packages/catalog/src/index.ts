@@ -16,6 +16,7 @@ import type {
   TrackingVolumeMetric
 } from "@gym/contracts";
 import videoGuideManifest from "../../../content/exercise-video-guides.json";
+import referencePhotos from "../../../content/exercise-reference-photos.json";
 import animationManifest from "../../../content/exercise-animations.json";
 
 type Pattern = Movement["pattern"];
@@ -505,4 +506,14 @@ export function rankVariantsForEquipment(movementId: string, available: Equipmen
     const bReady = b.equipment.every((item) => set.has(item));
     return Number(bReady) - Number(aReady) || a.name.vi.localeCompare(b.name.vi, "vi");
   });
+}
+
+
+const photosByVariant = new Map(referencePhotos.records.map((record) => [record.variantId, record]));
+
+export function getExerciseReferencePhotos(variantId: string) {
+  const record = photosByVariant.get(variantId);
+  if (!record) return undefined;
+  const source = referencePhotos.sources[record.sourceId as keyof typeof referencePhotos.sources];
+  return { ...record, source };
 }

@@ -67,7 +67,7 @@ export default defineConfig(({ mode }) => ({
       },
       workbox: {
         navigateFallback: "index.html",
-        globPatterns: ["**/*.{js,css,html,svg,png,woff2}", "barcodes-vietnam.json"],
+        globPatterns: ["**/*.{js,css,html,svg,png,woff2}", "barcodes-vietnam.json", "exercise-reference-photos/**/*.avif"],
         globIgnores: ["og-gym-local.png", "**/*.map"],
         maximumFileSizeToCacheInBytes: 2 * 1024 * 1024,
         runtimeCaching: [
@@ -112,6 +112,7 @@ export default defineConfig(({ mode }) => ({
             { name: "vendor-state", test: /node_modules[\\/](?:dexie|zustand)[\\/]/, priority: 70 },
             { name: "vendor-backup", test: /node_modules[\\/](?:jszip|@noble[\\/]hashes)[\\/]/, priority: 60 },
             { name: "vendor-icons", test: /node_modules[\\/]lucide-react[\\/]/, priority: 50 },
+            { name: "exercise-reference-metadata", test: /exercise-reference-photos\.json$/, priority: 55 },
             { name: "vendor-validation", test: /node_modules[\\/]zod[\\/]/, priority: 40 }
           ]
         }

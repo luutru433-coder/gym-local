@@ -1,4 +1,5 @@
 import { useEffect, useId, useState } from "react";
+import { getExerciseReferencePhotos } from "@gym/catalog";
 import { Pause, Play } from "lucide-react";
 import type { ExerciseAnimation as ExerciseAnimationContent, MuscleGroup } from "@gym/contracts";
 import { BackArtwork, FrontArtwork } from "./BodyArtwork";
@@ -46,6 +47,7 @@ export function ExerciseAnimation({ animation, primaryMuscles, secondaryMuscles,
 }) {
   const [playing, setPlaying] = useState(() => !prefersReducedMotion());
   const [step, setStep] = useState(0);
+  const photos = animation && getExerciseReferencePhotos(animation.variantId);
   const frames = animation?.frames ?? [];
   // Start -> end -> back to start, so the loop reads as one repetition.
   const sequence = frames.length > 2 ? [...frames.keys(), ...[...frames.keys()].slice(1, -1).reverse()] : [...frames.keys()];
@@ -62,6 +64,21 @@ export function ExerciseAnimation({ animation, primaryMuscles, secondaryMuscles,
 
   return (
     <figure className={compact ? "exercise-animation exercise-animation--compact" : "exercise-animation"}>
+      {photos && (
+        <figure className="exercise-reference-photos" style={{ margin: 0 }}>
+          <div style={{ display: "flex", gap: 4 }}>
+            {photos.assets.map((asset, index) => (
+              <img key={asset.path} src={frameUrl(asset.path)} loading="lazy"
+                style={{ width: 0, flex: 1, objectFit: "contain" }}
+                alt={locale === "vi" ? `Tư thế minh hoạ ${index + 1}` : `Reference pose ${index + 1}`} />
+            ))}
+          </div>
+          <figcaption>
+            {photos.variantId === "step_up__bodyweight" && <small>{locale === "vi" ? "Minh hoạ bước lên bục có nâng gối." : "Shows a step-up with knee raise."}</small>}
+            <small><a href={photos.referencePage} target="_blank" rel="noreferrer">{photos.source.attribution}</a> · <a href={photos.source.licenseUrl} target="_blank" rel="noreferrer">{photos.source.licenseId}</a></small>
+          </figcaption>
+        </figure>
+      )}
       <div className="exercise-animation__stage">
         {animation ? (
           <div className="exercise-animation__figure" data-testid="exercise-animation" data-frame={activeFrame + 1} data-playing={playing}>
