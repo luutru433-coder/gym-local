@@ -2022,6 +2022,56 @@
         "vi": "Giẫm lên giữa dây, cầm hai tay nắm bằng cách úp tay. Giữ khuỷu sát sườn và cổ tay thẳng khi gập tay.",
         "en": "Stand on the middle of the band and take an overhand grip. Keep your elbows by your sides and wrists straight as you curl."
       }
+    },
+    {
+      "variantId": "plank__resistance_band",
+      "sourceId": "gym-local-illustrations",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press",
+      "generatedAt": "2026-12-03",
+      "styleReference": {
+        "sourceId": "free-exercise-db",
+        "sourceUrl": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press/0.jpg",
+        "sha256": "06494fc5d679283ad7de10fd60149e543396bbd9ba65b0821937de317ce9e001"
+      },
+      "assets": [
+        {
+          "path": "exercise-reference-photos/plank__resistance_band/poses.webp",
+          "mediaType": "image/webp",
+          "sha256": "36801a7dd8dc06734fc5bf8d15d6c27f975d2bc0a4d6c1b7f30fb010a9c63ed5",
+          "sourceSha256": "f9fe4227613c592938123bf39d0d755cad8b31e3d568c538527be0b9f3c04c34",
+          "encoding": "FFmpeg -vf scale=600:-2 -pix_fmt yuv420p -c:v libwebp -quality 82 -compression_level 6 -threads 1",
+          "sourceFile": "exec-bd4270e4-7d59-40e9-92ca-4d76b02efd95.png"
+        }
+      ],
+      "caption": {
+        "vi": "Hai góc nhìn của cùng một tư thế plank cao. Vòng dây quanh hai cổ tay, chống tay ngay dưới vai và giữ dây căng nhẹ trong khi thở đều.",
+        "en": "Two views of the same high plank. Loop a mini band around your wrists, place your hands under your shoulders and maintain light outward tension as you breathe."
+      }
+    },
+    {
+      "variantId": "triceps_press__dumbbell",
+      "sourceId": "gym-local-illustrations",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press",
+      "generatedAt": "2026-12-03",
+      "styleReference": {
+        "sourceId": "free-exercise-db",
+        "sourceUrl": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press/0.jpg",
+        "sha256": "06494fc5d679283ad7de10fd60149e543396bbd9ba65b0821937de317ce9e001"
+      },
+      "assets": [
+        {
+          "path": "exercise-reference-photos/triceps_press__dumbbell/poses.webp",
+          "mediaType": "image/webp",
+          "sha256": "8a220e72d8d6f87f65a5b2172705be32395bdfbf95684db0a6a6a482d72b09b2",
+          "sourceSha256": "9a9cd2d99dbc3f4e7ae7ddbb920ad9c176a9df2f996efc1205265a195d60b8e3",
+          "encoding": "FFmpeg -vf scale=600:-2 -pix_fmt yuv420p -c:v libwebp -quality 82 -compression_level 6 -threads 1",
+          "sourceFile": "exec-211528ba-5db6-4dc2-9e19-c0920411e007.png"
+        }
+      ],
+      "caption": {
+        "vi": "Nằm trên ghế phẳng, giữ hai tạ đơn sát nhau ở giữa ngực, lòng bàn tay hướng vào nhau. Giữ khuỷu gần sườn khi đẩy tạ lên và hạ xuống.",
+        "en": "Lie on a flat bench with the dumbbells close together over the middle of your chest, palms facing each other. Keep your elbows near your ribs as you press up and lower."
+      }
     }
   ]
 }
