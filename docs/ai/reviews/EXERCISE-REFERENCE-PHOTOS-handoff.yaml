@@ -3,7 +3,7 @@
   "packet_id": "EXERCISE-REFERENCE-PHOTOS",
   "status": "in_progress",
   "base_commit": "24b5330085b6755f45517b301769c3a67b6ec812",
-  "candidate_commit": "dfd5c8dd7633fbc655795b2a183213f8b86cc566",
+  "candidate_commit": "e3991546eba0d19978f5f0ea5ddd4938dbcd2644",
   "branch": "codex/exercise-reference-photos",
   "changed_paths": [
     "CHANGELOG.md",
@@ -15,6 +15,8 @@
     "packages/catalog/src/index.ts",
     "public/exercise-reference-photos/biceps_curl__dumbbell/0.avif",
     "public/exercise-reference-photos/biceps_curl__dumbbell/1.avif",
+    "public/exercise-reference-photos/chest_fly__resistance_band/0.avif",
+    "public/exercise-reference-photos/chest_fly__resistance_band/1.avif",
     "public/exercise-reference-photos/chest_press__barbell/0.avif",
     "public/exercise-reference-photos/chest_press__barbell/1.avif",
     "public/exercise-reference-photos/chest_press__cable/poses.avif",
@@ -28,6 +30,8 @@
     "public/exercise-reference-photos/deadlift__trap_bar/1.avif",
     "public/exercise-reference-photos/dip__bodyweight/0.avif",
     "public/exercise-reference-photos/dip__bodyweight/1.avif",
+    "public/exercise-reference-photos/farmer_carry__kettlebell/poses.avif",
+    "public/exercise-reference-photos/front_raise__barbell/poses.avif",
     "public/exercise-reference-photos/good_morning__bodyweight/poses.avif",
     "public/exercise-reference-photos/good_morning__resistance_band/0.avif",
     "public/exercise-reference-photos/good_morning__resistance_band/1.avif",
@@ -64,6 +68,10 @@
     "public/exercise-reference-photos/overhead_press__resistance_band/1.avif",
     "public/exercise-reference-photos/overhead_press__smith/0.avif",
     "public/exercise-reference-photos/overhead_press__smith/1.avif",
+    "public/exercise-reference-photos/overhead_triceps_extension__barbell/0.avif",
+    "public/exercise-reference-photos/overhead_triceps_extension__barbell/1.avif",
+    "public/exercise-reference-photos/overhead_triceps_extension__resistance_band/0.avif",
+    "public/exercise-reference-photos/overhead_triceps_extension__resistance_band/1.avif",
     "public/exercise-reference-photos/preacher_curl__barbell/0.avif",
     "public/exercise-reference-photos/preacher_curl__barbell/1.avif",
     "public/exercise-reference-photos/preacher_curl__cable/0.avif",
@@ -78,10 +86,13 @@
     "public/exercise-reference-photos/pullover__dumbbell/1.avif",
     "public/exercise-reference-photos/reverse_curl__cable/0.avif",
     "public/exercise-reference-photos/reverse_curl__cable/1.avif",
+    "public/exercise-reference-photos/reverse_curl__dumbbell/poses.avif",
     "public/exercise-reference-photos/romanian_deadlift__barbell/0.avif",
     "public/exercise-reference-photos/romanian_deadlift__barbell/1.avif",
     "public/exercise-reference-photos/seated_calf_raise__barbell/0.avif",
     "public/exercise-reference-photos/seated_calf_raise__barbell/1.avif",
+    "public/exercise-reference-photos/seated_calf_raise__dumbbell/0.avif",
+    "public/exercise-reference-photos/seated_calf_raise__dumbbell/1.avif",
     "public/exercise-reference-photos/shrug__cable/0.avif",
     "public/exercise-reference-photos/shrug__cable/1.avif",
     "public/exercise-reference-photos/shrug__machine/0.avif",
@@ -116,14 +127,14 @@
     "vite.config.ts"
   ],
   "acceptance_evidence": [
-    "52 variants have 99 reference images. All 99 decoded in Edge offline at 390 x 844 with an active service worker.",
-    "Four original generated PNGs verified against source digests. Re-encoding with the recorded FFmpeg options produced byte-identical AVIFs for all four.",
-    "Bodyweight good morning and stationary bodyweight split squat added. 59 variants still have only closest-match animations."
+    "59 variants have 110 offline assets; 52 remaining variants have only a closest-match animation.",
+    "110/110 images decoded offline in Chromium Edge. In a fresh profile at 390 x 844, completed onboarding, went offline, reloaded the catalog and selected the dumbbell seated calf raise. Both correct frames decoded and the Vietnamese single-leg caption was visible.",
+    "Added licensed image pairs for band chest fly, two overhead triceps extensions and seated dumbbell calf raise. Added generated diptychs for kettlebell farmer carry, barbell front raise and dumbbell reverse curl."
   ],
   "automated_verification": {
     "packet_id": "EXERCISE-REFERENCE-PHOTOS",
     "optional_manual_evidence": [],
-    "candidate_commit": "dfd5c8dd7633fbc655795b2a183213f8b86cc566",
+    "candidate_commit": "e3991546eba0d19978f5f0ea5ddd4938dbcd2644",
     "merge_authorized": false,
     "checks": [
       {
@@ -144,7 +155,7 @@
       {
         "command": "pnpm run verify",
         "result": "pass",
-        "evidence": "473 passed | 2 skipped (475); PASS performance: entry 218.9 KiB, initial graph 628.3 KiB, precache 3718.2 KiB"
+        "evidence": "473 passed | 2 skipped (475); PASS performance: entry 218.9 KiB, initial graph 628.3 KiB, precache 3726.3 KiB"
       }
     ],
     "schema_version": 1,
@@ -156,7 +167,8 @@
     "MIT (Gym Local illustrations)"
   ],
   "known_risks": [
-    "Incomplete variant coverage. No physical iPhone check.",
+    "Variant coverage is incomplete. No physical iPhone check.",
+    "The machine curl source shows high elbow supports while the current guide specifies elbows at the torso. Its images were withheld.",
     "The trial band chest press was excluded because the band-to-hand connection is unclear."
   ]
 }
