@@ -1,3 +1,4 @@
+import { DumbbellRig } from "./DumbbellRig";
 import type { ExerciseTechnique } from "@gym/contracts";
 import { loadExerciseTechnique } from "@gym/catalog/technique";
 import { useEffect, useId, useState } from "react";
@@ -38,6 +39,8 @@ export function DumbbellPressGuide({ assets, locale }: { assets: { path: string 
     return () => window.clearTimeout(timer);
   }, [index, playing]);
   return <section aria-label={locale === "vi" ? "Hướng dẫn đẩy ngực với tạ đơn" : "Dumbbell press guide"}>
+    {technique && <DumbbellRig path={assets[3].path} technique={technique} locale={locale} />}
+    <details><summary>{locale === "vi" ? "Xem từng tư thế" : "View individual poses"}</summary>
     <div style={{ position: "relative", background: "#18191a", color: "white" }}>
       <svg viewBox="0 0 400 300" role="img" aria-label={tip} style={{ display: "block", width: "100%" }}>
         <image href={frameUrl(assets[index].path)} width="400" height="300" />
@@ -58,5 +61,6 @@ export function DumbbellPressGuide({ assets, locale }: { assets: { path: string 
       {stages.map((item, i) => <button key={item.en[0]} type="button" style={{ flex: "1 1 auto", minHeight: 44 }} className={i === index ? "button button--primary" : "button"} aria-pressed={i === index} onClick={() => { setPlaying(false); changeStage(i); }}>{item[locale][0]}</button>)}
       <button type="button" style={{ minHeight: 44 }} className="button" onClick={() => { if (!playing && index === stages.length - 1) changeStage(0); setPlaying(!playing); }}>{playing ? (locale === "vi" ? "Tạm dừng" : "Pause") : (locale === "vi" ? "Phát" : "Play")}</button>
     </div>
+    </details>
   </section>;
 }

@@ -1,5 +1,7 @@
 # Changelog
 
+- Added a scrubbable dumbbell press repetition driven by the technique rig and skinned with the original illustrated character.
+
 - Restored the original four dumbbell press renders. The lowering and pressing frames show selectable cues from the detailed technique guide.
 
 - Added a four-step dumbbell bench press guide with thigh-assisted setup, overhead elbow cue and selectable bilingual stages.

@@ -1,0 +1,11 @@
+packet_id: DUMBBELL-BONE-ANIMATION
+base_commit: feeea6124a76707806fa617b34ec4274df6c3e63
+objective: Skin existing local dumbbell press artwork to a projected shoulder-elbow-wrist rig driven by the detailed technique phases. Show anchored angles and arrows in a playable sample.
+allowed_paths:
+  - apps/web/src/components/DumbbellRig.tsx
+  - apps/web/src/components/DumbbellPressGuide.tsx
+  - docs/ai/packets/DUMBBELL-BONE-ANIMATION.yaml
+  - docs/ai/reviews/DUMBBELL-BONE-ANIMATION-handoff.yaml
+  - CHANGELOG.md
+required_checks: [pnpm run verify:affected, pnpm run verify]
+stop_gates: [incorrect joint mapping, lost original artwork]
