@@ -17,7 +17,7 @@ const budgets = {
   workerChunkBytes: 250 * KIB,
   initialGraphBytes: 650 * KIB,
   precacheBytes: 3.75 * MIB,
-  exerciseAnimationBytes: 16 * MIB,
+  exerciseMediaBytes: 16 * MIB,
   barcodeCatalogBytes: 512 * KIB
 };
 
@@ -53,10 +53,14 @@ const precachePaths = [...new Set([...serviceWorker.matchAll(/\{url:"([^"]+)"/g)
 const precacheAssets = await Promise.all(precachePaths.map(async (file) => ({ file, bytes: await bytes(file) })));
 // Offline content has separate budgets; the core app shell keeps its original one.
 const isExerciseAnimation = (file) => file.startsWith("exercise-animations/");
+const isReferencePhoto = (file) => file.startsWith("exercise-reference-photos/");
 const barcodeCatalog = precacheAssets.find((asset) => asset.file === "barcodes-vietnam.json");
-const precacheBytes = precacheAssets.filter((asset) => !isExerciseAnimation(asset.file) && asset !== barcodeCatalog).reduce((total, asset) => total + asset.bytes, 0);
+const precacheBytes = precacheAssets.filter((asset) => !isExerciseAnimation(asset.file) && !isReferencePhoto(asset.file) && asset !== barcodeCatalog).reduce((total, asset) => total + asset.bytes, 0);
 const exerciseAnimationAssets = precacheAssets.filter((asset) => isExerciseAnimation(asset.file));
 const exerciseAnimationBytes = exerciseAnimationAssets.reduce((total, asset) => total + asset.bytes, 0);
+const referencePhotos = precacheAssets.filter((asset) => isReferencePhoto(asset.file));
+const referencePhotoBytes = referencePhotos.reduce((total, asset) => total + asset.bytes, 0);
+const referenceCatalog = JSON.parse(await readFile(new URL("../content/exercise-reference-photos.json", import.meta.url), "utf8"));
 const initialGraphBytes = initialGraph.reduce((total, asset) => total + asset.bytes, 0);
 const requiredOfflineFiles = [...new Set(Object.values(manifest)
   .filter((entry) => entry.isEntry || entry.isDynamicEntry)
@@ -71,7 +75,13 @@ function enforce(label, actual, maximum) {
 enforce("Entry chunk", await bytes(manifestEntry.file), budgets.entryChunkBytes);
 enforce("Initial JS graph", initialGraphBytes, budgets.initialGraphBytes);
 enforce("PWA precache", precacheBytes, budgets.precacheBytes);
-enforce("Exercise animation precache", exerciseAnimationBytes, budgets.exerciseAnimationBytes);
+enforce("Offline exercise media", exerciseAnimationBytes + referencePhotoBytes, budgets.exerciseMediaBytes);
+const precached = new Set(precachePaths);
+for (const record of referenceCatalog.records) {
+  for (const asset of record.assets) {
+    if (!precached.has(asset.path)) failures.push(`Reference pose missing from precache: ${asset.path}`);
+  }
+}
 if (barcodeCatalog) enforce("Vietnam barcode catalog", barcodeCatalog.bytes, budgets.barcodeCatalogBytes);
 else failures.push("Vietnam barcode catalog is missing from the PWA precache");
 if (!exerciseAnimationAssets.length) failures.push("Exercise animations are missing from the PWA precache");
@@ -94,6 +104,8 @@ const report = {
     precacheBytes,
     barcodeCatalogBytes: barcodeCatalog?.bytes,
     exerciseAnimationBytes,
+    referencePhotoBytes,
+    referencePhotoFrames: referencePhotos.length,
     exerciseAnimationFrames: exerciseAnimationAssets.length,
     precacheEntries: precachePaths.length,
     routeChunks,

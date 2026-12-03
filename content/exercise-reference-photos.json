@@ -495,6 +495,726 @@
           "encoding": "AVIF, resized from source"
         }
       ]
+    },
+    {
+      "variantId": "incline_chest_press__smith",
+      "sourceId": "free-exercise-db",
+      "sourceExerciseId": "Smith_Machine_Incline_Bench_Press",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Smith_Machine_Incline_Bench_Press",
+      "assets": [
+        {
+          "path": "exercise-reference-photos/incline_chest_press__smith/0.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Smith_Machine_Incline_Bench_Press/0.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "f395110a0b7c2f8319591805f14d6d04d89c90ab45923524249026ff5441db6c",
+          "sha256": "b4dd80b3916e5dc004fa600447d1e211ab549740add39ddbd5087d35238dcf3f",
+          "encoding": "AVIF, resized from source"
+        },
+        {
+          "path": "exercise-reference-photos/incline_chest_press__smith/1.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Smith_Machine_Incline_Bench_Press/1.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "fbf2193e918bd4ab4615756b2e03e0dd733bcf21f262f81b1e80ccfbb75e8aa2",
+          "sha256": "693431199db650111a8f075efdce45ef440e80561b9bd6baa1ff853b9b68a9f7",
+          "encoding": "AVIF, resized from source"
+        }
+      ]
+    },
+    {
+      "variantId": "incline_chest_press__machine",
+      "sourceId": "free-exercise-db",
+      "sourceExerciseId": "Leverage_Incline_Chest_Press",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Leverage_Incline_Chest_Press",
+      "assets": [
+        {
+          "path": "exercise-reference-photos/incline_chest_press__machine/0.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Leverage_Incline_Chest_Press/0.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "aa5eb7b47f10eb379ce661d08ce0d93b8e35ea54bb4dfd31d90262f0e57e5b48",
+          "sha256": "65e6d3a077cffecfd086767a915a68160dcbebc7a8e963c64d552379a66c6d31",
+          "encoding": "AVIF, resized from source"
+        },
+        {
+          "path": "exercise-reference-photos/incline_chest_press__machine/1.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Leverage_Incline_Chest_Press/1.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "a00069cf0fc067c52e8332732e0c37bec762108c073ff755a338132652e82359",
+          "sha256": "7088cc05ea5889e500cc33486daa0a9ded8fbf770d1fe9a8d38b70ac65f829bc",
+          "encoding": "AVIF, resized from source"
+        }
+      ]
+    },
+    {
+      "variantId": "incline_chest_press__cable",
+      "sourceId": "free-exercise-db",
+      "sourceExerciseId": "Incline_Cable_Chest_Press",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Incline_Cable_Chest_Press",
+      "assets": [
+        {
+          "path": "exercise-reference-photos/incline_chest_press__cable/0.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Incline_Cable_Chest_Press/0.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "b952ca589892227e0447f399b8b8345bd6b9e3852bca84b05bb0ac9e479509f6",
+          "sha256": "1dd539fc03a44c9f23086ca8be9b1d5484df01ebfd87a206f550293a60f891f0",
+          "encoding": "AVIF, resized from source"
+        },
+        {
+          "path": "exercise-reference-photos/incline_chest_press__cable/1.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Incline_Cable_Chest_Press/1.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "7c50d192c5e841b67c0edb35505cbd275a8d55c66d05d456b9b3886e99af9c1f",
+          "sha256": "893d22f09bb88cec1dd1284a53a6b9e957a04bb40a6a4e9f1a0071addfeb7615",
+          "encoding": "AVIF, resized from source"
+        }
+      ]
+    },
+    {
+      "variantId": "pull_up__resistance_band",
+      "sourceId": "free-exercise-db",
+      "sourceExerciseId": "Band_Assisted_Pull-Up",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Band_Assisted_Pull-Up",
+      "assets": [
+        {
+          "path": "exercise-reference-photos/pull_up__resistance_band/0.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Band_Assisted_Pull-Up/0.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "7af060c6c064e6e8a074add38c950dc59f93801ecd54b7d652172bd9800b034d",
+          "sha256": "e325bc354a35533503fffac1d9e8f18a1485849a192720c2fe881da077314b8e",
+          "encoding": "AVIF, resized from source"
+        },
+        {
+          "path": "exercise-reference-photos/pull_up__resistance_band/1.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Band_Assisted_Pull-Up/1.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "edc82e3a48ec624be2b920262d99399d055b96333850579b22fefa7375768a30",
+          "sha256": "43e63332624aba2b028052d91c9daac513ca2dea95ef6f075e01eb5516759eca",
+          "encoding": "AVIF, resized from source"
+        }
+      ]
+    },
+    {
+      "variantId": "horizontal_row__smith",
+      "sourceId": "free-exercise-db",
+      "sourceExerciseId": "Smith_Machine_Bent_Over_Row",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Smith_Machine_Bent_Over_Row",
+      "assets": [
+        {
+          "path": "exercise-reference-photos/horizontal_row__smith/0.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Smith_Machine_Bent_Over_Row/0.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "e3225e4f3448678fc5d2ccaff34b05d8feacbded0ec7d59ccef46709f95d01ad",
+          "sha256": "bc96ff666f4e7bd2771b283a0435b378f981a4e9aef537072b268954b0441d08",
+          "encoding": "AVIF, resized from source"
+        },
+        {
+          "path": "exercise-reference-photos/horizontal_row__smith/1.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Smith_Machine_Bent_Over_Row/1.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "6fafe85f708fa2f057754855fb3363a4caff103f11ee37d874e272a6f6559cf7",
+          "sha256": "8300ca690a893b3d55a93edd134bc1f711741fb210e5ff6c6452c90c2a0f4082",
+          "encoding": "AVIF, resized from source"
+        }
+      ]
+    },
+    {
+      "variantId": "pullover__dumbbell",
+      "sourceId": "free-exercise-db",
+      "sourceExerciseId": "Straight-Arm_Dumbbell_Pullover",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Straight-Arm_Dumbbell_Pullover",
+      "assets": [
+        {
+          "path": "exercise-reference-photos/pullover__dumbbell/0.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Straight-Arm_Dumbbell_Pullover/0.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "dc47dbb75ee344369b90d81dd3b9db164f48603746141743550430a51ce15df3",
+          "sha256": "a24ad50f41adde9d7bd4196b022e5e4e565436ac24fe87fa29da72f56351c117",
+          "encoding": "AVIF, resized from source"
+        },
+        {
+          "path": "exercise-reference-photos/pullover__dumbbell/1.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Straight-Arm_Dumbbell_Pullover/1.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "36c717ae69a47a96b042c890bdd2fd8c32c5bea68a5988d109ac7ba5d7a51566",
+          "sha256": "014ca187158e436a6f2af7cea86ba83746b8ef9c3c276d35c4184b0ad888eade",
+          "encoding": "AVIF, resized from source"
+        }
+      ]
+    },
+    {
+      "variantId": "overhead_press__smith",
+      "sourceId": "free-exercise-db",
+      "sourceExerciseId": "Smith_Machine_Overhead_Shoulder_Press",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Smith_Machine_Overhead_Shoulder_Press",
+      "assets": [
+        {
+          "path": "exercise-reference-photos/overhead_press__smith/0.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Smith_Machine_Overhead_Shoulder_Press/0.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "6fcb94e9d86a3fb4c79d53741f7041406a474a73b0918597435bfb1246eeb5fa",
+          "sha256": "fb43b0d5f773a2f350d1a49e48e9976a3a0655ae6b40d8d30a6e997fb066f492",
+          "encoding": "AVIF, resized from source"
+        },
+        {
+          "path": "exercise-reference-photos/overhead_press__smith/1.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Smith_Machine_Overhead_Shoulder_Press/1.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "8526aaa9be980fb387523ee5a44ce2c0488a7d850a1d7d58163a7e1f870e49e4",
+          "sha256": "c6f4ad676df24ad64078f57c021d33cf0996393c2d282da9bd2d31c3b8398638",
+          "encoding": "AVIF, resized from source"
+        }
+      ]
+    },
+    {
+      "variantId": "overhead_press__resistance_band",
+      "sourceId": "free-exercise-db",
+      "sourceExerciseId": "Shoulder_Press_-_With_Bands",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Shoulder_Press_-_With_Bands",
+      "assets": [
+        {
+          "path": "exercise-reference-photos/overhead_press__resistance_band/0.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Shoulder_Press_-_With_Bands/0.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "7a712a6c3369350611bb8ab0650456160bb6c043d297f3dc3fca3382e4953784",
+          "sha256": "46e1ddab22c122738bff08dc4e011f2ddca41db6fe159acbed2fb33878693ebe",
+          "encoding": "AVIF, resized from source"
+        },
+        {
+          "path": "exercise-reference-photos/overhead_press__resistance_band/1.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Shoulder_Press_-_With_Bands/1.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "81f007ed8ff8034836c1422be70b8d5454b0cf3e56cc04448291221982497a70",
+          "sha256": "cba7de5257fc0ec4a6deace9a002f318b6c87023077fddc86ad15613e60aa0d3",
+          "encoding": "AVIF, resized from source"
+        }
+      ]
+    },
+    {
+      "variantId": "lateral_raise__resistance_band",
+      "sourceId": "free-exercise-db",
+      "sourceExerciseId": "Lateral_Raise_-_With_Bands",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Lateral_Raise_-_With_Bands",
+      "assets": [
+        {
+          "path": "exercise-reference-photos/lateral_raise__resistance_band/0.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Lateral_Raise_-_With_Bands/0.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "19168b746d0e2e250401e050462ec06f01ef85ca304594f6f598db1b1ac8d4ed",
+          "sha256": "1d5cd4740dcaf1c86e16cafea1e1482dd1cecf8c4732fb4df1a54c0417e47761",
+          "encoding": "AVIF, resized from source"
+        },
+        {
+          "path": "exercise-reference-photos/lateral_raise__resistance_band/1.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Lateral_Raise_-_With_Bands/1.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "57e6a6b69fe004784a5da689311ceb6e4e1461b6b5abf6675f7ca96800207a8f",
+          "sha256": "45bd1211e18094d9d3a24e23f1989b0214fc433525f5f796c6a05f8312d71d1b",
+          "encoding": "AVIF, resized from source"
+        }
+      ]
+    },
+    {
+      "variantId": "upright_row__cable",
+      "sourceId": "free-exercise-db",
+      "sourceExerciseId": "Upright_Cable_Row",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Upright_Cable_Row",
+      "assets": [
+        {
+          "path": "exercise-reference-photos/upright_row__cable/0.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Upright_Cable_Row/0.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "52bc0312cebdf6c5a5715f3f0a85c2c852ba707b6dad4aa468f36919fe2350ea",
+          "sha256": "9d4ec612614c9eaf7f4bb5c9323b1d0e38b3298c5872cb3df089e4303223b1a2",
+          "encoding": "AVIF, resized from source"
+        },
+        {
+          "path": "exercise-reference-photos/upright_row__cable/1.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Upright_Cable_Row/1.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "9662294ef4729debb227c3311c7c2aaad18f1eb2d7250e1d1aff16ea68a023db",
+          "sha256": "923e3b267fe5f4e440db75230692748540e33ff7ccbe56cd23b79e6f99b4dbfd",
+          "encoding": "AVIF, resized from source"
+        }
+      ]
+    },
+    {
+      "variantId": "upright_row__dumbbell",
+      "sourceId": "free-exercise-db",
+      "sourceExerciseId": "Standing_Dumbbell_Upright_Row",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Standing_Dumbbell_Upright_Row",
+      "assets": [
+        {
+          "path": "exercise-reference-photos/upright_row__dumbbell/0.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Standing_Dumbbell_Upright_Row/0.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "d236b7eb88d46f826fdd480c8ac671d2d600516e7127e459880cf9d9e006e7fc",
+          "sha256": "a23202266f3b79d6237b49b5df1d2f9932294381b093a430fe1cf98a7ad61627",
+          "encoding": "AVIF, resized from source"
+        },
+        {
+          "path": "exercise-reference-photos/upright_row__dumbbell/1.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Standing_Dumbbell_Upright_Row/1.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "7a329816fdbe96c8d208747cab069a55217980247728096cce380aeedb1c5335",
+          "sha256": "9eb09589ec151f931f6f02f76d7dd828f1ad837acd0fd78fc3a84f531f7005c5",
+          "encoding": "AVIF, resized from source"
+        }
+      ]
+    },
+    {
+      "variantId": "upright_row__smith",
+      "sourceId": "free-exercise-db",
+      "sourceExerciseId": "Smith_Machine_Upright_Row",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Smith_Machine_Upright_Row",
+      "assets": [
+        {
+          "path": "exercise-reference-photos/upright_row__smith/0.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Smith_Machine_Upright_Row/0.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "a5e5047dad8b0bb0291b83a29255325a2be7754d10a17ba24bbff6543b422031",
+          "sha256": "fa6dfb24c513996a7114cb5bfeb08cd76181c7ace94584831c3717b004472fe4",
+          "encoding": "AVIF, resized from source"
+        },
+        {
+          "path": "exercise-reference-photos/upright_row__smith/1.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Smith_Machine_Upright_Row/1.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "ed8b2473d20fc8d541c09bebe2b37776178eea01e609179748df2328c507f19d",
+          "sha256": "45348c716e81f5b8766509dc2b46ba4977993d6ba80c6497b5dc58e952f4a2d9",
+          "encoding": "AVIF, resized from source"
+        }
+      ]
+    },
+    {
+      "variantId": "upright_row__resistance_band",
+      "sourceId": "free-exercise-db",
+      "sourceExerciseId": "Upright_Row_-_With_Bands",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Upright_Row_-_With_Bands",
+      "assets": [
+        {
+          "path": "exercise-reference-photos/upright_row__resistance_band/0.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Upright_Row_-_With_Bands/0.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "ad897999884410ed3f46451084ae560b09aaf6395884863b841dd1d1032d5a4e",
+          "sha256": "db8595baf7ffc8d2ab34131f2effdec62739388a968af6bdf33b1b27447a78fb",
+          "encoding": "AVIF, resized from source"
+        },
+        {
+          "path": "exercise-reference-photos/upright_row__resistance_band/1.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Upright_Row_-_With_Bands/1.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "b65283d98c45603c7c14bdd58f8efd9f6a9f6e7e825c723e0c8df0577abb26a4",
+          "sha256": "81cb76d4e747fc8aee6ce63e0024d1d2bf4d7eb4b1c9e180ae5cb024c109b4ff",
+          "encoding": "AVIF, resized from source"
+        }
+      ]
+    },
+    {
+      "variantId": "shrug__machine",
+      "sourceId": "free-exercise-db",
+      "sourceExerciseId": "Leverage_Shrug",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Leverage_Shrug",
+      "assets": [
+        {
+          "path": "exercise-reference-photos/shrug__machine/0.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Leverage_Shrug/0.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "fe11678104a7b3275945461677a027caa5e02beca85de530bdcf8f90c3ad05e2",
+          "sha256": "1fed0a5b6d6edee188e552081a8c4e8ad84ebe3538675dfc7ad897629c777753",
+          "encoding": "AVIF, resized from source"
+        },
+        {
+          "path": "exercise-reference-photos/shrug__machine/1.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Leverage_Shrug/1.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "ca78c94aadc7ba4484f18fbb862c30e9b4363663c6c984b7b51ab66e667b307f",
+          "sha256": "556be5d43904a45cc8ae3ab2d21a5f91ea8d049d9030e0df937ecd292d5c746f",
+          "encoding": "AVIF, resized from source"
+        }
+      ]
+    },
+    {
+      "variantId": "shrug__cable",
+      "sourceId": "free-exercise-db",
+      "sourceExerciseId": "Cable_Shrugs",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Cable_Shrugs",
+      "assets": [
+        {
+          "path": "exercise-reference-photos/shrug__cable/0.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Cable_Shrugs/0.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "cb797bc91377f566c78e09e46cf8080659963423c08e583fc8ce542028435147",
+          "sha256": "d375251a93fa81b488faaa85aadf0ac894d7deccb4d67bd24f1da538b41f3f15",
+          "encoding": "AVIF, resized from source"
+        },
+        {
+          "path": "exercise-reference-photos/shrug__cable/1.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Cable_Shrugs/1.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "9e5763c0571ff6db0b56d710d6e85801028acadc52eeb6c54f6b50e782484ebc",
+          "sha256": "4b8813e21c44f389284fe0f4ec089f3debaaf8b0eeb4b9b7266451d5e7766702",
+          "encoding": "AVIF, resized from source"
+        }
+      ]
+    },
+    {
+      "variantId": "preacher_curl__barbell",
+      "sourceId": "free-exercise-db",
+      "sourceExerciseId": "Preacher_Curl",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Preacher_Curl",
+      "assets": [
+        {
+          "path": "exercise-reference-photos/preacher_curl__barbell/0.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Preacher_Curl/0.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "b727674d48727a3bbba6a682fdaa228284ecc1875a2cd8b262bde2ac38cef0f4",
+          "sha256": "8077ca69a3c57e9fa89b9bc725e8d817f7604c32b2fd85b051f96b478f975fc0",
+          "encoding": "AVIF, resized from source"
+        },
+        {
+          "path": "exercise-reference-photos/preacher_curl__barbell/1.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Preacher_Curl/1.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "487fa4636df3e55b50161b391cfb683211f3d7a278bfe16d272f395daf2faa37",
+          "sha256": "b3ee5c93d3aba72c371120676199defbdbde1d8b2e37efa726724928672a7dd0",
+          "encoding": "AVIF, resized from source"
+        }
+      ]
+    },
+    {
+      "variantId": "preacher_curl__dumbbell",
+      "sourceId": "free-exercise-db",
+      "sourceExerciseId": "Two-Arm_Dumbbell_Preacher_Curl",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Two-Arm_Dumbbell_Preacher_Curl",
+      "assets": [
+        {
+          "path": "exercise-reference-photos/preacher_curl__dumbbell/0.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Two-Arm_Dumbbell_Preacher_Curl/0.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "02f673dd3256dacceea58546ff9d8ae6ee5b149b2126cf6537d924eb5f23104c",
+          "sha256": "95bb20726bbfa809adb64822046393c0e4e4c51cdda13f939dcbfe15e86365c9",
+          "encoding": "AVIF, resized from source"
+        },
+        {
+          "path": "exercise-reference-photos/preacher_curl__dumbbell/1.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Two-Arm_Dumbbell_Preacher_Curl/1.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "b52f22e5609a6b934d3a38dd65b80e7146aacfd2df004d424957a2c7689f7406",
+          "sha256": "d70dc1218d7c08df72433a702f6c9148b036af93b992775faef7a468107bc769",
+          "encoding": "AVIF, resized from source"
+        }
+      ]
+    },
+    {
+      "variantId": "preacher_curl__cable",
+      "sourceId": "free-exercise-db",
+      "sourceExerciseId": "Cable_Preacher_Curl",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Cable_Preacher_Curl",
+      "assets": [
+        {
+          "path": "exercise-reference-photos/preacher_curl__cable/0.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Cable_Preacher_Curl/0.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "5f5e7df6bc746d797dd1cfaa80c72994c7612edc526e28b693e488c637fd5c57",
+          "sha256": "078f5466e85ee12554bfbbe275fa023b2d8550785f19103bc815a7f048a0d354",
+          "encoding": "AVIF, resized from source"
+        },
+        {
+          "path": "exercise-reference-photos/preacher_curl__cable/1.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Cable_Preacher_Curl/1.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "2802249da09be59139e1907f74d10a8e02b2af263354af395e3d6cccd409ad15",
+          "sha256": "858929d8b1ba367b7afd964d7b907be156b4916cae1328915fbe51f42e7d9282",
+          "encoding": "AVIF, resized from source"
+        }
+      ]
+    },
+    {
+      "variantId": "reverse_curl__cable",
+      "sourceId": "free-exercise-db",
+      "sourceExerciseId": "Reverse_Cable_Curl",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Reverse_Cable_Curl",
+      "assets": [
+        {
+          "path": "exercise-reference-photos/reverse_curl__cable/0.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Reverse_Cable_Curl/0.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "eba56e68cdfaabe17883b171cf511fb3255ec944581d4c553f79c1ff4f968b75",
+          "sha256": "d30b08e82f43cadab6dce43ae883a563cc0581c1406eb4d7538e396a8ff317d1",
+          "encoding": "AVIF, resized from source"
+        },
+        {
+          "path": "exercise-reference-photos/reverse_curl__cable/1.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Reverse_Cable_Curl/1.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "7099852e30169fd20f2393aceb3f8e203b6bc70029cf580d0df84edf6e9e7458",
+          "sha256": "0c96b41249f58c38d8f2884004bd5d03e5e11c574065df2b8a385855e3a31e98",
+          "encoding": "AVIF, resized from source"
+        }
+      ]
+    },
+    {
+      "variantId": "triceps_press__smith",
+      "sourceId": "free-exercise-db",
+      "sourceExerciseId": "Smith_Machine_Close-Grip_Bench_Press",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Smith_Machine_Close-Grip_Bench_Press",
+      "assets": [
+        {
+          "path": "exercise-reference-photos/triceps_press__smith/0.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Smith_Machine_Close-Grip_Bench_Press/0.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "43a675014d1dbf0fc617331820cff80dd4dee04f59d85ea45bd4ee1d149c24bd",
+          "sha256": "fe13e42f1a21083bdeec99196b5be11322cd72cfb9e4c135784c4650fef9885c",
+          "encoding": "AVIF, resized from source"
+        },
+        {
+          "path": "exercise-reference-photos/triceps_press__smith/1.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Smith_Machine_Close-Grip_Bench_Press/1.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "8774b1d908dc7d4ef7f4cd6693d99867a55e9db69851efa51ec3016f0d93fe9d",
+          "sha256": "85a13dbe2e5759b9ebaa3420bd77abcf1822e2a09c0daba23f533f414ffe9f5a",
+          "encoding": "AVIF, resized from source"
+        }
+      ]
+    },
+    {
+      "variantId": "lunge__barbell",
+      "sourceId": "free-exercise-db",
+      "sourceExerciseId": "Barbell_Lunge",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Barbell_Lunge",
+      "assets": [
+        {
+          "path": "exercise-reference-photos/lunge__barbell/0.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Barbell_Lunge/0.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "344bfb904d401611dc38c5021a95ee1d149da086e79e2eb4377f9a93c4d52c37",
+          "sha256": "c9f9124bcbbade8c45a6c7b3f855eeacfa66809a429f2e6a72d78a5a0bc49e62",
+          "encoding": "AVIF, resized from source"
+        },
+        {
+          "path": "exercise-reference-photos/lunge__barbell/1.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Barbell_Lunge/1.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "220fbd64f2da7317603c5d8b40ba2d294c04b77348cfb576af650af31ec41e27",
+          "sha256": "25f2da3276f8dd6f0aad342138d970b3290158596fd580fe1e959c627661b500",
+          "encoding": "AVIF, resized from source"
+        }
+      ]
+    },
+    {
+      "variantId": "step_up__barbell",
+      "sourceId": "free-exercise-db",
+      "sourceExerciseId": "Barbell_Step_Ups",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Barbell_Step_Ups",
+      "assets": [
+        {
+          "path": "exercise-reference-photos/step_up__barbell/0.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Barbell_Step_Ups/0.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "aea3ae14b4b6d5c24d12db9750d1d3be11f210c0b53c29ca339044c4974d3f36",
+          "sha256": "744d6167ff4732891d37017180ba2fb0c618984991c6dc78d0f1d980eb993939",
+          "encoding": "AVIF, resized from source"
+        },
+        {
+          "path": "exercise-reference-photos/step_up__barbell/1.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Barbell_Step_Ups/1.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "630057ccd90a8e7b8fd59b29d52fcf1338f361e520da8eb97aae915c96374ffc",
+          "sha256": "c4e187dcbac14b2e85628589c59e05f52bf30f8b2b47deeb34d4378d93376f96",
+          "encoding": "AVIF, resized from source"
+        }
+      ]
+    },
+    {
+      "variantId": "hip_adduction__resistance_band",
+      "sourceId": "free-exercise-db",
+      "sourceExerciseId": "Band_Hip_Adductions",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Band_Hip_Adductions",
+      "assets": [
+        {
+          "path": "exercise-reference-photos/hip_adduction__resistance_band/0.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Band_Hip_Adductions/0.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "a8065520bdeb83d7b597ff08f844c0dbf28570686615426738e20ea601a05256",
+          "sha256": "bbfe9d3fc070a606ff27c527e0c24cacc967da58af1f8f00236dbb21cb5c50b8",
+          "encoding": "AVIF, resized from source"
+        },
+        {
+          "path": "exercise-reference-photos/hip_adduction__resistance_band/1.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Band_Hip_Adductions/1.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "21c13279018716fcb2430b16b2049674b64b135a7dbe69e89d0742c1cd847b6c",
+          "sha256": "477f631575f0d07203d599ab49e2db65df44681bcba1d58212d6756e46590ad4",
+          "encoding": "AVIF, resized from source"
+        }
+      ]
+    },
+    {
+      "variantId": "leg_curl__resistance_band",
+      "sourceId": "free-exercise-db",
+      "sourceExerciseId": "Seated_Band_Hamstring_Curl",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Seated_Band_Hamstring_Curl",
+      "assets": [
+        {
+          "path": "exercise-reference-photos/leg_curl__resistance_band/0.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Seated_Band_Hamstring_Curl/0.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "37af0ca65b5c252db7b89a8335c9ae6a09d71bc7e9c4f6bb7f02eb71bf87df3d",
+          "sha256": "2e18bcab74bf2f0b47122b9f733774214535d9f307108a64e40ee1834e0af786",
+          "encoding": "AVIF, resized from source"
+        },
+        {
+          "path": "exercise-reference-photos/leg_curl__resistance_band/1.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Seated_Band_Hamstring_Curl/1.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "725e779057237b740d526e124433cded069db103ceb5b4d377fadcfaf07bf504",
+          "sha256": "dfefdd22f65c183af212a0f5c6235680cd9061d1072c24c46469ef5a208a7c77",
+          "encoding": "AVIF, resized from source"
+        }
+      ]
+    },
+    {
+      "variantId": "good_morning__resistance_band",
+      "sourceId": "free-exercise-db",
+      "sourceExerciseId": "Band_Good_Morning",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Band_Good_Morning",
+      "assets": [
+        {
+          "path": "exercise-reference-photos/good_morning__resistance_band/0.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Band_Good_Morning/0.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "e84e33b0e6f57adf01a57e550e6b97188dccaf1ee2d64889fb0d8266c695ce3b",
+          "sha256": "3fd55a7535a488138b31e18821a40c832224f2910823abcea98e86260648ed0d",
+          "encoding": "AVIF, resized from source"
+        },
+        {
+          "path": "exercise-reference-photos/good_morning__resistance_band/1.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Band_Good_Morning/1.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "014c059d4aa6e45b6f57dfa0a3cbf0639182d9139eea7d33b0011712ebe16bab",
+          "sha256": "a336455bb8a53adbc421e7e08cbf2a756c6d6b6a2bd430eac3489a810988bc4b",
+          "encoding": "AVIF, resized from source"
+        }
+      ]
+    },
+    {
+      "variantId": "standing_calf_raise__dumbbell",
+      "sourceId": "free-exercise-db",
+      "sourceExerciseId": "Standing_Dumbbell_Calf_Raise",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Standing_Dumbbell_Calf_Raise",
+      "assets": [
+        {
+          "path": "exercise-reference-photos/standing_calf_raise__dumbbell/0.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Standing_Dumbbell_Calf_Raise/0.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "5e120471e335e58248af0202c3720a6f7c7f822566c785d0e43122d17da94aa7",
+          "sha256": "d18aa1f82b5100352502562fa2d92ee8d3b770d98e05618784d73aac9dd3b93b",
+          "encoding": "AVIF, resized from source"
+        },
+        {
+          "path": "exercise-reference-photos/standing_calf_raise__dumbbell/1.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Standing_Dumbbell_Calf_Raise/1.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "9102c567e60b12ce944e4ce3177caad918a13ca0fe1c1be15f099f89369aa100",
+          "sha256": "6adc9da9e2db6d13d7141892409fd42bd6ed729efd74f19585b98a94f71c6ef7",
+          "encoding": "AVIF, resized from source"
+        }
+      ]
+    },
+    {
+      "variantId": "standing_calf_raise__barbell",
+      "sourceId": "free-exercise-db",
+      "sourceExerciseId": "Standing_Barbell_Calf_Raise",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Standing_Barbell_Calf_Raise",
+      "assets": [
+        {
+          "path": "exercise-reference-photos/standing_calf_raise__barbell/0.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Standing_Barbell_Calf_Raise/0.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "82724066c87baa757b9639ddd5448303a8f07e641d3a90829401c671f6c7a554",
+          "sha256": "1f4f4bb85aa6f9352d5fe4f07f6bc8a723d4445bc3804b13e607159a6f3ab00c",
+          "encoding": "AVIF, resized from source"
+        },
+        {
+          "path": "exercise-reference-photos/standing_calf_raise__barbell/1.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Standing_Barbell_Calf_Raise/1.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "f8da9c48c7bc8bd7c3084fb192f27a8e00d8a16c652e56acce34cb6b7d4f0552",
+          "sha256": "0e4cbbce15bb5ebe21f70c490ff98cf9dd25bf342e87d1207801f925a68f6ca4",
+          "encoding": "AVIF, resized from source"
+        }
+      ]
+    },
+    {
+      "variantId": "standing_calf_raise__smith",
+      "sourceId": "free-exercise-db",
+      "sourceExerciseId": "Smith_Machine_Calf_Raise",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Smith_Machine_Calf_Raise",
+      "assets": [
+        {
+          "path": "exercise-reference-photos/standing_calf_raise__smith/0.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Smith_Machine_Calf_Raise/0.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "27a3573ffb8818d7d87784b310e71c411fa9506eff08fcc38864dbffe4f52a01",
+          "sha256": "b4741fddf3e06ea17377b0d85066acf0a74d43066e7cbd14126f0ea323aa1c99",
+          "encoding": "AVIF, resized from source"
+        },
+        {
+          "path": "exercise-reference-photos/standing_calf_raise__smith/1.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Smith_Machine_Calf_Raise/1.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "233c4ed08cccc68b9f372bfbd67158ece163a9c29d1a950a90e23a67c6a60515",
+          "sha256": "ed42b834e27afb44c80b4ec8b67d09dbc8a5cabdde45cca22532505209b02e80",
+          "encoding": "AVIF, resized from source"
+        }
+      ]
+    },
+    {
+      "variantId": "seated_calf_raise__barbell",
+      "sourceId": "free-exercise-db",
+      "sourceExerciseId": "Barbell_Seated_Calf_Raise",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Barbell_Seated_Calf_Raise",
+      "assets": [
+        {
+          "path": "exercise-reference-photos/seated_calf_raise__barbell/0.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Barbell_Seated_Calf_Raise/0.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "d674d57f3a6bef02fb7916b5c635ff87b95d2e41d971c2db24d83aa3fc029a7d",
+          "sha256": "db4f3987338782ea7cbfb0d58b03f424d32dad9cb7db8fcaf6fcb85936f7b166",
+          "encoding": "AVIF, resized from source"
+        },
+        {
+          "path": "exercise-reference-photos/seated_calf_raise__barbell/1.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Barbell_Seated_Calf_Raise/1.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "d0a2841d94553d27e044315358a2f0c68c24e647355f49e05c228c6702f05232",
+          "sha256": "d79f23b938ada22cc5ff8dee9c30dda9aa4d8db2dd05eb111c48cd1b2ca4e82a",
+          "encoding": "AVIF, resized from source"
+        }
+      ]
+    },
+    {
+      "variantId": "crunch__machine",
+      "sourceId": "free-exercise-db",
+      "sourceExerciseId": "Ab_Crunch_Machine",
+      "referencePage": "https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Ab_Crunch_Machine",
+      "assets": [
+        {
+          "path": "exercise-reference-photos/crunch__machine/0.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Ab_Crunch_Machine/0.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "5072e495268201939f171a0ea2a038f7bae5f3a75f9972397a99f9c8696c6b84",
+          "sha256": "bea39c2d215aff440ab621389bb4b1bd1bacb92bb822cf7d5dd17d99ae4f8b51",
+          "encoding": "AVIF, resized from source"
+        },
+        {
+          "path": "exercise-reference-photos/crunch__machine/1.avif",
+          "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Ab_Crunch_Machine/1.jpg",
+          "mediaType": "image/avif",
+          "sourceSha256": "fb435de8360740438f7097e29afe5329e2f5b2d3a8b73d14cea259583013fd58",
+          "sha256": "679e8776142d360d78bfa430ff70c00b36819b1dceef1a7518a463a0a7de51a6",
+          "encoding": "AVIF, resized from source"
+        }
+      ]
     }
   ]
 }
