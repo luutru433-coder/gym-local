@@ -19,7 +19,7 @@ authority:
     - packages/catalog/src/catalog.test.ts
     - packages/media/src/index.ts
     - packages/media/src/media.test.ts
-    - apps/web/src/features/home/HomePage.tsx
+    - apps/web/src/features/home/TrainingPlanCard.tsx
     - apps/web/src/features/catalog/CatalogPage.tsx
     - scripts/content-audit.mjs
     - scripts/content-validate.mjs
