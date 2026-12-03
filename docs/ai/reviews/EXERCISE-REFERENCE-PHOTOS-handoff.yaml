@@ -1,0 +1,97 @@
+{
+  "schema_version": 3,
+  "packet_id": "EXERCISE-REFERENCE-PHOTOS",
+  "status": "in_progress",
+  "base_commit": "24b5330085b6755f45517b301769c3a67b6ec812",
+  "candidate_commit": "7c5d00dd32b6854c8433cb065e7c32d763ae0049",
+  "branch": "codex/exercise-reference-photos",
+  "changed_paths": [
+    "CHANGELOG.md",
+    "apps/web/src/components/ExerciseAnimation.tsx",
+    "content/exercise-reference-photos.json",
+    "docs/ai/packets/EXERCISE-REFERENCE-PHOTOS.yaml",
+    "packages/catalog/src/catalog.test.ts",
+    "packages/catalog/src/index.ts",
+    "public/exercise-reference-photos/biceps_curl__dumbbell/0.avif",
+    "public/exercise-reference-photos/biceps_curl__dumbbell/1.avif",
+    "public/exercise-reference-photos/chest_press__barbell/0.avif",
+    "public/exercise-reference-photos/chest_press__barbell/1.avif",
+    "public/exercise-reference-photos/chest_press__cable/poses.avif",
+    "public/exercise-reference-photos/chest_press__dumbbell/0.avif",
+    "public/exercise-reference-photos/chest_press__dumbbell/1.avif",
+    "public/exercise-reference-photos/crunch__bodyweight/0.avif",
+    "public/exercise-reference-photos/crunch__bodyweight/1.avif",
+    "public/exercise-reference-photos/deadlift__trap_bar/0.avif",
+    "public/exercise-reference-photos/deadlift__trap_bar/1.avif",
+    "public/exercise-reference-photos/dip__bodyweight/0.avif",
+    "public/exercise-reference-photos/dip__bodyweight/1.avif",
+    "public/exercise-reference-photos/hip_abduction__bodyweight/poses.avif",
+    "public/exercise-reference-photos/horizontal_row__cable/0.avif",
+    "public/exercise-reference-photos/horizontal_row__cable/1.avif",
+    "public/exercise-reference-photos/incline_chest_press__dumbbell/0.avif",
+    "public/exercise-reference-photos/incline_chest_press__dumbbell/1.avif",
+    "public/exercise-reference-photos/lat_pulldown__cable/0.avif",
+    "public/exercise-reference-photos/lat_pulldown__cable/1.avif",
+    "public/exercise-reference-photos/leg_curl__machine/0.avif",
+    "public/exercise-reference-photos/leg_curl__machine/1.avif",
+    "public/exercise-reference-photos/lunge__dumbbell/0.avif",
+    "public/exercise-reference-photos/lunge__dumbbell/1.avif",
+    "public/exercise-reference-photos/overhead_press__dumbbell/0.avif",
+    "public/exercise-reference-photos/overhead_press__dumbbell/1.avif",
+    "public/exercise-reference-photos/pull_up__bodyweight/0.avif",
+    "public/exercise-reference-photos/pull_up__bodyweight/1.avif",
+    "public/exercise-reference-photos/romanian_deadlift__barbell/0.avif",
+    "public/exercise-reference-photos/romanian_deadlift__barbell/1.avif",
+    "public/exercise-reference-photos/squat__bodyweight/0.avif",
+    "public/exercise-reference-photos/squat__bodyweight/1.avif",
+    "public/exercise-reference-photos/standing_calf_raise__bodyweight/0.avif",
+    "public/exercise-reference-photos/step_up__bodyweight/0.avif",
+    "public/exercise-reference-photos/step_up__bodyweight/1.avif",
+    "public/exercise-reference-photos/triceps_pushdown__cable/0.avif",
+    "public/exercise-reference-photos/triceps_pushdown__cable/1.avif",
+    "vite.config.ts"
+  ],
+  "acceptance_evidence": [
+    "35 source file SHA-256 checks passed. 37 AVIF images for 20 variants decoded in Edge offline after service worker activation.",
+    "Two generated pilot images added. Cable lat pulldown uses existing licensed reference photographs.",
+    "88 other variants already carry exact animation metadata; 91 still have closest-match animations only."
+  ],
+  "automated_verification": {
+    "packet_id": "EXERCISE-REFERENCE-PHOTOS",
+    "optional_manual_evidence": [],
+    "candidate_commit": "7c5d00dd32b6854c8433cb065e7c32d763ae0049",
+    "merge_authorized": false,
+    "checks": [
+      {
+        "command": "pnpm run verify:affected",
+        "result": "pass",
+        "evidence": "Architecture boundaries verified. Clean worktree at candidate; full verify also ran."
+      },
+      {
+        "command": "pnpm content:validate",
+        "result": "pass",
+        "evidence": "15 passed (15)"
+      },
+      {
+        "command": "pnpm content:audit",
+        "result": "pass",
+        "evidence": "PASS  No unresolved placeholders"
+      },
+      {
+        "command": "pnpm run verify",
+        "result": "pass",
+        "evidence": "473 passed | 2 skipped (475); PASS performance: entry 218.8 KiB, initial graph 649.5 KiB, precache 3811.7 KiB"
+      }
+    ],
+    "schema_version": 1,
+    "status": "BLOCKED"
+  },
+  "licenses": [
+    "Unlicense",
+    "CC-BY-SA-4.0",
+    "MIT (Gym Local illustrations)"
+  ],
+  "known_risks": [
+    "Partial coverage. Continue producing and inspecting movement- and equipment-specific images before final release. Physical iPhone was not tested."
+  ]
+}
