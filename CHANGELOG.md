@@ -1,5 +1,7 @@
 # Changelog
 
+- Illustrated each flat dumbbell press mistake and correction with paired, offline technique renders.
+
 - Added a scrubbable dumbbell press repetition driven by the technique rig and skinned with the original illustrated character.
 
 - Restored the original four dumbbell press renders. The lowering and pressing frames show selectable cues from the detailed technique guide.

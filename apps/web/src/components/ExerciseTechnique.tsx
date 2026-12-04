@@ -1,3 +1,4 @@
+import { DumbbellMistake } from "./DumbbellMistake";
 import { useEffect, useState } from "react";
 import type { ExerciseTechnique as Technique } from "@gym/contracts";
 import { Check, Crosshair, X } from "lucide-react";
@@ -36,8 +37,15 @@ export default function ExerciseTechnique({ variantId, locale }: { variantId: st
           <article key={index} className="technique-mistake">
             <h5>{mistake.title[locale]}</h5>
             <div className="technique-compare">
-              <figure><TechniqueFigure figure={mistake.wrong} tone="wrong" locale={locale} label={`${vi ? "Sai" : "Wrong"}: ${mistake.title[locale]}`} marks={mistake.mark ? [mistake.mark] : []} /><figcaption className="is-wrong"><X size={14} />{vi ? "Sai" : "Wrong"}</figcaption></figure>
-              <figure><TechniqueFigure figure={mistake.right} tone="right" locale={locale} label={`${vi ? "Đúng" : "Right"}: ${mistake.fix[locale]}`} marks={mistake.mark ? [mistake.mark] : []} /><figcaption className="is-right"><Check size={14} />{vi ? "Đúng" : "Right"}</figcaption></figure>
+              {(["wrong", "right"] as const).map((tone) => {
+                const wrong = tone === "wrong";
+                const caption = wrong ? (vi ? "Sai" : "Wrong") : (vi ? "Đúng" : "Right");
+                const label = caption + " · " + (wrong ? mistake.title[locale] : mistake.fix[locale]);
+                const diagram = <TechniqueFigure figure={mistake[tone]} tone={tone} locale={locale} label={label} marks={mistake.mark ? [mistake.mark] : []} />;
+                return <figure key={tone}>{variantId === "chest_press__dumbbell"
+                  ? <DumbbellMistake mark={mistake.mark} tone={tone} locale={locale} label={label} fallback={diagram} />
+                  : diagram}<figcaption className={wrong ? "is-wrong" : "is-right"}>{wrong ? <X size={14} /> : <Check size={14} />}{caption}</figcaption></figure>;
+              })}
             </div>
             <p><strong>{vi ? "Sửa:" : "Fix:"}</strong> {mistake.fix[locale]}</p>
           </article>

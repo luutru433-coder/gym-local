@@ -69,6 +69,66 @@
           "sourceSha256": "559099e3b760eec340377f81bba2b28ed35b372fb90418b3f96ff78c17660730",
           "sha256": "6838b96583f8d96a429ad956e7b0dc90d79d4566445e5aebdac5b918117d0843",
           "encoding": "FFmpeg -vf crop=720:538:726:546 -pix_fmt yuv420p -c:v libwebp -quality 86"
+        },
+        {
+          "role": "mistake-elbow-wrong",
+          "path": "exercise-reference-photos/chest_press__dumbbell/mistakes/elbow-wrong.webp",
+          "mediaType": "image/webp",
+          "sourceFile": "exec-c84c8e37-a025-452b-a2da-cf9805ef0d78.png",
+          "sourceSha256": "4537b77302e47d2634d1d770bbf6b89372379023e84d550d9cf49958e7c43cb4",
+          "sha256": "75a5789ad70ef62aceab4ba30bb8928fbd355cecfb8d21a62b7e1290ca418d47",
+          "derivedFromSourceSha256": "f537664356ac9eabeaebaf9db439dff2828494bf71751dd186bf591cc06e2a45",
+          "encoding": "FFmpeg -vf crop=iw/2-10:ih-10:5:5,scale=480:480 -pix_fmt yuv420p -c:v libwebp -quality 85"
+        },
+        {
+          "role": "mistake-elbow-right",
+          "path": "exercise-reference-photos/chest_press__dumbbell/mistakes/elbow-right.webp",
+          "mediaType": "image/webp",
+          "sourceFile": "exec-c84c8e37-a025-452b-a2da-cf9805ef0d78.png",
+          "sourceSha256": "4537b77302e47d2634d1d770bbf6b89372379023e84d550d9cf49958e7c43cb4",
+          "sha256": "aeec99f1037390c63e20ae3928627034076760ddf27a9d109e2e09541813a6d8",
+          "derivedFromSourceSha256": "f537664356ac9eabeaebaf9db439dff2828494bf71751dd186bf591cc06e2a45",
+          "encoding": "FFmpeg -vf crop=iw/2-10:ih-10:iw/2+5:5,scale=480:480 -pix_fmt yuv420p -c:v libwebp -quality 85"
+        },
+        {
+          "role": "mistake-wrist-wrong",
+          "path": "exercise-reference-photos/chest_press__dumbbell/mistakes/wrist-wrong.webp",
+          "mediaType": "image/webp",
+          "sourceFile": "exec-e9062ebe-1116-43b2-9db8-82ce25f0dc04.png",
+          "sourceSha256": "0f405e0041fc2b2909f27f76e679aed6dbeb43d5290b6216f1a53b8ba7ac75a4",
+          "sha256": "cd424f37570995062285c8897d72fdf392388a32149447b395d3a5c89dcba302",
+          "derivedFromSourceSha256": "6838b96583f8d96a429ad956e7b0dc90d79d4566445e5aebdac5b918117d0843",
+          "encoding": "FFmpeg -vf crop=iw/2-10:ih-10:5:5,scale=480:480 -pix_fmt yuv420p -c:v libwebp -quality 85"
+        },
+        {
+          "role": "mistake-wrist-right",
+          "path": "exercise-reference-photos/chest_press__dumbbell/mistakes/wrist-right.webp",
+          "mediaType": "image/webp",
+          "sourceFile": "exec-e9062ebe-1116-43b2-9db8-82ce25f0dc04.png",
+          "sourceSha256": "0f405e0041fc2b2909f27f76e679aed6dbeb43d5290b6216f1a53b8ba7ac75a4",
+          "sha256": "b30eaac4308e20a4e973c74dd811fa9e95f0ca981d83f5d5147bbb71aada64da",
+          "derivedFromSourceSha256": "6838b96583f8d96a429ad956e7b0dc90d79d4566445e5aebdac5b918117d0843",
+          "encoding": "FFmpeg -vf crop=iw/2-10:ih-10:iw/2+5:5,scale=480:480 -pix_fmt yuv420p -c:v libwebp -quality 85"
+        },
+        {
+          "role": "mistake-hip-wrong",
+          "path": "exercise-reference-photos/chest_press__dumbbell/mistakes/hip-wrong.webp",
+          "mediaType": "image/webp",
+          "sourceFile": "exec-e0e8bc88-7e0b-4396-a608-657219ab865b.png",
+          "sourceSha256": "356b8b84c6b4fbd19bd1bbbc6bb865c9eec20bef0e0a65b1b4c20e0d829282e9",
+          "sha256": "66c4aea3855aaa1feb2e05ab0f42cddd4d3e7c1fcb54ec1bcb3fb541759f6a76",
+          "derivedFromSourceSha256": "6838b96583f8d96a429ad956e7b0dc90d79d4566445e5aebdac5b918117d0843",
+          "encoding": "FFmpeg -vf crop=iw/2-10:ih-10:5:5,scale=480:480 -pix_fmt yuv420p -c:v libwebp -quality 85"
+        },
+        {
+          "role": "mistake-hip-right",
+          "path": "exercise-reference-photos/chest_press__dumbbell/mistakes/hip-right.webp",
+          "mediaType": "image/webp",
+          "sourceFile": "exec-e0e8bc88-7e0b-4396-a608-657219ab865b.png",
+          "sourceSha256": "356b8b84c6b4fbd19bd1bbbc6bb865c9eec20bef0e0a65b1b4c20e0d829282e9",
+          "sha256": "1818248136e6e53457bd732a84f505316338a7fcea9972202cd394f7897d1a73",
+          "derivedFromSourceSha256": "6838b96583f8d96a429ad956e7b0dc90d79d4566445e5aebdac5b918117d0843",
+          "encoding": "FFmpeg -vf crop=iw/2-10:ih-10:iw/2+5:5,scale=480:480 -pix_fmt yuv420p -c:v libwebp -quality 85"
         }
       ]
     },

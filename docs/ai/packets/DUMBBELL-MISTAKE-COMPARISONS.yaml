@@ -1,0 +1,13 @@
+packet_id: DUMBBELL-MISTAKE-COMPARISONS
+base_commit: 623abce1a23fc556242184e058f680f8fc37480b
+objective: Illustrate all three flat dumbbell press mistake comparisons with equipment-specific wrong/right renders, anchored visual cues and offline provenance.
+allowed_paths:
+  - apps/web/src/components/ExerciseTechnique.tsx
+  - apps/web/src/components/DumbbellMistake.tsx
+  - content/exercise-reference-photos.json
+  - public/exercise-reference-photos/chest_press__dumbbell/mistakes/**
+  - docs/ai/packets/DUMBBELL-MISTAKE-COMPARISONS.yaml
+  - docs/ai/reviews/DUMBBELL-MISTAKE-COMPARISONS-handoff.yaml
+  - CHANGELOG.md
+required_checks: [pnpm run verify:affected, pnpm content:validate, pnpm content:audit, pnpm run verify]
+stop_gates: [untraceable rights, incorrect equipment, mismatched correction]
