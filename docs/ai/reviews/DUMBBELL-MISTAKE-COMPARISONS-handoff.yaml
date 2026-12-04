@@ -1,0 +1,51 @@
+{
+  "packet_id": "DUMBBELL-MISTAKE-COMPARISONS",
+  "base_commit": "623abce1a23fc556242184e058f680f8fc37480b",
+  "candidate_commit": "8af2a657ef739c323c37e3aef9f60a8521e6a056",
+  "changed_paths": [
+    "CHANGELOG.md",
+    "apps/web/src/components/DumbbellMistake.tsx",
+    "apps/web/src/components/ExerciseTechnique.tsx",
+    "content/exercise-reference-photos.json",
+    "docs/ai/packets/DUMBBELL-MISTAKE-COMPARISONS.yaml",
+    "public/exercise-reference-photos/chest_press__dumbbell/mistakes/elbow-right.webp",
+    "public/exercise-reference-photos/chest_press__dumbbell/mistakes/elbow-wrong.webp",
+    "public/exercise-reference-photos/chest_press__dumbbell/mistakes/hip-right.webp",
+    "public/exercise-reference-photos/chest_press__dumbbell/mistakes/hip-wrong.webp",
+    "public/exercise-reference-photos/chest_press__dumbbell/mistakes/wrist-right.webp",
+    "public/exercise-reference-photos/chest_press__dumbbell/mistakes/wrist-wrong.webp"
+  ],
+  "automated_verification": {
+    "schema_version": 1,
+    "packet_id": "DUMBBELL-MISTAKE-COMPARISONS",
+    "candidate_commit": "8af2a657ef739c323c37e3aef9f60a8521e6a056",
+    "status": "PASS",
+    "checks": [
+      {
+        "command": "pnpm run verify:affected",
+        "result": "pass",
+        "evidence": "Architecture boundaries verified."
+      },
+      {
+        "command": "pnpm content:validate",
+        "result": "pass",
+        "evidence": "Tests  16 passed (16)"
+      },
+      {
+        "command": "pnpm content:audit",
+        "result": "pass",
+        "evidence": "PASS  No unresolved placeholders"
+      },
+      {
+        "command": "pnpm run verify",
+        "result": "pass",
+        "evidence": "PASS performance: entry 142.6 KiB, initial graph 630.5 KiB, precache 3782.3 KiB"
+      }
+    ],
+    "optional_manual_evidence": [],
+    "merge_authorized": true
+  },
+  "acceptance_evidence": [
+    "All three mistake cards resolved distinct wrong/right images with accessible labels and localizable cues; six rendered images decoded in a 408x490 catalog session."
+  ]
+}
