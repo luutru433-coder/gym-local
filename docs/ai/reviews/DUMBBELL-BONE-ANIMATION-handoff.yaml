@@ -1,0 +1,34 @@
+{
+  "packet_id": "DUMBBELL-BONE-ANIMATION",
+  "base_commit": "feeea6124a76707806fa617b34ec4274df6c3e63",
+  "candidate_commit": "1217515f90d3b414260132cf875b17d1ebfd315f",
+  "changed_paths": [
+    "CHANGELOG.md",
+    "apps/web/src/components/DumbbellPressGuide.tsx",
+    "apps/web/src/components/DumbbellRig.tsx",
+    "docs/ai/packets/DUMBBELL-BONE-ANIMATION.yaml"
+  ],
+  "automated_verification": {
+    "schema_version": 1,
+    "packet_id": "DUMBBELL-BONE-ANIMATION",
+    "candidate_commit": "1217515f90d3b414260132cf875b17d1ebfd315f",
+    "status": "PASS",
+    "checks": [
+      {
+        "command": "pnpm run verify:affected",
+        "result": "pass",
+        "evidence": "Architecture boundaries verified."
+      },
+      {
+        "command": "pnpm run verify",
+        "result": "pass",
+        "evidence": "PASS performance: entry 142.6 KiB, initial graph 630.5 KiB, precache 3777.7 KiB"
+      }
+    ],
+    "optional_manual_evidence": [],
+    "merge_authorized": true
+  },
+  "acceptance_evidence": [
+    "Original character texture unchanged; multiple transforms, scrub, play and pause verified at 408x490. Angle and wrist indicators share interpolated joints."
+  ]
+}
