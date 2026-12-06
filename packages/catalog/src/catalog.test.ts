@@ -313,6 +313,21 @@ describe("exercise technique figures", () => {
     expect(end[moving][1]).toBeLessThan(figure.floor!);
   });
 
+  it.each(["smith", "resistance_band", "barbell"])("coaches a consistent step direction for %s lunges", async (equipment) => {
+    const guide = (await loadExerciseTechnique(`lunge__${equipment}`))!;
+    const text = (["en", "vi"] as const).map((locale) =>
+      [guide.setup, ...guide.phases].flatMap(({ cues }) => cues.map((cue) => cue.text[locale])).join(" "));
+    if (equipment === "barbell") {
+      expect(text[0]).toContain("Step forward");
+      expect(text[1]).toContain("Bước tới");
+    } else {
+      expect(text[0]).toMatch(/front foot planted.*step back/);
+      expect(text[1]).toMatch(/chân trước tại chỗ.*bước chân kia lùi/);
+      expect(text[0]).not.toMatch(/step forward/i);
+      expect(text[1]).not.toMatch(/bước tới/i);
+    }
+  });
+
   it("measures angles from the pose instead of storing them", () => {
     const straight = resolvePose({ hip: [100, 100], torso: 90, arm: [-90, -90], leg: [-90, -90] }, "side");
     const bent = resolvePose({ hip: [100, 100], torso: 90, arm: [-90, 0], leg: [0, -90] }, "side");

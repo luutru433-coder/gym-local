@@ -4,6 +4,11 @@ import { nsca } from "./references";
 
 const squat: Family["motion"] = { position: "stand", joint: "knee", start: [-87, -89], end: [-16, -108], error: [-55, -69], trunk: [90, 58], lowerFirst: true };
 
+const reverseLunge = {
+  effort: t("Đạp qua bàn chân trước đang trụ để đứng lên, rồi thu chân sau về.", "Drive through the planted front foot to stand, then bring the rear foot back in."),
+  control: t("Giữ chân trước tại chỗ, bước chân kia lùi và hạ gối sau có kiểm soát.", "Keep the front foot planted, step back with the other foot and lower the rear knee under control.")
+};
+
 export const squatGuides = compose({
   squat: {
     references: [nsca("§2.2 Back Squat; §5.7 Kettlebell Front Squat")], motion: squat,
@@ -48,8 +53,8 @@ export const squatGuides = compose({
     mistakes: [mistake("Bước trên một đường hẹp", "Stepping onto a tightrope", "Giữ hai chân trên hai đường song song rộng tự nhiên.", "Keep the feet on natural-width parallel tracks."), mistake("Đổ thân ở điểm thấp", "Collapsing at the bottom", "Rút ngắn tầm và chậm lại khi tiếp đất.", "Shorten the range and slow down as you land.")],
     gear: {
       barbell: gear(t("Đưa thanh lên lưng trên từ giá; dọn chỗ trước khi rời giá.", "Take the bar onto your upper back from a rack and clear the stepping area."), t("Bước êm, giữ thanh cân khi đẩy lùi về.", "Step softly and keep the bar level as you push back.")),
-      smith: gear(t("Đặt chốt và chọn điểm đặt chân giúp thanh đi thẳng theo ray.", "Set the safeties and choose foot placement that keeps the bar on its vertical path."), t("Ưu tiên bước lùi để chân trước ở dưới điểm chịu lực; không ép người theo ray.", "Prefer stepping back to keep the lead foot under the load; don't force yourself into the track.")),
-      resistance_band: gear(t("Đặt dây an toàn dưới chân trụ, giữ tay cầm ngang vai.", "Secure the band under the stationary foot and hold handles near the shoulders."), t("Bước lùi bằng chân còn lại để không làm dây tuột, rồi đứng lên.", "Step back with the other foot so the band stays secure, then rise."), undefined, "foot")
+      smith: { ...gear(t("Đặt chốt và chọn điểm đặt chân giúp thanh đi thẳng theo ray.", "Set the safeties and choose foot placement that keeps the bar on its vertical path."), t("Đứng lên theo đường ray, không đẩy thanh lệch khỏi ray.", "Stand along the track without pressing the bar away from it.")), ...reverseLunge },
+      resistance_band: { ...gear(t("Đặt dây an toàn dưới chân trụ, giữ tay cầm ngang vai.", "Secure the band under the stationary foot and hold handles near the shoulders."), t("Giữ chân trước đè lên dây cả khi đứng lên.", "Keep the front foot on the band as you rise."), undefined, "foot"), ...reverseLunge }
     }
   },
   step_up: {

@@ -25,6 +25,8 @@ type Motion = {
 type Gear = {
   setup: LocalizedText;
   action: LocalizedText;
+  effort?: LocalizedText;
+  control?: LocalizedText;
   position?: Position;
   anchor?: "low" | "mid" | "high" | "behind" | "behindLow" | "foot";
   motion?: Partial<Motion>;
@@ -139,13 +141,13 @@ function compile(movementId: string, equipment: EquipmentType, family: Family, a
   const effort = {
     title: motion.hold ? stepTitle.hold : effortTitle,
     figure: motion.hold && movementId !== "farmer_carry" ? figure(end) : motion.lowerFirst ? figure(end, start) : figure(start, end),
-    cues: [loc(family.effort, joint), loc(adaptation.action), loc(motion.hold ? holding : breathing)]
+    cues: [loc(adaptation.effort ?? family.effort, joint), loc(adaptation.action), loc(motion.hold ? holding : breathing)]
   };
   const controlledReturn = {
     title: motion.lowerFirst ? stepTitle.lower : returnTitle,
     figure: motion.lowerFirst ? figure(start, end) : figure(end, start),
     cues: [
-      loc(family.control, joint),
+      loc(adaptation.control ?? family.control, joint),
       loc(t("Giảm tốc trước khi đổi hướng; không thả rơi tải.", "Slow down before reversing; don't let the resistance drop.")),
       loc(t("Hít vào từ từ; giữ thân ổn định.", "Breathe in gradually while maintaining your position."))
     ]
