@@ -396,7 +396,7 @@ export function WorkoutPage() {
   const chooseVariant = (variant: ExerciseVariant) => {
     if (!activeSession) return;
     if (exercisePicker?.mode === "add") {
-      const updated = addExerciseBlock(activeSession, variant);
+      const updated = addExerciseBlock(activeSession, variant, { restSeconds: profile.workoutRestSeconds });
       const added = updated.exercises.at(-1);
       save(updated);
       setExpandedId(added?.id);

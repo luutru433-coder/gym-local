@@ -4,7 +4,8 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Profile } from "@gym/contracts";
 import { confirmNutritionTarget, estimateNutritionTarget } from "@gym/nutrition";
-import { defaultSettings, exportAllData, getProfile, gymDb, replaceAllData, saveProfile } from "@gym/storage";
+import { defaultSettings, exportAllData, getProfile, gymDb, listSessions, replaceAllData, saveProfile } from "@gym/storage";
+import { cloneRoutineTemplate } from "@gym/workouts";
 import { useGymStore } from "../../store/useGymStore";
 import { SettingsPage } from "./SettingsPage";
 
@@ -64,6 +65,52 @@ describe("weekly session target", () => {
     expect(await screen.findByRole("button", { name: "Đã lưu" })).toBeInTheDocument();
     expect(useGymStore.getState().profile?.daysPerWeek).toBe(3);
     expect((await getProfile())?.daysPerWeek).toBe(3);
+  });
+});
+
+describe("workout rest preference", () => {
+  beforeEach(async () => {
+    await gymDb.open();
+  });
+
+  afterEach(async () => {
+    await gymDb.delete();
+  });
+
+  it("validates, saves and clears the rest preference without rewriting an active workout or its routine", async () => {
+    const storedProfile = profile();
+    await saveProfile({ ...storedProfile, nutritionTarget: confirmNutritionTarget(storedProfile.nutritionTarget!) });
+    await useGymStore.getState().hydrate();
+    const user = userEvent.setup();
+    const view = render(<SettingsPage />);
+    const restField = () => screen.getByRole("textbox", { name: "Thời gian nghỉ (giây)" });
+    const save = () => user.click(screen.getByRole("button", { name: "Lưu thay đổi" }));
+    expect(restField()).toHaveValue("");
+    await user.type(restField(), "901");
+    await save();
+    expect(screen.getByText(/Nhập số giây nghỉ nguyên/)).toBeInTheDocument();
+    expect((await getProfile())?.workoutRestSeconds).toBeUndefined();
+
+    await user.clear(restField());
+    await user.type(restField(), "135");
+    await save();
+    expect(await screen.findByRole("button", { name: "Đã lưu" })).toBeInTheDocument();
+    expect((await getProfile())?.workoutRestSeconds).toBe(135);
+    view.unmount();
+
+    const routine = cloneRoutineTemplate("tpl_full_body_a");
+    const routineDurations = routine.items.map((item) => item.restSeconds);
+    await useGymStore.getState().startWorkout(routine);
+    expect((await listSessions())[0].exercises.map((exercise) => exercise.restSeconds)).toEqual(routineDurations.map(() => 135));
+    expect(routine.items.map((item) => item.restSeconds)).toEqual(routineDurations);
+
+    render(<SettingsPage />);
+    expect(restField()).toHaveValue("135");
+    await user.clear(restField());
+    await save();
+    expect(await screen.findByRole("button", { name: "Đã lưu" })).toBeInTheDocument();
+    expect((await getProfile())?.workoutRestSeconds).toBeUndefined();
+    expect(useGymStore.getState().activeSession?.exercises.every((exercise) => exercise.restSeconds === 135)).toBe(true);
   });
 });
 
