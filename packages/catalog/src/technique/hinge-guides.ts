@@ -51,12 +51,12 @@ export const hingeGuides = compose({
     gear: {
       barbell: gear(t("Đặt thanh trên cơ lưng trên từ giá, không đặt lên đốt cổ.", "Unrack onto the upper-back muscles, not the neck."), t("Giữ thanh chắc trên lưng, không cố hạ thân song song sàn.", "Keep the bar pinned to your back and don't force the torso to parallel.")),
       smith: gear(t("Đặt thanh trên lưng trên, canh vị trí chân và đặt chốt chặn.", "Support the bar on the upper back, position the feet and set the stops."), t("Thử vài rep nhẹ trước; nếu ray ép lưng gập, giảm tầm.", "Test light reps first; shorten the range if the track forces rounding.")),
-      resistance_band: gear(t("Đứng trên dây dài, vòng dây ngang lưng trên và giữ khỏi cổ.", "Stand on a long loop, place it across the upper back and keep it off your neck."), t("Đứng lên êm khi dây căng; kiểm soát khi hông lùi.", "Rise smoothly as tension increases and control the hinge back."), undefined, "foot"),
+      resistance_band: { ...gear(t("Đứng trên dây dài, vòng dây ngang lưng trên và giữ khỏi cổ.", "Stand on a long loop, place it across the upper back and keep it off your neck."), t("Đứng lên êm khi dây căng; kiểm soát khi hông lùi.", "Rise smoothly as tension increases and control the hinge back."), undefined, "foot"), attachment: "shoulder" },
       bodyweight: gear(t("Bắt chéo tay trước ngực hoặc đặt tay lên hông, chân rộng thoải mái.", "Cross the arms or put hands on hips and stand at a comfortable width."), t("Lùi hông như chạm tường phía sau; siết mông để đứng.", "Reach your hips toward an imaginary wall behind you and squeeze glutes to stand."))
     }
   },
   nordic_curl: {
-    references: [nsca("§2.13 Nordic Hamstring Curl")], motion: { position: "kneel", joint: "hip", start: [-90, 180], end: [-75, 180], error: [-42, 180], trunk: [90, 34] },
+    references: [nsca("§2.13 Nordic Hamstring Curl")], motion: { position: "kneel", joint: "hip", start: [-90, 180], end: [-146, 180], error: [-109, 180], trunk: [90, 34] },
     setup: t("Đệm gối và cố định cổ chân; giữ đầu, hông và gối cùng đường.", "Pad the knees and secure the ankles; line up the head, hips and knees."),
     effort: t("Hạ người từ gối chậm, đỡ bằng tay khi cần rồi trở về.", "Lower from the knees slowly; use your hands as needed to catch and return."),
     control: t("Chỉ hạ đến tầm còn hãm được; bắt đầu với tầm ngắn.", "Lower only as far as you can brake; start with a short range."),
@@ -64,7 +64,7 @@ export const hingeGuides = compose({
     gear: {
       bodyweight: gear(t("Dùng đệm và nhờ bạn giữ cổ chân chắc, hoặc dùng điểm neo được thiết kế cho bài này.", "Pad the knees and use a partner or an anchor designed for the exercise."), t("Đặt tay sẵn để đỡ thân, đừng cố giữ thêm khi đã mất lực.", "Have the hands ready to catch; don't fight through loss of control.")),
       machine: gear(t("Chỉnh đệm gối và chặn gót máy Nordic cho vừa trước khi quỳ.", "Set the Nordic station's knee pad and heel restraint before kneeling."), t("Kiểm tra gót không nhấc, dùng điểm tựa nếu cần đứng dậy.", "Check that the heels stay secure and use support to return if needed.")),
-      resistance_band: gear(t("Neo dây trên cao phía sau và vòng qua ngực, tránh cổ; vẫn cố định cổ chân.", "Anchor the band high behind you and across the chest, away from the neck; secure the ankles too."), t("Để dây hỗ trợ ở vùng khó rồi tăng biên độ dần.", "Let the band assist through the difficult range and progress depth gradually."), undefined, "high")
+      resistance_band: { ...gear(t("Neo dây trên cao phía sau và vòng qua ngực, tránh cổ; vẫn cố định cổ chân.", "Anchor the band high behind you and across the chest, away from the neck; secure the ankles too."), t("Để dây hỗ trợ ở vùng khó rồi tăng biên độ dần.", "Let the band assist through the difficult range and progress depth gradually."), undefined, "behindHigh"), attachment: "spine" }
     }
   }
 });

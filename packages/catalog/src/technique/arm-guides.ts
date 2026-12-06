@@ -91,7 +91,7 @@ export const armGuides = compose({
       mistake("Ưỡn lưng khi nâng", "Arching as you extend", "Giữ sườn hạ hoặc dùng ghế tựa.", "Keep the ribs down or use a supported seat.")
     ],
     gear: {
-      cable: gear(t("Quay lưng về ròng rọc thấp, dây thừng qua sau đầu, chân so le.", "Face away from a low pulley with a rope behind your head and a staggered stance."), t("Duỗi hai đầu dây lên trước, giữ cân bằng khi dây kéo về sau.", "Extend both ends up and forward and stay balanced against the pull."), "split", "low"),
+      cable: gear(t("Quay lưng về ròng rọc thấp, dây thừng qua sau đầu, chân so le.", "Face away from a low pulley with a rope behind your head and a staggered stance."), t("Duỗi hai đầu dây lên trước, giữ cân bằng khi dây kéo về sau.", "Extend both ends up and forward and stay balanced against the pull."), "split", "behindLow"),
       barbell: gear(t("Dùng thanh nhẹ hoặc EZ với tay nắm chắc; đưa thanh lên an toàn.", "Use a light straight or EZ bar with a secure grip and get it overhead safely."), t("Hạ thanh qua sau đầu có kiểm soát; không để tải chạm cổ.", "Lower behind the head slowly without resting weight on the neck.")),
       resistance_band: gear(t("Đạp đầu dây sau người và đưa tay lên qua đầu; kiểm tra dây trước.", "Pin one end behind you underfoot, inspect the band and bring hands overhead."), t("Duỗi mà không để dây cọ cổ rồi trở về chậm.", "Extend without rubbing the neck; resist the return."), undefined, "foot"),
       machine: gear(t("Chỉnh ghế/đệm để khuỷu gần trục xoay và vai thoải mái.", "Align elbow and pivot by adjusting the seat or pad, keeping shoulders comfortable."), t("Theo cung cần máy, không nhấc lưng khỏi đệm.", "Follow the lever while staying against the back pad."), "sit")

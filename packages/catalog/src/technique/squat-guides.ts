@@ -67,7 +67,7 @@ export const squatGuides = compose({
       bodyweight: gear(t("Đặt bục chắc trên sàn; dùng điểm tựa nếu chưa vững.", "Set a stable box on level ground; use a support for balance if needed."), t("Đứng thẳng trên chân trụ trước khi bước xuống.", "Stand tall over the supporting leg before stepping down.")),
       dumbbell: gear(t("Cầm một tạ mỗi bên hông, chừa lối xuống bục.", "Hold a bell by each hip and clear a path down."), t("Giữ hai quả tạ yên khi chuyển trọng lượng.", "Keep the weights still as your weight shifts.")),
       barbell: gear(t("Dùng thanh nhẹ trên lưng trên và bục không trượt.", "Use a light bar on the upper back and a nonslip box."), t("Giữ thanh cân, bước xuống thay vì nhảy.", "Keep the bar level; step down instead of jumping.")),
-      resistance_band: gear(t("Ghim dây dưới chân trên bục và giữ hai đầu sát người.", "Pin the band under the box foot and hold both ends close."), t("Giữ chân trên dây khi hạ; không nhấc chân lúc dây đang căng.", "Keep the foot pinning the band during the descent; never lift it while under tension."), undefined, "foot")
+      resistance_band: gear(t("Ghim dây dưới chân trên bục và giữ hai đầu sát người.", "Pin the band under the box foot and hold both ends close."), t("Giữ chân trên dây khi hạ; không nhấc chân lúc dây đang căng.", "Keep the foot pinning the band during the descent; never lift it while under tension."), undefined, "boxFoot")
     }
   }
 });

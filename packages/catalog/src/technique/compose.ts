@@ -29,7 +29,8 @@ type Gear = {
   effort?: LocalizedText;
   control?: LocalizedText;
   position?: Position;
-  anchor?: "low" | "mid" | "high" | "behind" | "behindLow" | "foot";
+  anchor?: keyof typeof anchors;
+  attachment?: Joint;
   motion?: Partial<Motion>;
 };
 
@@ -52,7 +53,7 @@ export const mistake = (viTitle: string, enTitle: string, viFix: string, enFix: 
 const seatedPad: TechniqueFigure["pads"] = [[68, 104, 57, 5], [89, 109, 6, 42]];
 const seatBack: TechniqueFigure["pads"] = [...seatedPad, [69, 60, 6, 43]];
 const flatPad: TechniqueFigure["pads"] = [[36, 103, 92, 6], [72, 110, 6, 42]];
-const anchors = { low: [175, 151], mid: [175, 65], high: [161, 13], behind: [26, 76], behindLow: [22, 151], foot: [101, 151] } satisfies Record<string, [number, number]>;
+const anchors = { low: [175, 151], mid: [175, 65], high: [161, 13], behind: [26, 76], behindHigh: [27, 16], behindLow: [22, 151], foot: [101, 151], boxFoot: [143, 128] } satisfies Record<string, [number, number]>;
 const grips: Partial<Record<EquipmentType, "bar" | "dumbbell" | "handle">> = {
   barbell: "bar", smith: "bar", dumbbell: "dumbbell", kettlebell: "dumbbell", trap_bar: "bar", cable: "handle", resistance_band: "handle", machine: "handle"
 };
@@ -112,7 +113,8 @@ function compile(movementId: string, equipment: EquipmentType, family: Family, a
         ...(ankleLoad ? { at: "ankle" } : {}),
         ...(["squat", "split_squat", "lunge", "step_up", "good_morning", "standing_calf_raise"].includes(movementId) && (equipment === "barbell" || equipment === "smith") ? { at: "shoulder" } : {}),
         ...(movementId === "seated_calf_raise" ? { at: "knee" } : {}),
-        ...(movementId === "hip_thrust" ? { at: "hip" } : {})
+        ...(movementId === "hip_thrust" ? { at: "hip" } : {}),
+        ...(adaptation.attachment ? { at: adaptation.attachment, kind: "none" as const } : {})
       }
     } : {}),
     ...(adaptation.anchor ? { cable: anchors[adaptation.anchor] } : {}),

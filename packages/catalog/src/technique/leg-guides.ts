@@ -18,7 +18,7 @@ export const legGuides = compose({
     mistakes: [mistake("Đùi nhấc theo gót", "Lifting the thigh with the heel", "Ổn định đùi rồi chỉ gập gối.", "Steady the thigh and move only at the knee."), mistake("Ưỡn lưng để cuốn cao", "Arching to curl farther", "Rút ngắn tầm hoặc giảm tải.", "Shorten the range or lighten the resistance.")],
     gear: {
       cable: gear(t("Gắn vòng cổ chân vào ròng rọc thấp, quay mặt về máy và bám nhẹ.", "Attach an ankle cuff at a low pulley, face the machine and hold it lightly."), t("Gập gối mà đùi không đung đưa, trả chân chậm về neo.", "Curl without swinging the thigh and ease the foot back toward the anchor."), "stand", "low", { start: [-89, -90], end: [-89, 168], error: [-53, 170], pose: standingOnOtherLeg }),
-      resistance_band: gear(t("Nằm sấp, neo dây thấp về phía bàn chân và gắn vòng cổ chân chắc.", "Lie prone, secure a low anchor toward your feet and fasten the ankle cuff."), t("Giữ hông áp mặt tựa và hãm dây khi duỗi.", "Keep hips pressed into the support and control recoil as the knee extends."), undefined, "behind"),
+      resistance_band: gear(t("Nằm sấp, neo dây thấp về phía bàn chân và gắn vòng cổ chân chắc.", "Lie prone, secure a low anchor toward your feet and fasten the ankle cuff."), t("Giữ hông áp mặt tựa và hãm dây khi duỗi.", "Keep hips pressed into the support and control recoil as the knee extends."), undefined, "behindLow"),
       dumbbell: gear(t("Chỉ dùng tạ nhẹ giữ chắc giữa hai bàn chân khi nằm sấp; đổi dụng cụ nếu không kẹp vững.", "Use only a light bell securely held between the feet while prone; switch equipment if you cannot hold it securely."), t("Gập cả hai gối đều; dừng trước khi tạ có thể trượt hoặc mất lực kẹp.", "Curl both knees evenly and stop before the bell can slip or your grip weakens."))
     }
   },
@@ -29,8 +29,8 @@ export const legGuides = compose({
     control: t("Gập gối chậm về dưới, không giật khi bắt đầu rep sau.", "Return slowly and avoid bouncing into the next rep."),
     mistakes: [mistake("Nhấc đùi ở đỉnh", "Lifting the thigh at the top", "Giữ đùi trên ghế và giảm tải.", "Keep the thigh supported and reduce the resistance."), mistake("Ngả người theo tải", "Leaning back against the load", "Tựa thân vững, dùng biên độ ngắn hơn nếu cần.", "Support your trunk and shorten the range if needed.")],
     gear: {
-      resistance_band: gear(t("Ngồi ghế chắc, neo dây thấp phía sau rồi gắn vòng cổ chân.", "Sit on a stable bench with the band secured low behind you and attach an ankle loop."), t("Duỗi chống lực dây, không để dây kéo bàn chân giật về dưới ghế.", "Extend against the band and don't let it snap the foot under the bench."), undefined, "behind"),
-      cable: gear(t("Cố định ghế trước ròng rọc thấp phía sau; gắn vòng trên cổ chân.", "Secure a bench in front of a low pulley behind you and fasten the ankle cuff."), t("Duỗi gối bằng đùi, hãm chồng tạ khi trở về.", "Straighten from the knee and control the stack on the way back."), undefined, "behind")
+      resistance_band: gear(t("Ngồi ghế chắc, neo dây thấp phía sau rồi gắn vòng cổ chân.", "Sit on a stable bench with the band secured low behind you and attach an ankle loop."), t("Duỗi chống lực dây, không để dây kéo bàn chân giật về dưới ghế.", "Extend against the band and don't let it snap the foot under the bench."), undefined, "behindLow"),
+      cable: gear(t("Cố định ghế trước ròng rọc thấp phía sau; gắn vòng trên cổ chân.", "Secure a bench in front of a low pulley behind you and fasten the ankle cuff."), t("Duỗi gối bằng đùi, hãm chồng tạ khi trở về.", "Straighten from the knee and control the stack on the way back."), undefined, "behindLow")
     }
   },
   glute_kickback: {

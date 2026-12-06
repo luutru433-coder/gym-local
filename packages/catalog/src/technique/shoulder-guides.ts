@@ -60,7 +60,7 @@ export const shoulderGuides = compose({
     ],
     gear: {
       dumbbell: gear(t("Bắt đầu với tạ trước đùi; có thể làm từng tay.", "Start with the bells in front of the thighs; work one arm at a time if needed."), t("Giữ vai và hông cân khi nâng từng bên.", "Keep shoulders and hips square if alternating.")),
-      cable: gear(t("Đứng quay lưng về ròng rọc thấp và cầm tay cầm cạnh đùi.", "Face away from a low pulley and hold the handle near your thigh."), t("Nâng tay về trước, hạ trước khi dây kéo tay ra sau quá xa.", "Raise forward and stop the return before the cable draws your arm far behind you."), undefined, "low"),
+      cable: gear(t("Đứng quay lưng về ròng rọc thấp và cầm tay cầm cạnh đùi.", "Face away from a low pulley and hold the handle near your thigh."), t("Nâng tay về trước, hạ trước khi dây kéo tay ra sau quá xa.", "Raise forward and stop the return before the cable draws your arm far behind you."), undefined, "behindLow"),
       barbell: gear(t("Nắm thanh ngang vai trước đùi.", "Hold the bar in front of your thighs with a shoulder-width grip."), t("Nâng hai đầu thanh cùng độ cao, không bẻ cổ tay.", "Raise both ends evenly without bending the wrists.")),
       resistance_band: gear(t("Neo giữa dây dưới chân và giữ hai đầu trước đùi.", "Pin the band under your feet and hold the ends in front of the thighs."), t("Hạ chậm qua điểm dây bắt đầu chùng.", "Ease down through the point where the band begins to go slack."), undefined, "foot")
     }

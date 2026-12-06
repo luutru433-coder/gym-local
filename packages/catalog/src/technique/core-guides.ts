@@ -33,7 +33,7 @@ export const coreGuides = compose({
     mistakes: [mistake("Vung chân quá đầu", "Throwing the legs overhead", "Nâng chậm, dùng tầm ngắn hơn hoặc gập gối.", "Lift slowly; shorten the range or bend your knees."), mistake("Lưng võng khi hạ", "Arching the back on the way down", "Dừng hạ sớm hơn và giữ sườn ổn định.", "Stop the descent earlier and steady the ribs.")],
     gear: {
       bodyweight: gear(t("Nằm ngửa trên thảm, tay bên thân; bắt đầu với gối hơi gập.", "Lie on a mat with hands by your sides and knees slightly bent."), t("Nâng hai chân không lấy đà; gập gối thêm nếu lưng võng.", "Lift both legs smoothly; bend the knees more if your back arches.")),
-      cable: gear(t("Nằm quay chân về ròng rọc thấp, dùng vòng cổ chân chắc.", "Lie with feet toward a low pulley using secure ankle attachments."), t("Giữ xương chậu yên khi cáp kéo chân về dưới.", "Keep the pelvis steady as the cable draws the legs down."), undefined, "foot"),
+      cable: gear(t("Nằm quay chân về ròng rọc thấp, dùng vòng cổ chân chắc.", "Lie with feet toward a low pulley using secure ankle attachments."), t("Giữ xương chậu yên khi cáp kéo chân về dưới.", "Keep the pelvis steady as the cable draws the legs down."), undefined, "behindLow"),
       machine: gear(t("Tựa lưng và cẳng tay vào ghế nâng gối; giữ vai không sụp.", "Support your back and forearms on the knee raise station and keep shoulders from sinking."), t("Đưa gối lên rồi hạ chậm đến yên, không đu người.", "Raise your knees and lower to stillness instead of swinging."), "kneeStation", undefined, { start: [-89, -90], end: [1, -82], error: [36, -76], trunk: [90, 90] })
     }
   },

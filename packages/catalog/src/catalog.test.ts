@@ -349,6 +349,18 @@ describe("exercise technique figures", () => {
     expect(measureAngle(end, ["knee", "ankle", "toe"])).toBeGreaterThan(measureAngle(start, ["knee", "ankle", "toe"]) + 40);
   });
 
+  it("anchors Nordic assistance behind the athlete and attaches it to the chest in every diagram", async () => {
+    const guide = (await loadExerciseTechnique("nordic_curl__resistance_band"))!;
+    for (const [figure] of figuresOf(guide)) {
+      expect(figure.grip).toEqual({ at: "spine", kind: "none" });
+      for (const pose of figure.poses) {
+        const { spine } = resolvePose(pose, figure.view);
+        expect(figure.cable![0]).toBeLessThan(spine[0]);
+        expect(figure.cable![1]).toBeLessThan(spine[1]);
+      }
+    }
+  });
+
   it("measures angles from the pose instead of storing them", () => {
     const straight = resolvePose({ hip: [100, 100], torso: 90, arm: [-90, -90], leg: [-90, -90] }, "side");
     const bent = resolvePose({ hip: [100, 100], torso: 90, arm: [-90, 0], leg: [0, -90] }, "side");
