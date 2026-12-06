@@ -33,7 +33,7 @@ vi.mock("@gym/media/online-gifs", () => ({
 const image = (id: string, name: string) => ({ id, name, fileName: `${id}.gif`, type: "image/gif", size: 1 });
 
 describe("ExercisePackImage", () => {
-  afterEach(cleanup);
+  afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
   beforeEach(() => {
     store.images = [];
     store.links.clear();
@@ -108,6 +108,26 @@ describe("ExercisePackImage", () => {
     await user.click(screen.getByRole("button", { name: "knee push-up" }));
     expect(await screen.findByRole("img", { name: "Push-up: knee push-up" })).toBeInTheDocument();
     expect(store.suggested.has("push_up__bodyweight")).toBe(false);
+  });
+
+  it("keeps GIFs and picker previews hidden for reduced motion until explicitly shown", async () => {
+    vi.stubGlobal("matchMedia", vi.fn(() => ({ matches: true })));
+    store.images = [{ ...image("r1", "barbell bench press"), remoteUrl: "https://static.exercisedb.dev/media/r1.gif" }];
+    store.links.set("chest_press__barbell", "r1");
+    const onAvailability = vi.fn();
+    const user = userEvent.setup();
+    const { container } = render(<ExercisePackImage variantId="chest_press__barbell" exerciseName="Chest Press" locale="en" onImageAvailabilityChange={onAvailability} />);
+    const show = await screen.findByRole("button", { name: "Show image" });
+    expect(screen.queryByRole("img")).not.toBeInTheDocument();
+    expect(onAvailability).not.toHaveBeenCalledWith(true);
+    await user.click(screen.getByRole("button", { name: "Change image" }));
+    expect(container.querySelector("img")).toBeNull();
+    await user.click(show);
+    fireEvent.load(screen.getByRole("img", { name: "Chest Press: barbell bench press" }));
+    expect(onAvailability).toHaveBeenLastCalledWith(true);
+    await user.click(screen.getByRole("button", { name: "Hide image" }));
+    expect(container.querySelector("img")).toBeNull();
+    expect(onAvailability).toHaveBeenLastCalledWith(false);
   });
 
   it("signals a working image and restores the bundled fallback on a load failure", async () => {
