@@ -4,7 +4,7 @@ import { breathingReference, type TechniqueReference } from "./references";
 
 export type TechniqueGuide = ExerciseTechnique & { references: readonly TechniqueReference[] };
 type Limb = [number, number];
-type Position = "stand" | "sit" | "bench" | "incline" | "hinge" | "hang" | "floor" | "supine" | "kneel" | "prone" | "split" | "side" | "front" | "step";
+type Position = "stand" | "sit" | "bench" | "incline" | "hinge" | "hang" | "floor" | "supine" | "kneel" | "prone" | "split" | "side" | "front" | "step" | "kneeStation";
 type Joint = "wrist" | "elbow" | "shoulder" | "hip" | "knee" | "ankle" | "spine";
 type Mistake = [title: LocalizedText, fix: LocalizedText];
 type Motion = {
@@ -70,7 +70,8 @@ function body(position: Position): { pose: TechniquePose; frame: Omit<TechniqueF
     case "split": return { frame, pose: { ...standing, leg: [-79, -96], leg2: [-129, -77], foot2: -50 } };
     case "side": return { frame: { ...frame, view: "front" }, pose: { ...standing, pin: undefined, hip: [100, 72], arm2: [-91, -92], leg2: [-97, -90] } };
     case "front": return { frame: { ...frame, view: "front" }, pose: { ...standing, pin: undefined, hip: [100, 72] } };
-    case "step": return { frame: { ...frame, pads: [[121, 120, 58, 7], [147, 127, 6, 25]] }, pose: { ...standing, leg2: { to: [122, 115], bend: 1 } } };
+    case "step": return { frame: { ...frame, pads: [[121, 128, 58, 7], [147, 135, 6, 17]] }, pose: { ...standing, pin: ["toe", 143, 128], leg2: [-96, -96], foot2: -18 } };
+    case "kneeStation": return { frame: { ...frame, pads: [[84, 15, 7, 47], [93, 44, 30, 5]], lines: [[87, 49, 87, 152]] }, pose: { ...standing, pin: undefined, hip: [93, 61], arm: [-93, 0] } };
     default: return { frame, pose: standing };
   }
 }

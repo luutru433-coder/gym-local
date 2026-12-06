@@ -298,6 +298,21 @@ describe("exercise technique figures", () => {
     expect(elbowAngles(effort)).toEqual([bent, straight]);
   });
 
+  it.each([
+    ["leg_curl__cable", "ankle2", "ankle"],
+    ["glute_kickback__cable", "ankle2", "ankle"],
+    ["glute_kickback__bodyweight", "knee2", "knee"],
+    ["leg_raise__machine", "hip", "knee"],
+    ["step_up__resistance_band", "toe", "toe2"]
+  ])("keeps the support fixed while the working limb moves for %s", async (id, support, moving) => {
+    const { figure } = (await loadExerciseTechnique(id))!.phases[0];
+    const [start, end] = figure.poses.map((pose) => resolvePose(pose, figure.view));
+    expect(end[support][0]).toBeCloseTo(start[support][0]);
+    expect(end[support][1]).toBeCloseTo(start[support][1]);
+    expect(end[moving][1]).toBeLessThan(start[moving][1] - 10);
+    expect(end[moving][1]).toBeLessThan(figure.floor!);
+  });
+
   it("measures angles from the pose instead of storing them", () => {
     const straight = resolvePose({ hip: [100, 100], torso: 90, arm: [-90, -90], leg: [-90, -90] }, "side");
     const bent = resolvePose({ hip: [100, 100], torso: 90, arm: [-90, 0], leg: [0, -90] }, "side");

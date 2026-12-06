@@ -3,6 +3,7 @@ import { t } from "./movements/shared";
 import { nsca, ace, exrx } from "./references";
 
 const calf: Family["motion"] = { position: "stand", joint: "ankle", start: [-89, -89], end: [-85, -81], error: [-60, -90] };
+const standingOnOtherLeg = { pin: ["ankle2", 97, 148], leg2: [-91, -89], foot2: -18 } satisfies NonNullable<Family["motion"]["pose"]>;
 
 export const legGuides = compose({
   leg_curl: {
@@ -12,7 +13,7 @@ export const legGuides = compose({
     control: t("Duỗi gối chậm, giữ hông yên và tránh gập lưng.", "Slowly extend the knee while holding the hips steady and avoiding back movement."),
     mistakes: [mistake("Đùi nhấc theo gót", "Lifting the thigh with the heel", "Ổn định đùi rồi chỉ gập gối.", "Steady the thigh and move only at the knee."), mistake("Ưỡn lưng để cuốn cao", "Arching to curl farther", "Rút ngắn tầm hoặc giảm tải.", "Shorten the range or lighten the resistance.")],
     gear: {
-      cable: gear(t("Gắn vòng cổ chân vào ròng rọc thấp, quay mặt về máy và bám nhẹ.", "Attach an ankle cuff at a low pulley, face the machine and hold it lightly."), t("Gập gối mà đùi không đung đưa, trả chân chậm về neo.", "Curl without swinging the thigh and ease the foot back toward the anchor."), "stand", "low", { start: [-89, -90], end: [-89, 168], error: [-53, 170] }),
+      cable: gear(t("Gắn vòng cổ chân vào ròng rọc thấp, quay mặt về máy và bám nhẹ.", "Attach an ankle cuff at a low pulley, face the machine and hold it lightly."), t("Gập gối mà đùi không đung đưa, trả chân chậm về neo.", "Curl without swinging the thigh and ease the foot back toward the anchor."), "stand", "low", { start: [-89, -90], end: [-89, 168], error: [-53, 170], pose: standingOnOtherLeg }),
       resistance_band: gear(t("Nằm sấp, neo dây thấp về phía bàn chân và gắn vòng cổ chân chắc.", "Lie prone, secure a low anchor toward your feet and fasten the ankle cuff."), t("Giữ hông áp mặt tựa và hãm dây khi duỗi.", "Keep hips pressed into the support and control recoil as the knee extends."), undefined, "behind"),
       dumbbell: gear(t("Chỉ dùng tạ nhẹ giữ chắc giữa hai bàn chân khi nằm sấp; đổi dụng cụ nếu không kẹp vững.", "Use only a light bell securely held between the feet while prone; switch equipment if you cannot hold it securely."), t("Gập cả hai gối đều; dừng trước khi tạ có thể trượt hoặc mất lực kẹp.", "Curl both knees evenly and stop before the bell can slip or your grip weakens."))
     }
@@ -29,7 +30,7 @@ export const legGuides = compose({
     }
   },
   glute_kickback: {
-    references: [ace("Glute Press (selectorized machine)", "293/glute-press")], motion: { position: "stand", joint: "hip", start: [-89, -90], end: [-142, -149], error: [-165, -163] },
+    references: [ace("Glute Press (selectorized machine)", "293/glute-press")], motion: { position: "stand", joint: "hip", start: [-89, -90], end: [-142, -149], error: [-165, -163], pose: standingOnOtherLeg },
     setup: t("Giữ hai bên hông hướng xuống hoặc ra trước và gồng nhẹ bụng.", "Keep the pelvis square and lightly brace the abdomen."),
     effort: t("Duỗi hông đưa đùi ra sau; dừng trước khi lưng phải ưỡn.", "Extend the hip to move the thigh back; stop before the low back arches."),
     control: t("Thu chân về chậm, giữ hông không xoay.", "Bring the leg back slowly without turning the pelvis."),
@@ -38,7 +39,7 @@ export const legGuides = compose({
       cable: gear(t("Đối diện ròng rọc thấp, đeo vòng cổ chân và chống tay.", "Face a low pulley with an ankle cuff and hold the frame for support."), t("Đẩy gót về sau mà không giật cáp vào khung.", "Drive the heel back without jerking the cable."), undefined, "low"),
       machine: gear(t("Chỉnh đệm hoặc bàn đạp sao cho đầu gối không bị ép; tì thân vào đệm.", "Adjust the pad or pedal so the knee isn't forced, and support the torso on the pad."), t("Đạp ra sau theo cung máy mà không nhấc thân.", "Press back along the lever arc without lifting the torso.")),
       resistance_band: gear(t("Neo dây thấp phía trước và đeo vòng quanh cổ chân làm việc.", "Secure a low anchor in front and loop around the working ankle."), t("Duỗi hông qua lực dây tăng, đưa chân về chậm.", "Extend against rising band tension and ease the foot back in."), undefined, "low"),
-      bodyweight: gear(t("Chống tay và gối, tay dưới vai, gối dưới hông.", "Start on hands and knees with hands under shoulders and knees under hips."), t("Nâng một đùi ra sau với gối còn gập; không đổ trọng lượng sang bên.", "Raise one thigh behind you with the knee bent and avoid shifting sideways."), "kneel", undefined, { start: [-90, 180], end: [178, 90], error: [151, 91], trunk: [0, 0] })
+      bodyweight: gear(t("Chống tay và gối, tay dưới vai, gối dưới hông.", "Start on hands and knees with hands under shoulders and knees under hips."), t("Nâng một đùi ra sau với gối còn gập; không đổ trọng lượng sang bên.", "Raise one thigh behind you with the knee bent and avoid shifting sideways."), "kneel", undefined, { start: [-90, 180], end: [178, 90], error: [151, 91], trunk: [0, 0], pose: { pin: ["knee2", 82, 147], leg2: [-90, 180], arm: [-90, -90], scale: { upper: 0.77, fore: 0.77 } } })
     }
   },
   hip_abduction: {
