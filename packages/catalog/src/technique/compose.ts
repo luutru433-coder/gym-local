@@ -14,6 +14,7 @@ type Motion = {
   end: Limb;
   error: Limb;
   legs?: [Limb, Limb];
+  trailingLeg?: [Limb, Limb];
   trunk?: [number, number];
   hold?: boolean;
   bilateral?: boolean;
@@ -74,7 +75,7 @@ function body(position: Position): { pose: TechniquePose; frame: Omit<TechniqueF
     case "split": return { frame, pose: { ...standing, leg: [-79, -96], leg2: [-129, -77], foot2: -50 } };
     case "side": return { frame: { ...frame, view: "front" }, pose: { ...standing, pin: undefined, hip: [100, 72], arm2: [-91, -92], leg2: [-97, -90] } };
     case "front": return { frame: { ...frame, view: "front" }, pose: { ...standing, pin: undefined, hip: [100, 72] } };
-    case "step": return { frame: { ...frame, pads: [[121, 128, 58, 7], [147, 135, 6, 17]] }, pose: { ...standing, pin: ["toe", 143, 128], leg2: [-96, -96], foot2: -18 } };
+    case "step": return { frame: { ...frame, pads: [[121, 128, 58, 7], [147, 135, 6, 17]] }, pose: { ...standing, pin: ["toe", 143, 128], foot2: -18 } };
     case "kneeStation": return { frame: { ...frame, pads: [[84, 15, 7, 47], [93, 44, 30, 5]], lines: [[87, 49, 87, 152]] }, pose: { ...standing, pin: undefined, hip: [93, 61], arm: [-93, 0] } };
     case "hipThrust": return { frame: { ...frame, pads: [[30, 112, 54, 6], [46, 118, 6, 34]] }, pose: { ...standing, pin: ["shoulder", 67, 106], arm: [-12, 15], leg: { to: [151, 152], bend: 1 } } };
     default: return { frame, pose: standing };
@@ -131,6 +132,7 @@ function compile(movementId: string, equipment: EquipmentType, family: Family, a
       arm: wristMotion ? limb : motion.pose?.arm ?? base.arm,
       leg: wrong && motion.legs ? motion.error : wristMotion || motion.legs || position === "hipThrust" || !["ankle", "hip", "knee"].includes(motion.joint) ? legs : limb,
       ...motion.pose,
+      ...(motion.trailingLeg ? { leg2: motion.trailingLeg[end ? 1 : 0] } : {}),
       ...(motion.foot ? { foot: motion.foot[end ? 1 : 0] } : {}),
       ...(motion.bilateral && position === "side" ? { leg2: limb } : {})
     };
