@@ -89,4 +89,17 @@ describe("ExercisePackImage", () => {
     expect(await screen.findByRole("button", { name: "Chọn hình từ gói của bạn" })).toBeInTheDocument();
     expect(screen.queryByRole("img")).not.toBeInTheDocument();
   });
+
+  it("signals a working image and restores the bundled fallback on a load failure", async () => {
+    store.images = [image("a", "barbell bench press")];
+    store.links.set("chest_press__barbell", "a");
+    const onAvailability = vi.fn();
+    render(<ExercisePackImage variantId="chest_press__barbell" exerciseName="Chest Press" locale="en" onImageAvailabilityChange={onAvailability} />);
+    const shown = await screen.findByRole("img", { name: /Chest Press/ });
+    fireEvent.load(shown);
+    expect(onAvailability).toHaveBeenLastCalledWith(true);
+    fireEvent.error(shown);
+    expect(onAvailability).toHaveBeenLastCalledWith(false);
+    expect(screen.queryByRole("img", { name: /Chest Press/ })).not.toBeInTheDocument();
+  });
 });

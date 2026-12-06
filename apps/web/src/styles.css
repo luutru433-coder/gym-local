@@ -376,7 +376,12 @@ a { color: inherit; text-decoration: none; }
 .video-section-title { margin: 0 0 10px; font-size: 15px; }
 .movement-card__figure { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; padding: 8px; object-fit: contain; filter: invert(1); opacity: .82; }
 .exercise-animation { margin: 0; overflow: hidden; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 13px; }
-.exercise-animation__stage { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: stretch; }
+.exercise-animation__demo { margin: 0; }
+.exercise-animation__unavailable { padding: 14px; color: var(--ink-soft); font-size: 13px; line-height: 1.5; }
+.exercise-animation__muscle-details { border-top: 1px solid var(--line); }
+.exercise-animation summary, .technique-section summary { cursor: pointer; min-height: 44px; padding: 12px 14px; font-weight: 700; font-size: 13px; }
+.technique-section > summary { display: flex; align-items: center; gap: 8px; }
+.exercise-animation__muscles .muscle-map { max-width: 360px; }
 .exercise-animation__figure { position: relative; aspect-ratio: 1; max-height: 420px; width: 100%; justify-self: center; background: var(--plate); }
 .exercise-animation__figure img { position: absolute; inset: 0; width: 100%; height: 100%; padding: 14px; object-fit: contain; opacity: 0; user-select: none; filter: invert(1); }
 .exercise-animation__figure img.is-active { opacity: 1; }
@@ -384,7 +389,7 @@ a { color: inherit; text-decoration: none; }
 .exercise-animation__dots { position: absolute; left: 14px; bottom: 26px; display: flex; gap: 5px; }
 .exercise-animation__dots span { width: 16px; height: 4px; border-radius: 2px; background: rgba(0,0,0,.2); }
 .exercise-animation__dots span.is-active { background: var(--lime); }
-.exercise-animation__muscles { padding: 14px 12px; display: flex; flex-direction: column; justify-content: center; gap: 8px; border-left: 1px solid var(--line); --muscle-inactive-color: #3a3a3f; --muscle-primary-color: var(--lime); --muscle-secondary-color: var(--lime-line); --muscle-outline-color: #6c6c73; }
+.exercise-animation__muscles { padding: 14px 12px; display: flex; align-items: center; justify-content: center; gap: 14px; --muscle-inactive-color: #3a3a3f; --muscle-primary-color: var(--lime); --muscle-secondary-color: var(--lime-line); --muscle-outline-color: #6c6c73; }
 .exercise-animation__muscles ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 11px; color: var(--ink-soft); }
 .exercise-animation__muscles li { display: flex; align-items: center; gap: 6px; }
 .legend { width: 9px; height: 9px; flex: 0 0 auto; border-radius: 50%; }

@@ -170,7 +170,7 @@ function calfRaise(): ExerciseTechnique {
   const low = pose(16);
   const high = pose(-36);
   const ankle = ang("knee", "ankle", "toe", [18, 0]);
-  return technique("standing_calf_raise", ["bodyweight", "dumbbell", "machine"], frame, {
+  return technique("standing_calf_raise", ["bodyweight"], frame, {
     setup: [pose(0), [
       cue("Chân: phần ụ ngón chân đặt trên mép bục, gót treo ngoài, hai chân rộng bằng hông.", "Feet: balls of the feet on the edge of a step, heels hanging off, feet hip width.", at("toe", undefined, [14, -8])),
       cue("Gối: thẳng nhưng không khóa cứng.", "Knees: straight but not locked hard.", at("knee", undefined, [16, 0])),
@@ -257,7 +257,7 @@ export const lowerTechniques: ExerciseTechnique[] = [
   splitStance("split_squat", "dumbbell", ["dumbbell"]),
   splitStance("lunge", "none", ["bodyweight"]),
   splitStance("lunge", "dumbbell", ["dumbbell"]),
-  hipThrust(true, ["barbell", "smith"]),
+  hipThrust(true, ["barbell"]),
   hipThrust(false, ["bodyweight"]),
   legCurl(),
   legExtension(),

@@ -60,7 +60,7 @@ const exerciseAnimationAssets = precacheAssets.filter((asset) => isExerciseAnima
 const exerciseAnimationBytes = exerciseAnimationAssets.reduce((total, asset) => total + asset.bytes, 0);
 const referencePhotos = precacheAssets.filter((asset) => isReferencePhoto(asset.file));
 const referencePhotoBytes = referencePhotos.reduce((total, asset) => total + asset.bytes, 0);
-const referenceCatalog = JSON.parse(await readFile(new URL("../content/exercise-reference-photos.json", import.meta.url), "utf8"));
+const animationCatalog = JSON.parse(await readFile(new URL("../content/exercise-animations.json", import.meta.url), "utf8"));
 const initialGraphBytes = initialGraph.reduce((total, asset) => total + asset.bytes, 0);
 const requiredOfflineFiles = [...new Set(Object.values(manifest)
   .filter((entry) => entry.isEntry || entry.isDynamicEntry)
@@ -77,9 +77,13 @@ enforce("Initial JS graph", initialGraphBytes, budgets.initialGraphBytes);
 enforce("PWA precache", precacheBytes, budgets.precacheBytes);
 enforce("Offline exercise media", exerciseAnimationBytes + referencePhotoBytes, budgets.exerciseMediaBytes);
 const precached = new Set(precachePaths);
-for (const record of referenceCatalog.records) {
-  for (const asset of record.assets) {
-    if (!precached.has(asset.path)) failures.push(`Reference pose missing from precache: ${asset.path}`);
+// Retired reference-photo strips are no longer displayed. Check every frame the
+// exact-match player can use instead, not merely the existence of some media.
+for (const drawing of new Set(Object.values(animationCatalog.variants).filter((target) => !target.startsWith("~")))) {
+  const frames = animationCatalog.frameOverrides[drawing] ?? Array.from({ length: animationCatalog.frameCount }, (_, index) => index + 1);
+  for (const frame of frames) {
+    const path = `exercise-animations/${drawing}/frame-${frame}.svg`;
+    if (!precached.has(path)) failures.push(`Exercise frame missing from precache: ${path}`);
   }
 }
 if (barcodeCatalog) enforce("Vietnam barcode catalog", barcodeCatalog.bytes, budgets.barcodeCatalogBytes);

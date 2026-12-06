@@ -67,7 +67,7 @@ export default defineConfig(({ mode }) => ({
       },
       workbox: {
         navigateFallback: "index.html",
-        globPatterns: ["**/*.{js,css,html,svg,png,woff2}", "barcodes-vietnam.json", "exercise-reference-photos/**/*.webp"],
+        globPatterns: ["**/*.{js,css,html,svg,png,woff2}", "barcodes-vietnam.json"],
         globIgnores: ["og-gym-local.png", "**/*.map"],
         maximumFileSizeToCacheInBytes: 2 * 1024 * 1024,
         runtimeCaching: [

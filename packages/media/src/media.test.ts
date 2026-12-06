@@ -71,12 +71,21 @@ describe("media allowlist", () => {
     ]));
   });
 
-  it("requires a bundled offline animation for every reviewed variant", () => {
+  it("requires a bundled offline illustration for every reviewed variant", () => {
     expect(auditExerciseAnimations(EXERCISE_VARIANTS, EXERCISE_ANIMATIONS, CONTENT_SOURCES)).toEqual([]);
 
     const remote = structuredClone(EXERCISE_ANIMATIONS[0]);
     remote.frames = ["https://example.com/frame-1.svg", "https://example.com/frame-2.svg"];
     const issues = auditExerciseAnimations(EXERCISE_VARIANTS.slice(0, 2), [remote], CONTENT_SOURCES);
     expect(issues.map((issue) => issue.code)).toEqual(["invalid_animation", "missing_animation"]);
+  });
+
+  it("accepts a held plank pose without allowing empty holds or one-frame repetitions", () => {
+    const plank = EXERCISE_VARIANTS.find((variant) => variant.id === "plank__bodyweight")!;
+    const hold = EXERCISE_ANIMATIONS.find((animation) => animation.variantId === plank.id)!;
+    expect(auditExerciseAnimations([plank], [hold], CONTENT_SOURCES)).toEqual([]);
+    expect(auditExerciseAnimations([plank], [{ ...hold, frames: [] }], CONTENT_SOURCES)).toMatchObject([{ code: "invalid_animation" }]);
+    const rep = EXERCISE_ANIMATIONS[0];
+    expect(auditExerciseAnimations([EXERCISE_VARIANTS[0]], [{ ...rep, frames: rep.frames.slice(0, 1) }], CONTENT_SOURCES)).toMatchObject([{ code: "invalid_animation" }]);
   });
 });

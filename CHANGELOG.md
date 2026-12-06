@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased — Exercise illustration audit
+
+- Show one demonstration per variation: a working image chosen from the user's pack, otherwise an equipment-matched offline drawing. Withhold 94 approximate mappings instead of showing a different exercise or machine.
+- Remove stacked reference-photo strips and the synthetic dumbbell texture rig from exercise guides. Keep source art and attribution intact, but stop pre-caching unused reference images.
+- Make muscle diagrams, detailed technique phases and wrong/right comparisons opt-in, avoiding hidden animation loops.
+- Correct the lateral-raise cue that instructed rotating the weights as if pouring water. Written guidance remains available when an exact demonstration is missing.
+- Keep plank on its held position instead of looping into the kneeling rest frame.
+- Respect the equipment filter in catalog previews and when opening a movement.
+
 - Illustrated each flat dumbbell press mistake and correction with paired, offline technique renders.
 
 - Added a scrubbable dumbbell press repetition driven by the technique rig and skinned with the original illustrated character.

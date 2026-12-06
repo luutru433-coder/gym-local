@@ -49,13 +49,18 @@ describe("exercise catalog", () => {
     expect(EXERCISE_VARIANTS.length).toBeGreaterThanOrEqual(180);
   });
 
-  it("bundles an offline animation for every reviewed variant", () => {
+  it("keeps offline source assets but only serves equipment-matched demonstrations", () => {
     const reviewed = EXERCISE_VARIANTS.filter((variant) => variant.reviewStatus === "reviewed");
     expect(EXERCISE_ANIMATIONS).toHaveLength(reviewed.length);
     for (const variant of reviewed) {
       const animation = getExerciseAnimation(variant.id);
+      const source = EXERCISE_ANIMATIONS.find((entry) => entry.variantId === variant.id)!;
+      if (source.match !== "exact") {
+        expect(animation, variant.id).toBeUndefined();
+        continue;
+      }
       expect(animation, variant.id).toBeDefined();
-      expect(animation?.frames.length).toBeGreaterThanOrEqual(2);
+      expect(animation?.frames.length).toBeGreaterThanOrEqual(variant.id === "plank__bodyweight" ? 1 : 2);
       expect(animation?.onlineOnly).toBe(false);
       for (const frame of animation?.frames ?? []) {
         expect(["public", "../../public"].some((base) => existsSync(resolve(base, frame))), frame).toBe(true);
@@ -63,6 +68,12 @@ describe("exercise catalog", () => {
     }
     expect(MOVEMENTS.every((movement) => getMovementAnimation(movement.id))).toBe(true);
     expect(getExerciseAnimation("chest_press__barbell")).toMatchObject({ match: "exact", frames: { length: 3 } });
+    expect(getExerciseAnimation("plank__bodyweight")?.frames).toEqual(["exercise-animations/plank/frame-1.svg"]);
+    expect(getExerciseAnimation("chest_press__cable")).toBeUndefined();
+    expect(getExerciseAnimation("pullover__dumbbell")).toBeUndefined();
+    expect(getExerciseAnimation("rear_delt_fly__resistance_band")).toBeUndefined();
+    expect(getMovementAnimation("chest_press", "cable")).toBeUndefined();
+    expect(getMovementAnimation("chest_press", "dumbbell")?.variantId).toBe("chest_press__dumbbell");
     expect(CONTENT_SOURCES.some((source) => source.id === "workout-guide" && source.licenseId === "cc-by-sa-4.0")).toBe(true);
   });
 
@@ -186,6 +197,9 @@ describe("exercise technique figures", () => {
     expect(Object.keys(TECHNIQUE_GROUPS).sort()).toEqual([...new Set(EXERCISE_TECHNIQUES.map((technique) => technique.movementId))].sort());
     for (const key of keys) expect((await loadExerciseTechnique(key))?.movementId, key).toBe(key.split("__")[0]);
     expect(await loadExerciseTechnique("chest_press__cable")).toBeUndefined();
+    for (const id of ["chest_press__smith", "squat__dumbbell", "pull_up__resistance_band", "lat_pulldown__machine", "face_pull__resistance_band", "standing_calf_raise__machine"]) {
+      expect(await loadExerciseTechnique(id), id).toBeUndefined();
+    }
     expect(await loadExerciseTechnique("custom-123")).toBeUndefined();
   });
 

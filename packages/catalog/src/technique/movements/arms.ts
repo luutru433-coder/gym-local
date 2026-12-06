@@ -41,7 +41,7 @@ function pushdown(): ExerciseTechnique {
   const pose = (fore: number): TechniquePose => ({ ...legs, torso: 82, arm: [-84, fore] });
   const top = pose(40);
   const bottom = pose(-80);
-  return technique("triceps_pushdown", ["cable", "resistance_band"], frame, {
+  return technique("triceps_pushdown", ["cable"], frame, {
     setup: [top, [
       cue("Tay: nắm thanh hoặc dây ngang ngực, cổ tay thẳng.", "Hands: hold the bar or rope at chest height, wrists straight.", at("wrist", undefined, [14, 0])),
       cue("Khuỷu: ép sát sườn, cánh tay trên thẳng đứng.", "Elbows: pinned to the ribs, upper arms vertical.", at("elbow", undefined, [-16, 4])),
@@ -101,7 +101,7 @@ function closeGripPress(): ExerciseTechnique {
   const lying = { hip: [122, 97] as [number, number], torso: 180, leg: [-8, -98] as [number, number], foot: 0 };
   const top: TechniquePose = { ...lying, arm: [90, 90] };
   const bottom: TechniquePose = { ...lying, arm: [-30, 90] };
-  return technique("triceps_press", ["barbell", "smith"], frame, {
+  return technique("triceps_press", ["barbell"], frame, {
     setup: [top, [
       cue("Tay: nắm rộng bằng vai (hẹp hơn đẩy ngực), cổ tay thẳng trên khuỷu.", "Hands: shoulder-width grip (narrower than a chest press), wrists straight over the elbows.", at("wrist", undefined, [-14, -4])),
       cue("Bả vai: khép về sau và hạ xuống, ngực nâng cao.", "Shoulder blades: back and down, chest lifted.", at("shoulder", -25, [-6, 24])),

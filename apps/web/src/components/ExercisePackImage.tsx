@@ -25,7 +25,7 @@ function PickerThumb({ imageId, remoteUrl, alt }: { imageId: string; remoteUrl?:
 }
 
 /** The owner's own imported image for this exercise, with a picker to choose or change it. Renders nothing without a pack. */
-export default function ExercisePackImage({ variantId, exerciseName, locale }: { variantId: string; exerciseName: string; locale: "vi" | "en" }) {
+export default function ExercisePackImage({ variantId, exerciseName, locale, onImageAvailabilityChange }: { variantId: string; exerciseName: string; locale: "vi" | "en"; onImageAvailabilityChange?: (available: boolean) => void }) {
   const vi = locale === "vi";
   const [images, setImages] = useState<ExerciseImage[]>([]);
   const [shown, setShown] = useState<{ id: string; name: string; url: string; remote: boolean }>();
@@ -33,6 +33,10 @@ export default function ExercisePackImage({ variantId, exerciseName, locale }: {
   const [picking, setPicking] = useState(false);
   const [query, setQuery] = useState("");
   const [version, setVersion] = useState(0);
+
+  useEffect(() => {
+    onImageAvailabilityChange?.(false);
+  }, [variantId, version, onImageAvailabilityChange]);
 
   useEffect(() => {
     let current = true;
@@ -79,7 +83,7 @@ export default function ExercisePackImage({ variantId, exerciseName, locale }: {
         <figure>
           {missing
             ? <p className="pack-image-missing">{vi ? "Hình này chưa được lưu trên máy. Kết nối mạng rồi mở lại bài tập để tải." : "This image is not saved on the device yet. Go online and open the exercise again to load it."}</p>
-            : <img src={shown.url} alt={`${exerciseName}: ${shown.name}`} onError={() => setMissing(shown.remote)} />}
+            : <img src={shown.url} alt={`${exerciseName}: ${shown.name}`} onLoad={() => onImageAvailabilityChange?.(true)} onError={() => { setMissing(true); onImageAvailabilityChange?.(false); }} />}
           <figcaption>
             {shown.remote
               ? <span>{vi ? "Hình: ExerciseDB · " : "Image: ExerciseDB · "}<a href={EXERCISEDB_CREDIT.url} target="_blank" rel="noopener noreferrer">{EXERCISEDB_CREDIT.name}</a></span>

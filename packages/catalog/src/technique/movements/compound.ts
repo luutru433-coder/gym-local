@@ -236,15 +236,15 @@ function hanging(movementId: "pull_up" | "lat_pulldown", equipment: ExerciseTech
 }
 
 export const compoundTechniques: ExerciseTechnique[] = [
-  squat(true, ["barbell", "smith"]),
-  squat(false, ["bodyweight", "dumbbell"]),
+  squat(true, ["barbell"]),
+  squat(false, ["bodyweight"]),
   deadlift(["barbell"]),
-  romanianDeadlift("bar", ["barbell", "smith"]),
+  romanianDeadlift("bar", ["barbell"]),
   romanianDeadlift("dumbbell", ["dumbbell"]),
-  overheadPress("bar", ["barbell", "smith"]),
+  overheadPress("bar", ["barbell"]),
   overheadPress("dumbbell", ["dumbbell"]),
-  bentOverRow("bar", ["barbell", "smith"]),
+  bentOverRow("bar", ["barbell"]),
   bentOverRow("dumbbell", ["dumbbell"]),
-  hanging("pull_up", ["bodyweight", "resistance_band"]),
-  hanging("lat_pulldown", ["cable", "machine"])
+  hanging("pull_up", ["bodyweight"]),
+  hanging("lat_pulldown", ["cable"])
 ];

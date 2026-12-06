@@ -190,7 +190,9 @@ export function auditExerciseAnimations(
       issues.push({ code: "missing_animation", variantId: variant.id, message: "Reviewed variant has no bundled animation" });
       continue;
     }
-    const valid = animation.frames.length >= 2
+    // An isometric plank is a held pose, not a repetition into the reset frame.
+    const minimumFrames = variant.movementId === "plank" ? 1 : 2;
+    const valid = animation.frames.length >= minimumFrames
       && animation.frames.every((frame) => bundledAnimationFrame.test(frame))
       && animation.onlineOnly === false
       && animation.frameDurationMs >= 200

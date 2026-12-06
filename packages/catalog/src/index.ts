@@ -443,12 +443,14 @@ export const EXERCISE_ANIMATIONS: ExerciseAnimation[] = Object.entries(animation
 const animationByVariant = new Map(EXERCISE_ANIMATIONS.map((animation) => [animation.variantId, animation]));
 
 export function getExerciseAnimation(variantId: string): ExerciseAnimation | undefined {
-  return animationByVariant.get(variantId);
+  const animation = animationByVariant.get(variantId);
+  // A similar exercise with different equipment is not a technique demonstration.
+  return animation?.match === "exact" ? animation : undefined;
 }
 
-export function getMovementAnimation(movementId: string): ExerciseAnimation | undefined {
-  const candidates = EXERCISE_VARIANTS.filter((variant) => variant.movementId === movementId).map((variant) => animationByVariant.get(variant.id));
-  return candidates.find((animation) => animation?.match === "exact") ?? candidates.find(Boolean);
+export function getMovementAnimation(movementId: string, equipment?: EquipmentType): ExerciseAnimation | undefined {
+  const candidates = EXERCISE_VARIANTS.filter((variant) => variant.movementId === movementId && (!equipment || variant.equipment.includes(equipment))).map((variant) => animationByVariant.get(variant.id));
+  return candidates.find((animation) => animation?.match === "exact");
 }
 
 export const EQUIPMENT_OPTIONS = Object.entries(equipmentName).map(([id, name]) => ({
