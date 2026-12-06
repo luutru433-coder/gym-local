@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { ImagePlus, Search, X } from "lucide-react";
 import { EXERCISEDB_CREDIT, storeExerciseDbGifs } from "@gym/media/online-gifs";
-import { getExerciseImage, getExerciseImageBlob, linkExerciseImage, listExerciseImages, type ExerciseImage } from "@gym/storage/exercise-images";
+import { getExerciseImage, getExerciseImageBlob, linkExerciseImage, listExerciseImageLinks, listExerciseImages, type ExerciseImage } from "@gym/storage/exercise-images";
 
 const MAX_RESULTS = 30;
 
@@ -47,10 +47,12 @@ export default function ExercisePackImage({ variantId, exerciseName, locale, onI
   useEffect(() => {
     let created: string | undefined;
     let current = true;
-    void getExerciseImage(variantId).then((image) => {
+    void Promise.all([getExerciseImage(variantId), listExerciseImageLinks()]).then(([image, links]) => {
       if (!current) return;
       setMissing(false);
-      if (!image) return setShown(undefined);
+      // Pack name matching is only a suggestion; only an explicit choice may
+      // replace the equipment-matched demonstration.
+      if (!image || !links.some((link) => link.variantId === variantId && link.manual)) return setShown(undefined);
       if (image.blob) created = URL.createObjectURL(image.blob);
       const url = created ?? image.remoteUrl;
       setShown(url ? { id: image.id, name: image.name, url, remote: !created } : undefined);

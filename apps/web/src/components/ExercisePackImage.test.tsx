@@ -1,16 +1,18 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import ExercisePackImage from "./ExercisePackImage";
 
 const store = vi.hoisted(() => ({
   images: [] as { id: string; name: string; fileName: string; type: string; size: number; remoteUrl?: string }[],
   saved: [] as string[],
+  suggested: new Set<string>(),
   links: new Map<string, string | undefined>()
 }));
 
 vi.mock("@gym/storage/exercise-images", () => ({
   listExerciseImages: async () => store.images,
+  listExerciseImageLinks: async () => [...store.links].map(([variantId, imageId]) => ({ variantId, imageId, manual: !store.suggested.has(variantId) })),
   getExerciseImageBlob: async () => new Blob(["x"]),
   getExerciseImage: async (variantId: string) => {
     const image = store.images.find((item) => item.id === store.links.get(variantId));
@@ -19,6 +21,7 @@ vi.mock("@gym/storage/exercise-images", () => ({
   },
   linkExerciseImage: async (variantId: string, imageId: string | undefined) => {
     store.links.set(variantId, imageId);
+    store.suggested.delete(variantId);
   }
 }));
 
@@ -30,10 +33,12 @@ vi.mock("@gym/media/online-gifs", () => ({
 const image = (id: string, name: string) => ({ id, name, fileName: `${id}.gif`, type: "image/gif", size: 1 });
 
 describe("ExercisePackImage", () => {
+  afterEach(cleanup);
   beforeEach(() => {
     store.images = [];
     store.links.clear();
     store.saved = [];
+    store.suggested.clear();
     URL.createObjectURL = vi.fn(() => "blob:pack-image");
     URL.revokeObjectURL = vi.fn();
   });
@@ -88,6 +93,21 @@ describe("ExercisePackImage", () => {
     render(<ExercisePackImage variantId="squat__barbell" exerciseName="Squat" locale="vi" />);
     expect(await screen.findByRole("button", { name: "Chọn hình từ gói của bạn" })).toBeInTheDocument();
     expect(screen.queryByRole("img")).not.toBeInTheDocument();
+  });
+
+  it("does not display an automatic suggestion until the owner chooses it", async () => {
+    store.images = [image("knee", "knee push-up")];
+    store.links.set("push_up__bodyweight", "knee");
+    store.suggested.add("push_up__bodyweight");
+    const onAvailability = vi.fn();
+    const user = userEvent.setup();
+    render(<ExercisePackImage variantId="push_up__bodyweight" exerciseName="Push-up" locale="en" onImageAvailabilityChange={onAvailability} />);
+    await user.click(await screen.findByRole("button", { name: "Choose an image from your pack" }));
+    expect(screen.queryByRole("img", { name: "Push-up: knee push-up" })).not.toBeInTheDocument();
+    expect(onAvailability).not.toHaveBeenCalledWith(true);
+    await user.click(screen.getByRole("button", { name: "knee push-up" }));
+    expect(await screen.findByRole("img", { name: "Push-up: knee push-up" })).toBeInTheDocument();
+    expect(store.suggested.has("push_up__bodyweight")).toBe(false);
   });
 
   it("signals a working image and restores the bundled fallback on a load failure", async () => {
