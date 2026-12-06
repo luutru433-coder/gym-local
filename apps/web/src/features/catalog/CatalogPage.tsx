@@ -11,7 +11,6 @@ import { useGymStore } from "../../store/useGymStore";
 import { ExerciseVideoPlayer } from "../../components/ExerciseVideoPlayer";
 import { ExerciseAnimation } from "../../components/ExerciseAnimation";
 
-const ExercisePackImage = lazy(() => import("../../components/ExercisePackImage"));
 const ExerciseDbExercisePicker = lazy(() => import("./ExerciseDbExercisePicker"));
 import { frameUrl, muscleLabels } from "../../lib/exercise-visuals";
 
@@ -57,7 +56,7 @@ export function CatalogPage() {
 
   const openMovement = (id: string) => {
     setSelectedMovementId(id);
-    setSelectedVariant(undefined);
+    setSelectedVariant(equipment ? rankVariantsForEquipment(id, availableEquipment).find((variant) => variant.equipment.includes(equipment)) : undefined);
   };
 
   const closeMovement = () => {
@@ -108,7 +107,7 @@ export function CatalogPage() {
         <div className="movement-grid">
           {results.map((movement, index) => {
             const allVariants = getVariantsForMovement(movement.id);
-            const cardAnimation = getMovementAnimation(movement.id);
+            const cardAnimation = getMovementAnimation(movement.id, equipment);
             const readyCount = allVariants.filter((variant) => variant.equipment.every((item) => availableEquipment.includes(item))).length;
             return (
               <Card
@@ -159,8 +158,7 @@ export function CatalogPage() {
               <div><span className="eyebrow">{selectedMovement.primaryMuscles.map((item) => muscleLabels[item][locale]).join(", ")} · {activeVariant.equipment.map((item) => EQUIPMENT_OPTIONS.find((entry) => entry.id === item)?.name[locale]).join(" + ")}</span><p>{localize(selectedMovement.description, locale)}</p></div>
               <span className="review-badge"><UserRound size={16} />{locale === "vi" ? "Bài tự tạo" : "Your exercise"}</span>
             </div>
-            <Suspense fallback={null}><ExercisePackImage key={`pack-${activeVariant.id}`} variantId={activeVariant.id} exerciseName={localize(selectedMovement.name, locale)} locale={locale} /></Suspense>
-            <ExerciseAnimation key={`${activeVariant.id}-${selectedMovement.contentVersion}`} animation={undefined} primaryMuscles={selectedMovement.primaryMuscles} secondaryMuscles={selectedMovement.secondaryMuscles} locale={locale} />
+            <ExerciseAnimation key={`${activeVariant.id}-${selectedMovement.contentVersion}`} variantId={activeVariant.id} exerciseName={localize(selectedMovement.name, locale)} primaryMuscles={selectedMovement.primaryMuscles} secondaryMuscles={selectedMovement.secondaryMuscles} locale={locale} />
             {activeVariant.instructions.length > 1 || (activeVariant.instructions[0] && activeVariant.instructions[0].en !== selectedMovement.description.en) ? (
               <section>
                 <h3><Target size={19} />{locale === "vi" ? "Cách thực hiện" : "How to perform"}</h3>
@@ -189,8 +187,7 @@ export function CatalogPage() {
               })}</div>
             </section>
 
-            <Suspense fallback={null}><ExercisePackImage key={`pack-${activeVariant.id}`} variantId={activeVariant.id} exerciseName={localize(selectedMovement.name, locale)} locale={locale} /></Suspense>
-            <ExerciseAnimation key={activeVariant.id} animation={getExerciseAnimation(activeVariant.id)} primaryMuscles={selectedMovement.primaryMuscles} secondaryMuscles={selectedMovement.secondaryMuscles} locale={locale} />
+            <ExerciseAnimation key={activeVariant.id} variantId={activeVariant.id} exerciseName={localize(selectedMovement.name, locale)} animation={getExerciseAnimation(activeVariant.id)} primaryMuscles={selectedMovement.primaryMuscles} secondaryMuscles={selectedMovement.secondaryMuscles} locale={locale} />
             <Suspense fallback={null}><ExerciseTechnique key={activeVariant.id} variantId={activeVariant.id} locale={locale} /></Suspense>
 
 

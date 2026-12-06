@@ -1,16 +1,18 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import ExercisePackImage from "./ExercisePackImage";
 
 const store = vi.hoisted(() => ({
   images: [] as { id: string; name: string; fileName: string; type: string; size: number; remoteUrl?: string }[],
   saved: [] as string[],
+  suggested: new Set<string>(),
   links: new Map<string, string | undefined>()
 }));
 
 vi.mock("@gym/storage/exercise-images", () => ({
   listExerciseImages: async () => store.images,
+  listExerciseImageLinks: async () => [...store.links].map(([variantId, imageId]) => ({ variantId, imageId, manual: !store.suggested.has(variantId) })),
   getExerciseImageBlob: async () => new Blob(["x"]),
   getExerciseImage: async (variantId: string) => {
     const image = store.images.find((item) => item.id === store.links.get(variantId));
@@ -19,6 +21,7 @@ vi.mock("@gym/storage/exercise-images", () => ({
   },
   linkExerciseImage: async (variantId: string, imageId: string | undefined) => {
     store.links.set(variantId, imageId);
+    store.suggested.delete(variantId);
   }
 }));
 
@@ -30,10 +33,12 @@ vi.mock("@gym/media/online-gifs", () => ({
 const image = (id: string, name: string) => ({ id, name, fileName: `${id}.gif`, type: "image/gif", size: 1 });
 
 describe("ExercisePackImage", () => {
+  afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
   beforeEach(() => {
     store.images = [];
     store.links.clear();
     store.saved = [];
+    store.suggested.clear();
     URL.createObjectURL = vi.fn(() => "blob:pack-image");
     URL.revokeObjectURL = vi.fn();
   });
@@ -88,5 +93,53 @@ describe("ExercisePackImage", () => {
     render(<ExercisePackImage variantId="squat__barbell" exerciseName="Squat" locale="vi" />);
     expect(await screen.findByRole("button", { name: "Chọn hình từ gói của bạn" })).toBeInTheDocument();
     expect(screen.queryByRole("img")).not.toBeInTheDocument();
+  });
+
+  it("does not display an automatic suggestion until the owner chooses it", async () => {
+    store.images = [image("knee", "knee push-up")];
+    store.links.set("push_up__bodyweight", "knee");
+    store.suggested.add("push_up__bodyweight");
+    const onAvailability = vi.fn();
+    const user = userEvent.setup();
+    render(<ExercisePackImage variantId="push_up__bodyweight" exerciseName="Push-up" locale="en" onImageAvailabilityChange={onAvailability} />);
+    await user.click(await screen.findByRole("button", { name: "Choose an image from your pack" }));
+    expect(screen.queryByRole("img", { name: "Push-up: knee push-up" })).not.toBeInTheDocument();
+    expect(onAvailability).not.toHaveBeenCalledWith(true);
+    await user.click(screen.getByRole("button", { name: "knee push-up" }));
+    expect(await screen.findByRole("img", { name: "Push-up: knee push-up" })).toBeInTheDocument();
+    expect(store.suggested.has("push_up__bodyweight")).toBe(false);
+  });
+
+  it("keeps GIFs and picker previews hidden for reduced motion until explicitly shown", async () => {
+    vi.stubGlobal("matchMedia", vi.fn(() => ({ matches: true })));
+    store.images = [{ ...image("r1", "barbell bench press"), remoteUrl: "https://static.exercisedb.dev/media/r1.gif" }];
+    store.links.set("chest_press__barbell", "r1");
+    const onAvailability = vi.fn();
+    const user = userEvent.setup();
+    const { container } = render(<ExercisePackImage variantId="chest_press__barbell" exerciseName="Chest Press" locale="en" onImageAvailabilityChange={onAvailability} />);
+    const show = await screen.findByRole("button", { name: "Show image" });
+    expect(screen.queryByRole("img")).not.toBeInTheDocument();
+    expect(onAvailability).not.toHaveBeenCalledWith(true);
+    await user.click(screen.getByRole("button", { name: "Change image" }));
+    expect(container.querySelector("img")).toBeNull();
+    await user.click(show);
+    fireEvent.load(screen.getByRole("img", { name: "Chest Press: barbell bench press" }));
+    expect(onAvailability).toHaveBeenLastCalledWith(true);
+    await user.click(screen.getByRole("button", { name: "Hide image" }));
+    expect(container.querySelector("img")).toBeNull();
+    expect(onAvailability).toHaveBeenLastCalledWith(false);
+  });
+
+  it("signals a working image and restores the bundled fallback on a load failure", async () => {
+    store.images = [image("a", "barbell bench press")];
+    store.links.set("chest_press__barbell", "a");
+    const onAvailability = vi.fn();
+    render(<ExercisePackImage variantId="chest_press__barbell" exerciseName="Chest Press" locale="en" onImageAvailabilityChange={onAvailability} />);
+    const shown = await screen.findByRole("img", { name: /Chest Press/ });
+    fireEvent.load(shown);
+    expect(onAvailability).toHaveBeenLastCalledWith(true);
+    fireEvent.error(shown);
+    expect(onAvailability).toHaveBeenLastCalledWith(false);
+    expect(screen.queryByRole("img", { name: /Chest Press/ })).not.toBeInTheDocument();
   });
 });

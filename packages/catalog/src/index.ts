@@ -52,7 +52,7 @@ export const CONTENT_SOURCES: ContentSource[] = [
     author: "Gym Local",
     licenseId: "project-content",
     attribution: "Original bilingual structure and beginner cues created for Gym Local.",
-    reviewedAt: "2026-08-10"
+    reviewedAt: "2026-12-06"
   },
   {
     id: "youtube-video-guides",
@@ -311,7 +311,7 @@ function movementInstruction(seed: MovementSeed, cue: LocalizedText): LocalizedT
   const patternStep: Record<Pattern, LocalizedText> = {
     push: { vi: "Hít vào khi hạ tải; thở ra và đẩy qua biên độ kiểm soát.", en: "Inhale while lowering; exhale and press through a controlled range." },
     pull: { vi: "Giữ thân ổn định, kéo bằng khuỷu rồi trả tải chậm.", en: "Keep the torso stable, pull with the elbows, then return slowly." },
-    squat: { vi: "Hít vào, siết thân, hạ hông và đứng lên qua toàn bàn chân.", en: "Inhale, brace, lower the hips, and stand through the whole foot." },
+    squat: { vi: "Hít vào, siết thân, hạ tải có kiểm soát rồi đẩy qua toàn bàn chân.", en: "Inhale, brace, lower under control, then drive through the whole foot." },
     hinge: { vi: "Đẩy hông ra sau với lưng trung lập rồi siết mông để đứng lên.", en: "Push the hips back with a neutral spine, then squeeze the glutes to stand." },
     lunge: { vi: "Ổn định bàn chân trước, hạ người có kiểm soát rồi đẩy lên.", en: "Stabilize the lead foot, lower under control, then drive up." },
     isolation: { vi: "Cố định các khớp không cần thiết và di chuyển chậm tại khớp mục tiêu.", en: "Stabilize non-working joints and move smoothly at the target joint." },
@@ -443,12 +443,14 @@ export const EXERCISE_ANIMATIONS: ExerciseAnimation[] = Object.entries(animation
 const animationByVariant = new Map(EXERCISE_ANIMATIONS.map((animation) => [animation.variantId, animation]));
 
 export function getExerciseAnimation(variantId: string): ExerciseAnimation | undefined {
-  return animationByVariant.get(variantId);
+  const animation = animationByVariant.get(variantId);
+  // A similar exercise with different equipment is not a technique demonstration.
+  return animation?.match === "exact" ? animation : undefined;
 }
 
-export function getMovementAnimation(movementId: string): ExerciseAnimation | undefined {
-  const candidates = EXERCISE_VARIANTS.filter((variant) => variant.movementId === movementId).map((variant) => animationByVariant.get(variant.id));
-  return candidates.find((animation) => animation?.match === "exact") ?? candidates.find(Boolean);
+export function getMovementAnimation(movementId: string, equipment?: EquipmentType): ExerciseAnimation | undefined {
+  const candidates = EXERCISE_VARIANTS.filter((variant) => variant.movementId === movementId && (!equipment || variant.equipment.includes(equipment))).map((variant) => animationByVariant.get(variant.id));
+  return candidates.find((animation) => animation?.match === "exact");
 }
 
 export const EQUIPMENT_OPTIONS = Object.entries(equipmentName).map(([id, name]) => ({

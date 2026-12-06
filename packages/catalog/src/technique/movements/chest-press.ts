@@ -54,7 +54,9 @@ function chestPress(kind: "bar" | "dumbbell", equipment: ExerciseTechnique["equi
         figure: side([sideBottom]),
         cues: [
           { angle: ["fwd", "elbow", "wrist"], shift: [10, 0], text: t("Cẳng tay thẳng đứng 90° so với sàn, cổ tay ngay trên khuỷu.", "Forearms vertical, 90° to the floor, wrists directly over the elbows.") },
-          { at: "elbow", shift: [-2, 22], text: t("Khuỷu thấp hơn thân một chút; dừng khi tạ chạm nhẹ ngực, không nảy.", "Elbows slightly below the torso; stop at a light touch on the chest, no bounce.") },
+          { at: "elbow", shift: [-2, 22], text: bar
+            ? t("Hạ thanh chạm nhẹ ngực trong biên độ kiểm soát, không nảy.", "Lower the bar to a light chest touch within a controlled range; do not bounce.")
+            : t("Hạ tạ hai bên ngực trong biên độ không đau; không cố chạm tạ vào ngực hoặc hạ sâu quá mức.", "Lower beside the chest through a pain-free range; do not force the dumbbells to touch the chest or chase extra depth.") },
           { at: "shoulder", arrow: -25, shift: [-14, 24], text: t("Bả vai vẫn kéo về sau và hạ xuống, ngực vẫn nâng cao.", "Shoulder blades still back and down, chest still lifted.") }
         ]
       },
@@ -78,7 +80,9 @@ function chestPress(kind: "bar" | "dumbbell", equipment: ExerciseTechnique["equi
       },
       {
         title: t("Hạ tạ về phía cổ, cẳng tay nghiêng", "Lowering toward the neck with tilted forearms"),
-        fix: t("Chạm tạ ở ngực dưới để cẳng tay thẳng đứng 90° ở điểm thấp nhất.", "Touch the lower chest so the forearms are vertical (90°) at the bottom."),
+        fix: bar
+          ? t("Hạ thanh về ngực dưới để cổ tay nằm trên khuỷu ở điểm thấp nhất.", "Lower the bar toward the lower chest so the wrists stay over the elbows at the bottom.")
+          : t("Hạ tạ hai bên ngực, giữ cổ tay trên khuỷu; dừng trước khi vai bị kéo căng quá mức.", "Lower the dumbbells beside the chest, keep wrists over elbows and stop before excessive shoulder stretch."),
         wrong: side([sideNeck]),
         right: side([sideBottom]),
         mark: { angle: ["fwd", "elbow", "wrist"], shift: [10, 0] }
@@ -95,6 +99,6 @@ function chestPress(kind: "bar" | "dumbbell", equipment: ExerciseTechnique["equi
 }
 
 export const chestPressTechniques: ExerciseTechnique[] = [
-  chestPress("bar", ["barbell", "smith"]),
+  chestPress("bar", ["barbell"]),
   chestPress("dumbbell", ["dumbbell"])
 ];

@@ -163,7 +163,7 @@ function facePull(): ExerciseTechnique {
   const pose = (torso: number, arm: [number, number], upper: number): TechniquePose => ({ ...legs, torso, arm, scale: { upper } });
   const start = pose(92, [10, 8], 1);
   const end = pose(92, [165, 72], 0.75);
-  return technique("face_pull", ["cable", "resistance_band"], frame, {
+  return technique("face_pull", ["cable"], frame, {
     setup: [start, [
       cue("Dây: đặt ròng rọc ngang mắt hoặc cao hơn một chút.", "Cable: set the pulley at eye level or slightly above.", at("wrist", undefined, [10, -14])),
       cue("Tay: nắm hai đầu dây, ngón cái hướng về phía mình, tay duỗi thẳng ngang vai.", "Hands: hold the rope ends with thumbs pointing back at you, arms straight at shoulder height.", at("elbow", undefined, [0, 14])),
@@ -221,13 +221,13 @@ function raise(movementId: "lateral_raise" | "rear_delt_fly"): ExerciseTechnique
       [t("Nâng quá vai và nhún vai", "Raising above the shoulders and shrugging"), t("Dừng ở ngang vai (khoảng 90°) và giữ vai xa tai; giảm tải.", "Stop at shoulder height (about 90°) and keep the shoulders down; reduce the load."), pose([32, 26]), up, armAngle],
       rear
         ? [t("Gập khuỷu, kéo như row", "Bending the elbows into a row"), t("Giữ khuỷu chùng nhẹ cố định và mở tay theo vòng cung rộng.", "Keep the soft elbow bend fixed and sweep the arms in a wide arc."), pose([-30, -120]), up, ang("shoulder1", "elbow", "wrist", [16, 0])]
-        : [t("Cổ tay cao hơn khuỷu", "Wrists higher than the elbows"), t("Dẫn bằng khuỷu, hơi nghiêng tạ như rót nước; cổ tay không cao hơn khuỷu.", "Lead with the elbows and tip the weights slightly as if pouring; wrists never above the elbows."), pose([-28, 30]), up, at("wrist", undefined, [14, -8])]
+        : [t("Cổ tay cao hơn khuỷu", "Wrists higher than the elbows"), t("Dẫn bằng khuỷu, giữ cổ tay trung lập và ngón cái ngang hoặc hơi cao hơn ngón út; không xoay tạ như rót nước.", "Lead with the elbows, keep wrists neutral and thumbs level with or slightly above the little fingers; do not tip the weights as if pouring."), pose([-28, 30]), up, at("wrist", undefined, [14, -8])]
     ]
   });
 }
 
 export const upperTechniques: ExerciseTechnique[] = [
-  inclinePress("bar", ["barbell", "smith"]),
+  inclinePress("bar", ["barbell"]),
   inclinePress("dumbbell", ["dumbbell"]),
   chestFly(),
   pushUp(),

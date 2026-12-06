@@ -1,14 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
 import { ImagePlus, Search, X } from "lucide-react";
 import { EXERCISEDB_CREDIT, storeExerciseDbGifs } from "@gym/media/online-gifs";
-import { getExerciseImage, getExerciseImageBlob, linkExerciseImage, listExerciseImages, type ExerciseImage } from "@gym/storage/exercise-images";
+import { getExerciseImage, getExerciseImageBlob, linkExerciseImage, listExerciseImageLinks, listExerciseImages, type ExerciseImage } from "@gym/storage/exercise-images";
 
 const MAX_RESULTS = 30;
 
-function PickerThumb({ imageId, remoteUrl, alt }: { imageId: string; remoteUrl?: string; alt: string }) {
+function PickerThumb({ imageId, remoteUrl, alt, reduceMotion }: { imageId: string; remoteUrl?: string; alt: string; reduceMotion: boolean }) {
   const [url, setUrl] = useState<string | undefined>(remoteUrl);
   useEffect(() => {
-    if (remoteUrl) return;
+    if (remoteUrl || reduceMotion) return;
     let created: string | undefined;
     let current = true;
     void getExerciseImageBlob(imageId).then((blob) => {
@@ -20,19 +20,25 @@ function PickerThumb({ imageId, remoteUrl, alt }: { imageId: string; remoteUrl?:
       current = false;
       if (created) URL.revokeObjectURL(created);
     };
-  }, [imageId, remoteUrl]);
-  return url ? <img src={url} alt={alt} loading="lazy" onError={() => setUrl(undefined)} /> : <span className="pack-image-thumb-empty" />;
+  }, [imageId, remoteUrl, reduceMotion]);
+  return url && !reduceMotion ? <img src={url} alt={alt} loading="lazy" onError={() => setUrl(undefined)} /> : <span className="pack-image-thumb-empty" />;
 }
 
 /** The owner's own imported image for this exercise, with a picker to choose or change it. Renders nothing without a pack. */
-export default function ExercisePackImage({ variantId, exerciseName, locale }: { variantId: string; exerciseName: string; locale: "vi" | "en" }) {
+export default function ExercisePackImage({ variantId, exerciseName, locale, onImageAvailabilityChange }: { variantId: string; exerciseName: string; locale: "vi" | "en"; onImageAvailabilityChange?: (available: boolean) => void }) {
   const vi = locale === "vi";
+  const [reduceMotion] = useState(() => typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [imageEnabled, setImageEnabled] = useState(!reduceMotion);
   const [images, setImages] = useState<ExerciseImage[]>([]);
   const [shown, setShown] = useState<{ id: string; name: string; url: string; remote: boolean }>();
   const [missing, setMissing] = useState(false);
   const [picking, setPicking] = useState(false);
   const [query, setQuery] = useState("");
   const [version, setVersion] = useState(0);
+
+  useEffect(() => {
+    onImageAvailabilityChange?.(false);
+  }, [variantId, version, onImageAvailabilityChange]);
 
   useEffect(() => {
     let current = true;
@@ -43,10 +49,12 @@ export default function ExercisePackImage({ variantId, exerciseName, locale }: {
   useEffect(() => {
     let created: string | undefined;
     let current = true;
-    void getExerciseImage(variantId).then((image) => {
+    void Promise.all([getExerciseImage(variantId), listExerciseImageLinks()]).then(([image, links]) => {
       if (!current) return;
       setMissing(false);
-      if (!image) return setShown(undefined);
+      // Pack name matching is only a suggestion; only an explicit choice may
+      // replace the equipment-matched demonstration.
+      if (!image || !links.some((link) => link.variantId === variantId && link.manual)) return setShown(undefined);
       if (image.blob) created = URL.createObjectURL(image.blob);
       const url = created ?? image.remoteUrl;
       setShown(url ? { id: image.id, name: image.name, url, remote: !created } : undefined);
@@ -77,9 +85,11 @@ export default function ExercisePackImage({ variantId, exerciseName, locale }: {
     <section className="pack-image">
       {shown ? (
         <figure>
-          {missing
+          {!imageEnabled
+            ? <p className="pack-image-missing">{vi ? "Hình đang ẩn để hạn chế chuyển động. Bạn có thể bật khi cần." : "Image hidden to limit motion. You can show it when needed."}</p>
+            : missing
             ? <p className="pack-image-missing">{vi ? "Hình này chưa được lưu trên máy. Kết nối mạng rồi mở lại bài tập để tải." : "This image is not saved on the device yet. Go online and open the exercise again to load it."}</p>
-            : <img src={shown.url} alt={`${exerciseName}: ${shown.name}`} onError={() => setMissing(shown.remote)} />}
+            : <img src={shown.url} alt={`${exerciseName}: ${shown.name}`} onLoad={() => onImageAvailabilityChange?.(true)} onError={() => { setMissing(true); onImageAvailabilityChange?.(false); }} />}
           <figcaption>
             {shown.remote
               ? <span>{vi ? "Hình: ExerciseDB · " : "Image: ExerciseDB · "}<a href={EXERCISEDB_CREDIT.url} target="_blank" rel="noopener noreferrer">{EXERCISEDB_CREDIT.name}</a></span>
@@ -89,6 +99,7 @@ export default function ExercisePackImage({ variantId, exerciseName, locale }: {
         </figure>
       ) : null}
       <div className="pack-image-actions">
+        {shown ? <button type="button" onClick={() => { setImageEnabled((value) => !value); onImageAvailabilityChange?.(false); }}>{imageEnabled ? (vi ? "Ẩn hình" : "Hide image") : (vi ? "Hiện hình" : "Show image")}</button> : null}
         <button type="button" onClick={() => setPicking((value) => !value)} aria-expanded={picking}><ImagePlus size={15} />{shown ? (vi ? "Đổi hình" : "Change image") : (vi ? "Chọn hình từ gói của bạn" : "Choose an image from your pack")}</button>
         {shown ? <button type="button" onClick={() => void choose(undefined)}><X size={15} />{vi ? "Bỏ hình" : "Remove image"}</button> : null}
       </div>
@@ -97,7 +108,7 @@ export default function ExercisePackImage({ variantId, exerciseName, locale }: {
           <label><Search size={15} /><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={vi ? "Tìm theo tên hình, ví dụ: bench press" : "Search image names, e.g. bench press"} aria-label={vi ? "Tìm hình" : "Search images"} /></label>
           <ul>
             {results.map((image) => (
-              <li key={image.id}><button type="button" className={image.id === shown?.id ? "is-current" : undefined} onClick={() => void choose(image.id)}><PickerThumb imageId={image.id} remoteUrl={image.remoteUrl} alt="" /><span>{image.name}</span></button></li>
+              <li key={image.id}><button type="button" className={image.id === shown?.id ? "is-current" : undefined} onClick={() => void choose(image.id)}><PickerThumb imageId={image.id} remoteUrl={image.remoteUrl} alt="" reduceMotion={reduceMotion} /><span>{image.name}</span></button></li>
             ))}
           </ul>
           {results.length === 0 ? <p>{vi ? "Không có hình nào khớp." : "No image matches."}</p> : null}

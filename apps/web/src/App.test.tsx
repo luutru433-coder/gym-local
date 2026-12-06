@@ -101,6 +101,22 @@ function ModalHarness({ revision = 0 }: { revision?: number }) {
 }
 
 describe("accessible UI primitives", () => {
+  it("includes native disclosure summaries in the modal focus cycle", async () => {
+    const user = userEvent.setup();
+    render(<Modal open title="Exercise guide" closeLabel="Close" onClose={() => undefined}>
+      <details><summary>Muscle diagram</summary><p>Optional illustration</p></details>
+    </Modal>);
+    const closeButton = screen.getByRole("button", { name: "Close" });
+    const summary = screen.getByText("Muscle diagram");
+    expect(closeButton).toHaveFocus();
+    await user.tab();
+    expect(summary).toHaveFocus();
+    await user.tab();
+    expect(closeButton).toHaveFocus();
+    await user.tab({ shift: true });
+    expect(summary).toHaveFocus();
+  });
+
   it("exposes selection and progress states", () => {
     render(
       <ToggleGroup label="Equipment">
