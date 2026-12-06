@@ -30,7 +30,7 @@ export const hingeGuides = compose({
     }
   },
   hip_thrust: {
-    references: [nsca("§2.10 Barbell Hip Thrust; §2.11 Single-Leg Dumbbell Hip Thrust")], motion: { position: "bench", joint: "hip", start: [-37, -100], end: [-5, -89], error: [14, -84], trunk: [144, 178] },
+    references: [nsca("§2.10 Barbell Hip Thrust; §2.11 Single-Leg Dumbbell Hip Thrust")], motion: { position: "hipThrust", joint: "hip", start: [-37, -100], end: [-5, -89], error: [14, -84], trunk: [148, 180], errors: [{ torso: 187, round: -13 }, { head: -32, round: -13 }] },
     setup: t("Tựa lưng trên chắc, đặt cả bàn chân xuống và giữ cằm nhẹ cúi.", "Set a stable upper-back support, plant both feet and tuck the chin slightly."),
     effort: t("Đẩy hông lên bằng mông, dừng khi vai, hông và gối gần thẳng hàng.", "Extend through the hips using the glutes; stop close to a shoulder–hip–knee line."),
     control: t("Hạ hông chậm, giữ tải và ghế không xê dịch.", "Lower slowly while keeping the load and bench stable."),

@@ -4,7 +4,7 @@ import { breathingReference, type TechniqueReference } from "./references";
 
 export type TechniqueGuide = ExerciseTechnique & { references: readonly TechniqueReference[] };
 type Limb = [number, number];
-type Position = "stand" | "sit" | "bench" | "incline" | "hinge" | "hang" | "floor" | "supine" | "kneel" | "prone" | "split" | "side" | "front" | "step" | "kneeStation";
+type Position = "stand" | "sit" | "bench" | "incline" | "hinge" | "hang" | "floor" | "supine" | "kneel" | "prone" | "split" | "side" | "front" | "step" | "kneeStation" | "hipThrust";
 type Joint = "wrist" | "elbow" | "shoulder" | "hip" | "knee" | "ankle" | "spine";
 type Mistake = [title: LocalizedText, fix: LocalizedText];
 type Motion = {
@@ -74,6 +74,7 @@ function body(position: Position): { pose: TechniquePose; frame: Omit<TechniqueF
     case "front": return { frame: { ...frame, view: "front" }, pose: { ...standing, pin: undefined, hip: [100, 72] } };
     case "step": return { frame: { ...frame, pads: [[121, 128, 58, 7], [147, 135, 6, 17]] }, pose: { ...standing, pin: ["toe", 143, 128], leg2: [-96, -96], foot2: -18 } };
     case "kneeStation": return { frame: { ...frame, pads: [[84, 15, 7, 47], [93, 44, 30, 5]], lines: [[87, 49, 87, 152]] }, pose: { ...standing, pin: undefined, hip: [93, 61], arm: [-93, 0] } };
+    case "hipThrust": return { frame: { ...frame, pads: [[30, 112, 54, 6], [46, 118, 6, 34]] }, pose: { ...standing, pin: ["shoulder", 67, 106], arm: [-12, 15], leg: { to: [151, 152], bend: 1 } } };
     default: return { frame, pose: standing };
   }
 }
@@ -125,7 +126,7 @@ function compile(movementId: string, equipment: EquipmentType, family: Family, a
       ...base,
       torso,
       arm: wristMotion ? limb : motion.pose?.arm ?? base.arm,
-      leg: wrong && motion.legs ? motion.error : wristMotion || motion.legs || !["ankle", "hip", "knee"].includes(motion.joint) ? legs : limb,
+      leg: wrong && motion.legs ? motion.error : wristMotion || motion.legs || position === "hipThrust" || !["ankle", "hip", "knee"].includes(motion.joint) ? legs : limb,
       ...motion.pose,
       ...(motion.bilateral && position === "side" ? { leg2: limb } : {})
     };
