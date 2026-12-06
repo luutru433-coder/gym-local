@@ -1,12 +1,12 @@
 # Content policy
 
-Core guidance must be bilingual, source-traceable, and reviewed at the movement and equipment-variant levels. Exercise records use immutable IDs and explicit status values: `draft`, `reviewed`, or `deprecated`.
+Core guidance must be bilingual except as noted below for newly composed detailed technique guides. Guidance must be source-traceable and reviewed at the movement and equipment-variant levels. Exercise records use immutable IDs and explicit status values: `draft`, `reviewed`, or `deprecated`.
 
 Project-authored guidance points to this policy through `sourcePath`; external material uses an HTTPS `sourceUrl` plus creator, license/terms, attribution, and review date. Placeholder URLs and search-result URLs are rejected.
 
 ## Written technique guides
 
-Each built-in equipment variation has a bilingual guide authored by Gym Local. The technique reference registry in `packages/catalog/src/technique/references.ts` identifies the consulted sources; each guide links to an exercise or gives a specific section in the NSCA manual. These references underpin movement principles; equipment adaptations, diagrams and translations are ours. The app does not reproduce source text or media. A publisher link can point to a table of contents rather than the paid instructions themselves.
+Each built-in equipment variation has a guide authored by Gym Local. Newly composed detailed guides use Vietnamese in both locale slots; existing bilingual guides retain their English text. The technique reference registry in `packages/catalog/src/technique/references.ts` identifies the consulted sources; each guide links to an exercise or gives a specific section in the NSCA manual. These references underpin movement principles; equipment adaptations, diagrams and wording are ours. The app does not reproduce source text or media. A publisher link can point to a table of contents rather than the paid instructions themselves.
 
 Citations do not imply approval or independent review. Guides remain marked draft until reviewed; the guide displays that status separately from media attribution. Custom and locally imported ExerciseDB exercises are outside the built-in review and coverage requirements.
 

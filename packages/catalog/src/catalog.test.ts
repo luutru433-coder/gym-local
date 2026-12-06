@@ -216,8 +216,9 @@ describe("exercise technique figures", () => {
     expect(await loadExerciseTechnique("chest_press__barbell__bench")).toBeUndefined();
   });
 
-  it("gives every technique bilingual setup, breathing, execution and illustrated fixes with editorial references", () => {
+  it("gives every technique localized setup, breathing, execution and illustrated fixes with editorial references", () => {
     const sourceIds = new Set(CONTENT_SOURCES.map((source) => source.id));
+    let vietnameseOnly = 0;
     for (const technique of techniques) {
       const id = `${technique.movementId}/${technique.equipment[0]}`;
       expect(sourceIds.has(technique.sourceId), id).toBe(true);
@@ -235,7 +236,7 @@ describe("exercise technique figures", () => {
       expect(technique.phases.every((phase) => phase.cues.length >= 3), id).toBe(true);
       expect(technique.mistakes.length, id).toBeGreaterThanOrEqual(2);
       const cues = [technique.setup, ...technique.phases].flatMap((step) => step.cues);
-      expect(cues.some(({ text }) => /breath|inhale|exhale/i.test(text.en) && /thở|hít/.test(text.vi)), id).toBe(true);
+      expect(cues.some(({ text }) => /thở|hít/.test(text.vi)), id).toBe(true);
       const texts = [
         technique.setup.title,
         ...technique.setup.cues.map((cue) => cue.text),
@@ -246,7 +247,14 @@ describe("exercise technique figures", () => {
         expect(text.vi.trim().length, id).toBeGreaterThan(0);
         expect(text.en.trim().length, id).toBeGreaterThan(0);
       }
+      if (technique.setup.title.en === technique.setup.title.vi) {
+        vietnameseOnly++;
+        expect(texts.every(({ vi, en }) => vi === en), id).toBe(true);
+      } else {
+        expect(cues.some(({ text }) => /breath|inhale|exhale/i.test(text.en)), id).toBe(true);
+      }
     }
+    expect(vietnameseOnly).toBe(159);
   });
 
   it("resolves every pose and every mark to finite joint positions", () => {
@@ -333,16 +341,12 @@ describe("exercise technique figures", () => {
 
   it.each(["smith", "resistance_band", "barbell"])("coaches a consistent step direction for %s lunges", async (equipment) => {
     const guide = (await loadExerciseTechnique(`lunge__${equipment}`))!;
-    const text = (["en", "vi"] as const).map((locale) =>
-      [guide.setup, ...guide.phases].flatMap(({ cues }) => cues.map((cue) => cue.text[locale])).join(" "));
+    const text = [guide.setup, ...guide.phases].flatMap(({ cues }) => cues.map((cue) => cue.text.vi)).join(" ");
     if (equipment === "barbell") {
-      expect(text[0]).toContain("Step forward");
-      expect(text[1]).toContain("Bước tới");
+      expect(text).toContain("Bước tới");
     } else {
-      expect(text[0]).toMatch(/front foot planted.*step back/);
-      expect(text[1]).toMatch(/chân trước tại chỗ.*bước chân kia lùi/);
-      expect(text[0]).not.toMatch(/step forward/i);
-      expect(text[1]).not.toMatch(/bước tới/i);
+      expect(text).toMatch(/chân trước tại chỗ.*bước chân kia lùi/);
+      expect(text).not.toMatch(/bước tới/i);
     }
   });
 
@@ -375,6 +379,36 @@ describe("exercise technique figures", () => {
         const { spine } = resolvePose(pose, figure.view);
         expect(figure.cable![0]).toBeLessThan(spine[0]);
         expect(figure.cable![1]).toBeLessThan(spine[1]);
+      }
+    }
+  });
+
+  it.each(["bodyweight", "machine", "resistance_band"])("keeps the falling Nordic curl pose inside the %s viewBox", async (equipment) => {
+    const guide = (await loadExerciseTechnique(`nordic_curl__${equipment}`))!;
+    const { wrong } = guide.mistakes.find(({ title }) => title.vi === "Rơi tự do về sàn")!;
+    const [x, y, width, height] = wrong.box!;
+    const joints = resolvePose(wrong.poses[0], wrong.view);
+    for (const [joint, [jointX, jointY]] of Object.entries(joints)) {
+      const margin = joint === "head" ? 10 : 4;
+      expect(jointX).toBeGreaterThan(x + margin);
+      expect(jointX).toBeLessThan(x + width - margin);
+      expect(jointY).toBeGreaterThan(y + margin);
+      expect(jointY).toBeLessThan(y + height - margin);
+    }
+  });
+
+  it("keeps the rear chest press pulley and handles aligned at chest height", async () => {
+    const guide = (await loadExerciseTechnique("chest_press__cable"))!;
+    for (const { figure } of [guide.setup, ...guide.phases]) {
+      const [anchorX, anchorY] = figure.cable!;
+      for (const progress of [0, 0.25, 0.5, 0.75, 1]) {
+        const pose = blendPose(figure.poses[0], figure.poses.at(-1)!, progress);
+        const { shoulder, spine, wrist } = resolvePose(pose, figure.view);
+        expect(anchorX).toBeLessThan(shoulder[0]);
+        expect(anchorY).toBeGreaterThan(shoulder[1]);
+        expect(anchorY).toBeLessThan(spine[1]);
+        expect(wrist[0]).toBeGreaterThan(shoulder[0]);
+        expect(Math.abs(anchorY - wrist[1])).toBeLessThan(2);
       }
     }
   });

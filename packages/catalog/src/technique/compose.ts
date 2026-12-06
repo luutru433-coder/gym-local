@@ -1,5 +1,5 @@
 import type { EquipmentType, ExerciseTechnique, LocalizedText, TechniqueFigure, TechniqueLimb, TechniquePose } from "@gym/contracts";
-import { at, cue, reviewed, stepTitle, t } from "./movements/shared";
+import { at, cue, legacyBreathingCue, reviewed, stepTitle } from "./movements/shared";
 import { breathingReference, type TechniqueReference } from "./references";
 
 export type TechniqueGuide = ExerciseTechnique & { references: readonly TechniqueReference[] };
@@ -48,13 +48,14 @@ export type Family = {
 export const gear = (setup: LocalizedText, action: LocalizedText, position?: Position, anchor?: Gear["anchor"], motion?: Partial<Motion>): Gear =>
   ({ setup, action, position, anchor, motion });
 
-export const mistake = (viTitle: string, enTitle: string, viFix: string, enFix: string): Mistake =>
-  [t(viTitle, enTitle), t(viFix, enFix)];
+export const t = (vi: string): LocalizedText => ({ vi, en: vi });
+
+export const mistake = (title: string, fix: string): Mistake => [t(title), t(fix)];
 
 const seatedPad: TechniqueFigure["pads"] = [[68, 104, 57, 5], [89, 109, 6, 42]];
 const seatBack: TechniqueFigure["pads"] = [...seatedPad, [69, 60, 6, 43]];
 const flatPad: TechniqueFigure["pads"] = [[36, 103, 92, 6], [72, 110, 6, 42]];
-const anchors = { low: [175, 151], mid: [175, 65], high: [161, 13], behind: [26, 76], behindHigh: [27, 16], behindLow: [22, 151], foot: [101, 151], boxFoot: [143, 128] } satisfies Record<string, [number, number]>;
+const anchors = { low: [175, 151], mid: [175, 65], high: [161, 13], behind: [26, 76], behindChest: [26, 29], behindHigh: [27, 16], behindLow: [22, 151], foot: [101, 151], boxFoot: [143, 128] } satisfies Record<string, [number, number]>;
 const grips: Partial<Record<EquipmentType, "bar" | "dumbbell" | "handle">> = {
   barbell: "bar", smith: "bar", dumbbell: "dumbbell", kettlebell: "dumbbell", trap_bar: "bar", cable: "handle", resistance_band: "handle", machine: "handle"
 };
@@ -83,20 +84,21 @@ function body(position: Position): { pose: TechniquePose; frame: Omit<TechniqueF
 }
 
 const loc = (value: LocalizedText, joint?: string) => cue(value.vi, value.en, joint ? at(joint) : {});
-const effortTitle = t("Pha dùng lực", "Effort");
-const returnTitle = t("Trở về có kiểm soát", "Controlled return");
-const breathing = t("Gồng nhẹ thân người; thở ra ở pha dùng lực và hít vào khi trở về có kiểm soát.", "Brace lightly; breathe out through the effort and in on the controlled return.");
-const holding = t("Giữ sức căng vừa đủ nhưng vẫn thở đều; không nín thở khi giữ tư thế.", "Keep enough tension to hold the position while breathing steadily; do not hold your breath.");
+const effortTitle = t("Pha dùng lực");
+const returnTitle = t("Trở về có kiểm soát");
+const breathing = t("Gồng nhẹ thân người; thở ra ở pha dùng lực và hít vào khi trở về có kiểm soát.");
+const holding = t("Giữ sức căng vừa đủ nhưng vẫn thở đều; không nín thở khi giữ tư thế.");
 const adjacentAngles = (start: Limb, end: Limb): Limb =>
   end.map((angle, i) => start[i] + ((angle - start[i] + 540) % 360) - 180) as Limb;
 
 export function citeTechnique(original: ExerciseTechnique, references: Family["references"]): TechniqueGuide {
+  const hold = original.movementId === "plank";
   return {
     ...original,
     references: [...references, breathingReference],
     setup: {
       ...original.setup,
-      cues: [...original.setup.cues, loc(original.movementId === "plank" ? holding : breathing)]
+      cues: [...original.setup.cues, legacyBreathingCue(hold ? holding.vi : breathing.vi, hold)]
     }
   };
 }
@@ -146,17 +148,17 @@ function compile(movementId: string, equipment: EquipmentType, family: Family, a
   const figure = (...poses: TechniquePose[]): TechniqueFigure => ({ ...props, poses });
   const joint = motion.joint;
   const effort = {
-    title: motion.hold ? stepTitle.hold : effortTitle,
+    title: motion.hold ? t(stepTitle.hold.vi) : effortTitle,
     figure: motion.hold && movementId !== "farmer_carry" ? figure(end) : motion.lowerFirst ? figure(end, start) : figure(start, end),
     cues: [loc(adaptation.effort ?? family.effort, joint), loc(adaptation.action), loc(motion.hold ? holding : breathing)]
   };
   const controlledReturn = {
-    title: motion.lowerFirst ? stepTitle.lower : returnTitle,
+    title: motion.lowerFirst ? t(stepTitle.lower.vi) : returnTitle,
     figure: motion.lowerFirst ? figure(start, end) : figure(end, start),
     cues: [
       loc(adaptation.control ?? family.control, joint),
-      loc(t("Giảm tốc trước khi đổi hướng; không thả rơi tải.", "Slow down before reversing; don't let the resistance drop.")),
-      loc(t("Hít vào từ từ; giữ thân ổn định.", "Breathe in gradually while maintaining your position."))
+      loc(t("Giảm tốc trước khi đổi hướng; không thả rơi tải.")),
+      loc(t("Hít vào từ từ; giữ thân ổn định."))
     ]
   };
   if (motion.hold) effort.cues.push(loc(family.control));
@@ -165,7 +167,7 @@ function compile(movementId: string, equipment: EquipmentType, family: Family, a
     equipment: [equipment],
     ...reviewed,
     references: [...family.references, breathingReference],
-    setup: { title: stepTitle.setup, figure: figure(start), cues: [loc(adaptation.setup, joint), loc(family.setup), loc(motion.hold ? holding : breathing)] },
+    setup: { title: t(stepTitle.setup.vi), figure: figure(start), cues: [loc(adaptation.setup, joint), loc(family.setup), loc(motion.hold ? holding : breathing)] },
     phases: motion.hold ? [effort] : motion.lowerFirst ? [controlledReturn, effort] : [effort, controlledReturn],
     mistakes: [
       { title: family.mistakes[0][0], fix: family.mistakes[0][1], wrong: figure(wrong), right: figure(end), mark: at(joint) },

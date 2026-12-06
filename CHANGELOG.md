@@ -2,7 +2,7 @@
 
 ## Unreleased — Exercise technique
 
-- Add offline, bilingual technique guides for every built-in equipment variation, with setup, breathing, movement phases and illustrated fixes.
+- Complete offline technique coverage for all built-in equipment variations, with Vietnamese setup, breathing, movement phases and illustrated fixes in the new guides. Existing bilingual guides retain their English text.
 - Show coaching references separately from video and artwork credits, and identify original Gym Local guidance that has not been independently reviewed.
 - Clarify standing cable pressing, barbell and dumbbell incline pressing, split-stance form, and breathing during a plank.
 

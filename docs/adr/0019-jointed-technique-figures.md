@@ -26,5 +26,5 @@ Coverage update (TASK-48): all 199 built-in variants across the 50 families now 
 - The figure is a schematic mannequin. Shoulder-blade actions are shown with an arrow and a label, not as anatomy.
 - A technique record resolves only for its exact built-in movement and equipment; unsupported IDs do not show the Technique section.
 - Composed records use the existing figure and cue contracts, with references added in the catalog layer.
-- `packages/catalog/src/catalog.test.ts`, which `pnpm content:validate` runs, checks that every record points at an existing variant, is bilingual, resolves every pose and mark, and has wrong poses that differ from the right ones.
+- `packages/catalog/src/catalog.test.ts`, which `pnpm content:validate` runs, checks exact variant coverage, nonempty locale fields (Vietnamese in both slots for composed guides), finite poses and marks, and distinct wrong and right poses.
 - The technique records (about 90 KiB for 30 movements) are precached so they work offline. With the features merged since, that passes the 3.5 MiB app-shell precache budget by a few KiB, so the budget is raised to 3.75 MiB. The 220 KiB entry budget is unchanged.
