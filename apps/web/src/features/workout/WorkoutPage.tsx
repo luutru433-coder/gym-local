@@ -317,8 +317,9 @@ export function WorkoutPage() {
       save({ ...activeSession, restTimerEndsAt: undefined });
       return;
     }
-    const currentEnd = new Date(activeSession.restTimerEndsAt ?? Date.now()).getTime();
-    save({ ...activeSession, restTimerEndsAt: new Date(Math.max(Date.now(), currentEnd + seconds * 1000)).toISOString() });
+    const now = Date.now();
+    const currentEnd = Math.max(now, new Date(activeSession.restTimerEndsAt ?? now).getTime());
+    save({ ...activeSession, restTimerEndsAt: new Date(Math.max(now, currentEnd + seconds * 1000)).toISOString() });
     syncClock();
   };
 
