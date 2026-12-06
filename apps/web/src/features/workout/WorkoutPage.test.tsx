@@ -52,7 +52,7 @@ function session(variantId = "chest_press__dumbbell"): WorkoutSession {
   };
 }
 
-function arrange(activeSession: WorkoutSession | undefined, persist?: (next: WorkoutSession) => Promise<void>) {
+function arrange(activeSession: WorkoutSession | undefined, persist?: (next: WorkoutSession) => Promise<void>, workoutRestSeconds?: number) {
   const defaultPersist = async (next: WorkoutSession) => {
     useGymStore.setState((state) => ({
       activeSession: next,
@@ -62,7 +62,7 @@ function arrange(activeSession: WorkoutSession | undefined, persist?: (next: Wor
   };
   const setActiveSession = vi.fn(persist ?? defaultPersist);
   useGymStore.setState({
-    profile,
+    profile: { ...profile, workoutRestSeconds },
     activeSession,
     sessions: activeSession ? [activeSession] : [],
     sessionSaveStatus: activeSession ? "saved" : "idle",
@@ -329,6 +329,22 @@ describe("live workout editing", () => {
     expect(screen.getByRole("searchbox", { name: "Tìm bài tập" })).toBeInTheDocument();
     expect(useGymStore.getState().activeSession).toMatchObject({ exercises: [] });
     expect(useGymStore.getState().activeSession?.routineId).toBeUndefined();
+  });
+
+  it.each([undefined, 0, 135])("uses the configured rest duration %s for a freestyle exercise", async (workoutRestSeconds) => {
+    await gymDb.open();
+    const user = userEvent.setup();
+    arrange(undefined, undefined, workoutRestSeconds);
+    await user.click(screen.getByRole("button", { name: "Tập tự do" }));
+    const picker = await screen.findByRole("dialog", { name: "Thêm bài tập" });
+    await user.click(within(picker).getByText(getVariant("chest_press__dumbbell")!.name.vi, { exact: true }));
+    expect(useGymStore.getState().activeSession?.exercises[0].restSeconds).toBe(workoutRestSeconds ?? 90);
+
+    await user.type(screen.getByRole("textbox", { name: "Set 1, Số lần" }), "10");
+    await user.click(screen.getByRole("button", { name: "Hoàn tất set 1" }));
+    const active = useGymStore.getState().activeSession!;
+    const completedAt = Date.parse(active.exercises[0].sets[0].completedAt!);
+    expect(Date.parse(active.restTimerEndsAt!) - completedAt).toBeCloseTo((workoutRestSeconds ?? 90) * 1000, -2);
   });
 
   it("syncs remote notes without saving unchanged fields on blur", async () => {

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArchiveRestore, Check, ChevronRight, Download, Dumbbell, FileJson, FileSpreadsheet, HardDrive, Languages, LockKeyhole, MapPin, RefreshCw, Salad, Save, ShieldCheck, Upload, UserRound } from "lucide-react";
+import { ArchiveRestore, Check, ChevronRight, Download, Dumbbell, FileJson, FileSpreadsheet, HardDrive, Languages, LockKeyhole, MapPin, RefreshCw, Salad, Save, ShieldCheck, Timer, Upload, UserRound } from "lucide-react";
 import { Button, Card, Field, Modal, Notice, SectionTitle } from "@gym/ui";
 import { APP_VERSIONS, type EquipmentType, type Goal, type Profile } from "@gym/contracts";
 import { CONTENT_SOURCES, EQUIPMENT_OPTIONS, EXERCISE_VARIANTS, MOVEMENTS } from "@gym/catalog";
@@ -33,6 +33,7 @@ export function SettingsPage() {
   const markBackup = useGymStore((state) => state.markBackup);
   const locale = storedProfile.locale;
   const [profile, setProfile] = useState(storedProfile);
+  const [workoutRest, setWorkoutRest] = useState(String(storedProfile.workoutRestSeconds ?? ""));
   const [saved, setSaved] = useState(false);
   const [backupBusy, setBackupBusy] = useState(false);
   const [backupMessage, setBackupMessage] = useState<{ text: string; tone: "success" | "warning" }>();
@@ -71,6 +72,7 @@ export function SettingsPage() {
     try {
       await updateProfile(updated);
       setProfile(updated);
+      setWorkoutRest(String(updated.workoutRestSeconds ?? ""));
       setProfileMessage(undefined);
       setSaved(true);
       window.setTimeout(() => setSaved(false), 1800);
@@ -81,6 +83,12 @@ export function SettingsPage() {
   };
 
   const saveAll = async () => {
+    const restInput = workoutRest.trim();
+    const workoutRestSeconds = restInput === "" ? undefined : Number(restInput);
+    if (workoutRestSeconds !== undefined && (!/^\d+$/.test(restInput) || workoutRestSeconds > 900)) {
+      setProfileMessage({ text: locale === "vi" ? "Nhập số giây nghỉ nguyên từ 0 đến 900, hoặc để trống." : "Enter a whole number of seconds from 0 to 900, or leave it blank.", tone: "warning" });
+      return;
+    }
     let nutritionTarget = profile.nutritionTarget;
     const hasAnyNutritionInput = Boolean(profile.age || profile.heightCm || profile.weightKg || (profile.biologicalSex && profile.biologicalSex !== "unspecified"));
     const nutritionFieldsChanged = profile.age !== storedProfile.age
@@ -114,7 +122,7 @@ export function SettingsPage() {
     } else if (!hasAnyNutritionInput && nutritionFieldsChanged) {
       nutritionTarget = undefined;
     }
-    const updated: Profile = { ...profile, nutritionTarget, updatedAt: new Date().toISOString() };
+    const updated: Profile = { ...profile, nutritionTarget, workoutRestSeconds, updatedAt: new Date().toISOString() };
     if (nutritionTarget && estimateInput && targetNeedsConfirmation) {
       setTargetConfirmation(updated);
       return;
@@ -165,7 +173,11 @@ export function SettingsPage() {
       const approved = window.confirm(locale === "vi" ? "Khôi phục sẽ thay thế toàn bộ dữ liệu đang có trên thiết bị này. Tiếp tục?" : "Restore will replace all current data on this device. Continue?");
       if (!approved) return;
       await restore(backup.data);
-      if (backup.data.profile) setProfile(backup.data.profile);
+      const restoredProfile = useGymStore.getState().profile;
+      if (restoredProfile) {
+        setProfile(restoredProfile);
+        setWorkoutRest(String(restoredProfile.workoutRestSeconds ?? ""));
+      }
       setBackupMessage({ text: locale === "vi" ? `Đã khôi phục bản ngày ${formatDate(backup.manifest.exportedAt, locale)}.` : `Restored backup from ${formatDate(backup.manifest.exportedAt, locale)}.`, tone: "success" });
     } catch (error) {
       setBackupMessage({ text: error instanceof Error ? error.message : "Restore failed", tone: "warning" });
@@ -181,7 +193,10 @@ export function SettingsPage() {
     try {
       const restored = await undoRestore();
       const recoveredProfile = useGymStore.getState().profile;
-      if (restored && recoveredProfile) setProfile(recoveredProfile);
+      if (restored && recoveredProfile) {
+        setProfile(recoveredProfile);
+        setWorkoutRest(String(recoveredProfile.workoutRestSeconds ?? ""));
+      }
       setBackupMessage({
         text: restored
           ? (locale === "vi" ? "Đã hoàn tác và khôi phục dữ liệu trước lần nhập backup." : "Restored the data from before the backup import.")
@@ -217,6 +232,17 @@ export function SettingsPage() {
                 <Field label={locale === "vi" ? "Đơn vị" : "Units"}><input value="kg · cm" disabled aria-describedby="metric-note" /><small id="metric-note">{locale === "vi" ? "Phiên bản này lưu dữ liệu theo hệ mét để lịch sử luôn nhất quán." : "This version stores metric values so history stays consistent."}</small></Field>
               </div>
               <div className="language-row"><span><Languages size={18} />{locale === "vi" ? "Ngôn ngữ giao diện" : "App language"}</span><div><button type="button" className={profile.locale === "vi" ? "active" : ""} onClick={() => setProfile((value) => ({ ...value, locale: "vi" }))}>Tiếng Việt</button><button type="button" className={profile.locale === "en" ? "active" : ""} onClick={() => setProfile((value) => ({ ...value, locale: "en" }))}>English</button></div></div>
+            </Card>
+          </section>
+
+          <section>
+            <SectionTitle eyebrow={locale === "vi" ? "Tập luyện" : "Training"} title={locale === "vi" ? "Thời gian nghỉ giữa các set" : "Rest between sets"} />
+            <Card className="settings-card">
+              <div className="settings-card__heading"><span><Timer size={20} /></span><div><h3>{locale === "vi" ? "Nghỉ mặc định" : "Default rest"}</h3><p>{locale === "vi" ? "Áp dụng thời gian này cho các bài trong buổi tập mới. Giờ nghỉ đang chạy không thay đổi." : "Use this duration for exercises in new workouts. A running timer is not changed."}</p></div></div>
+              <Field label={locale === "vi" ? "Thời gian nghỉ (giây)" : "Rest duration (seconds)"}>
+                <input inputMode="numeric" value={workoutRest} onChange={(event) => setWorkoutRest(event.target.value)} aria-describedby="workout-rest-note" />
+              </Field>
+              <p className="fine-print" id="workout-rest-note">{locale === "vi" ? "Nhập 0–900 giây (0 để bỏ qua đếm ngược). Để trống để dùng thời gian của lịch tập, hoặc 90 giây cho bài thêm riêng." : "Enter 0–900 seconds (0 skips the countdown). Leave blank to use routine timings, or 90 seconds for individually added exercises."}</p>
             </Card>
           </section>
 

@@ -707,6 +707,7 @@ export interface Profile {
   goal: Goal;
   experience: Difficulty;
   daysPerWeek: number;
+  workoutRestSeconds?: number;
   age?: number;
   biologicalSex?: "female" | "male" | "unspecified";
   heightCm?: number;

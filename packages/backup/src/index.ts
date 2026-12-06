@@ -427,6 +427,7 @@ const profileSchema = z.object({
   goal: goalSchema,
   experience: difficultySchema,
   daysPerWeek: z.number().int().min(1).max(7),
+  workoutRestSeconds: z.number().int().min(0).max(900).optional(),
   age: z.number().int().positive().optional(),
   biologicalSex: z.enum(["female", "male", "unspecified"]).optional(),
   heightCm: nonNegativeNumber.optional(),
