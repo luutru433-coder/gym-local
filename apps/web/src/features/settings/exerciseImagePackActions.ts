@@ -2,7 +2,7 @@ import { EXERCISE_VARIANTS } from "@gym/catalog";
 import { expandPackFiles, readExercisePack, suggestExerciseImageLinks } from "@gym/media/exercise-pack";
 import { listExerciseDbImages, storeExerciseDbGifs } from "@gym/media/online-gifs";
 import { useGymStore } from "../../store/useGymStore";
-import { applyExerciseImageLinksWhereMissing, applySuggestedExerciseImageLinks, importExerciseImages, importRemoteExerciseImages, listExerciseImages, listLinkedRemoteExerciseImageUrls } from "@gym/storage/exercise-images";
+import { applyExerciseImageLinksWhereMissing, applySuggestedExerciseImageLinks, importExerciseImages, importRemoteExerciseImages, linkExerciseImage, listExerciseImageLinks, listExerciseImages, listLinkedRemoteExerciseImageUrls } from "@gym/storage/exercise-images";
 
 export interface ExerciseImagePackImport {
   imported: number;
@@ -49,13 +49,21 @@ export async function downloadExerciseDbImages(onProgress?: (step: "list" | "gif
   const suggestions = suggestExerciseImageLinks(images, EXERCISE_VARIANTS.map((variant) => ({ id: variant.id, movementId: variant.movementId, equipment: variant.equipment })));
   // Exercises the owner added from this set (e.g. restored from a backup on a new device) get their image back by name.
   const byName = new Map(images.map((image) => [image.name.trim().toLowerCase(), image.id]));
+  const existingLinks = new Map((await listExerciseImageLinks()).map((link) => [link.variantId, link]));
   const { customMovements, customVariants } = useGymStore.getState();
+  let restored = 0;
   for (const variant of customVariants) {
     const movement = customMovements.find((item) => item.id === variant.movementId);
     const imageId = movement && byName.get(movement.name.en.trim().toLowerCase());
-    if (imageId) suggestions[variant.id] = imageId;
+    const existing = existingLinks.get(variant.id);
+    if (imageId && (!existing || (!existing.manual && existing.imageId === imageId))) {
+      // Restore the exact-named owner-added exercise, not an unconfirmed
+      // catalog-name suggestion. Keep later choices and removals intact.
+      await linkExerciseImage(variant.id, imageId);
+      restored++;
+    }
   }
-  const suggested = await applyExerciseImageLinksWhereMissing(suggestions);
+  const suggested = restored + await applyExerciseImageLinksWhereMissing(suggestions);
   const saved = await storeExerciseDbGifs(await listLinkedRemoteExerciseImageUrls(), (done, total) => onProgress?.("gifs", done, total), signal);
   return { listed: images.length, suggested, ...saved };
 }

@@ -1,7 +1,7 @@
 // @vitest-environment node
 import "fake-indexeddb/auto";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { clearExerciseImagePack, exerciseImagePackSummary, getExerciseImage, linkExerciseImage } from "@gym/storage/exercise-images";
+import { clearExerciseImagePack, exerciseImagePackSummary, getExerciseImage, linkExerciseImage, listExerciseImageLinks } from "@gym/storage/exercise-images";
 import { buildCustomExercise } from "@gym/catalog/custom";
 import { useGymStore } from "../../store/useGymStore";
 import { downloadExerciseDbImages, importExerciseImagePack } from "./exerciseImagePackActions";
@@ -31,6 +31,7 @@ const pack = () => [
 describe("exercise image pack import", () => {
   beforeEach(async () => {
     await clearExerciseImagePack();
+    useGymStore.setState({ customMovements: [], customVariants: [] });
   });
 
   it("stores the picked images on the device and suggests them for matching catalog exercises", async () => {
@@ -89,8 +90,23 @@ describe("exercise image pack import", () => {
     useGymStore.setState({ customMovements: [movement], customVariants: [variant] });
     await downloadExerciseDbImages();
     expect((await getExerciseImage(variant.id))?.id).toBe("exercisedb:e2");
+    expect(await listExerciseImageLinks()).toEqual(expect.arrayContaining([
+      expect.objectContaining({ variantId: variant.id, imageId: "exercisedb:e2", manual: true }),
+      expect.objectContaining({ variantId: "chest_press__barbell", manual: false })
+    ]));
     expect(remote.stored).toContain("https://static.exercisedb.dev/media/e2.gif");
     useGymStore.setState({ customMovements: [], customVariants: [] });
+  });
+
+  it.each(["exercisedb:e0", undefined])("keeps a later custom image choice or removal (%s) on redownload", async (imageId) => {
+    const { movement, variant } = buildCustomExercise({ name: "Wrist Roller", primaryMuscle: "forearms", secondaryMuscles: [], equipment: "bodyweight", loadEntryMode: "reps_only" });
+    useGymStore.setState({ customMovements: [movement], customVariants: [variant] });
+    await downloadExerciseDbImages();
+    await linkExerciseImage(variant.id, imageId);
+    await downloadExerciseDbImages();
+    expect((await listExerciseImageLinks()).find((link) => link.variantId === variant.id)).toEqual({
+      variantId: variant.id, manual: true, ...(imageId ? { imageId } : {})
+    });
   });
 
   it("reports a selection without images instead of storing anything", async () => {

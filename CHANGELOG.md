@@ -9,6 +9,7 @@
 - Keep plank on its held position instead of looping into the kneeling rest frame.
 - Respect the equipment filter in catalog previews and when opening a movement.
 - Require an explicit choice before a suggested pack image can replace the offline demonstration.
+- Restore exact-named owner-added ExerciseDB images as confirmed choices, preserving later choices and removals.
 - Keep optional diagrams keyboard-accessible in workout dialogs, and make pack GIFs opt-in with reduced motion.
 
 - Illustrated each flat dumbbell press mistake and correction with paired, offline technique renders.
