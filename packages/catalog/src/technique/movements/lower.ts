@@ -49,25 +49,25 @@ function splitStance(movementId: "split_squat" | "lunge", kind: "none" | "dumbbe
       cue("Thân: ngực mở, gồng bụng, mắt nhìn thẳng.", "Trunk: chest open, abs braced, eyes forward.", at("spine", undefined, [-18, 0])),
       cue(kind === "dumbbell" ? "Tay: tạ buông thẳng hai bên hông, vai hạ thấp." : "Tay: chống hông hoặc buông tự nhiên, vai hạ thấp.", kind === "dumbbell" ? "Hands: dumbbells hanging at the sides, shoulders down." : "Hands: on the hips or relaxed at the sides, shoulders down.", at("wrist", undefined, [16, 0]))
     ] : [
-      cue("Chân: bước dài khoảng 2–2,5 bàn chân, hai chân trên hai đường ray rộng bằng hông.", "Feet: stance about 2–2.5 foot lengths long, feet on two rails hip width apart.", at("ankle", undefined, [14, -10])),
+      cue("Chân: đứng so le trên hai đường rộng bằng hông; chọn độ dài bước giữ được thăng bằng.", "Feet: use hip-width tracks and choose a split stance you can balance in.", at("ankle", undefined, [14, -10])),
       cue("Chân sau: nhón trên mũi chân, gót nâng.", "Back foot: on the ball of the foot, heel lifted.", at("ankle2", undefined, [-14, -6])),
-      cue("Thân: thẳng, hơi nghiêng trước 5–10°, hông vuông về trước.", "Trunk: tall with a 5–10° forward lean, hips square to the front.", ang("up", "hip", "shoulder", [-14, -8]))
+      cue("Thân: cho phép hơi nghiêng tự nhiên, giữ hông hướng trước và thân vững.", "Trunk: allow a natural forward lean while keeping the hips square and torso steady.", at("spine"))
     ]],
     phases: [
       [lunge ? t("Bước và hạ xuống", "Step and lower") : stepTitle.lower, [start, bottom], [
-        cue(lunge ? "Bước dài ra trước rồi hạ thẳng xuống, gối trước khoảng 90°." : "Hạ thẳng xuống, gối trước gập khoảng 90°.", lunge ? "Take a long step forward, then drop straight down; front knee about 90°." : "Drop straight down until the front knee reaches about 90°.", kneeAngle([18, -6])),
-        cue("Gối sau hạ gần chạm sàn, cách sàn khoảng 2–5 cm.", "The back knee lowers to about 2–5 cm above the floor.", at("knee2", -90, [-14, -8])),
+        cue(lunge ? "Bước ra trước vừa tầm, tiếp đất êm rồi hạ hông giữa hai chân." : "Hạ hông giữa hai chân, gập cả hai gối.", lunge ? "Take a comfortable step, land softly and lower between your feet." : "Lower between your feet by bending both knees.", at("knee")),
+        cue("Hạ gối sau hướng về sàn tới tầm giữ được thăng bằng; không cần chạm sàn.", "Guide the rear knee toward the floor within your balance and range; it need not touch.", at("knee2", -90, [-14, -8])),
         cue("Gối trước đi theo hướng mũi chân, gót trước không nhấc.", "The front knee tracks over the toes; the front heel stays down.", at("ankle", undefined, [14, -10]))
       ]],
       [lunge ? t("Đạp về", "Pushing back") : stepTitle.rise, [bottom, start], [
-        cue(lunge ? "Đạp mạnh gót chân trước để trở về tư thế đứng." : "Đạp gót chân trước để đứng lên theo đường thẳng đứng.", lunge ? "Drive through the front heel to return to standing." : "Drive through the front heel and rise straight up.", at("hip", 90, [-16, 0])),
-        cue("Thân giữ nguyên góc, không đổ về trước.", "The torso keeps its angle and does not tip forward.", ang("up", "hip", "shoulder", [-14, -8])),
-        cue("Gối trước duỗi gần thẳng, không khóa.", "The front knee finishes nearly straight, not locked.", kneeAngle([18, -6]))
+        cue(lunge ? "Đạp qua cả bàn chân trước để trở về tư thế đứng." : "Đạp qua cả bàn chân trước để đứng lên.", lunge ? "Drive through the whole lead foot to return to standing." : "Drive through the whole lead foot to rise.", at("hip", 90, [-16, 0])),
+        cue("Thân giữ nguyên hướng, không đổ về trước.", "Keep the torso steady without tipping forward.", at("spine")),
+        cue("Gối trước duỗi gần thẳng, không bật khóa.", "Finish with the front knee nearly straight without snapping it locked.", at("knee"))
       ]]
     ],
     mistakes: [
-      [t("Bước quá ngắn, gối vượt xa mũi chân và gót nhấc", "Stance too short: knee far past the toes, heel lifting"), t("Bước dài hơn để gối trước khoảng 90° và gót trước áp sàn.", "Lengthen the stance so the front knee is about 90° and the front heel stays down."), pose([84, 106], 86, [104, 150], [50, 140]), bottom, kneeAngle([18, -6])],
-      [t("Đổ thân về trước", "Torso collapsing forward"), t("Giữ ngực mở, thân chỉ nghiêng 5–10°; giảm tải nếu cần.", "Keep the chest open with only a 5–10° lean; reduce the load if needed."), pose([94, 108], 52), bottom, ang("up", "hip", "shoulder", [-14, -8])]
+      [t("Gót trước nhấc khi hạ", "Lead heel lifting on the descent"), t("Chỉnh độ dài bước hoặc giảm tầm để giữ cả bàn chân trước tì sàn.", "Adjust stance length or depth to keep the whole lead foot planted."), pose([84, 106], 86, [104, 150], [50, 140]), bottom, at("ankle")],
+      [t("Đổ thân về trước", "Torso collapsing forward"), t("Giữ thân vững với độ nghiêng tự nhiên; giảm tải nếu vẫn đổ người.", "Keep the torso steady with a natural lean; reduce load if you still tip forward."), pose([94, 108], 52), bottom, at("spine")]
     ]
   });
 }
@@ -209,7 +209,7 @@ function plank(): ExerciseTechnique {
     phases: [
       [stepTitle.hold, [hold], [
         cue("Đầu, vai, hông, gót thành một đường thẳng 180°.", "Head, shoulders, hips and heels in one 180° line.", line),
-        cue("Siết mông và gồng bụng như sắp bị đấm vào bụng.", "Squeeze the glutes and brace as if about to be punched in the stomach.", at("spine", undefined, [0, 16])),
+        cue("Siết nhẹ mông và gồng bụng vừa đủ để vẫn thở đều.", "Engage your glutes and brace only as hard as you can while breathing steadily.", at("spine", undefined, [0, 16])),
         cue("Cổ thẳng, mắt nhìn xuống sàn; dừng khi không còn giữ được đường thẳng.", "Neck long, eyes on the floor; stop when the line can no longer be held.", at("head", undefined, [8, -18]))
       ]]
     ],

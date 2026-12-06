@@ -846,6 +846,10 @@ a { color: inherit; text-decoration: none; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 .technique-section h3 { display: flex; align-items: center; gap: 8px; font-size: 16px; margin-bottom: 12px; }
+.technique-references { margin: 0 0 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink-soft); font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+.technique-references h4, .technique-references p { margin: 0 0 6px; }
+.technique-references ul { margin: 0; padding-inline-start: 18px; }
+.technique-references a { color: inherit; text-decoration: underline; }
 .technique-steps { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
 .technique-step { flex: 0 0 auto; display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 12px 6px 7px; color: var(--ink-soft); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; font-size: 12px; font-weight: 700; }
 .technique-step span { width: 22px; height: 22px; display: grid; place-items: center; color: var(--olive-deep); background: var(--lime-tint); border-radius: 50%; font-size: 11px; }

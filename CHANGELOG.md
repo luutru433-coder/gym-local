@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — Exercise technique
+
+- Add offline, bilingual technique guides for every built-in equipment variation, with setup, breathing, movement phases and illustrated fixes.
+- Show coaching references separately from video and artwork credits, and identify original Gym Local guidance that has not been independently reviewed.
+- Clarify standing cable pressing, barbell and dumbbell incline pressing, split-stance form, and breathing during a plank.
+
 ## Unreleased — Exercise illustration audit
 
 - Show one demonstration per variation: a working image chosen from the user's pack, otherwise an equipment-matched offline drawing. Withhold 94 approximate mappings instead of showing a different exercise or machine.

@@ -1,5 +1,5 @@
 import { Suspense, lazy, useMemo, useState } from "react";
-import { AlertTriangle, CheckCircle2, Dumbbell, Info, Pencil, Plus, Search, ShieldCheck, SlidersHorizontal, Target, Trash2, UserRound } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Dumbbell, Info, Pencil, Plus, Search, SlidersHorizontal, Target, Trash2, UserRound } from "lucide-react";
 import { Button, Card, Chip, EmptyState, Modal, Notice } from "@gym/ui";
 import type { EquipmentType, ExerciseVariant, Movement, MuscleGroup } from "@gym/contracts";
 import { EQUIPMENT_OPTIONS, getExerciseAnimation, getMovementAnimation, getMovement, getVariantsForMovement, listMovements, rankVariantsForEquipment, searchCatalog } from "@gym/catalog";
@@ -176,7 +176,6 @@ export function CatalogPage() {
           <div className="exercise-detail">
             <div className="exercise-detail__hero">
               <div><span className="eyebrow">{patternLabels[selectedMovement.pattern][locale]} · {selectedMovement.primaryMuscles.map((item) => muscleLabels[item][locale]).join(", ")}</span><p>{localize(selectedMovement.description, locale)}</p></div>
-              <span className="review-badge"><ShieldCheck size={16} />{locale === "vi" ? "Nội dung đã rà soát" : "Reviewed content"}</span>
             </div>
 
             <section className="variant-section">

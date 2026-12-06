@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import photoManifest from "../../../content/exercise-reference-photos.json";
 import { resolve } from "node:path";
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import {
   CONTENT_SOURCES,
   EXERCISE_ANIMATIONS,
@@ -18,8 +18,8 @@ import {
   rankVariantsForEquipment,
   searchCatalog
 } from "./index";
-import { TECHNIQUE_GROUPS, blendPose, loadExerciseTechnique, measureAngle, resolvePose, shownAngle } from "./technique";
-import { EXERCISE_TECHNIQUES } from "./technique/records";
+import { TECHNIQUE_GROUPS, TECHNIQUE_REFERENCE_SOURCES, blendPose, loadExerciseTechnique, measureAngle, resolvePose, shownAngle, type TechniqueGuide } from "./technique";
+import { loadAllExerciseTechniques } from "./technique/records";
 import type { TechniqueFigure, TechniqueMark } from "@gym/contracts";
 
 describe("exercise catalog", () => {
@@ -185,7 +185,9 @@ describe("exercise catalog", () => {
 
 describe("exercise technique figures", () => {
   const variantIds = new Set(EXERCISE_VARIANTS.map((variant) => variant.id));
-  const figuresOf = (technique: (typeof EXERCISE_TECHNIQUES)[number]): [TechniqueFigure, TechniqueMark[]][] => [
+  let techniques: TechniqueGuide[];
+  beforeAll(async () => { techniques = await loadAllExerciseTechniques(); });
+  const figuresOf = (technique: TechniqueGuide): [TechniqueFigure, TechniqueMark[]][] => [
     [technique.setup.figure, technique.setup.cues],
     ...technique.phases.map((phase): [TechniqueFigure, TechniqueMark[]] => [phase.figure, phase.cues]),
     ...technique.mistakes.flatMap((mistake): [TechniqueFigure, TechniqueMark[]][] => [
@@ -194,28 +196,46 @@ describe("exercise technique figures", () => {
     ])
   ];
 
-  it("covers the 30 main movements and only existing variants, each once", async () => {
-    expect(new Set(EXERCISE_TECHNIQUES.map((technique) => technique.movementId)).size).toBeGreaterThanOrEqual(30);
-    const keys = EXERCISE_TECHNIQUES.flatMap((technique) => technique.equipment.map((equipment) => `${technique.movementId}__${equipment}`));
+  it("covers all 50 movements and all 199 exact built-in variants, each once", async () => {
+    expect(variantIds.size).toBe(199);
+    expect(MOVEMENTS).toHaveLength(50);
+    const keys = techniques.flatMap((technique) => technique.equipment.map((equipment) => `${technique.movementId}__${equipment}`));
     expect(new Set(keys).size).toBe(keys.length);
-    for (const key of keys) expect(variantIds.has(key), key).toBe(true);
-    expect(Object.keys(TECHNIQUE_GROUPS).sort()).toEqual([...new Set(EXERCISE_TECHNIQUES.map((technique) => technique.movementId))].sort());
-    for (const key of keys) expect((await loadExerciseTechnique(key))?.movementId, key).toBe(key.split("__")[0]);
-    expect(await loadExerciseTechnique("chest_press__cable")).toBeUndefined();
+    expect(new Set(keys)).toEqual(variantIds);
+    expect(Object.keys(TECHNIQUE_GROUPS).sort()).toEqual(MOVEMENTS.map((movement) => movement.id).sort());
+    for (const key of keys) {
+      const [movementId, equipment] = key.split("__");
+      expect(await loadExerciseTechnique(key), key).toMatchObject({ movementId, equipment: [equipment] });
+    }
+    expect(await loadExerciseTechnique("chest_press__cable")).toMatchObject({ equipment: ["cable"] });
     for (const id of ["chest_press__smith", "squat__dumbbell", "pull_up__resistance_band", "lat_pulldown__machine", "face_pull__resistance_band", "standing_calf_raise__machine"]) {
-      expect(await loadExerciseTechnique(id), id).toBeUndefined();
+      expect(await loadExerciseTechnique(id), id).toMatchObject({ equipment: [id.split("__")[1]] });
     }
     expect(await loadExerciseTechnique("custom-123")).toBeUndefined();
+    expect(await loadExerciseTechnique("chest_press__trap_bar")).toBeUndefined();
+    expect(await loadExerciseTechnique("chest_press__barbell__bench")).toBeUndefined();
   });
 
-  it("gives every technique bilingual setup, phase and wrong-versus-right content with a source", () => {
+  it("gives every technique bilingual setup, breathing, execution and illustrated fixes with editorial references", () => {
     const sourceIds = new Set(CONTENT_SOURCES.map((source) => source.id));
-    for (const technique of EXERCISE_TECHNIQUES) {
+    for (const technique of techniques) {
       const id = `${technique.movementId}/${technique.equipment[0]}`;
       expect(sourceIds.has(technique.sourceId), id).toBe(true);
+      expect(technique.sourceId, id).toBe("gym-local-original");
+      expect(technique.references.length, id).toBeGreaterThan(0);
+      for (const reference of technique.references) {
+        expect(Object.hasOwn(TECHNIQUE_REFERENCE_SOURCES, reference.source), id).toBe(true);
+        expect(reference.section.trim(), id).not.toBe("");
+        const url = new URL(reference.url);
+        expect(url.protocol, id).toBe("https:");
+        expect(url.hostname, id).toBe(new URL(TECHNIQUE_REFERENCE_SOURCES[reference.source].url).hostname);
+      }
       expect(technique.setup.cues.length, id).toBeGreaterThanOrEqual(3);
       expect(technique.phases.length, id).toBeGreaterThanOrEqual(1);
+      expect(technique.phases.every((phase) => phase.cues.length >= 3), id).toBe(true);
       expect(technique.mistakes.length, id).toBeGreaterThanOrEqual(2);
+      const cues = [technique.setup, ...technique.phases].flatMap((step) => step.cues);
+      expect(cues.some(({ text }) => /breath|inhale|exhale/i.test(text.en) && /thở|hít/.test(text.vi)), id).toBe(true);
       const texts = [
         technique.setup.title,
         ...technique.setup.cues.map((cue) => cue.text),
@@ -230,7 +250,7 @@ describe("exercise technique figures", () => {
   });
 
   it("resolves every pose and every mark to finite joint positions", () => {
-    for (const technique of EXERCISE_TECHNIQUES) {
+    for (const technique of techniques) {
       for (const [figure, marks] of figuresOf(technique)) {
         expect(figure.poses.length).toBeGreaterThanOrEqual(1);
         const joints = figure.poses.map((pose) => resolvePose(pose, figure.view));
@@ -250,11 +270,21 @@ describe("exercise technique figures", () => {
   });
 
   it("shows a wrong pose that differs from the right one", () => {
-    for (const technique of EXERCISE_TECHNIQUES) {
+    for (const technique of techniques) {
       for (const mistake of technique.mistakes) {
         expect(JSON.stringify(mistake.wrong), `${technique.movementId}: ${mistake.title.en}`).not.toBe(JSON.stringify(mistake.right));
       }
     }
+  });
+
+  it("coaches forward resistance for standing cable chest presses and distinguishes the two incline paths", async () => {
+    const cable = EXERCISE_VARIANTS.find(({ id }) => id === "chest_press__cable")!;
+    expect(cable.instructions.map(({ en }) => en).join(" ")).toContain("press the handles forward");
+    expect(cable.instructions.map(({ en }) => en).join(" ")).not.toContain("while lowering");
+    const bar = (await loadExerciseTechnique("incline_chest_press__barbell"))!;
+    const dumbbells = (await loadExerciseTechnique("incline_chest_press__dumbbell"))!;
+    expect(bar.phases.flatMap(({ cues }) => cues.map(({ text }) => text.en)).join(" ")).toContain("up and slightly back");
+    expect(dumbbells.phases.flatMap(({ cues }) => cues.map(({ text }) => text.en)).join(" ")).toContain("up and slightly inward");
   });
 
   it("measures angles from the pose instead of storing them", () => {

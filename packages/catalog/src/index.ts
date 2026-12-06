@@ -307,7 +307,7 @@ function setupInstruction(equipment: EquipmentType): LocalizedText {
   };
 }
 
-function movementInstruction(seed: MovementSeed, cue: LocalizedText): LocalizedText[] {
+function movementInstruction(seed: MovementSeed, equipment: EquipmentType, cue: LocalizedText): LocalizedText[] {
   const patternStep: Record<Pattern, LocalizedText> = {
     push: { vi: "Hít vào khi hạ tải; thở ra và đẩy qua biên độ kiểm soát.", en: "Inhale while lowering; exhale and press through a controlled range." },
     pull: { vi: "Giữ thân ổn định, kéo bằng khuỷu rồi trả tải chậm.", en: "Keep the torso stable, pull with the elbows, then return slowly." },
@@ -322,7 +322,9 @@ function movementInstruction(seed: MovementSeed, cue: LocalizedText): LocalizedT
     { vi: "Thiết lập vị trí và kiểm tra không gian xung quanh trước khi bắt đầu.", en: "Set the position and check the surrounding space before starting." },
     seed.id === "hip_thrust"
       ? { vi: "Giữ bàn chân vững, nâng hông đến khi vai, hông và gối thẳng hàng rồi hạ chậm.", en: "Plant your feet, lift your hips until shoulders, hips and knees line up, then lower slowly." }
-      : patternStep[seed.pattern],
+      : seed.id === "chest_press" && equipment === "cable"
+        ? { vi: "Thở ra khi đẩy tay cầm ngang ra trước; hít vào khi gập khuỷu đưa tay trở về chậm.", en: "Exhale as you press the handles forward; inhale as your elbows bend on the controlled return." }
+        : patternStep[seed.pattern],
     cue,
     { vi: "Kết thúc set khi kỹ thuật bắt đầu thay đổi rõ rệt.", en: "End the set when technique begins to change noticeably." }
   ];
@@ -402,7 +404,7 @@ export const EXERCISE_VARIANTS: ExerciseVariant[] = movementSeeds.flatMap((seed)
       equipment: variantEquipment(seed, equipment),
       difficulty: reviewedDifficulty(seed, equipment),
       loadEntryMode: loadMode(seed, equipment),
-      instructions: [setupInstruction(equipment), ...movementInstruction(seed, cue)],
+      instructions: [setupInstruction(equipment), ...movementInstruction(seed, equipment, cue)],
       cues: [cue],
       commonMistakes: [
         { vi: "Dùng quán tính hoặc chọn tải khiến biên độ mất kiểm soát.", en: "Using momentum or a load that removes control of the range." },
