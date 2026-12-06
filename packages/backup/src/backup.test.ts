@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import JSZip from "jszip";
-import type { PersonalDataSnapshot, SavedMealPlan } from "@gym/contracts";
+import type { PersonalDataSnapshot, Profile, SavedMealPlan } from "@gym/contracts";
 import { defaultSettings } from "@gym/storage";
 import { cloneRoutineTemplate, createSessionFromRoutine } from "@gym/workouts";
 import { buildCustomExercise } from "@gym/catalog/custom";
@@ -425,6 +425,7 @@ describe("backup", () => {
 
     const restored = await readBackup(await legacyBackup(legacy, 2));
 
+    expect(restored.data.profile?.workoutRestSeconds).toBeUndefined();
     expect(restored.data.profile?.nutritionTarget).toMatchObject({
       source: "estimated",
       calculatedAt: "2026-08-10T00:00:00.000Z",
@@ -657,6 +658,22 @@ describe("backup", () => {
       `"session_csv","${finishedAt}","Farmer's carry","Farmer's carry","working","20","","","","","25.5","${carryCompletedAt}","farmers_carry__dumbbell"`,
       `"session_csv","${finishedAt}","Farmer's carry","Farmer's carry","working","20","","","","0","0","","farmers_carry__dumbbell"`
     ]);
+  });
+
+  it("preserves a zero-second workout rest preference and rejects invalid durations", async () => {
+    const timestamp = "2026-08-10T00:00:00.000Z";
+    const profile: Profile = {
+      id: "profile", displayName: "Minh", locale: "vi", units: "metric",
+      goal: "hypertrophy", experience: "beginner", daysPerWeek: 3,
+      workoutRestSeconds: 0, locations: [], onboardingComplete: true,
+      createdAt: timestamp, updatedAt: timestamp
+    };
+    const backup = await createBackup(emptyData({ profile }));
+    expect((await readBackup(backup)).data.profile?.workoutRestSeconds).toBe(0);
+
+    for (const workoutRestSeconds of [-1, 15.5, 901]) {
+      await expect(createBackup(emptyData({ profile: { ...profile, workoutRestSeconds } }))).rejects.toThrow();
+    }
   });
 
   it("round-trips a session's superset label and rejects a non-text one", async () => {

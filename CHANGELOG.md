@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Workout rest settings
+
+- Set a personal rest duration for workouts, or leave it unset to keep the routine timings and the 90-second default for individually added exercises.
+
 ## Unreleased — Exercise illustration audit
 
 - Show one demonstration per variation: a working image chosen from the user's pack, otherwise an equipment-matched offline drawing. Withhold 94 approximate mappings instead of showing a different exercise or machine.

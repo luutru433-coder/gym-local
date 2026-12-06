@@ -562,11 +562,14 @@ export const useGymStore = create<GymState>((set, get) => ({
   },
 
   async startWorkout(routine, programId, createSession = createSessionFromRoutine) {
-    const active = get().activeSession;
-    if (active) throw new Error(get().profile?.locale === "en" ? "You already have an unfinished workout" : "Bạn đang có một buổi tập chưa hoàn tất");
-    const locationId = get().profile?.activeLocationId;
+    const { activeSession, profile } = get();
+    if (activeSession) throw new Error(profile?.locale === "en" ? "You already have an unfinished workout" : "Bạn đang có một buổi tập chưa hoàn tất");
+    const restSeconds = profile?.workoutRestSeconds;
     const session = {
-      ...createSession(routine, locationId),
+      ...createSession(restSeconds === undefined ? routine : {
+        ...routine,
+        items: routine.items.map((item) => ({ ...item, restSeconds }))
+      }, profile?.activeLocationId),
       programId
     };
     await startOrResume(session);
