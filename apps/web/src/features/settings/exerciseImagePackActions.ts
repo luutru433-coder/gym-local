@@ -2,6 +2,7 @@ import { EXERCISE_VARIANTS } from "@gym/catalog";
 import { expandPackFiles, readExercisePack, suggestExerciseImageLinks } from "@gym/media/exercise-pack";
 import { listExerciseDbImages, storeExerciseDbGifs } from "@gym/media/online-gifs";
 import { useGymStore } from "../../store/useGymStore";
+import { customInputFromExternal } from "../catalog/exerciseDbExercise";
 import { applyExerciseImageLinksWhereMissing, applySuggestedExerciseImageLinks, importExerciseImages, importRemoteExerciseImages, linkExerciseImage, listExerciseImageLinks, listExerciseImages, listLinkedRemoteExerciseImageUrls } from "@gym/storage/exercise-images";
 
 export interface ExerciseImagePackImport {
@@ -47,14 +48,25 @@ export async function downloadExerciseDbImages(onProgress?: (step: "list" | "gif
   const images = listed.map((item) => ({ id: `exercisedb:${item.id}`, name: item.name, fileName: `${item.id}.gif`, type: "image/gif", size: 0, remoteUrl: item.gifUrl, details: item.details }));
   await importRemoteExerciseImages(images);
   const suggestions = suggestExerciseImageLinks(images, EXERCISE_VARIANTS.map((variant) => ({ id: variant.id, movementId: variant.movementId, equipment: variant.equipment })));
-  // Exercises the owner added from this set (e.g. restored from a backup on a new device) get their image back by name.
-  const byName = new Map(images.map((image) => [image.name.trim().toLowerCase(), image.id]));
+  // Backups do not retain an external image ID. Restore only a unique match
+  // with the imported instructions and setup intact, never a name alone.
   const existingLinks = new Map((await listExerciseImageLinks()).map((link) => [link.variantId, link]));
   const { customMovements, customVariants } = useGymStore.getState();
   let restored = 0;
   for (const variant of customVariants) {
     const movement = customMovements.find((item) => item.id === variant.movementId);
-    const imageId = movement && byName.get(movement.name.en.trim().toLowerCase());
+    const matches = images.filter((image) => {
+      if (!movement || !image.details || image.name.trim().toLowerCase() !== movement.name.en.trim().toLowerCase()) return false;
+      const input = customInputFromExternal(image.name, image.details);
+      const steps = input.instructions?.slice(0, 12) ?? [];
+      return steps.length > 0
+        && variant.equipment.length === 1 && variant.equipment[0] === input.equipment
+        && variant.loadEntryMode === input.loadEntryMode
+        && movement.primaryMuscles.length === 1 && movement.primaryMuscles[0] === input.primaryMuscle
+        && variant.instructions.length === steps.length
+        && variant.instructions.every((step, index) => step.en === steps[index]);
+    });
+    const imageId = matches.length === 1 ? matches[0].id : undefined;
     const existing = existingLinks.get(variant.id);
     if (imageId && (!existing || (!existing.manual && existing.imageId === imageId))) {
       // Restore the exact-named owner-added exercise, not an unconfirmed

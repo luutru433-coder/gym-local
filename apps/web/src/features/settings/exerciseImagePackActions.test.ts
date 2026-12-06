@@ -3,14 +3,18 @@ import "fake-indexeddb/auto";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { clearExerciseImagePack, exerciseImagePackSummary, getExerciseImage, linkExerciseImage, listExerciseImageLinks } from "@gym/storage/exercise-images";
 import { buildCustomExercise } from "@gym/catalog/custom";
+import { customInputFromExternal } from "../catalog/exerciseDbExercise";
 import { useGymStore } from "../../store/useGymStore";
 import { downloadExerciseDbImages, importExerciseImagePack } from "./exerciseImagePackActions";
 
-const remote = vi.hoisted(() => ({ stored: [] as string[] }));
+const remote = vi.hoisted(() => ({
+  stored: [] as string[],
+  details: { bodyParts: ["lower arms"], equipments: ["body weight"], targetMuscles: ["forearms"], secondaryMuscles: [], instructions: ["Hold the handles.", "Roll the weight up slowly."] }
+}));
 vi.mock("@gym/media/online-gifs", () => ({
   listExerciseDbImages: async (onProgress?: (done: number, total: number) => void) => {
     onProgress?.(3, 3);
-    return ["barbell bench press", "barbell full squat", "wrist roller"].map((name, index) => ({ id: `e${index}`, name, gifUrl: `https://static.exercisedb.dev/media/e${index}.gif` }));
+    return ["barbell bench press", "barbell full squat", "wrist roller"].map((name, index) => ({ id: `e${index}`, name, gifUrl: `https://static.exercisedb.dev/media/e${index}.gif`, details: index === 2 ? remote.details : undefined }));
   },
   storeExerciseDbGifs: async (urls: string[], onProgress?: (done: number, total: number) => void) => {
     remote.stored = urls;
@@ -86,7 +90,7 @@ describe("exercise image pack import", () => {
   });
 
   it("gives an exercise he added from the set its image back by name, e.g. after a restore on a new device", async () => {
-    const { movement, variant } = buildCustomExercise({ name: "Wrist Roller", primaryMuscle: "forearms", secondaryMuscles: [], equipment: "bodyweight", loadEntryMode: "reps_only" });
+    const { movement, variant } = buildCustomExercise(customInputFromExternal("wrist roller", remote.details));
     useGymStore.setState({ customMovements: [movement], customVariants: [variant] });
     await downloadExerciseDbImages();
     expect((await getExerciseImage(variant.id))?.id).toBe("exercisedb:e2");
@@ -99,7 +103,7 @@ describe("exercise image pack import", () => {
   });
 
   it.each(["exercisedb:e0", undefined])("keeps a later custom image choice or removal (%s) on redownload", async (imageId) => {
-    const { movement, variant } = buildCustomExercise({ name: "Wrist Roller", primaryMuscle: "forearms", secondaryMuscles: [], equipment: "bodyweight", loadEntryMode: "reps_only" });
+    const { movement, variant } = buildCustomExercise(customInputFromExternal("wrist roller", remote.details));
     useGymStore.setState({ customMovements: [movement], customVariants: [variant] });
     await downloadExerciseDbImages();
     await linkExerciseImage(variant.id, imageId);
@@ -107,6 +111,17 @@ describe("exercise image pack import", () => {
     expect((await listExerciseImageLinks()).find((link) => link.variantId === variant.id)).toEqual({
       variantId: variant.id, manual: true, ...(imageId ? { imageId } : {})
     });
+  });
+
+  it.each(["name only", "changed equipment", "changed instructions"])("does not confirm an ambiguous custom restore: %s", async (change) => {
+    const input = customInputFromExternal("wrist roller", remote.details);
+    if (change === "name only") input.instructions = [];
+    if (change === "changed equipment") input.equipment = "cable";
+    if (change === "changed instructions") input.instructions = ["Use a different movement."];
+    const { movement, variant } = buildCustomExercise(input);
+    useGymStore.setState({ customMovements: [movement], customVariants: [variant] });
+    await downloadExerciseDbImages();
+    expect((await listExerciseImageLinks()).find((link) => link.variantId === variant.id)).toBeUndefined();
   });
 
   it("reports a selection without images instead of storing anything", async () => {
