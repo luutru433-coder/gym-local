@@ -313,15 +313,20 @@ describe("exercise technique figures", () => {
     expect(end[moving][1]).toBeLessThan(figure.floor!);
   });
 
-  it.each(["bodyweight", "dumbbell", "barbell", "resistance_band"])("clears the box throughout %s step-ups", async (equipment) => {
+  it.each(["bodyweight", "dumbbell", "barbell", "resistance_band"])("clears the box without trailing knee hyperextension throughout %s step-ups", async (equipment) => {
     const { phases } = (await loadExerciseTechnique(`step_up__${equipment}`))!;
-    for (const { figure } of phases) {
+    for (const [phase, { figure }] of phases.entries()) {
       const [left, top] = figure.pads![0];
       const [from, to] = figure.poses;
       for (let frame = 0; frame <= 40; frame += 1) {
         const { hip, knee2, ankle2, toe2 } = resolvePose(blendPose(from, to, frame / 40), figure.view);
         expect(Math.max(hip[1], knee2[1])).toBeLessThan(top - 3);
         expect(Math.max(knee2[0], ankle2[0], toe2[0])).toBeLessThan(left - 3);
+        const thigh = [knee2[0] - hip[0], knee2[1] - hip[1]];
+        const shin = [ankle2[0] - knee2[0], ankle2[1] - knee2[1]];
+        const flexion = thigh[0] * shin[1] - thigh[1] * shin[0];
+        expect(flexion).toBeGreaterThanOrEqual(-1e-6);
+        if (frame === (phase === 0 ? 40 : 0)) expect(flexion).toBeGreaterThan(0);
       }
     }
   });

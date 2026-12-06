@@ -58,7 +58,7 @@ export const squatGuides = compose({
     }
   },
   step_up: {
-    references: [nsca("§2.7 Step-Up")], motion: { ...squat, position: "step", start: [-30, -85], end: [-90, -89], trailingLeg: [[-96, -96], [-127, -94]], trunk: [77, 90], lowerFirst: false },
+    references: [nsca("§2.7 Step-Up")], motion: { ...squat, position: "step", start: [-30, -85], end: [-90, -89], trailingLeg: [[-96, -96], [-110, -130]], trunk: [77, 90], lowerFirst: false },
     setup: t("Dùng bục chắc, đủ thấp để kiểm soát và đặt cả bàn chân lên.", "Use a stable box low enough to control and plant the full foot."),
     effort: t("Đạp chân trên bục để nâng người, tránh bật chân dưới.", "Drive through the foot on the box rather than springing from the floor."),
     control: t("Hạ chậm cho đến khi chân dưới chạm sàn nhẹ nhàng.", "Lower until the trailing foot touches down softly."),
