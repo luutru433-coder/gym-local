@@ -8,6 +8,7 @@
 - Correct the lateral-raise cue that instructed rotating the weights as if pouring water. Written guidance remains available when an exact demonstration is missing.
 - Keep plank on its held position instead of looping into the kneeling rest frame.
 - Respect the equipment filter in catalog previews and when opening a movement.
+- Remove standing-only squat wording from the shared cue used by seated leg-press guides.
 - Require an explicit choice before a suggested pack image can replace the offline demonstration.
 - Restore owner-added ExerciseDB images only when the name, setup and imported instructions match uniquely; preserve later choices and removals.
 - Keep optional diagrams keyboard-accessible in workout dialogs, and make pack GIFs opt-in with reduced motion.

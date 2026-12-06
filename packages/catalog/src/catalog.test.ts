@@ -152,6 +152,11 @@ describe("exercise catalog", () => {
     expect(byId("hip_thrust__bodyweight").equipment).toContain("bench");
     expect(byId("hip_thrust__machine").equipment).not.toContain("bench");
     expect(byId("hip_thrust__bodyweight").instructions.map((step) => step.en).join(" ")).not.toContain("to stand");
+    const legPressSteps = byId("leg_press__machine").instructions;
+    expect(legPressSteps.map((step) => step.en).join(" ")).not.toMatch(/stand|lower the hips/i);
+    expect(legPressSteps.map((step) => step.vi).join(" ")).not.toMatch(/đứng lên|hạ hông/i);
+    expect(legPressSteps.map((step) => step.en).join(" ")).toContain("hips against the pad");
+    expect(legPressSteps.map((step) => step.vi).join(" ")).toContain("hông áp đệm");
     expect(byId("leg_extension__cable").equipment).toEqual(["cable", "bench"]);
     expect(byId("leg_extension__machine").equipment).toEqual(["machine"]);
     const machine = byId("biceps_curl__machine");
