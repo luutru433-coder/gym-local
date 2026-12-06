@@ -2,7 +2,11 @@ import { compose, gear, mistake, type Family } from "./compose";
 import { t } from "./movements/shared";
 import { nsca, ace, exrx } from "./references";
 
-const calf: Family["motion"] = { position: "stand", joint: "ankle", start: [-89, -89], end: [-85, -81], error: [-60, -90] };
+const calf: Family["motion"] = {
+  position: "stand", joint: "ankle", start: [-89, -89], end: [-89, -89], error: [-60, -90],
+  foot: [0, -48], pose: { pin: ["toe", 110, 152] },
+  errors: [{ leg: [-62, -110], foot: 0 }, { torso: 67 }]
+};
 const standingOnOtherLeg = { pin: ["ankle2", 97, 148], leg2: [-91, -89], foot2: -18 } satisfies NonNullable<Family["motion"]["pose"]>;
 
 export const legGuides = compose({
@@ -82,7 +86,10 @@ export const legGuides = compose({
     }
   },
   seated_calf_raise: {
-    references: [nsca("§2.19 Seated Calf Raise")], motion: { ...calf, position: "sit", start: [-4, -88], end: [1, -85], error: [16, -68] },
+    references: [nsca("§2.19 Seated Calf Raise")], motion: {
+      ...calf, position: "sit", start: [-4, -88], end: [-4, -88],
+      pose: { pin: ["toe", 137, 152], scale: { shin: 1 } }, errors: [{ leg: [16, -68], foot: 0 }, { torso: 67 }]
+    },
     setup: t("Giữ gối gập, đặt phần trước bàn chân lên mặt tựa chắc.", "Keep the knees bent with the forefeet on a firm surface."),
     effort: t("Nâng gót trong khi đùi và gối giữ ổn định.", "Raise the heels while keeping thighs and knees steady."),
     control: t("Hạ gót chậm tới tầm bắp chân thấy thoải mái.", "Lower the heels slowly through a comfortable range."),

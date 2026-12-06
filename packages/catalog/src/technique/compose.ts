@@ -18,6 +18,7 @@ type Motion = {
   hold?: boolean;
   bilateral?: boolean;
   lowerFirst?: boolean;
+  foot?: [number, number];
   pose?: Partial<TechniquePose>;
   errors?: [Partial<TechniquePose>, Partial<TechniquePose>];
 };
@@ -128,6 +129,7 @@ function compile(movementId: string, equipment: EquipmentType, family: Family, a
       arm: wristMotion ? limb : motion.pose?.arm ?? base.arm,
       leg: wrong && motion.legs ? motion.error : wristMotion || motion.legs || position === "hipThrust" || !["ankle", "hip", "knee"].includes(motion.joint) ? legs : limb,
       ...motion.pose,
+      ...(motion.foot ? { foot: motion.foot[end ? 1 : 0] } : {}),
       ...(motion.bilateral && position === "side" ? { leg2: limb } : {})
     };
   };

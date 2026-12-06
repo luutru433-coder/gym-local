@@ -339,6 +339,16 @@ describe("exercise technique figures", () => {
     expect(measureAngle(end, ["shoulder", "hip", "knee"])).toBeGreaterThan(165);
   });
 
+  it.each(["standing_calf_raise__smith", "seated_calf_raise__machine"])("pivots at a planted forefoot for %s", async (id) => {
+    const { figure } = (await loadExerciseTechnique(id))!.phases[0];
+    const [start, end] = figure.poses.map((pose) => resolvePose(pose, figure.view));
+    expect(end.toe[0]).toBeCloseTo(start.toe[0]);
+    expect(end.toe[1]).toBeCloseTo(figure.floor!);
+    expect(start.toe[1]).toBeCloseTo(figure.floor!);
+    expect(end.ankle[1]).toBeLessThan(start.ankle[1] - 5);
+    expect(measureAngle(end, ["knee", "ankle", "toe"])).toBeGreaterThan(measureAngle(start, ["knee", "ankle", "toe"]) + 40);
+  });
+
   it("measures angles from the pose instead of storing them", () => {
     const straight = resolvePose({ hip: [100, 100], torso: 90, arm: [-90, -90], leg: [-90, -90] }, "side");
     const bent = resolvePose({ hip: [100, 100], torso: 90, arm: [-90, 0], leg: [0, -90] }, "side");
