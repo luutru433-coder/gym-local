@@ -48,14 +48,14 @@ export const pressGuides = compose({
   },
   push_up: {
     references: [ace("Push-ups", "41/push-up")],
-    motion: { position: "floor", joint: "elbow", start: [-64, -83], end: [-114, -49], error: [-10, -90] },
+    motion: { position: "floor", joint: "elbow", start: [-64, -83], end: [-114, -49], error: [-10, -90], lowerFirst: true },
     setup: t("Giữ vai, hông và chân thành một đường; đặt tay hơi rộng hơn vai.", "Keep shoulders, hips and legs aligned; set your hands just outside shoulder width."),
     effort: t("Đẩy mặt tựa ra xa, di chuyển ngực và hông cùng nhau.", "Push the support away so the chest and hips move together."),
     control: t("Gập khuỷu chéo về sau và hạ ngực về điểm tựa trong tầm kiểm soát.", "Bend the elbows diagonally back and lower the chest toward the support under control."),
     mistakes: [mistake("Khuỷu xòe ngang", "Flaring the elbows", "Hướng khuỷu chéo về sau.", "Let the elbows travel diagonally back."), mistake("Hông võng", "Sinking at the hips", "Siết mông và dùng vị trí tay cao hơn nếu cần.", "Squeeze the glutes and elevate your hands if needed.")],
     gear: {
       resistance_band: gear(t("Vắt dây qua lưng trên, ghim hai đầu dưới lòng bàn tay.", "Loop the band across the upper back and trap both ends under your palms."), t("Đẩy sàn ra xa và giữ dây ở lưng trên, không để trượt lên cổ.", "Push the floor away and keep the band from sliding toward the neck.")),
-      smith: gear(t("Khóa thanh Smith ở độ cao phù hợp và thử thanh trước khi tựa.", "Lock the Smith bar at a suitable height and test it before leaning on it."), t("Hạ ngực về thanh rồi đẩy ra; nâng thanh lên nếu không giữ được thân thẳng.", "Lower toward the bar and push away; raise it if you can't stay aligned."), "split", undefined, { start: [0, 11], end: [-26, 45] })
+      smith: gear(t("Khóa thanh Smith ở độ cao phù hợp và thử thanh trước khi tựa.", "Lock the Smith bar at a suitable height and test it before leaning on it."), t("Hạ ngực về thanh rồi đẩy ra; nâng thanh lên nếu không giữ được thân thẳng.", "Lower toward the bar and push away; raise it if you can't stay aligned."), "split", undefined, { start: [0, 4], end: [-51, 47] })
     }
   },
   dip: {

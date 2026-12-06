@@ -287,6 +287,17 @@ describe("exercise technique figures", () => {
     expect(dumbbells.phases.flatMap(({ cues }) => cues.map(({ text }) => text.en)).join(" ")).toContain("up and slightly inward");
   });
 
+  it.each(["resistance_band", "smith"])("bends on lowering and straightens on effort for %s push-ups", async (equipment) => {
+    const guide = (await loadExerciseTechnique(`push_up__${equipment}`))!;
+    const [lowering, effort] = guide.phases;
+    const elbowAngles = ({ figure }: typeof lowering) =>
+      figure.poses.map((pose) => measureAngle(resolvePose(pose, figure.view), ["shoulder", "elbow", "wrist"]));
+    const [straight, bent] = elbowAngles(lowering);
+    expect(straight).toBeGreaterThan(155);
+    expect(bent).toBeLessThan(125);
+    expect(elbowAngles(effort)).toEqual([bent, straight]);
+  });
+
   it("measures angles from the pose instead of storing them", () => {
     const straight = resolvePose({ hip: [100, 100], torso: 90, arm: [-90, -90], leg: [-90, -90] }, "side");
     const bent = resolvePose({ hip: [100, 100], torso: 90, arm: [-90, 0], leg: [0, -90] }, "side");
