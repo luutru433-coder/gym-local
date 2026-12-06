@@ -1,9 +1,6 @@
-import type { ExerciseTechnique } from "@gym/contracts";
-import { armTechniques } from "./movements/arms";
-import { chestPressTechniques } from "./movements/chest-press";
-import { compoundTechniques } from "./movements/compound";
-import { lowerTechniques } from "./movements/lower";
-import { upperTechniques } from "./movements/upper";
+import { TECHNIQUE_GROUPS } from "./index";
 
 /** Every record at once, for content checks; the app loads one group at a time through `loadExerciseTechnique`. */
-export const EXERCISE_TECHNIQUES: ExerciseTechnique[] = [...chestPressTechniques, ...compoundTechniques, ...upperTechniques, ...armTechniques, ...lowerTechniques];
+export async function loadAllExerciseTechniques() {
+  return (await Promise.all([...new Set(Object.values(TECHNIQUE_GROUPS))].map((group) => group()))).flat();
+}

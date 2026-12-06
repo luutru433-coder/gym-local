@@ -22,6 +22,9 @@ export type Frame = Omit<TechniqueFigure, "poses">;
 type Shift = [number, number];
 
 export const cue = (vi: string, en: string, mark: TechniqueMark = {}): TechniqueCue => ({ ...mark, text: t(vi, en) });
+export const legacyBreathingCue = (vi: string, hold: boolean): TechniqueCue => cue(vi, hold
+  ? "Keep enough tension to hold the position while breathing steadily; do not hold your breath."
+  : "Brace lightly; breathe out through the effort and in on the controlled return.");
 export const ang = (from: string, vertex: string, to: string, shift?: Shift): TechniqueMark => ({ angle: [from, vertex, to], ...(shift ? { shift } : {}) });
 export const at = (joint: string, arrow?: number, shift?: Shift): TechniqueMark => ({ at: joint, ...(arrow === undefined ? {} : { arrow }), ...(shift ? { shift } : {}) });
 

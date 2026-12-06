@@ -17,19 +17,19 @@ function inclinePress(kind: "bar" | "dumbbell", equipment: ExerciseTechnique["eq
     ]],
     phases: [
       [stepTitle.lower, [top, bottom], [
-        cue("Hạ tạ xuống ngực trên, ngay dưới xương đòn.", "Lower to the upper chest, just below the collarbone.", at("wrist", -90, [14, 0])),
+        cue(kind === "bar" ? "Hạ thanh về ngực trên, không về cổ." : "Hạ hai tạ xuống hai bên ngực trên đến tầm vai thoải mái; không cần chạm ngực.", kind === "bar" ? "Lower the bar toward the upper chest, not the neck." : "Lower the dumbbells beside the upper chest within a comfortable shoulder range; they need not touch the chest.", at("wrist", -90, [14, 0])),
         cue("Cẳng tay luôn thẳng đứng 90° so với sàn.", "Forearms stay vertical, 90° to the floor.", ang("fwd", "elbow", "wrist", [14, 0])),
         cue("Khuỷu mở khoảng 45–60° so với thân, không xòe ngang vai.", "Elbows about 45–60° from the torso, not flared to shoulder level.", at("elbow", undefined, [0, 14]))
       ]],
       [stepTitle.press, [bottom, top], [
-        cue("Đẩy thẳng lên, kết thúc với tạ ngay trên khớp vai.", "Press straight up and finish with the weight over the shoulder joint.", at("wrist", 90, [14, 0])),
+        cue(kind === "bar" ? "Đẩy thanh lên và hơi về phía đầu để kết thúc trên vai." : "Đẩy hai tạ lên và hơi khép vào trên vai, không cần để chúng chạm nhau.", kind === "bar" ? "Press the bar up and slightly back to finish over the shoulders." : "Press the bells up and slightly inward over the shoulders without needing them to touch.", at("wrist", 90, [14, 0])),
         cue("Tay duỗi gần thẳng khoảng 170–180°.", "Arms finish almost straight, about 170–180°.", ang("shoulder", "elbow", "wrist", [14, 0])),
         cue("Bả vai vẫn ép vào ghế, không đẩy vai ra trước.", "Shoulder blades stay pinned to the bench; no reaching forward.", at("shoulder", undefined, [-14, 8]))
       ]]
     ],
     mistakes: [
       [t("Ghế dốc quá cao", "Bench set too steep"), t("Hạ ghế về 30–45° để ngực trên làm việc thay vì vai.", "Drop the bench to 30–45° so the upper chest works instead of the shoulders."), { ...steep, arm: [-70, 90] }, bottom, ang("back", "hip", "shoulder", [-4, 14]), { lines: [] }],
-      [t("Hạ tạ quá thấp về phía bụng, cẳng tay nghiêng", "Lowering toward the belly with tilted forearms"), t("Chạm tạ ở ngực trên để cẳng tay thẳng đứng 90°.", "Touch the upper chest so the forearms stay vertical at 90°."), { ...lying, arm: [-20, 58] }, bottom, ang("fwd", "elbow", "wrist", [14, 0])]
+      [t("Hạ tạ quá thấp về phía bụng, cẳng tay nghiêng", "Lowering toward the belly with tilted forearms"), kind === "bar" ? t("Hạ thanh về ngực trên, giữ cổ tay trên khuỷu.", "Aim the bar toward the upper chest with wrists over elbows.") : t("Hạ tạ bên ngực trên, giữ cổ tay trên khuỷu và dừng trước khi vai khó chịu.", "Lower beside the upper chest with wrists over elbows, stopping before the shoulders feel strained."), { ...lying, arm: [-20, 58] }, bottom, ang("fwd", "elbow", "wrist", [14, 0])]
     ]
   });
 }

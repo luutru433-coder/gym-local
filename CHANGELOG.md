@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — Exercise technique
+
+- Complete offline technique coverage for all built-in equipment variations, with Vietnamese setup, breathing, movement phases and illustrated fixes in the new guides. Existing bilingual guides retain their English text.
+- Show coaching references separately from video and artwork credits, and identify original Gym Local guidance that has not been independently reviewed.
+- Clarify standing cable pressing, barbell and dumbbell incline pressing, split-stance form, and breathing during a plank.
+
 ## Unreleased — Workout rest settings
 
 - Set a personal rest duration for workouts, or leave it unset to keep the routine timings and the 90-second default for individually added exercises.
