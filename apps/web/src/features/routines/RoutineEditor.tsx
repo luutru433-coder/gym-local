@@ -145,8 +145,8 @@ export function RoutineEditor({ routine, profile, onClose, onSave, onDelete }: R
           ...item,
           sets: item.sets.map((set) => set.durationSeconds !== undefined ? set : {
             ...set,
-            minReps: Math.min(set.minReps ?? 8, set.maxReps ?? 12),
-            maxReps: Math.max(set.minReps ?? 8, set.maxReps ?? 12)
+            minReps: Math.round(Math.min(set.minReps ?? 8, set.maxReps ?? 12)),
+            maxReps: Math.round(Math.max(set.minReps ?? 8, set.maxReps ?? 12))
           })
         })),
         updatedAt: new Date().toISOString()

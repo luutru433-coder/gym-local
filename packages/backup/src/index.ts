@@ -1,5 +1,7 @@
 import JSZip from "jszip";
-import { APP_VERSIONS, CUSTOM_MOVEMENT_ID_PREFIX, CUSTOM_VARIANT_ID_PREFIX, FOOD_GROUP_IDS, type BackupPayload } from "@gym/contracts";
+import GraphemeSplitter from "grapheme-splitter";
+import { APP_VERSIONS, CUSTOM_MOVEMENT_ID_PREFIX, CUSTOM_VARIANT_ID_PREFIX, FOOD_GROUP_IDS, createId, type BackupPayload, type Routine, type Movement, type ExerciseVariant } from "@gym/contracts";
+import { EXERCISE_VARIANTS } from "@gym/catalog";
 import { z } from "zod";
 
 const manifestSchema = z.object({
@@ -765,4 +767,114 @@ export function workoutCsv(data: BackupPayload["data"]): string {
     ].map(String));
   })));
   return rows.map((row) => row.map(csvCell).join(",")).join("\n");
+}
+
+// Unlike personal backups, shared plans strip unknown fields at every level.
+const shareText = localizedTextSchema.strip();
+// Older editor saves may contain fractional rep targets. Exchange whole reps without rewriting the source routine.
+const shareTarget = routineTargetSchema.strip().extend({ minReps: nonNegativeNumber.optional(), maxReps: nonNegativeNumber.optional() })
+  .refine((set) => set.minReps === undefined || set.maxReps === undefined || set.minReps <= set.maxReps, "Invalid repetition range")
+  .transform((set) => ({ ...set, ...(set.minReps === undefined ? {} : { minReps: Math.round(set.minReps) }), ...(set.maxReps === undefined ? {} : { maxReps: Math.round(set.maxReps) }) }))
+  .pipe(routineTargetSchema.strip());
+const shareRoutine = routineSchema.strip().extend({
+  name: shareText,
+  items: z.array(routineItemSchema.strip().extend({ sets: z.array(shareTarget) }))
+});
+const shareMovement = customMovementSchema.strip().extend({ name: shareText, description: shareText });
+const shareVariant = customVariantSchema.omit({ media: true, videoGuides: true, sourceIds: true, deprecatedAt: true, supersededBy: true }).strip().extend({
+  name: shareText,
+  instructions: z.array(shareText), cues: z.array(shareText), commonMistakes: z.array(shareText), safety: z.array(shareText)
+});
+const routinePlanSchema = z.object({
+  format: z.literal("gym-local-routines"), version: z.literal(1),
+  routines: z.array(shareRoutine).min(1), customMovements: z.array(shareMovement), customVariants: z.array(shareVariant)
+}).strict();
+
+export interface RoutinePlan {
+  routines: Routine[];
+  customMovements: Movement[];
+  customVariants: ExerciseVariant[];
+}
+
+function validateRoutinePlan(raw: unknown): RoutinePlan {
+  const parsed = routinePlanSchema.parse(raw);
+  const variants: ExerciseVariant[] = parsed.customVariants.map((variant) => ({ ...variant, media: [], videoGuides: [], sourceIds: [] }));
+  const movements = parsed.customMovements;
+  for (const records of [variants, movements, parsed.routines]) {
+    if (new Set(records.map((record) => record.id)).size !== records.length) throw new Error("Duplicate IDs in routine file");
+  }
+  if (movements.some((movement) => !movement.id.startsWith(CUSTOM_MOVEMENT_ID_PREFIX)) || variants.some((variant) => !variant.id.startsWith(CUSTOM_VARIANT_ID_PREFIX) || !movements.some((movement) => movement.id === variant.movementId))) {
+    throw new Error("Invalid custom exercise reference");
+  }
+  for (const routine of parsed.routines) {
+    if (!routine.name.vi.trim() || !routine.name.en.trim()) throw new Error("Routine name is required");
+    for (const item of routine.items) {
+      const variant = EXERCISE_VARIANTS.find((entry) => entry.id === item.preferredVariantId) ?? variants.find((entry) => entry.id === item.preferredVariantId);
+      if (!variant || variant.movementId !== item.movementId) throw new Error("Missing or mismatched exercise reference");
+      if (item.sets.some((set) => set.minReps !== undefined && set.maxReps !== undefined && set.maxReps < set.minReps)) throw new Error("Invalid repetition range");
+    }
+  }
+  const referenced = new Set(parsed.routines.flatMap((routine) => routine.items.map((item) => item.preferredVariantId)));
+  const usedVariants = variants.filter((variant) => referenced.has(variant.id));
+  const usedMovements = new Set(usedVariants.map((variant) => variant.movementId));
+  return { routines: parsed.routines, customVariants: usedVariants, customMovements: movements.filter((movement) => usedMovements.has(movement.id)) };
+}
+
+/** Routine definitions only: no personal backup data or exercise media is serialized. */
+export function exportRoutinePlan(routines: Routine[], customMovements: Movement[] = [], customVariants: ExerciseVariant[] = []): string {
+  const referenced = new Set(routines.flatMap((routine) => routine.items.map((item) => item.preferredVariantId)));
+  const variants = customVariants.filter((variant) => referenced.has(variant.id));
+  const movementIds = new Set(variants.map((variant) => variant.movementId));
+  const plan = validateRoutinePlan({ format: "gym-local-routines", version: 1, routines, customMovements: customMovements.filter((movement) => movementIds.has(movement.id)), customVariants: variants });
+  return JSON.stringify(routinePlanSchema.parse({ format: "gym-local-routines", version: 1, ...plan }), null, 2);
+}
+
+/** Parsing/preview never writes storage. Full backups and future file versions are rejected. */
+export function readRoutinePlan(text: string): RoutinePlan {
+  return validateRoutinePlan(JSON.parse(text));
+}
+
+/** Fresh IDs preserve exact-variant history on both devices, even if the file came from this device. */
+export function copyRoutinePlan(plan: RoutinePlan, existingMovements: Movement[] = []): RoutinePlan {
+  const validated = validateRoutinePlan({ format: "gym-local-routines", version: 1, ...plan });
+  const movementIds = new Map(validated.customMovements.map((movement) => [movement.id, createId("custom_movement")]));
+  const variantIds = new Map(validated.customVariants.map((variant) => [variant.id, createId("custom_variant")]));
+  const normalized = (name: string) => name.trim().replace(/\s+/g, " ");
+  const names = new Set(existingMovements.filter((movement) => movement.reviewStatus !== "deprecated").map((movement) => normalized(movement.name.vi).toLocaleLowerCase()));
+  const suffixes = new Map<string, string>();
+  const segmenter = typeof Intl.Segmenter === "function" ? new Intl.Segmenter(undefined, { granularity: "grapheme" }) : undefined;
+  const splitter = new GraphemeSplitter();
+  const suffixed = (name: Movement["name"], suffix: string) => {
+    const shorten = (value: string) => {
+      let result = "";
+      const valueNormalized = normalized(value);
+      const segments = segmenter ? Array.from(segmenter.segment(valueNormalized), ({ segment }) => segment) : splitter.iterateGraphemes(valueNormalized);
+      for (const segment of segments) {
+        if (result.length + segment.length > 80 - suffix.length) break;
+        result += segment;
+      }
+      return `${result.trimEnd()}${suffix}`.trim();
+    };
+    return { vi: shorten(name.vi), en: shorten(name.en) };
+  };
+  const customMovements = validated.customMovements.map((movement) => {
+    let suffix = "";
+    let number = 1;
+    while (names.has(suffixed(movement.name, suffix).vi.trim().toLocaleLowerCase())) suffix = ` (${++number})`;
+    const name = suffixed(movement.name, suffix);
+    names.add(name.vi.trim().toLocaleLowerCase());
+    suffixes.set(movement.id, suffix);
+    return { ...movement, name, id: movementIds.get(movement.id)! };
+  });
+  const timestamp = new Date().toISOString();
+  return {
+    customMovements,
+    customVariants: validated.customVariants.map((variant) => ({ ...variant, name: suffixed(variant.name, suffixes.get(variant.movementId)!), id: variantIds.get(variant.id)!, movementId: movementIds.get(variant.movementId)! })),
+    routines: validated.routines.map((routine) => ({
+      ...routine, id: createId("routine"), sourceTemplateId: undefined, createdAt: timestamp, updatedAt: timestamp,
+      items: routine.items.map((item) => ({ ...item, id: createId("routine_item"), movementId: movementIds.get(item.movementId) ?? item.movementId,
+        preferredVariantId: variantIds.get(item.preferredVariantId) ?? item.preferredVariantId,
+        sets: item.sets.map((set) => ({ ...set, id: createId("target") })) }))
+    }))
+  };
 }
