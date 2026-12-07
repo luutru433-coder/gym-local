@@ -15,6 +15,8 @@ Import validates the entire file and exact movement/variant references before sh
 
 Imported custom exercises receive a unique numbered name when needed so both originals and copies remain editable. Legacy fractional rep targets are rounded to whole reps in the exchange boundary, without rewriting the source routine; negative, non-finite and inverted ranges still reject before rounding. The editor also saves whole rep targets. The UI discloses these normalizations, and imported records stay valid for personal backups.
 
+Unicode-safe name shortening uses the bundled MIT-licensed `graphemer` splitter rather than requiring the optional `Intl.Segmenter` browser API, keeping routine imports usable on older supported browsers and offline.
+
 Training consistency is derived from existing completed sessions, by local completion date. A qualifying Monday–Sunday week meets the profile's current distinct-day goal. Multiple sessions on one day count once. An unfinished current week preserves the previous streak until the week ends; meeting the goal extends it immediately. Best streak uses the current goal across all history. Future timestamps are excluded. No new persistent streak counters or calendar records exist.
 
 ## Migration and compatibility

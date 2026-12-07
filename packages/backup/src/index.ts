@@ -1,4 +1,5 @@
 import JSZip from "jszip";
+import Graphemer from "graphemer";
 import { APP_VERSIONS, CUSTOM_MOVEMENT_ID_PREFIX, CUSTOM_VARIANT_ID_PREFIX, FOOD_GROUP_IDS, createId, type BackupPayload, type Routine, type Movement, type ExerciseVariant } from "@gym/contracts";
 import { EXERCISE_VARIANTS } from "@gym/catalog";
 import { z } from "zod";
@@ -841,11 +842,11 @@ export function copyRoutinePlan(plan: RoutinePlan, existingMovements: Movement[]
   const normalized = (name: string) => name.trim().replace(/\s+/g, " ");
   const names = new Set(existingMovements.filter((movement) => movement.reviewStatus !== "deprecated").map((movement) => normalized(movement.name.vi).toLocaleLowerCase()));
   const suffixes = new Map<string, string>();
-  const segmenter = new Intl.Segmenter(undefined, { granularity: "grapheme" });
+  const splitter = new Graphemer();
   const suffixed = (name: Movement["name"], suffix: string) => {
     const shorten = (value: string) => {
       let result = "";
-      for (const { segment } of segmenter.segment(normalized(value))) {
+      for (const segment of splitter.iterateGraphemes(normalized(value))) {
         if (result.length + segment.length > 80 - suffix.length) break;
         result += segment;
       }

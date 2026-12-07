@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { cloneRoutineTemplate } from "@gym/workouts";
 import { buildCustomExercise } from "@gym/catalog/custom";
 import { copyRoutinePlan, exportRoutinePlan, readRoutinePlan } from "./index";
@@ -96,5 +96,17 @@ describe("routine-only files", () => {
       expect(copied.customMovements[0].name.vi.length).toBeLessThanOrEqual(80);
       expect(copied.customMovements[0].name.vi.replace(/\s+/g, " ")).toBe(copied.customMovements[0].name.vi);
     }
+  });
+  it("imports built-in and Unicode custom plans without the optional Intl.Segmenter browser API", () => {
+    const { routine, movement, variant } = fixture();
+    const name = { vi: `${"A".repeat(75)}💪ABC`, en: `${"A".repeat(75)}💪ABC` };
+    const custom = { ...movement, name };
+    const plan = readRoutinePlan(exportRoutinePlan([routine], [custom], [{ ...variant, name }]));
+    vi.stubGlobal("Intl", Object.create(Intl, { Segmenter: { value: undefined } }));
+    try {
+      expect(copyRoutinePlan(plan, [custom]).customMovements[0].name.vi).toBe(`${"A".repeat(75)} (2)`);
+      const builtIn = readRoutinePlan(exportRoutinePlan([cloneRoutineTemplate("tpl_full_body_a")]));
+      expect(copyRoutinePlan(builtIn).routines).toHaveLength(1);
+    } finally { vi.unstubAllGlobals(); }
   });
 });
