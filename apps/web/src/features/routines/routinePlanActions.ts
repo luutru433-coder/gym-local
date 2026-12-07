@@ -4,7 +4,7 @@ import { addRoutinePlan } from "@gym/storage/routine-import";
 import { useGymStore } from "../../store/useGymStore";
 
 export async function importRoutinePlan(plan: RoutinePlan): Promise<void> {
-  const copies = copyRoutinePlan(plan);
+  const copies = copyRoutinePlan(plan, useGymStore.getState().customMovements);
   await addRoutinePlan(copies);
   const current = useGymStore.getState();
   const customMovements = [...current.customMovements, ...copies.customMovements];

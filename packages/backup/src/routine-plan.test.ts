@@ -48,4 +48,22 @@ describe("routine-only files", () => {
     ]) expect(() => readRoutinePlan(JSON.stringify({ ...valid, ...change }))).toThrow();
     expect(() => readRoutinePlan("not json")).toThrow();
   });
+  it("keeps same-device and repeated imports editable with distinct names, without changing existing exercises", () => {
+    const { routine, movement, variant } = fixture();
+    const plan = readRoutinePlan(exportRoutinePlan([routine], [movement], [variant]));
+    const existing = { ...movement, name: { vi: " MY PRESS ", en: "My press" } };
+    const first = copyRoutinePlan(plan, [existing]);
+    const second = copyRoutinePlan(plan, [existing, ...first.customMovements]);
+    expect(first.customMovements[0].name).toEqual({ vi: "My press (2)", en: "My press (2)" });
+    expect(first.customVariants[0].name).toEqual(first.customMovements[0].name);
+    expect(second.customMovements[0].name.vi).toBe("My press (3)");
+    expect(first.customVariants[0].loadEntryMode).toBe("per_hand");
+    expect(existing.name.vi).toBe(" MY PRESS ");
+    expect(plan.customMovements[0].name.vi).toBe("My press");
+    const longName = "A".repeat(80);
+    const longPlan = { ...plan, customMovements: [{ ...movement, name: { vi: longName, en: longName } }] };
+    const copy = copyRoutinePlan(longPlan, longPlan.customMovements);
+    expect(copy.customMovements[0].name.vi).toHaveLength(80);
+    expect(copy.customMovements[0].name.vi).toMatch(/ \(2\)$/);
+  });
 });

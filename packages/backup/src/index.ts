@@ -829,14 +829,26 @@ export function readRoutinePlan(text: string): RoutinePlan {
 }
 
 /** Fresh IDs preserve exact-variant history on both devices, even if the file came from this device. */
-export function copyRoutinePlan(plan: RoutinePlan): RoutinePlan {
+export function copyRoutinePlan(plan: RoutinePlan, existingMovements: Movement[] = []): RoutinePlan {
   const validated = validateRoutinePlan({ format: "gym-local-routines", version: 1, ...plan });
   const movementIds = new Map(validated.customMovements.map((movement) => [movement.id, createId("custom_movement")]));
   const variantIds = new Map(validated.customVariants.map((variant) => [variant.id, createId("custom_variant")]));
+  const names = new Set(existingMovements.filter((movement) => movement.reviewStatus !== "deprecated").map((movement) => movement.name.vi.trim().toLocaleLowerCase()));
+  const suffixes = new Map<string, string>();
+  const suffixed = (name: Movement["name"], suffix: string) => suffix ? { vi: `${name.vi.trim().slice(0, 80 - suffix.length)}${suffix}`, en: `${name.en.trim().slice(0, 80 - suffix.length)}${suffix}` } : name;
+  const customMovements = validated.customMovements.map((movement) => {
+    let suffix = "";
+    let number = 1;
+    while (names.has(suffixed(movement.name, suffix).vi.trim().toLocaleLowerCase())) suffix = ` (${++number})`;
+    const name = suffixed(movement.name, suffix);
+    names.add(name.vi.trim().toLocaleLowerCase());
+    suffixes.set(movement.id, suffix);
+    return { ...movement, name, id: movementIds.get(movement.id)! };
+  });
   const timestamp = new Date().toISOString();
   return {
-    customMovements: validated.customMovements.map((movement) => ({ ...movement, id: movementIds.get(movement.id)! })),
-    customVariants: validated.customVariants.map((variant) => ({ ...variant, id: variantIds.get(variant.id)!, movementId: movementIds.get(variant.movementId)! })),
+    customMovements,
+    customVariants: validated.customVariants.map((variant) => ({ ...variant, name: suffixed(variant.name, suffixes.get(variant.movementId)!), id: variantIds.get(variant.id)!, movementId: movementIds.get(variant.movementId)! })),
     routines: validated.routines.map((routine) => ({
       ...routine, id: createId("routine"), sourceTemplateId: undefined, createdAt: timestamp, updatedAt: timestamp,
       items: routine.items.map((item) => ({ ...item, id: createId("routine_item"), movementId: movementIds.get(item.movementId) ?? item.movementId,
