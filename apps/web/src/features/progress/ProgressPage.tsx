@@ -13,16 +13,15 @@ import {
   variantVolumeSummary,
   weeklyMuscleSets,
   weeklyTrainingSummary,
-  workoutCalendar,
   type BodyMetricKey,
   type VariantTrendPoint,
-  type WeeklyTrainingSummary,
-  type WorkoutCalendarDay
+  type WeeklyTrainingSummary
 } from "@gym/progress";
 import { formatDate, formatNumber, localize } from "../../lib/i18n";
 import { useGymStore } from "../../store/useGymStore";
 import { removePastSession } from "./history-actions";
 import { CalorieTargetCard } from "./CalorieTargetCard";
+import { TrainingActivityCard } from "./TrainingActivityCard";
 import { BodyMetricLog, ConfirmDeleteModal, SessionEditModal } from "./HistoryEditors";
 import "./ProgressPage.css";
 
@@ -68,17 +67,6 @@ function localDateKey(date: Date): string {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 }
 
-function rollingCalendar(days: WorkoutCalendarDay[], count = 28): WorkoutCalendarDay[] {
-  const byDate = new Map(days.map((day) => [day.date, day]));
-  const today = new Date();
-  today.setHours(12, 0, 0, 0);
-  return Array.from({ length: count }, (_, index) => {
-    const date = new Date(today);
-    date.setDate(today.getDate() - (count - index - 1));
-    const key = localDateKey(date);
-    return byDate.get(key) ?? { date: key, sessions: 0, completedWorkingSets: 0, externalLoadVolumeKg: 0, durationMinutes: 0 };
-  });
-}
 
 type Text = { vi: string; en: string };
 
@@ -265,8 +253,6 @@ export function ProgressPage() {
     .map((point) => ({ ...point, label: dateFormat.format(new Date(`${point.date.slice(0, 10)}T12:00:00`)) }));
   const latestTrend = showWeightTrend ? bodyData.at(-1)?.trend : undefined;
   const bodyChange = bodyData.length > 1 ? bodyData.at(-1)!.value - bodyData[0].value : undefined;
-  const calendarDays = rollingCalendar(workoutCalendar(sessions));
-  const maxCalendarSets = Math.max(1, ...calendarDays.map((day) => day.completedWorkingSets));
 
   const totalSets = sessions.reduce((total, session) => total + session.exercises.flatMap((exercise) => exercise.sets).filter((set) => set.completedAt && set.type !== "warmup").length, 0);
   const totalVolume = sessions.reduce((sum, session) => sum + sessionExternalVolume(session), 0);
@@ -327,29 +313,16 @@ export function ProgressPage() {
         <div>{RANGES.map((item) => <Chip key={item.key} active={item.key === rangeKey} onClick={() => setRangeKey(item.key)}>{item.label[locale]}</Chip>)}</div>
       </div>
 
+      <TrainingActivityCard sessions={sessions} daysPerWeek={profile.daysPerWeek} locale={locale} onOpenSession={(id) => {
+        setHistoryLimit((limit) => Math.max(limit, sessions.findIndex((session) => session.id === id) + 1));
+        setExpandedSession(id);
+        requestAnimationFrame(() => {
+          const card = document.getElementById(`history-${id}`);
+          card?.scrollIntoView({ block: "center" });
+          card?.querySelector<HTMLButtonElement>("button")?.focus({ preventScroll: true });
+        });
+      }} />
       <div className="progress-insights-grid">
-        <Card className="activity-calendar-card">
-          <SectionTitle eyebrow={locale === "vi" ? "28 ngày gần nhất" : "Last 28 days"} title={locale === "vi" ? "Lịch hoạt động" : "Activity calendar"} />
-          <ol className="activity-calendar" aria-label={locale === "vi" ? "Hoạt động tập luyện trong 28 ngày gần nhất" : "Workout activity over the last 28 days"}>
-            {calendarDays.map((day) => {
-              const date = new Date(`${day.date}T12:00:00`);
-              const level = day.completedWorkingSets === 0 ? 0 : Math.max(1, Math.ceil((day.completedWorkingSets / maxCalendarSets) * 4));
-              const readableDate = formatDate(day.date, locale, { weekday: "short", day: "numeric", month: "short" });
-              const activityLabel = locale === "vi"
-                ? `${readableDate}: ${day.sessions} buổi, ${day.completedWorkingSets} set chính, ${day.durationMinutes} phút, ${formatNumber(day.externalLoadVolumeKg, locale, 0)} kg·reps`
-                : `${readableDate}: ${day.sessions} workouts, ${day.completedWorkingSets} working sets, ${day.durationMinutes} minutes, ${formatNumber(day.externalLoadVolumeKg, locale, 0)} kg·reps`;
-              return (
-                <li key={day.date} className={`activity-day activity-day--${level}`} title={activityLabel} aria-label={activityLabel}>
-                  <span>{new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-US", { weekday: "narrow" }).format(date)}</span>
-                  <time dateTime={day.date}>{date.getDate()}</time>
-                  {day.sessions > 0 ? <i aria-hidden="true">{day.sessions}</i> : null}
-                </li>
-              );
-            })}
-          </ol>
-          <div className="activity-calendar__legend" aria-hidden="true"><span>{locale === "vi" ? "Ít" : "Less"}</span>{[0, 1, 2, 3, 4].map((level) => <i key={level} className={`activity-day--${level}`} />)}<span>{locale === "vi" ? "Nhiều" : "More"}</span></div>
-          <p className="fine-print">{locale === "vi" ? "Màu đậm hơn thể hiện nhiều set chính đã hoàn tất hơn trong ngày." : "Darker cells represent more completed working sets that day."}</p>
-        </Card>
 
         <Card className="variant-trend-card">
           <div className="variant-trend-card__header">
@@ -480,7 +453,7 @@ export function ProgressPage() {
             {sessions.slice(0, historyLimit).map((session) => {
               const open = expandedSession === session.id;
               const sessionName = session.routineNameSnapshot ? localize(session.routineNameSnapshot, locale) : (locale === "vi" ? "Buổi tập" : "Workout");
-              return <Card className={open ? "history-card history-card--open" : "history-card"} key={session.id}><button type="button" className="history-card__head" aria-expanded={open} aria-controls={`${session.id}-details`} onClick={() => setExpandedSession(open ? undefined : session.id)}><span className="history-card__date"><strong>{new Date(session.finishedAt!).getDate()}</strong><small>{formatDate(session.finishedAt!, locale, { month: "short" })}</small></span><div><h3>{sessionName}</h3><p>{session.exercises.length} {locale === "vi" ? "động tác" : "exercises"} · {formatNumber(sessionExternalVolume(session), locale, 0)} kg·reps</p></div><ChevronDown size={19} /></button>{open ? <ul id={`${session.id}-details`}>{session.exercises.map((exercise) => <li key={exercise.id}><div><strong>{localize(exercise.variantNameSnapshot, locale)}</strong><small>{exercise.sets.filter((set) => set.completedAt && set.type !== "warmup").length} sets</small></div><span>{completedPerformanceLabel(exercise, locale)}</span></li>)}</ul> : null}{open && session.notes ? <p className="history-card__note">{session.notes}</p> : null}{open ? <div className="history-card__actions"><Button variant="secondary" size="sm" onClick={() => setEditingSession(session)}><Pencil size={15} aria-hidden="true" />{locale === "vi" ? "Sửa buổi tập" : "Edit workout"}</Button><Button variant="danger" size="sm" onClick={() => setDeletingSession(session)}><Trash2 size={15} aria-hidden="true" />{locale === "vi" ? "Xóa buổi tập" : "Delete workout"}</Button></div> : null}</Card>;
+              return <Card id={`history-${session.id}`} className={open ? "history-card history-card--open" : "history-card"} key={session.id}><button type="button" className="history-card__head" aria-expanded={open} aria-controls={`${session.id}-details`} onClick={() => setExpandedSession(open ? undefined : session.id)}><span className="history-card__date"><strong>{new Date(session.finishedAt!).getDate()}</strong><small>{formatDate(session.finishedAt!, locale, { month: "short" })}</small></span><div><h3>{sessionName}</h3><p>{session.exercises.length} {locale === "vi" ? "động tác" : "exercises"} · {formatNumber(sessionExternalVolume(session), locale, 0)} kg·reps</p></div><ChevronDown size={19} /></button>{open ? <ul id={`${session.id}-details`}>{session.exercises.map((exercise) => <li key={exercise.id}><div><strong>{localize(exercise.variantNameSnapshot, locale)}</strong><small>{exercise.sets.filter((set) => set.completedAt && set.type !== "warmup").length} sets</small></div><span>{completedPerformanceLabel(exercise, locale)}</span></li>)}</ul> : null}{open && session.notes ? <p className="history-card__note">{session.notes}</p> : null}{open ? <div className="history-card__actions"><Button variant="secondary" size="sm" onClick={() => setEditingSession(session)}><Pencil size={15} aria-hidden="true" />{locale === "vi" ? "Sửa buổi tập" : "Edit workout"}</Button><Button variant="danger" size="sm" onClick={() => setDeletingSession(session)}><Trash2 size={15} aria-hidden="true" />{locale === "vi" ? "Xóa buổi tập" : "Delete workout"}</Button></div> : null}</Card>;
             })}
             {sessions.length > historyLimit ? <button type="button" className="text-link" onClick={() => setHistoryLimit((limit) => limit + 20)}>{locale === "vi" ? `Xem thêm buổi cũ hơn (còn ${sessions.length - historyLimit})` : `Show older workouts (${sessions.length - historyLimit} more)`}</button> : null}
             {!sessions.length ? <EmptyState icon={<TrendingUp />} title={locale === "vi" ? "Chưa có buổi đã lưu" : "No finished workouts"} body={locale === "vi" ? "Kết thúc buổi tập đầu tiên để bắt đầu theo dõi tiến độ." : "Finish your first workout to begin tracking progress."} /> : null}

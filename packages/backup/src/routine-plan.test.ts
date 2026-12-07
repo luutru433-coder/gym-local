@@ -1,0 +1,51 @@
+import { describe, expect, it } from "vitest";
+import { cloneRoutineTemplate } from "@gym/workouts";
+import { buildCustomExercise } from "@gym/catalog/custom";
+import { copyRoutinePlan, exportRoutinePlan, readRoutinePlan } from "./index";
+
+function fixture() {
+  const routine = cloneRoutineTemplate("tpl_full_body_a");
+  const { movement, variant } = buildCustomExercise({ name: "My press", primaryMuscle: "chest", secondaryMuscles: [], equipment: "dumbbell", loadEntryMode: "per_hand" });
+  routine.items.push({ ...routine.items[0], id: "custom-item", movementId: movement.id, preferredVariantId: variant.id, supersetGroup: "A", note: "Slow descent" });
+  return { routine, movement, variant };
+}
+
+describe("routine-only files", () => {
+  it("round-trips targets, equipment, supersets and custom text without personal metadata or media", () => {
+    const { routine, movement, variant } = fixture();
+    const text = exportRoutinePlan([{ ...routine, profile: { name: "PRIVATE" }, items: routine.items.map((item) => ({ ...item, session: "PRIVATE", sets: item.sets.map((set) => ({ ...set, weightKg: 99, completedAt: "PRIVATE" })) })) } as typeof routine], [movement], [{ ...variant, media: [{ url: "PRIVATE" }] } as typeof variant]);
+    expect(text).not.toContain("PRIVATE");
+    expect(text).not.toContain('"weightKg"');
+    expect(text).not.toContain('"media"');
+    const plan = readRoutinePlan(text);
+    expect(plan.routines[0].items.at(-1)).toMatchObject({ preferredVariantId: variant.id, supersetGroup: "A", note: "Slow descent" });
+    expect(plan.routines[0].items[0].sets).toEqual(routine.items[0].sets);
+    expect(plan.customVariants[0]).toMatchObject({ loadEntryMode: "per_hand", media: [], sourceIds: [] });
+  });
+  it("creates independent copies while preserving built-in IDs and remapping custom exercise references", () => {
+    const { routine, movement, variant } = fixture();
+    const plan = readRoutinePlan(exportRoutinePlan([routine], [movement], [variant]));
+    const first = copyRoutinePlan(plan);
+    const second = copyRoutinePlan(plan);
+    expect(first.routines[0].id).not.toBe(routine.id);
+    expect(first.routines[0].id).not.toBe(second.routines[0].id);
+    expect(first.routines[0].sourceTemplateId).toBeUndefined();
+    expect(first.routines[0].items[0].preferredVariantId).toBe(routine.items[0].preferredVariantId);
+    expect(first.routines[0].items[0].sets[0].id).not.toBe(routine.items[0].sets[0].id);
+    expect(first.routines[0].items.at(-1)).toMatchObject({ movementId: first.customMovements[0].id, preferredVariantId: first.customVariants[0].id });
+    expect(first.customVariants[0].movementId).toBe(first.customMovements[0].id);
+    expect(plan.routines[0].id).toBe(routine.id);
+  });
+  it("rejects backups, future versions, malformed numbers, catalog collisions and missing or mismatched references", () => {
+    const { routine, movement, variant } = fixture();
+    const valid = JSON.parse(exportRoutinePlan([routine], [movement], [variant]));
+    for (const change of [
+      { format: "gym-local-backup" }, { version: 2 }, { sessions: [] }, { routines: [] },
+      { customVariants: [] }, { customMovements: [{ ...movement, id: "squat" }] },
+      { customVariants: [{ ...variant, id: "squat__barbell" }] },
+      { routines: [{ ...routine, items: [{ ...routine.items[0], movementId: "wrong" }] }] },
+      { routines: [{ ...routine, items: [{ ...routine.items[0], restSeconds: -1 }] }] }
+    ]) expect(() => readRoutinePlan(JSON.stringify({ ...valid, ...change }))).toThrow();
+    expect(() => readRoutinePlan("not json")).toThrow();
+  });
+});

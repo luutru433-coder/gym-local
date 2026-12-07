@@ -34,6 +34,7 @@
       "@gym/nutrition": ["packages/nutrition/src/index.ts"],
       "@gym/progress": ["packages/progress/src/index.ts"],
       "@gym/storage/device": ["packages/storage/src/device-preferences.ts"],
+      "@gym/storage/routine-import": ["packages/storage/src/routine-import.ts"],
       "@gym/storage/custom-exercises": ["packages/storage/src/custom-exercises.ts"],
       "@gym/storage/exercise-images": ["packages/storage/src/exercise-images.ts"],
       "@gym/storage/history": ["packages/storage/src/history-edit.ts"],

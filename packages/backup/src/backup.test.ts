@@ -4,7 +4,7 @@ import type { PersonalDataSnapshot, Profile, SavedMealPlan } from "@gym/contract
 import { defaultSettings } from "@gym/storage";
 import { cloneRoutineTemplate, createSessionFromRoutine } from "@gym/workouts";
 import { buildCustomExercise } from "@gym/catalog/custom";
-import { createBackup, readBackup, workoutCsv } from "./index";
+import { createBackup, readBackup, workoutCsv, copyRoutinePlan, exportRoutinePlan, readRoutinePlan } from "./index";
 
 function emptyData(overrides: Partial<PersonalDataSnapshot> = {}): PersonalDataSnapshot {
   return {
@@ -26,6 +26,18 @@ function emptyData(overrides: Partial<PersonalDataSnapshot> = {}): PersonalDataS
     mealPlans: overrides.mealPlans ?? []
   };
 }
+
+it("keeps imported routine/custom exercise copies compatible with personal backup round trips", async () => {
+  const routine = cloneRoutineTemplate("tpl_full_body_a");
+  const { movement, variant } = buildCustomExercise({ name: "Shared press", primaryMuscle: "chest", secondaryMuscles: [], equipment: "dumbbell", loadEntryMode: "per_hand" });
+  routine.items.push({ ...routine.items[0], id: "custom-item", movementId: movement.id, preferredVariantId: variant.id });
+  const copies = copyRoutinePlan(readRoutinePlan(exportRoutinePlan([routine], [movement], [variant])));
+  const data = emptyData(copies);
+  const restored = await readBackup(await createBackup(data));
+  expect(restored.data.routines).toEqual(data.routines);
+  expect(restored.data.customMovements).toEqual(data.customMovements);
+  expect(restored.data.customVariants).toEqual(data.customVariants);
+});
 
 function savedMealPlan(): SavedMealPlan {
   const nutrients = { calories: 420, protein: 28, carbs: 52, fat: 11, vitaminCMg: 18 };

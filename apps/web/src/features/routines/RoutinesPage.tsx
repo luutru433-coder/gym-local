@@ -1,13 +1,15 @@
 import { useState } from "react";
-import { Check, Clock3, Copy, CopyPlus, Dumbbell, Layers3, Pencil, Play, Plus, Sparkles } from "lucide-react";
+import { Check, Clock3, Copy, CopyPlus, Download, Dumbbell, Layers3, Pencil, Play, Plus, Sparkles } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Button, Card, EmptyState, SectionTitle } from "@gym/ui";
 import { createId, type Difficulty, type Goal, type Program, type Routine } from "@gym/contracts";
 import { ROUTINE_TEMPLATES } from "@gym/workouts";
+import { downloadBlob, exportRoutinePlan } from "@gym/backup";
 import { localize } from "../../lib/i18n";
 import { useGymStore } from "../../store/useGymStore";
 import { ProgramEditor } from "./ProgramEditor";
 import { RoutineEditor } from "./RoutineEditor";
+import { RoutinePlanImport } from "./RoutinePlanImport";
 import "./routines.css";
 
 const goalLabels: Record<Goal, { vi: string; en: string }> = {
@@ -106,6 +108,12 @@ export function RoutinesPage() {
     await run(`duplicate-${routine.id}`, async () => { await saveUserRoutine(copy); });
   };
 
+  const shareRoutine = (routine: Routine) => run(`share-${routine.id}`, async () => {
+    const { customMovements, customVariants } = useGymStore.getState();
+    const text = exportRoutinePlan([routine], customMovements, customVariants);
+    downloadBlob(new Blob([text], { type: "application/json" }), `gym-local-routine-${new Date().toISOString().slice(0, 10)}.json`);
+  });
+
   const deleteRoutine = async (routine: Routine) => {
     const confirmed = window.confirm(locale === "vi"
       ? "Xóa lịch tập này? Lịch sử buổi tập vẫn được giữ. Không thể xóa nếu chương trình đang sử dụng lịch này."
@@ -172,6 +180,7 @@ export function RoutinesPage() {
 
       <section className="routine-section" aria-label={locale === "vi" ? "Lịch tập của bạn" : "Your routines"}>
         <SectionTitle eyebrow={`${routines.length} ${locale === "vi" ? "lịch đã lưu" : "saved"}`} title={locale === "vi" ? "Lịch tập của bạn" : "Your routines"} />
+        <div className="routine-plan-toolbar"><RoutinePlanImport locale={locale} /><p className="fine-print">{locale === "vi" ? "Chia sẻ riêng lịch tập bằng nút tải xuống. Có bài tập tự tạo; không có ảnh, lịch sử tập hay số đo." : "Share a routine with its download button. Custom exercise text included; no images, workout history or body data."}</p></div>
         {routines.length ? <div className="routine-grid">
           {routines.map((routine, index) => <Card key={routine.id} className="routine-card">
             <div className={`routine-card__visual routine-card__visual--${index % 4}`}><span>{String(index + 1).padStart(2, "0")}</span><Dumbbell size={36} /></div>
@@ -182,6 +191,7 @@ export function RoutinesPage() {
               <div className="routine-card__actions">
                 <Button size="sm" disabled={pending === `start-${routine.id}`} onClick={() => void launchRoutine(routine)}><Play size={16} fill="currentColor" />{activeSession ? (locale === "vi" ? "Tiếp tục" : "Resume") : (locale === "vi" ? "Bắt đầu" : "Start")}</Button>
                 <div>
+                  <button type="button" className="icon-button" disabled={pending === `share-${routine.id}`} onClick={() => void shareRoutine(routine)} aria-label={`${locale === "vi" ? "Xuất file lịch" : "Export routine"}: ${localize(routine.name, locale)}`}><Download size={17} /></button>
                   <button type="button" className="icon-button" disabled={pending === `duplicate-${routine.id}`} onClick={() => void duplicateRoutine(routine)} aria-label={`${locale === "vi" ? "Nhân đôi lịch" : "Duplicate routine"}: ${localize(routine.name, locale)}`}><Copy size={17} /></button>
                   <button type="button" className="icon-button" onClick={() => { setRoutineToEdit(routine); setRoutineEditorOpen(true); }} aria-label={`${locale === "vi" ? "Sửa lịch" : "Edit routine"}: ${localize(routine.name, locale)}`}><Pencil size={17} /></button>
                 </div>

@@ -1,5 +1,6 @@
 import type { BodyMetric, MuscleGroup, SessionExercise, SetLog, WorkoutSession } from "@gym/contracts";
 import { getMovement, getTrackingProfile, trackingProfileForLoadMode } from "@gym/catalog";
+export { trainingConsistency, trainingYearCalendar } from "./activity";
 
 export interface VariantHistoryEntry {
   sessionId: string;

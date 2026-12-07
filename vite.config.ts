@@ -27,6 +27,7 @@ export default defineConfig(({ mode }) => ({
       "@gym/nutrition": fromRoot("./packages/nutrition/src/index.ts"),
       "@gym/progress": fromRoot("./packages/progress/src/index.ts"),
       "@gym/storage/device": fromRoot("./packages/storage/src/device-preferences.ts"),
+      "@gym/storage/routine-import": fromRoot("./packages/storage/src/routine-import.ts"),
       "@gym/storage/custom-exercises": fromRoot("./packages/storage/src/custom-exercises.ts"),
       "@gym/storage/exercise-images": fromRoot("./packages/storage/src/exercise-images.ts"),
       "@gym/storage/history": fromRoot("./packages/storage/src/history-edit.ts"),
