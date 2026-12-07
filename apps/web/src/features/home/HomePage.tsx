@@ -74,6 +74,7 @@ export function HomePage() {
     ? activeProgramDays.map((_, index) => activeProgramDays[(programStart + index) % activeProgramDays.length].routineId)
     : routines.map((_, index) => routines[(routineStart + index) % routines.length].id);
   const weekPlan = planTrainingWeek({ daysPerWeek: profile.daysPerWeek, sessions, upcomingRoutineIds });
+  const remainingTrainingDays = Math.max(0, weekPlan.targetSessions - weekPlan.completedSessions);
 
   const begin = async () => {
     if (!nextRoutine) return navigate("/routines");
@@ -120,9 +121,9 @@ export function HomePage() {
           </div>
           <div className="workout-hero__goal">
             <span className="eyebrow">{locale === "vi" ? "Mục tiêu tuần" : "Weekly goal"}</span>
-            <div><strong>{weeklySessions.length}</strong><span>/ {profile.daysPerWeek} {locale === "vi" ? "buổi" : "sessions"}</span></div>
-            <ProgressBar value={weeklySessions.length / Math.max(1, profile.daysPerWeek) * 100} label={locale === "vi" ? "Mục tiêu tập luyện tuần" : "Weekly training goal"} valueText={`${weeklySessions.length} / ${profile.daysPerWeek}`} />
-            <small>{weeklySessions.length >= profile.daysPerWeek ? (locale === "vi" ? "Đã đạt mục tiêu tuần này" : "Weekly goal reached") : (locale === "vi" ? `Còn ${profile.daysPerWeek - weeklySessions.length} buổi để đạt mục tiêu` : `${profile.daysPerWeek - weeklySessions.length} sessions to your goal`)}</small>
+            <div><strong>{weekPlan.completedSessions}</strong><span>/ {weekPlan.targetSessions} {locale === "vi" ? "ngày tập" : "training days"}</span></div>
+            <ProgressBar value={weekPlan.completedSessions / weekPlan.targetSessions * 100} label={locale === "vi" ? "Mục tiêu tập luyện tuần" : "Weekly training goal"} valueText={`${weekPlan.completedSessions} / ${weekPlan.targetSessions}`} />
+            <small>{remainingTrainingDays === 0 ? (locale === "vi" ? "Đã đạt mục tiêu tuần này" : "Weekly goal reached") : (locale === "vi" ? `Còn ${remainingTrainingDays} ngày tập để đạt mục tiêu` : `${remainingTrainingDays} training ${remainingTrainingDays === 1 ? "day" : "days"} to your goal`)}</small>
           </div>
         </Card>
       )}
@@ -142,7 +143,7 @@ export function HomePage() {
         <section>
           <SectionTitle eyebrow={locale === "vi" ? "Tổng quan" : "Overview"} title={locale === "vi" ? "Nhịp tuần này" : "This week's rhythm"} />
           <div className="stat-cards">
-            <Card className="stat-card stat-card--dark"><span className="stat-card__icon"><CalendarCheck size={20} /></span><strong>{weeklySessions.length}</strong><p>{locale === "vi" ? "buổi hoàn tất" : "sessions done"}</p><small>{Math.max(0, profile.daysPerWeek - weeklySessions.length)} {locale === "vi" ? "buổi còn lại" : "remaining"}</small></Card>
+            <Card className="stat-card stat-card--dark"><span className="stat-card__icon"><CalendarCheck size={20} /></span><strong>{weeklySessions.length}</strong><p>{locale === "vi" ? "buổi hoàn tất" : "sessions done"}</p><small>{remainingTrainingDays} {locale === "vi" ? "ngày tập còn lại" : "training days remaining"}</small></Card>
             <Card className="stat-card"><span className="stat-card__icon"><Flame size={20} /></span><strong>{weeklySets}</strong><p>{locale === "vi" ? "set chính" : "working sets"}</p><small>{locale === "vi" ? "Tính theo nhóm cơ chính" : "Primary muscles only"}</small></Card>
             <Card className="stat-card"><span className="stat-card__icon"><Trophy size={20} /></span><strong>{sessions.filter((item) => item.finishedAt).length}</strong><p>{locale === "vi" ? "tổng số buổi" : "all-time sessions"}</p><small>{recent ? formatDate(recent.finishedAt!, locale, { day: "numeric", month: "short" }) : (locale === "vi" ? "Bắt đầu hôm nay" : "Start today")}</small></Card>
           </div>

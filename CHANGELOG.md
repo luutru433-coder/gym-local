@@ -6,6 +6,7 @@
 - Put the next workout, weekly goal, training calendar and daily nutrition ahead of detailed recovery guidance, inspired by OpenGym's workout-first hierarchy.
 - Keep exercise-by-exercise adjustments behind an accessible disclosure that shows whether automatic adjustments are enabled; all existing planning and offline data stay unchanged.
 - Localize the home nutrition labels and make the last-session card open training history.
+- Count distinct training days toward the weekly goal, matching the calendar even when multiple workouts are saved on one day.
 
 ## Unreleased — Exercise technique
 
