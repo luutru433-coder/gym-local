@@ -1,5 +1,5 @@
 import JSZip from "jszip";
-import Graphemer from "graphemer";
+import GraphemeSplitter from "grapheme-splitter";
 import { APP_VERSIONS, CUSTOM_MOVEMENT_ID_PREFIX, CUSTOM_VARIANT_ID_PREFIX, FOOD_GROUP_IDS, createId, type BackupPayload, type Routine, type Movement, type ExerciseVariant } from "@gym/contracts";
 import { EXERCISE_VARIANTS } from "@gym/catalog";
 import { z } from "zod";
@@ -842,11 +842,14 @@ export function copyRoutinePlan(plan: RoutinePlan, existingMovements: Movement[]
   const normalized = (name: string) => name.trim().replace(/\s+/g, " ");
   const names = new Set(existingMovements.filter((movement) => movement.reviewStatus !== "deprecated").map((movement) => normalized(movement.name.vi).toLocaleLowerCase()));
   const suffixes = new Map<string, string>();
-  const splitter = new Graphemer();
+  const segmenter = typeof Intl.Segmenter === "function" ? new Intl.Segmenter(undefined, { granularity: "grapheme" }) : undefined;
+  const splitter = new GraphemeSplitter();
   const suffixed = (name: Movement["name"], suffix: string) => {
     const shorten = (value: string) => {
       let result = "";
-      for (const segment of splitter.iterateGraphemes(normalized(value))) {
+      const valueNormalized = normalized(value);
+      const segments = segmenter ? Array.from(segmenter.segment(valueNormalized), ({ segment }) => segment) : splitter.iterateGraphemes(valueNormalized);
+      for (const segment of segments) {
         if (result.length + segment.length > 80 - suffix.length) break;
         result += segment;
       }
