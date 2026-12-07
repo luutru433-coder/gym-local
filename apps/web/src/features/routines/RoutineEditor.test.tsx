@@ -64,6 +64,19 @@ describe("RoutineEditor default set targets", () => {
       expect(set.durationSeconds).toBeUndefined();
     }
   });
+  it("saves fractional input and legacy targets as whole reps that can be shared", async () => {
+    const user = userEvent.setup();
+    const onSave = vi.fn<(routine: Routine) => Promise<void>>().mockResolvedValue(undefined);
+    render(<RoutineEditor profile={profile} onClose={() => undefined} onSave={onSave} />);
+    await user.type(screen.getByLabelText("English name"), "Whole rep day");
+    await user.type(screen.getByLabelText("Search exercises"), "Chest Press");
+    await user.click(screen.getByRole("button", { name: /^Chest Press/ }));
+    fireEvent.change(screen.getAllByLabelText("Min reps")[0], { target: { value: "8.5" } });
+    fireEvent.change(screen.getAllByLabelText("Max reps")[0], { target: { value: "12.2" } });
+    await user.click(screen.getByRole("button", { name: "Save routine" }));
+    await waitFor(() => expect(onSave).toHaveBeenCalledTimes(1));
+    expect(onSave.mock.calls[0][0].items[0].sets[0]).toMatchObject({ minReps: 9, maxReps: 12 });
+  });
 });
 
 describe("RoutineEditor exercise order", () => {

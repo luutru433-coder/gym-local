@@ -180,7 +180,7 @@ export function RoutinesPage() {
 
       <section className="routine-section" aria-label={locale === "vi" ? "Lịch tập của bạn" : "Your routines"}>
         <SectionTitle eyebrow={`${routines.length} ${locale === "vi" ? "lịch đã lưu" : "saved"}`} title={locale === "vi" ? "Lịch tập của bạn" : "Your routines"} />
-        <div className="routine-plan-toolbar"><RoutinePlanImport locale={locale} /><p className="fine-print">{locale === "vi" ? "Chia sẻ riêng lịch tập bằng nút tải xuống. Có bài tập tự tạo; không có ảnh, lịch sử tập hay số đo." : "Share a routine with its download button. Custom exercise text included; no images, workout history or body data."}</p></div>
+        <div className="routine-plan-toolbar"><RoutinePlanImport locale={locale} /><p className="fine-print">{locale === "vi" ? "Chia sẻ riêng lịch tập bằng nút tải xuống. Có bài tập tự tạo; không có ảnh, lịch sử tập hay số đo. Mục tiêu rep thập phân được làm tròn trong file chia sẻ." : "Share a routine with its download button. Custom exercise text included; no images, workout history or body data. Fractional rep targets are rounded in shared files."}</p></div>
         {routines.length ? <div className="routine-grid">
           {routines.map((routine, index) => <Card key={routine.id} className="routine-card">
             <div className={`routine-card__visual routine-card__visual--${index % 4}`}><span>{String(index + 1).padStart(2, "0")}</span><Dumbbell size={36} /></div>

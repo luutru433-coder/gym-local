@@ -35,6 +35,7 @@ export function RoutinePlanImport({ locale }: { locale: "vi" | "en" }) {
     {notice ? <p className="routine-plan-message" role="status">{notice}</p> : null}
     {plan ? <Modal open title={en ? "Add these routines?" : "Thêm các lịch tập này?"} onClose={() => { if (!pending) { setPlan(undefined); setError(undefined); } }}>
       <p>{en ? "Imports as new copies. Existing routines, workouts and body data will not be replaced." : "Nhập thành bản mới. Không thay thế lịch tập, buổi tập hay số đo hiện có."}</p>
+      <p className="fine-print">{en ? "Custom exercise names receive a number if already in use. Fractional rep targets are rounded to whole reps." : "Tên bài tự tạo được thêm số nếu đã có. Mục tiêu rep thập phân được làm tròn thành số nguyên."}</p>
       <ul className="routine-plan-preview">{plan.routines.map((routine) => <li key={routine.id}><strong>{localize(routine.name, locale)}</strong><span>{routine.items.length} {en ? "exercises" : "động tác"} · {routine.items.reduce((total, item) => total + item.sets.length, 0)} sets</span></li>)}</ul>
       <p className="fine-print">{en ? `${plan.customVariants.length} custom exercises (text only). No photos, videos or workout history are imported.` : `${plan.customVariants.length} bài tập tự tạo (chỉ nội dung chữ). Không nhập ảnh, video hay lịch sử buổi tập.`}</p>
       {error ? <p role="alert">{error}</p> : null}

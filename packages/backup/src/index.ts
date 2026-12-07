@@ -770,9 +770,14 @@ export function workoutCsv(data: BackupPayload["data"]): string {
 
 // Unlike personal backups, shared plans strip unknown fields at every level.
 const shareText = localizedTextSchema.strip();
+// Older editor saves may contain fractional rep targets. Exchange whole reps without rewriting the source routine.
+const shareTarget = routineTargetSchema.strip().extend({ minReps: nonNegativeNumber.optional(), maxReps: nonNegativeNumber.optional() })
+  .refine((set) => set.minReps === undefined || set.maxReps === undefined || set.minReps <= set.maxReps, "Invalid repetition range")
+  .transform((set) => ({ ...set, ...(set.minReps === undefined ? {} : { minReps: Math.round(set.minReps) }), ...(set.maxReps === undefined ? {} : { maxReps: Math.round(set.maxReps) }) }))
+  .pipe(routineTargetSchema.strip());
 const shareRoutine = routineSchema.strip().extend({
   name: shareText,
-  items: z.array(routineItemSchema.strip().extend({ sets: z.array(routineTargetSchema.strip()) }))
+  items: z.array(routineItemSchema.strip().extend({ sets: z.array(shareTarget) }))
 });
 const shareMovement = customMovementSchema.strip().extend({ name: shareText, description: shareText });
 const shareVariant = customVariantSchema.omit({ media: true, videoGuides: true, sourceIds: true, deprecatedAt: true, supersededBy: true }).strip().extend({

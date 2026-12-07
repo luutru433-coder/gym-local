@@ -4,6 +4,7 @@
 
 - View a full training year, inspect daily workouts and track current/best weekly consistency streaks based on distinct local training days; rest days and the unfinished current week do not prematurely break a streak.
 - Export a routine-only JSON file and preview/import it as new copies, including custom exercise text without media, workout history, body metrics or nutrition data. Existing data is never overwritten and failed imports roll back together.
+- Keep imported custom exercise names distinct and editable; share legacy fractional rep targets as whole reps without changing the original routine. The routine editor now saves whole rep targets.
 
 ## Unreleased — Workout-first interface
 

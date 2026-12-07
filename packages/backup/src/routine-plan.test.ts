@@ -66,4 +66,15 @@ describe("routine-only files", () => {
     expect(copy.customMovements[0].name.vi).toHaveLength(80);
     expect(copy.customMovements[0].name.vi).toMatch(/ \(2\)$/);
   });
+  it("exports legacy fractional targets as whole reps without altering the saved routine", () => {
+    const { routine, movement, variant } = fixture();
+    routine.items[0].sets[0] = { ...routine.items[0].sets[0], minReps: 8.5, maxReps: 12.2 };
+    const text = exportRoutinePlan([routine], [movement], [variant]);
+    expect(readRoutinePlan(text).routines[0].items[0].sets[0]).toMatchObject({ minReps: 9, maxReps: 12 });
+    expect(routine.items[0].sets[0]).toMatchObject({ minReps: 8.5, maxReps: 12.2 });
+    for (const targets of [{ minReps: -0.1, maxReps: 12 }, { minReps: 8.9, maxReps: 8.8 }]) {
+      routine.items[0].sets[0] = { ...routine.items[0].sets[0], ...targets };
+      expect(() => exportRoutinePlan([routine], [movement], [variant])).toThrow();
+    }
+  });
 });

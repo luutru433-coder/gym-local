@@ -13,6 +13,8 @@ Add a separate JSON exchange format, `gym-local-routines`, version 1. It contain
 
 Import validates the entire file and exact movement/variant references before showing a preview. Confirmation regenerates routine, item, target and custom catalog IDs; built-in catalog IDs remain unchanged. A storage-owned add-only transaction saves all copies together. Duplicate IDs abort rather than overwrite. Existing routines, programs, workouts, exact-variant history and active-session settings are untouched. Repeated imports intentionally create separate copies, as stated in the preview.
 
+Imported custom exercises receive a unique numbered name when needed so both originals and copies remain editable. Legacy fractional rep targets are rounded to whole reps in the exchange boundary, without rewriting the source routine; negative, non-finite and inverted ranges still reject before rounding. The editor also saves whole rep targets. The UI discloses these normalizations, and imported records stay valid for personal backups.
+
 Training consistency is derived from existing completed sessions, by local completion date. A qualifying Monday–Sunday week meets the profile's current distinct-day goal. Multiple sessions on one day count once. An unfinished current week preserves the previous streak until the week ends; meeting the goal extends it immediately. Best streak uses the current goal across all history. Future timestamps are excluded. No new persistent streak counters or calendar records exist.
 
 ## Migration and compatibility
