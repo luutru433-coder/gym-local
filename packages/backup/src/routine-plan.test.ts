@@ -77,4 +77,24 @@ describe("routine-only files", () => {
       expect(() => exportRoutinePlan([routine], [movement], [variant])).toThrow();
     }
   });
+  it("matches editor whitespace normalization and shortens whole Unicode graphemes when numbering copies", () => {
+    const { routine, movement, variant } = fixture();
+    const plan = readRoutinePlan(exportRoutinePlan([routine], [movement], [variant]));
+    const cases = [
+      { source: `${"A".repeat(75)} BBBB`, prefix: "A".repeat(75) },
+      { source: `${"A".repeat(75)}💪ABC`, prefix: "A".repeat(75) },
+      { source: `${"A".repeat(75)}e\u0301ABC`, prefix: "A".repeat(75) },
+      { source: `${"A".repeat(73)}👩‍🔬AB`, prefix: "A".repeat(73) }
+    ];
+    for (const { source, prefix } of cases) {
+      const original = { ...movement, name: { vi: source, en: source } };
+      const numbered = { ...movement, id: "custom_movement_existing_copy", name: { vi: `${prefix} (2)`, en: `${prefix} (2)` } };
+      const sourcePlan = { ...plan, customMovements: [original], customVariants: [{ ...variant, name: original.name }] };
+      const copied = copyRoutinePlan(sourcePlan, [original, numbered]);
+      expect(copied.customMovements[0].name).toEqual({ vi: `${prefix} (3)`, en: `${prefix} (3)` });
+      expect(copied.customVariants[0].name).toEqual(copied.customMovements[0].name);
+      expect(copied.customMovements[0].name.vi.length).toBeLessThanOrEqual(80);
+      expect(copied.customMovements[0].name.vi.replace(/\s+/g, " ")).toBe(copied.customMovements[0].name.vi);
+    }
+  });
 });

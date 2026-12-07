@@ -838,9 +838,21 @@ export function copyRoutinePlan(plan: RoutinePlan, existingMovements: Movement[]
   const validated = validateRoutinePlan({ format: "gym-local-routines", version: 1, ...plan });
   const movementIds = new Map(validated.customMovements.map((movement) => [movement.id, createId("custom_movement")]));
   const variantIds = new Map(validated.customVariants.map((variant) => [variant.id, createId("custom_variant")]));
-  const names = new Set(existingMovements.filter((movement) => movement.reviewStatus !== "deprecated").map((movement) => movement.name.vi.trim().toLocaleLowerCase()));
+  const normalized = (name: string) => name.trim().replace(/\s+/g, " ");
+  const names = new Set(existingMovements.filter((movement) => movement.reviewStatus !== "deprecated").map((movement) => normalized(movement.name.vi).toLocaleLowerCase()));
   const suffixes = new Map<string, string>();
-  const suffixed = (name: Movement["name"], suffix: string) => suffix ? { vi: `${name.vi.trim().slice(0, 80 - suffix.length)}${suffix}`, en: `${name.en.trim().slice(0, 80 - suffix.length)}${suffix}` } : name;
+  const segmenter = new Intl.Segmenter(undefined, { granularity: "grapheme" });
+  const suffixed = (name: Movement["name"], suffix: string) => {
+    const shorten = (value: string) => {
+      let result = "";
+      for (const { segment } of segmenter.segment(normalized(value))) {
+        if (result.length + segment.length > 80 - suffix.length) break;
+        result += segment;
+      }
+      return `${result.trimEnd()}${suffix}`.trim();
+    };
+    return { vi: shorten(name.vi), en: shorten(name.en) };
+  };
   const customMovements = validated.customMovements.map((movement) => {
     let suffix = "";
     let number = 1;
