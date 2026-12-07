@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUp, Check, Equal, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowUp, Check, ChevronDown, Equal, Sparkles } from "lucide-react";
 import { Card, SectionTitle } from "@gym/ui";
 import { getVariant } from "@gym/catalog";
 import type { Routine } from "@gym/contracts";
@@ -50,7 +50,7 @@ export function TrainingPlanCard({ locale, routines, weekPlan, sessionPlan, appl
 
   return (
     <section className="training-plan" aria-label={locale === "vi" ? "Kế hoạch tự điều chỉnh" : "Self-adjusting plan"}>
-      <SectionTitle eyebrow={locale === "vi" ? "Tự điều chỉnh" : "Self-adjusting"} title={locale === "vi" ? "Kế hoạch tuần này" : "This week's plan"} />
+      <SectionTitle eyebrow={locale === "vi" ? "Lịch tập" : "Schedule"} title={locale === "vi" ? "Tuần của bạn" : "Your training week"} />
       <Card className="training-plan__card">
         <ol className="training-plan__week" aria-label={locale === "vi" ? "Lịch tuần này" : "This week's schedule"}>
           {weekPlan.days.map((day) => (
@@ -70,6 +70,13 @@ export function TrainingPlanCard({ locale, routines, weekPlan, sessionPlan, appl
         </ol>
         <p className="training-plan__note">{weekPlan.completedSessions}/{weekPlan.targetSessions} {locale === "vi" ? "ngày tập" : "training days"} · {weekPlan.note[locale]}</p>
 
+        <details className="training-plan__details">
+          <summary>
+            <span><Sparkles size={18} aria-hidden="true" /><span><strong>{locale === "vi" ? "Bài tập & điều chỉnh" : "Exercises & adjustments"}</strong><small>{hasPrefill
+              ? (locale === "vi" ? `Tự điều chỉnh ${applyAdjustments ? "đang bật" : "đang tắt"}` : `Auto-adjustments ${applyAdjustments ? "on" : "off"}`)
+              : (locale === "vi" ? "Mục tiêu gốc cho buổi đầu tiên" : "Original targets for your first session")}</small></span></span>
+            <ChevronDown size={18} aria-hidden="true" />
+          </summary>
         <div className="training-plan__session">
           <header>
             <Sparkles size={17} aria-hidden="true" />
@@ -120,6 +127,7 @@ export function TrainingPlanCard({ locale, routines, weekPlan, sessionPlan, appl
             </label>
           ) : null}
         </div>
+        </details>
       </Card>
     </section>
   );
