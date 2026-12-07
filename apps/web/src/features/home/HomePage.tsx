@@ -1,5 +1,5 @@
 import { ArrowRight, CalendarCheck, ChevronRight, Clock3, Dumbbell, Flame, Play, Salad, ShieldCheck, Trophy } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Button, Card, MetricRing, ProgressBar, SectionTitle } from "@gym/ui";
 import { dailyNutrition, nutritionTargetNeedsConfirmation, type NutritionEstimateInput } from "@gym/nutrition";
 import { useState } from "react";
@@ -88,9 +88,10 @@ export function HomePage() {
       <header className="page-header home-header">
         <div>
           <span className="eyebrow">{formatDate(new Date(), locale)}</span>
-          <h1>{locale === "vi" ? `Chào ${profile.displayName},` : `Hey ${profile.displayName},`}<br /><em>{locale === "vi" ? "hôm nay mình tập gì?" : "what are we training?"}</em></h1>
+          <h1>{locale === "vi" ? `Chào ${profile.displayName}.` : `Hey ${profile.displayName}.`}</h1>
+          <p>{locale === "vi" ? "Sẵn sàng cho buổi tập tiếp theo?" : "Ready for your next session?"}</p>
         </div>
-        <div className="local-badge"><ShieldCheck size={17} /><span>{locale === "vi" ? "Riêng tư · Offline" : "Private · Offline"}</span></div>
+        <div className="local-badge"><ShieldCheck size={17} aria-hidden="true" /><span>{locale === "vi" ? "Dữ liệu trên thiết bị" : "Data stays on device"}</span></div>
       </header>
 
       {activeSession ? (
@@ -106,18 +107,22 @@ export function HomePage() {
         </Card>
       ) : (
         <Card className="workout-hero">
-          <div className="workout-hero__stamp"><span>{weeklySessions.length}</span><small>/{profile.daysPerWeek}<br />{locale === "vi" ? "buổi tuần này" : "this week"}</small></div>
           <div className="workout-hero__copy">
             <span className="eyebrow">{activeProgram
               ? `${localize(activeProgram.name, locale)} · ${locale === "vi" ? "Ngày" : "Day"} ${(activeProgram?.activeDayIndex ?? 0) + 1}/${activeProgramDays.length}`
               : (locale === "vi" ? "Gợi ý tiếp theo" : "Up next")}</span>
             <h2>{nextRoutine ? localize(nextRoutine.name, locale) : (locale === "vi" ? "Chọn lịch tập đầu tiên" : "Choose your first routine")}</h2>
-            <p>{nextRoutine ? `${nextRoutine.items.length} ${locale === "vi" ? "động tác" : "movements"} · ${goalLabels[nextRoutine.goal][locale]}` : (locale === "vi" ? "Kho lịch có sẵn nhiều chương trình miễn phí." : "Pick from the included free programs.")}</p>
-            <Button size="lg" onClick={() => void begin()}><Play size={18} fill="currentColor" />{locale === "vi" ? "Bắt đầu tập" : "Start workout"}</Button>
+            <p>{nextRoutine ? <><Dumbbell size={16} aria-hidden="true" />{nextRoutine.items.length} {locale === "vi" ? "động tác" : "exercises"}<span aria-hidden="true">·</span>{goalLabels[nextRoutine.goal][locale]}</> : (locale === "vi" ? "Kho lịch có sẵn nhiều chương trình miễn phí." : "Pick from the included free programs.")}</p>
+            <div className="workout-hero__actions">
+              <Button size="lg" onClick={() => void begin()}><Play size={18} fill="currentColor" aria-hidden="true" />{nextRoutine ? (locale === "vi" ? "Bắt đầu tập" : "Start workout") : (locale === "vi" ? "Chọn lịch tập" : "Choose a routine")}</Button>
+              {nextRoutine ? <Link className="text-link" to="/routines">{locale === "vi" ? "Đổi lịch tập" : "Change routine"}<ChevronRight size={16} aria-hidden="true" /></Link> : null}
+            </div>
           </div>
-          <div className="workout-hero__art" aria-hidden="true">
-            <span className="plate plate--one" /><span className="plate plate--two" /><span className="barbell-line" />
-            <strong>MOVE<br />WITH<br />INTENT</strong>
+          <div className="workout-hero__goal">
+            <span className="eyebrow">{locale === "vi" ? "Mục tiêu tuần" : "Weekly goal"}</span>
+            <div><strong>{weeklySessions.length}</strong><span>/ {profile.daysPerWeek} {locale === "vi" ? "buổi" : "sessions"}</span></div>
+            <ProgressBar value={weeklySessions.length / Math.max(1, profile.daysPerWeek) * 100} label={locale === "vi" ? "Mục tiêu tập luyện tuần" : "Weekly training goal"} valueText={`${weeklySessions.length} / ${profile.daysPerWeek}`} />
+            <small>{weeklySessions.length >= profile.daysPerWeek ? (locale === "vi" ? "Đã đạt mục tiêu tuần này" : "Weekly goal reached") : (locale === "vi" ? `Còn ${profile.daysPerWeek - weeklySessions.length} buổi để đạt mục tiêu` : `${profile.daysPerWeek - weeklySessions.length} sessions to your goal`)}</small>
           </div>
         </Card>
       )}
@@ -132,8 +137,6 @@ export function HomePage() {
           onApplyAdjustmentsChange={setApplyAdjustments}
         />
       ) : null}
-
-      <RecoveryMapCard locale={locale} sessions={sessions} />
 
       <div className="dashboard-grid">
         <section>
@@ -150,10 +153,10 @@ export function HomePage() {
           <Card className="nutrition-card">
             {target ? (
               <div className="ring-row">
-                <MetricRing value={nutrition.calories} max={target.calories} label="Calories" unit="kcal" />
-                <MetricRing value={nutrition.protein} max={target.protein} label="Protein" unit="g" tone="coral" />
-                <MetricRing value={nutrition.carbs} max={target.carbs} label="Carbs" unit="g" tone="sky" />
-                <MetricRing value={nutrition.fat} max={target.fat} label="Fat" unit="g" tone="gold" />
+                <MetricRing value={nutrition.calories} max={target.calories} label={locale === "vi" ? "Năng lượng" : "Calories"} unit="kcal" />
+                <MetricRing value={nutrition.protein} max={target.protein} label={locale === "vi" ? "Chất đạm" : "Protein"} unit="g" tone="coral" />
+                <MetricRing value={nutrition.carbs} max={target.carbs} label={locale === "vi" ? "Tinh bột" : "Carbs"} unit="g" tone="sky" />
+                <MetricRing value={nutrition.fat} max={target.fat} label={locale === "vi" ? "Chất béo" : "Fat"} unit="g" tone="gold" />
               </div>
             ) : (
               <button className="nutrition-empty" onClick={() => navigate("/settings")}><Salad size={28} /><span><strong>{targetNeedsReview
@@ -166,14 +169,17 @@ export function HomePage() {
         </section>
       </div>
 
+      <RecoveryMapCard locale={locale} sessions={sessions} />
+
       {recent ? (
         <section className="recent-section">
           <SectionTitle eyebrow={locale === "vi" ? "Gần đây" : "Recent"} title={locale === "vi" ? "Buổi tập cuối" : "Last session"} />
-          <Card className="recent-session">
+          <Link className="card recent-session" to="/progress">
             <div className="recent-session__date"><span>{new Date(recent.finishedAt!).getDate()}</span><small>{formatDate(recent.finishedAt!, locale, { month: "short" })}</small></div>
             <div><h3>{recent.routineNameSnapshot ? localize(recent.routineNameSnapshot, locale) : "Workout"}</h3><p>{recent.exercises.length} {locale === "vi" ? "động tác" : "exercises"} · {recent.exercises.flatMap((exercise) => exercise.sets).filter((set) => set.completedAt).length} sets</p></div>
             <span className="duration-pill"><Clock3 size={15} />{Math.max(1, Math.round((new Date(recent.finishedAt!).getTime() - new Date(recent.startedAt).getTime()) / 60000))} min</span>
-          </Card>
+            <ChevronRight size={18} aria-hidden="true" />
+          </Link>
         </section>
       ) : null}
     </div>

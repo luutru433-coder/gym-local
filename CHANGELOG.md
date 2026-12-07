@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — Workout-first interface
+
+- Refresh the mobile and desktop shell with clearer active navigation, higher-contrast focus states, and consistent spacing.
+- Put the next workout, weekly goal, training calendar and daily nutrition ahead of detailed recovery guidance, inspired by OpenGym's workout-first hierarchy.
+- Keep exercise-by-exercise adjustments behind an accessible disclosure that shows whether automatic adjustments are enabled; all existing planning and offline data stay unchanged.
+- Localize the home nutrition labels and make the last-session card open training history.
+
 ## Unreleased — Exercise technique
 
 - Complete offline technique coverage for all built-in equipment variations, with Vietnamese setup, breathing, movement phases and illustrated fixes in the new guides. Existing bilingual guides retain their English text.
