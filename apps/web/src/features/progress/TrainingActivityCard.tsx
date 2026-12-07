@@ -46,7 +46,7 @@ export function TrainingActivityCard({ sessions, daysPerWeek, locale, onOpenSess
     </div>
     <p className="fine-print">{en ? "Intensity: no workout · under 30 min · 30–59 min · 60+ min. A dot marks a training day." : "Màu đậm dần: không tập · dưới 30 phút · 30–59 phút · từ 60 phút. Dấu chấm là ngày có tập."}</p>
     <section className="training-activity__detail" aria-live="polite" aria-atomic="true">
-      <h3>{formatDate(selectedDate, locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</h3>
+      <h3>{formatDate(`${selectedDate}T12:00:00`, locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</h3>
       <p>{en ? `${selected.sessions} ${selected.sessions === 1 ? "workout" : "workouts"} · ${selected.completedWorkingSets} working ${selected.completedWorkingSets === 1 ? "set" : "sets"} · ${selected.durationMinutes} min` : `${selected.sessions} buổi · ${selected.completedWorkingSets} set chính · ${selected.durationMinutes} phút`} · {formatNumber(selected.externalLoadVolumeKg, locale, 0)} kg·reps</p>
       {selectedSessions.length ? <ul>{selectedSessions.map((session) => <li key={session.id}><Button variant="ghost" size="sm" onClick={() => onOpenSession(session.id)}>{session.routineNameSnapshot ? localize(session.routineNameSnapshot, locale) : (en ? "Open workout" : "Mở buổi tập")}</Button></li>)}</ul> : <p className="fine-print">{en ? "No saved workouts on this date. Rest is part of training." : "Không có buổi tập đã lưu trong ngày này. Nghỉ ngơi cũng quan trọng."}</p>}
     </section>

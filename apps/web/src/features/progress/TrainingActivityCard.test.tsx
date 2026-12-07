@@ -14,6 +14,8 @@ describe.each(["vi", "en"] as const)("activity card (%s)", (locale) => {
     await user.selectOptions(screen.getByLabelText(locale === "vi" ? "Năm hoạt động" : "Activity year"), "2024");
     expect(screen.getByRole("img")).toHaveAccessibleName(/2024: 1/);
     expect(screen.getByLabelText(locale === "vi" ? "Xem theo ngày" : "Inspect a date")).toHaveValue("2024-12-31");
+    const expectedDate = new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-US", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date(2024, 11, 31, 12));
+    expect(screen.getByRole("heading", { level: 3 })).toHaveTextContent(expectedDate);
     await user.click(screen.getByRole("button", { name: locale === "vi" ? "Lịch cũ" : "Old routine" }));
     expect(open).toHaveBeenCalledWith("old");
   });
